@@ -1,0 +1,78 @@
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import android.widget.Toast;
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+import com.airbnb.lottie.LottieAnimationView;
+import java.util.List;
+import de.hdodenhof.circleimageview.CircleImageView;
+
+public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Developers.All_Developers_ViewHolder> {
+    List<Model_Developer> list;
+    private Context context;
+
+    public Adapter_All_Developers(List<Model_Developer> list) {
+        this.list = list;
+    }
+
+    @NonNull
+    @Override
+    public All_Developers_ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        context = parent.getContext();
+        return new All_Developers_ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.rc_select_developers, parent,false));
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull final All_Developers_ViewHolder holder, final int position) {
+        final Model_Developer developer = list.get(position);
+        holder.tvName.setText(developer.getName());
+        holder.tvDescription.setText(developer.getName());
+        //holder.iv_developer_picture.setImageDrawable(Drawable.createFromPath(context.getResources().getResourceName(R.drawable.ic_android_black_24dp)));
+        holder.lottieDone.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                developer.setSelected(!developer.isSelected());
+
+                if (developer.isSelected()) {
+                    Toast.makeText(context, "Added to Project", Toast.LENGTH_SHORT).show();
+
+                    holder.lottieDone.setAnimation(R.raw.remove);
+                    holder.lottieDone.playAnimation();
+                } else {
+                    Toast.makeText(context, "Removed from Project", Toast.LENGTH_SHORT).show();
+                    holder.lottieDone.setAnimation(R.raw.done_button_lottie);
+                    holder.lottieDone.playAnimation();
+                }
+                list.set(position,developer);
+                notifyItemChanged(position);
+            }
+        });
+    }
+
+    @Override
+    public int getItemCount() {
+        return list.size();
+    }
+
+    public class All_Developers_ViewHolder extends RecyclerView.ViewHolder {
+        TextView tvName, tvDescription;
+        CircleImageView iv_developer_picture;
+        LottieAnimationView lottieDone;
+
+        public All_Developers_ViewHolder(@NonNull View itemView) {
+            super(itemView);
+
+            tvName = itemView.findViewById(R.id.tv_developer_name);
+            tvDescription = itemView.findViewById(R.id.tv_developer_description);
+            iv_developer_picture = itemView.findViewById(R.id.iv_developer_picture);
+            lottieDone = itemView.findViewById(R.id.lottie_done);
+
+
+        }
+    }
+}

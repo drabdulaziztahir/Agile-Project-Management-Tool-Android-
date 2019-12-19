@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item android:title="BackLogs" android:id="@+id/item_backlogs"  />
+    <item android:title="Sprint" android:id="@+id/item_sprint"/>
+    <item android:title="Developers" android:id="@+id/item_developers" />
+</menu>

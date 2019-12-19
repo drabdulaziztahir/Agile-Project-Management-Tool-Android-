@@ -1,0 +1,43 @@
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Fragment_BackLogs extends Fragment {
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.fragment_backlogs, container, false);
+        RecyclerView recyclerView;
+        recyclerView = view.findViewById(R.id.rc_all_backlogs_container);
+        recyclerView.setHasFixedSize(true);
+        recyclerView.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
+        recyclerView.setAdapter(new Adapter_All_BackLogs(generateBackLogs()));
+        return view;
+    }
+
+    public List<Model_BackLog> generateBackLogs() {
+        List<Model_BackLog> list = new ArrayList<>();
+        list.add(new Model_BackLog(1, "Task 1", "Task 1 description", false));
+        list.add(new Model_BackLog(2, "Task 2", "Task 2 description", false));
+        list.add(new Model_BackLog(3, "Task 3", "Task 3 description", false));
+        list.add(new Model_BackLog(4, "Task 4", "Task 4 description", false));
+        list.add(new Model_BackLog(5, "Task 5", "Task 5 description", false));
+        list.add(new Model_BackLog(6, "Task 6", "Task 6 description", false));
+        list.add(new Model_BackLog(7, "Task 7", "Task 7 description", false));
+        return list;
+    }
+
+}

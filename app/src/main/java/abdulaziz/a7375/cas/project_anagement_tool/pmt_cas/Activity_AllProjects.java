@@ -20,7 +20,7 @@ public class Activity_AllProjects extends AppCompatActivity {
         recyclerView.setLayoutManager(new GridLayoutManager(Activity_AllProjects.this,2));
         recyclerView.setAdapter(new Adapter_All_Projects(generateData()));
         recyclerView.setHasFixedSize(true);
-        //recyclerView.addItemDecoration(new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
+        //rv_all_backLogs.addItemDecoration(new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
 
     }
     public List<ModelClass> generateData(){

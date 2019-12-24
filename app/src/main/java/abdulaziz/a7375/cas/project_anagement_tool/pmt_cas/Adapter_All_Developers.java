@@ -40,7 +40,6 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
 
                 if (developer.isSelected()) {
                     Toast.makeText(context, "Added to Project", Toast.LENGTH_SHORT).show();
-
                     holder.lottieDone.setAnimation(R.raw.remove);
                     holder.lottieDone.playAnimation();
                 } else {
@@ -71,7 +70,6 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
             tvDescription = itemView.findViewById(R.id.tv_developer_description);
             iv_developer_picture = itemView.findViewById(R.id.iv_developer_picture);
             lottieDone = itemView.findViewById(R.id.lottie_done);
-
 
         }
     }

@@ -1,5 +1,7 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
 
+import android.content.Context;
+import android.content.Intent;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -15,7 +17,7 @@ import java.util.List;
 
 public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackLogs.All_BackLogs_ViewHolder> {
     private List<Model_BackLog> list_backlogs;
-
+    private Context context;
     public Adapter_All_BackLogs(List<Model_BackLog> list_backlogs) {
         this.list_backlogs = list_backlogs;
     }
@@ -23,6 +25,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
     @NonNull
     @Override
     public All_BackLogs_ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        context = parent.getContext();
         return new All_BackLogs_ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.rc_show_all_backlogs, parent,false));
     }
 
@@ -72,10 +75,12 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
             btnPost = itemView.findViewById(R.id.btnPost);
             comments_container = itemView.findViewById(R.id.expanded_comment_container);
 
+            itemView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    context.startActivity(new Intent(context, Activity_Task.class));
+                }
+            });
         }
-    }
-
-    public void toogleExpand(All_BackLogs_ViewHolder all_backLogs_viewHolder) {
-        //  all_backLogs_viewHolder.
     }
 }

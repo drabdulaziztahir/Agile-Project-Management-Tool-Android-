@@ -15,16 +15,34 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Fragment_Sprint extends Fragment {
-
+    RecyclerView rvTodo, rvInProgress, rvDone;
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_sprint, container, false);
         RecyclerView recyclerView;
-        recyclerView = view.findViewById(R.id.rc_todo_tasks);
-        recyclerView.setHasFixedSize(true);
-        recyclerView.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
-        recyclerView.setAdapter(new Adapter_All_BackLogs(generateBackLogs()));
+//
+//        recyclerView.setHasFixedSize(true);
+//        recyclerView.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
+//        recyclerView.setAdapter(new Adapter_All_BackLogs(generateBackLogs()));
+
+        rvTodo = view.findViewById(R.id.rc_todo_tasks);
+        rvInProgress = view.findViewById(R.id.rc_In_Progress_tasks);
+        rvDone = view.findViewById(R.id.rc_done_tasks);
+
+        rvTodo.setHasFixedSize(true);
+        rvInProgress.setHasFixedSize(true);
+        rvDone.setHasFixedSize(true);
+        //Setting layoutmanager
+        rvTodo.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
+        rvInProgress.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
+        rvDone.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
+
+        //Setting adapter
+        rvTodo.setAdapter(new Adapter_All_BackLogs(generateBackLogs()));
+        rvInProgress.setAdapter(new Adapter_All_BackLogs(generateBackLogs()));
+        rvDone.setAdapter(new Adapter_All_BackLogs(generateBackLogs()));
+
         return view;
     }
     private List<Model_BackLog> generateBackLogs() {

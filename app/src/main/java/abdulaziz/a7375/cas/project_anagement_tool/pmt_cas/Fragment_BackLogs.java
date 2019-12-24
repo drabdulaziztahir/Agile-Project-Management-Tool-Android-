@@ -1,5 +1,6 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -15,16 +16,26 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Fragment_BackLogs extends Fragment {
+    private RecyclerView rv_all_backLogs;
 
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable final ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_backlogs, container, false);
-        RecyclerView recyclerView;
-        recyclerView = view.findViewById(R.id.rc_all_backlogs_container);
-        recyclerView.setHasFixedSize(true);
-        recyclerView.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
-        recyclerView.setAdapter(new Adapter_All_BackLogs(generateBackLogs()));
+
+        rv_all_backLogs = view.findViewById(R.id.rc_all_backlogs_container);
+        rv_all_backLogs.setHasFixedSize(true);
+        rv_all_backLogs.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
+        rv_all_backLogs.setAdapter(new Adapter_All_BackLogs(generateBackLogs()));
+
+        View add_new_backLog =view.findViewById(R.id.add_new_backLog);
+        add_new_backLog.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                container.getContext().startActivity(new Intent(container.getContext(), Activity_Add_New_BackLog.class));
+            }
+        });
+
         return view;
     }
 

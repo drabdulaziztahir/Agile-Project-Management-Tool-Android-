@@ -19,8 +19,6 @@ import java.util.List;
 
 public class Activity_AllProjects extends AppCompatActivity {
 
-
-
     RecyclerView recyclerView;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,7 +27,6 @@ public class Activity_AllProjects extends AppCompatActivity {
 
 //        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
 //                WindowManager.LayoutParams.FLAG_FULLSCREEN);
-//
         getWindow().setFlags(
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
@@ -39,7 +36,6 @@ public class Activity_AllProjects extends AppCompatActivity {
         recyclerView.setHasFixedSize(true);
         recyclerView.setLayoutManager(new LinearLayoutManager(Activity_AllProjects.this, LinearLayoutManager.VERTICAL, false));
         recyclerView.setAdapter(new Adapter_All_Projects(generateData()));
-
     }
     public List<Model_Project> generateData(){
         List<Model_Project> list = new ArrayList<>();

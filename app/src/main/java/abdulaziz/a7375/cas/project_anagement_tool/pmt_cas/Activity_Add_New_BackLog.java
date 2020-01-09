@@ -3,6 +3,7 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -16,6 +17,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -31,6 +33,8 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
     List<Bitmap> bitmapList;
     EditText etComment;
     Toolbar toolbar;
+    ConstraintLayout cl_comment_container;
+    TextView tvComment;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,7 +45,12 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         add_attachment = findViewById(R.id.btn_add_attachment);
         etComment = findViewById(R.id.etComments);
         btnPost = findViewById(R.id.btnPostComment);
-       getSupportActionBar().setTitle("Project Name");
+        cl_comment_container = findViewById(R.id.cl_comment_container);
+        cl_comment_container.setVisibility(View.GONE);
+
+        tvComment = findViewById(R.id.textView5);
+
+        getSupportActionBar().setTitle("Project Name");
         //toolbar = findViewById(R.id.toolbar);
         //setSupportActionBar(toolbar);
 
@@ -65,14 +74,16 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
             public void onClick(View v) {
                 Bottom_Sheet_Attachment attachment = new Bottom_Sheet_Attachment();
                 attachment.show(getSupportFragmentManager(), "Attachment_Bottom_Sheet");
-
             }
         });
 
         btnPost.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                etComment.setText("");
+                if (!etComment.getText().toString().isEmpty()){
+                    cl_comment_container.setVisibility(View.VISIBLE);
+                    tvComment.setText(etComment.getText().toString());
+                }
             }
         });
     }

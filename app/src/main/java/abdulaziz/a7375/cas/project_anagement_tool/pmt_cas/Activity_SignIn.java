@@ -22,7 +22,7 @@ public class Activity_SignIn extends AppCompatActivity {
         setContentView(R.layout.activity__sign_in);
 
 
-        textInputLayout = findViewById(R.id.tilEmail);
+        textInputLayout = findViewById(R.id.til_sprint_description);
         editText = findViewById(R.id.tietEmail);
         btnGotoMain = findViewById(R.id.btnGotoMain);
 
@@ -30,6 +30,7 @@ public class Activity_SignIn extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(Activity_SignIn.this, Activity_AllProjects.class));
+                finish();
             }
         });
     }

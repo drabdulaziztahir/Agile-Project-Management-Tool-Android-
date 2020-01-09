@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="abdulaziz.a7375.cas.project_anagement_tool.pmt_cas">
 
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -9,7 +12,13 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".Activity_Add_New_BackLog"></activity>
+        <activity android:name=".Activity_Show_BackLog_detail"></activity>
+        <activity android:name=".Activity_Profile" />
+        <activity android:name=".Activity_Create_Sprint_3" />
+        <activity android:name=".Activity_Create_Sprint2" />
+        <activity android:name=".Activity_Create_Sprint1" />
+        <activity android:name=".Create_Sprint.Activity_Create_New_Sprint" />
+        <activity android:name=".Activity_Add_New_BackLog" />
         <activity android:name=".Activity_Task" />
         <activity android:name=".Main2Activity" />
         <activity android:name=".Activity_ProjectSetting" />

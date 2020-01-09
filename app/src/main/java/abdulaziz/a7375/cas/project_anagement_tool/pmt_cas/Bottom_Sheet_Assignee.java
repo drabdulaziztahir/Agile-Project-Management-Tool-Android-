@@ -47,9 +47,9 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
         LinearLayout parentLayout = view.findViewById(R.id.parent_layout_assignee);
         View childView = getLayoutInflater().inflate(R.layout.bottom_sheet_dialog_assignee_row, null);
 //        CircleImageView circleImageView = childView.findViewById(R.id.assignee_person);
-//        TextView textView = childView.findViewById(R.id.tv_assignee_name);
+//        TextView tvProjectName = childView.findViewById(R.id.tv_assignee_name);
 //        Model_Developer developer = developerList.get(0);
-//        textView.setText(developer.getName());
+//        tvProjectName.setText(developer.getName());
 //        Uri uri = Uri.parse(Uri.decode(developer.getPicture()));
 //        Bitmap bitmap = BitmapFactory.decodeFile(uri.toString());
 //        parentLayout.addView(childView);

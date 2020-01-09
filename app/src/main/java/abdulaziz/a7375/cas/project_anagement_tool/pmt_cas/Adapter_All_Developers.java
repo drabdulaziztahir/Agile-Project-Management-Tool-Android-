@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 import com.airbnb.lottie.LottieAnimationView;
 import java.util.List;
@@ -37,18 +38,23 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
             @Override
             public void onClick(View v) {
                 developer.setSelected(!developer.isSelected());
-
                 if (developer.isSelected()) {
                     Toast.makeText(context, "Added to Project", Toast.LENGTH_SHORT).show();
-                    holder.lottieDone.setAnimation(R.raw.remove);
+                    holder.lottieDone.setVisibility(View.VISIBLE);
+                    holder.lottieDone.setAnimation(R.raw.done_button_lottie);
+                    holder.lottieDone.setBackgroundColor(context.getResources().getColor(R.color.color_light));
+                    holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.color_light));
                     holder.lottieDone.playAnimation();
                 } else {
                     Toast.makeText(context, "Removed from Project", Toast.LENGTH_SHORT).show();
-                    holder.lottieDone.setAnimation(R.raw.done_button_lottie);
-                    holder.lottieDone.playAnimation();
+                   // holder.lottieDone.setAnimation(R.raw.done_button_lottie);
+                    holder.lottieDone.setVisibility(View.GONE);
+                    holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.white));
+                    //holder.lottieDone.playAnimation();
+
                 }
                 list.set(position,developer);
-                notifyItemChanged(position);
+
             }
         });
     }
@@ -65,7 +71,6 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
 
         public All_Developers_ViewHolder(@NonNull View itemView) {
             super(itemView);
-
             tvName = itemView.findViewById(R.id.tv_developer_name);
             tvDescription = itemView.findViewById(R.id.tv_developer_description);
             iv_developer_picture = itemView.findViewById(R.id.iv_developer_picture);

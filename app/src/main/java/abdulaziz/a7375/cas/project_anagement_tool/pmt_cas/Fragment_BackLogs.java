@@ -2,22 +2,30 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.UtilityClasses.BackLogItemTouchHelper;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.UtilityClasses.ItemTouchHelperAdapter;
+
 public class Fragment_BackLogs extends Fragment {
     private RecyclerView rv_all_backLogs;
-
+    private Adapter_All_BackLogs mBackLogAdapter;
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable final ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -26,9 +34,23 @@ public class Fragment_BackLogs extends Fragment {
         rv_all_backLogs = view.findViewById(R.id.rc_all_backlogs_container);
         rv_all_backLogs.setHasFixedSize(true);
         rv_all_backLogs.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
-        rv_all_backLogs.setAdapter(new Adapter_All_BackLogs(generateBackLogs()));
+        mBackLogAdapter = new Adapter_All_BackLogs(generateBackLogs(), new Adapter_All_BackLogs.OnBackLogListener() {
+            @Override
+            public void onBackLogClick(int position) {
 
-        View add_new_backLog =view.findViewById(R.id.add_new_backLog);
+            }
+        });
+        rv_all_backLogs.setAdapter(mBackLogAdapter);
+
+        //rv_all_backLogs.setAdapter(mBackLogAdapter);
+        ItemTouchHelper.Callback callback = new BackLogItemTouchHelper(mBackLogAdapter,getContext());
+        ItemTouchHelper itemTouchHelper = new ItemTouchHelper(callback);
+        mBackLogAdapter.setTouchHelper(itemTouchHelper);
+        itemTouchHelper.attachToRecyclerView(rv_all_backLogs);
+        //rv_all_backLogs.setAdapter(mBackLogAdapter);
+
+
+        FloatingActionButton add_new_backLog =view.findViewById(R.id.fab_add_new_backlog);
         add_new_backLog.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

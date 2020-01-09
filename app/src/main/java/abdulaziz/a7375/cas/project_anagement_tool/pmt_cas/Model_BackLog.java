@@ -18,7 +18,18 @@ public class Model_BackLog {
         this.serialNo = serialNo;
     }
 
-    private String name, description;
+    private String name;
+    private String description;
+
+    public String getCurrentStatus() {
+        return currentStatus;
+    }
+
+    public void setCurrentStatus(String currentStatus) {
+        this.currentStatus = currentStatus;
+    }
+
+    private String currentStatus;
     private boolean isExpanded;
 
     public String getName() {

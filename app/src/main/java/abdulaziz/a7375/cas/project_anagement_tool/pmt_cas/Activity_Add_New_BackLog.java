@@ -32,7 +32,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
     Adapter_Add_Attachments adapter_attachments;
     List<Bitmap> bitmapList;
     EditText etComment;
-    Toolbar toolbar;
+    Toolbar toolbarrr;
     ConstraintLayout cl_comment_container;
     TextView tvComment;
 

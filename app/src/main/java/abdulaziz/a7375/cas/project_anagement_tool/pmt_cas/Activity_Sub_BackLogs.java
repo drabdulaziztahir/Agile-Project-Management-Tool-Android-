@@ -70,8 +70,6 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
 
         rvSubBackLog = findViewById(R.id.rv_Act_sub_bl);
         fabAddNewSubBackLog = findViewById(R.id.fab_add_new_sub_backlog);
-
-
     }
 
 

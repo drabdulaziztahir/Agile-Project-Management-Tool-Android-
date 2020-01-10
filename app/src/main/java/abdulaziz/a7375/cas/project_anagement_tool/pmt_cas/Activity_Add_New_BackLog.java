@@ -50,7 +50,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
 
         tvComment = findViewById(R.id.textView5);
 
-        getSupportActionBar().setTitle("Project Name");
+        getSupportActionBar().setTitle("Add New BackLog");
         //toolbar = findViewById(R.id.toolbar);
         //setSupportActionBar(toolbar);
 

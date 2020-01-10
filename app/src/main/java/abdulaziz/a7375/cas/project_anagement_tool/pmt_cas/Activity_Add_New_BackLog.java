@@ -27,7 +27,6 @@ import java.util.List;
 import de.hdodenhof.circleimageview.CircleImageView;
 
 public class Activity_Add_New_BackLog extends AppCompatActivity implements Bottom_Sheet_Assignee.ItemClickListener, Bottom_Sheet_Attachment.ItemAttachmentClickListener {
-    CircleImageView assignee;
     Button add_attachment, btnPost, btnSubTasks;
     RecyclerView recyclerView;
     Adapter_Add_Attachments adapter_attachments;
@@ -42,8 +41,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__add__new__back_log);
 
-        assignee = findViewById(R.id.assignee);
-        add_attachment = findViewById(R.id.btn_add_attachment);
+         add_attachment = findViewById(R.id.btn_add_attachment);
         etComment = findViewById(R.id.etComments);
         btnPost = findViewById(R.id.btnPostComment);
         cl_comment_container = findViewById(R.id.cl_comment_container);
@@ -70,13 +68,13 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
             }
         });
 
-        assignee.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Bottom_Sheet_Assignee assignee = new Bottom_Sheet_Assignee();
-                assignee.show(getSupportFragmentManager(), "Bottom_Assignee_Sheet");
-            }
-        });
+//        assignee.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                Bottom_Sheet_Assignee assignee = new Bottom_Sheet_Assignee();
+//                assignee.show(getSupportFragmentManager(), "Bottom_Assignee_Sheet");
+//            }
+//        });
 
         add_attachment.setOnClickListener(new View.OnClickListener() {
             @Override

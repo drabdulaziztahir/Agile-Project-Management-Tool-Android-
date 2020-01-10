@@ -2,20 +2,29 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
 
 public class Model_sub_back_logs {
 
-    private  int id;
+    private int id;
     private String title;
-    private  String description;
-    private  boolean status;
+    private String description;
+    private String status;
 
-    public Model_sub_back_logs() {
-    }
-
-    public Model_sub_back_logs(int id, String title, String description, boolean status) {
+    public Model_sub_back_logs(int id, String title, String description, String status) {
         this.id = id;
         this.title = title;
         this.description = description;
         this.status = status;
     }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public Model_sub_back_logs() {
+    }
+
 
     public int getId() {
         return id;
@@ -41,11 +50,5 @@ public class Model_sub_back_logs {
         this.description = description;
     }
 
-    public boolean isStatus() {
-        return status;
-    }
 
-    public void setStatus(boolean status) {
-        this.status = status;
-    }
 }

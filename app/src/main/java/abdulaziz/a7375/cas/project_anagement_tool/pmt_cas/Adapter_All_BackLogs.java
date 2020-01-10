@@ -64,11 +64,8 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                     holder.comments_container.setVisibility(View.VISIBLE);
                 else
                     holder.comments_container.setVisibility(View.GONE);
-
-
                  */
                 notifyItemChanged(position);
-
             }
         });
     }

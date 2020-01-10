@@ -12,7 +12,8 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".Activity_Sub_BackLogs"></activity>
+        <activity android:name=".Activity_Create_Sprint_4"></activity>
+        <activity android:name=".Activity_Sub_BackLogs" />
         <activity android:name=".Activity_Show_BackLog_detail" />
         <activity android:name=".Activity_Profile" />
         <activity android:name=".Activity_Create_Sprint_3" />

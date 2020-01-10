@@ -5,6 +5,7 @@ import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -20,11 +21,11 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__create__sprint_3);
 
-        btn_finish = findViewById(R.id.btn_finish);
+        btn_finish = findViewById(R.id.btn_next3);
         btn_finish.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
+                startActivity(new Intent(Activity_Create_Sprint_3.this, Activity_Create_Sprint_4.class));
             }
         });
 

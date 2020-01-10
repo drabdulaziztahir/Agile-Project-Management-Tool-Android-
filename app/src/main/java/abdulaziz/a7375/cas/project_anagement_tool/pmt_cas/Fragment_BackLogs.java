@@ -60,17 +60,16 @@ public class Fragment_BackLogs extends Fragment {
 
         return view;
     }
-
     public List<Model_BackLog> generateBackLogs() {
         List<Model_BackLog> list = new ArrayList<>();
-        list.add(new Model_BackLog(1, "Task 1", "Task 1 description", false));
-        list.add(new Model_BackLog(2, "Task 2", "Task 2 description", false));
-        list.add(new Model_BackLog(3, "Task 3", "Task 3 description", false));
-        list.add(new Model_BackLog(4, "Task 4", "Task 4 description", false));
-        list.add(new Model_BackLog(5, "Task 5", "Task 5 description", false));
-        list.add(new Model_BackLog(6, "Task 6", "Task 6 description", false));
-        list.add(new Model_BackLog(7, "Task 7", "Task 7 description", false));
+        list.add(new Model_BackLog(1, "Task 1", "Task 1 description", false,false));
+        list.add(new Model_BackLog(2, "Task 2", "Task 2 description", false,false));
+        list.add(new Model_BackLog(3, "Task 3", "Task 3 description", false,false));
+        list.add(new Model_BackLog(4, "Task 4", "Task 4 description", false,false));
+        list.add(new Model_BackLog(5, "Task 5", "Task 5 description", false,false));
+        list.add(new Model_BackLog(6, "Task 6", "Task 6 description", false,false));
+        list.add(new Model_BackLog(7, "Task 7", "Task 7 description", false,false));
         return list;
-    }
 
+}
 }

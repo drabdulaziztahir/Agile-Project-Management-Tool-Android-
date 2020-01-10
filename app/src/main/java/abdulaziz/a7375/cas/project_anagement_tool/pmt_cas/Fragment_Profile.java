@@ -21,11 +21,11 @@ public class Fragment_Profile extends Fragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+
         View v = inflater.inflate(R.layout.fragment_profile, null);
         PieChart pieChart = (PieChart) v.findViewById(R.id.pieChart);
 
         ArrayList<PieEntry> NoOfEmp = new ArrayList();
-
         NoOfEmp.add(new PieEntry(945f, 0));
         NoOfEmp.add(new PieEntry(1040f, 1));
         NoOfEmp.add(new PieEntry(1133f, 2));
@@ -38,7 +38,6 @@ public class Fragment_Profile extends Fragment {
         NoOfEmp.add(new PieEntry(1695f, 9));
 
         ArrayList year = new ArrayList();
-
         year.add("2008");
         year.add("2009");
         year.add("2010");
@@ -49,6 +48,7 @@ public class Fragment_Profile extends Fragment {
         year.add("2015");
         year.add("2016");
         year.add("2017");
+
         PieDataSet dataSet = new PieDataSet(NoOfEmp, "Number Of Employees");
         PieData data = new PieData();
         data.addDataSet(dataSet);
@@ -57,6 +57,5 @@ public class Fragment_Profile extends Fragment {
         pieChart.animateXY(5000, 5000);
 
         return v;
-
     }
 }

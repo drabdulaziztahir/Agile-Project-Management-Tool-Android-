@@ -2,6 +2,8 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.os.Build;
+import android.view.ContextMenu;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,6 +13,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.widget.AppCompatSpinner;
 import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
@@ -28,6 +31,7 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
         this.model_sub_back_logsList = model_sub_back_logsList;
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.M)
     @NonNull
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -35,6 +39,7 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
         return new MyViewHolder(view);
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.M)
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
 
@@ -70,7 +75,8 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
     }
 
 
-    class MyViewHolder extends RecyclerView.ViewHolder {
+    @RequiresApi(api = Build.VERSION_CODES.M)
+    class MyViewHolder extends RecyclerView.ViewHolder implements View.OnCreateContextMenuListener {
 
         TextView tvTitle, tvDescrition;
         AppCompatSpinner spinnerStatus;
@@ -82,6 +88,9 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
             tvDescrition = itemView.findViewById(R.id.description_Act_Sub_backLog);
             spinnerStatus = itemView.findViewById(R.id.spinnerStatus_Act_Sub_backLog);
             cardView = itemView.findViewById(R.id.card_View_Act_Sub_backLog);
+
+            itemView.setOnCreateContextMenuListener(this);
+
             final List<String> statusList = new ArrayList<String>();
             statusList.add("ToDO");
             statusList.add("in Progress");
@@ -118,6 +127,18 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
 
                 }
             });
+        }
+
+
+        @Override
+        public void onCreateContextMenu(ContextMenu contextMenu, View view, ContextMenu.ContextMenuInfo contextMenuInfo) {
+
+            contextMenu.setHeaderTitle("chose action");
+            contextMenu.add(getAdapterPosition(), 0, getAdapterPosition(), "Delete");
+            contextMenu.add(getAdapterPosition(), 1, getAdapterPosition(), "Update");
+            contextMenu.add(getAdapterPosition(), 2, getAdapterPosition(), "Cancel");
+
+
         }
     }
 

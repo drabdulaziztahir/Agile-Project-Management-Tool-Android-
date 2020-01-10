@@ -1,6 +1,7 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.app.Dialog;
@@ -14,6 +15,9 @@ import java.util.List;
 public class Activity_Create_Sprint_4 extends AppCompatActivity {
     Button btn_show_dialog;
     RecyclerView rc_selected_backLogs;
+    Adapter_Show_BackLogs_For_Sprint mainAdapter;
+    List<Model_BackLog> mainSelectedList;
+    List<Model_BackLog> list_from_dialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,43 +25,64 @@ public class Activity_Create_Sprint_4 extends AppCompatActivity {
         setContentView(R.layout.activity__create__sprint_4);
 
         btn_show_dialog = findViewById(R.id.btn_dialog_select_backlog);
+        mainSelectedList = new ArrayList<>();
+        list_from_dialog = generateBackLogs();
+
+        rc_selected_backLogs = findViewById(R.id.rc_selected_backlogs);
+        rc_selected_backLogs.setHasFixedSize(true);
+        rc_selected_backLogs.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false));
+        if (!mainSelectedList.isEmpty()) {
+            mainAdapter = new Adapter_Show_BackLogs_For_Sprint(mainSelectedList);
+            rc_selected_backLogs.setAdapter(mainAdapter);
+        }
+        //rc_selected_backLogs.setAdapter();
+
+
         btn_show_dialog.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
-                Dialog dialog = new Dialog(Activity_Create_Sprint_4.this);
+                final Dialog dialog = new Dialog(Activity_Create_Sprint_4.this);
                 dialog.setContentView(R.layout.dialog_add_backlogs_to_sprint);
 
-                RecyclerView rc_select_backlogs  = dialog.findViewById(R.id.rv_select_backlogs);
+                final RecyclerView rc_select_backlogs = dialog.findViewById(R.id.rv_select_backlogs);
                 rc_select_backlogs.setHasFixedSize(true);
-                Adapter_Select_BackLogs_For_Sprint adapter = new Adapter_Select_BackLogs_For_Sprint(generateBackLogs());
-                rc_select_backlogs.setAdapter(adapter);
+                final Adapter_Select_BackLogs_For_Sprint dialog_adapter = new Adapter_Select_BackLogs_For_Sprint(generateBackLogs());
+                rc_select_backlogs.setAdapter(dialog_adapter);
+                rc_select_backlogs.setLayoutManager(new LinearLayoutManager(Activity_Create_Sprint_4.this, LinearLayoutManager.VERTICAL, false));
 
                 dialog.findViewById(R.id.rv_select_developers_for_sprint);
                 dialog.setTitle("Select BackLogs For Sprint");
 
-                Button btn_select =dialog.findViewById(R.id.btn_select);
+                Button btn_select = dialog.findViewById(R.id.btn_select);
                 btn_select.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
-
+                        mainSelectedList.addAll(dialog_adapter.getSelectedBackLogs());
+                        if (mainAdapter == null) {
+                            mainAdapter = new Adapter_Show_BackLogs_For_Sprint(mainSelectedList);
+                            rc_selected_backLogs.setAdapter(mainAdapter);
+                        } else {
+                            mainAdapter.notifyDataSetChanged();
+                        }
+                        dialog.dismiss();
                     }
                 });
-
                 dialog.show();
 
             }
         });
     }
+
     public List<Model_BackLog> generateBackLogs() {
         List<Model_BackLog> list = new ArrayList<>();
-        list.add(new Model_BackLog(1, "Task 1", "Task 1 description", false,false));
-        list.add(new Model_BackLog(2, "Task 2", "Task 2 description", false,false));
-        list.add(new Model_BackLog(3, "Task 3", "Task 3 description", false,false));
-        list.add(new Model_BackLog(4, "Task 4", "Task 4 description", false,false));
-        list.add(new Model_BackLog(5, "Task 5", "Task 5 description", false,false));
-        list.add(new Model_BackLog(6, "Task 6", "Task 6 description", false,false));
-        list.add(new Model_BackLog(7, "Task 7", "Task 7 description", false,false));
+        list.add(new Model_BackLog(1, "Getting data from Firebase", "Get Data from Root node and fetch sprint id from it", "ToDo", false, false));
+        list.add(new Model_BackLog(2, "Task 2", "Task 2 description", "ToDo", false, false));
+        list.add(new Model_BackLog(3, "Task 3", "Task 3 description", "ToDo", false, false));
+        list.add(new Model_BackLog(4, "Task 4", "Task 4 description", "ToDo", false, false));
+        list.add(new Model_BackLog(5, "Task 5", "Task 5 description", "ToDo", false, false));
+        list.add(new Model_BackLog(6, "Task 6", "Task 6 description", "ToDo", false, false));
+        list.add(new Model_BackLog(7, "Task 7", "Task 7 description", "ToDo", false, false));
         return list;
     }
 }

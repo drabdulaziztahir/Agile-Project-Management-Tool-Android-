@@ -118,15 +118,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/guideline" />
 
-    <de.hdodenhof.circleimageview.CircleImageView
-        android:id="@+id/assignee"
-        android:layout_width="50dp"
-        android:layout_height="50dp"
-        android:layout_marginEnd="16dp"
-        android:src="@drawable/ic_person"
-        app:layout_constraintBottom_toBottomOf="@+id/etBackLogName"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/guideline" />
+
 
     <EditText
         android:id="@+id/etBackLogDescription"

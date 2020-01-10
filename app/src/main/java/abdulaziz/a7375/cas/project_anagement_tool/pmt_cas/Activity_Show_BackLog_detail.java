@@ -1,15 +1,28 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.HorizontalScrollView;
+import android.widget.TextView;
 
 import com.airbnb.lottie.LottieAnimationView;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Activity_Show_BackLog_detail extends AppCompatActivity {
     LottieAnimationView nothing_to_show;
-    RecyclerView rv_attachment_list;
+    RecyclerView rv_attachment_list, rv_Sub_Bl;
+    Adapter_Sub_BackLogs adapter_sub_backLogs;
+    List<Model_sub_back_logs> model_sub_back_logsList;
+    Button btnSubBackLogs;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -20,6 +33,33 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
         nothing_to_show.setAnimation(R.raw.nothing_to_show);
         nothing_to_show.playAnimation();
         rv_attachment_list = findViewById(R.id.attachments_list_show_backLog_detail);
+        //sub backLogs RecyclerView setup
+        btnSubBackLogs = findViewById(R.id.tv_sub_bl_title_detail_act);
+        btnSubBackLogs.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(Activity_Show_BackLog_detail.this, Activity_Sub_BackLogs.class));
+            }
+        });
 
+
+        model_sub_back_logsList = new ArrayList<>();
+        rv_Sub_Bl = findViewById(R.id.rv_subtasks_act_show_bl_details);
+        rv_Sub_Bl.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false));
+        adapter_sub_backLogs = new Adapter_Sub_BackLogs(this, generateDate());
+        rv_Sub_Bl.setAdapter(adapter_sub_backLogs);
+        adapter_sub_backLogs.notifyDataSetChanged();
+        rv_Sub_Bl.setHasFixedSize(true);
+
+
+    }
+
+    private List<Model_sub_back_logs> generateDate() {
+        model_sub_back_logsList.add(new Model_sub_back_logs(1, "ttile", "desc", "start"));
+        model_sub_back_logsList.add(new Model_sub_back_logs(1, "ttile", "desc", "start"));
+        model_sub_back_logsList.add(new Model_sub_back_logs(1, "ttile", "desc", "start"));
+        model_sub_back_logsList.add(new Model_sub_back_logs(1, "ttile", "desc", "start"));
+
+        return model_sub_back_logsList;
     }
 }

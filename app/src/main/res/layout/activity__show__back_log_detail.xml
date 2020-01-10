@@ -191,15 +191,18 @@
                         app:layout_constraintStart_toStartOf="@+id/linearLayout4"
                         app:layout_constraintTop_toBottomOf="@+id/linearLayout7">
 
-                        <TextView
-                            android:layout_width="match_parent"
+                        <Button
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                            android:id="@+id/tv_sub_bl_title_detail_act"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="SubTasks"
-                            android:textSize="16sp"
+                            android:textSize="12sp"
                             android:textStyle="bold" />
 
                         <androidx.recyclerview.widget.RecyclerView
-                            android:id="@+id/rv_subtasks"
+                          android:background="@color/colorPrimaryDark"
+                            android:id="@+id/rv_subtasks_act_show_bl_details"
                             android:layout_width="match_parent"
                             android:layout_height="300dp" />
 

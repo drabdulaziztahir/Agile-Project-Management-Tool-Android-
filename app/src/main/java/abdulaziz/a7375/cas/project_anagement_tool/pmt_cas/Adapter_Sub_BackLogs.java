@@ -111,7 +111,6 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
                             break;
 
                     }
-                    Toast.makeText(context, "selected: " + statusList.get(i), Toast.LENGTH_SHORT).show();
                 }
 
                 @Override

@@ -1,10 +1,12 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.os.Bundle;
+import android.view.View;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
@@ -29,6 +31,17 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
         rvSubBackLog.setHasFixedSize(true);
         rvSubBackLog.setLayoutManager(new LinearLayoutManager(this));
         adapter_sub_backLogs.notifyDataSetChanged();
+
+
+        fabAddNewSubBackLog.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //dialogue to add new subTask
+                AlertDialog alertDialog
+
+            }
+        });
+
 
     }
 

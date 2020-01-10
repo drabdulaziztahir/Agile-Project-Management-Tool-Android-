@@ -29,7 +29,7 @@ public class Fragment_BackLogs extends Fragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable final ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_backlogs, container, false);
+        final View view = inflater.inflate(R.layout.fragment_backlogs, container, false);
 
         rv_all_backLogs = view.findViewById(R.id.rc_all_backlogs_container);
         rv_all_backLogs.setHasFixedSize(true);
@@ -37,7 +37,7 @@ public class Fragment_BackLogs extends Fragment {
         mBackLogAdapter = new Adapter_All_BackLogs(generateBackLogs(), new Adapter_All_BackLogs.OnBackLogListener() {
             @Override
             public void onBackLogClick(int position) {
-
+                startActivity(new Intent(view.getContext(), Activity_Show_BackLog_detail.class));
             }
         });
         rv_all_backLogs.setAdapter(mBackLogAdapter);

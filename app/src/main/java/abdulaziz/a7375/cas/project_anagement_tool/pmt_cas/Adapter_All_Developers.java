@@ -47,7 +47,9 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
                     holder.lottieDone.playAnimation();
                 } else {
                     Toast.makeText(context, "Removed from Project", Toast.LENGTH_SHORT).show();
-                   // holder.lottieDone.setAnimation(R.raw.done_button_lottie);
+                    //holder.lottieDone.clearAnimation();
+
+                   //holder.lottieDone.setAnimation(R.raw.done_button_lottie);
                     holder.lottieDone.setVisibility(View.GONE);
                     holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.white));
                     //holder.lottieDone.playAnimation();

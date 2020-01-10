@@ -41,7 +41,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__add__new__back_log);
 
-         add_attachment = findViewById(R.id.btn_add_attachment);
+        add_attachment = findViewById(R.id.btn_add_attachment);
         etComment = findViewById(R.id.etComments);
         btnPost = findViewById(R.id.btnPostComment);
         cl_comment_container = findViewById(R.id.cl_comment_container);

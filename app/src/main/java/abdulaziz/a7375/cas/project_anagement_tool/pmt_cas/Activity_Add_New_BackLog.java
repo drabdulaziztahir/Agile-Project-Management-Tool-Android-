@@ -19,6 +19,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,12 +28,12 @@ import de.hdodenhof.circleimageview.CircleImageView;
 
 public class Activity_Add_New_BackLog extends AppCompatActivity implements Bottom_Sheet_Assignee.ItemClickListener, Bottom_Sheet_Attachment.ItemAttachmentClickListener {
     CircleImageView assignee;
-    Button add_attachment, btnPost;
+    Button add_attachment, btnPost, btnSubTasks;
     RecyclerView recyclerView;
     Adapter_Add_Attachments adapter_attachments;
     List<Bitmap> bitmapList;
     EditText etComment;
-    Toolbar toolbar;
+    Toolbar toolbarrr;
     ConstraintLayout cl_comment_container;
     TextView tvComment;
 
@@ -47,7 +48,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         btnPost = findViewById(R.id.btnPostComment);
         cl_comment_container = findViewById(R.id.cl_comment_container);
         cl_comment_container.setVisibility(View.GONE);
-
+        btnSubTasks = findViewById(R.id.btn_sub_task_Add_new_Bl_);
         tvComment = findViewById(R.id.textView5);
 
         getSupportActionBar().setTitle("Add New BackLog");
@@ -60,6 +61,14 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         adapter_attachments = new Adapter_Add_Attachments(bitmapList);
         recyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
         recyclerView.setAdapter(adapter_attachments);
+
+
+        btnSubTasks.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(Activity_Add_New_BackLog.this, Activity_Sub_BackLogs.class));
+            }
+        });
 
         assignee.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -80,7 +89,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         btnPost.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (!etComment.getText().toString().isEmpty()){
+                if (!etComment.getText().toString().isEmpty()) {
                     cl_comment_container.setVisibility(View.VISIBLE);
                     tvComment.setText(etComment.getText().toString());
                 }

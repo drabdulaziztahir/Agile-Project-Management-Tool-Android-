@@ -3,10 +3,13 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
 public class Model_BackLog {
     private int serialNo;
     private boolean isSelected;
-    public Model_BackLog(int serialNo, String name, String description, boolean isExpanded,boolean isSelected) {
+    private String currentStatus;
+    private boolean isExpanded;
+    public Model_BackLog(int serialNo, String name, String description, String currentStatus, boolean isExpanded,boolean isSelected) {
         this.serialNo = serialNo;
         this.name = name;
         this.description = description;
+        this.currentStatus = currentStatus;
         this.isExpanded = isExpanded;
         this.isSelected = isSelected;
     }
@@ -38,8 +41,7 @@ public class Model_BackLog {
         this.currentStatus = currentStatus;
     }
 
-    private String currentStatus;
-    private boolean isExpanded;
+
 
     public String getName() {
         return name;

@@ -2,24 +2,16 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
 
 import android.content.Context;
 import android.content.Intent;
-import android.util.Log;
-import android.view.GestureDetector;
 import android.view.LayoutInflater;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
 import java.util.List;
-
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.UtilityClasses.ItemTouchHelperAdapter;
 
 public class Adapter_Select_BackLogs_For_Sprint extends RecyclerView.Adapter<Adapter_Select_BackLogs_For_Sprint.All_BackLogs_ViewHolder> {
     private List<Model_BackLog> list_backlogs;
@@ -41,7 +33,7 @@ public class Adapter_Select_BackLogs_For_Sprint extends RecyclerView.Adapter<Ada
         final Model_BackLog model__backLog = list_backlogs.get(position);
         holder.tvName.setText(model__backLog.getName());
         holder.tvDescription.setText(model__backLog.getDescription());
-        holder.tvSerial.setText(String.valueOf(model__backLog.getSerialNo()));
+        holder.tvStatus.setText(model__backLog.getCurrentStatus());
 
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -51,6 +43,7 @@ public class Adapter_Select_BackLogs_For_Sprint extends RecyclerView.Adapter<Ada
                     holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.color_light));
                 }else{
                     holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.white));
+
                 }
             }
         });
@@ -61,15 +54,25 @@ public class Adapter_Select_BackLogs_For_Sprint extends RecyclerView.Adapter<Ada
         return list_backlogs.size();
     }
 
+    public List<Model_BackLog> getSelectedBackLogs(){
+        List<Model_BackLog> list =new ArrayList<>();
+        for (Model_BackLog model:list_backlogs) {
+            if (model.isSelected()){
+                list.add(model);
+            }
+        }
+        return list;
+    }
+
     public class All_BackLogs_ViewHolder extends RecyclerView.ViewHolder {
 
-        TextView tvSerial, tvName, tvDescription;
+        TextView tvStatus, tvName, tvDescription;
 
         public All_BackLogs_ViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvSerial = itemView.findViewById(R.id.tv_backlog_serial);
             tvName = itemView.findViewById(R.id.tv_backlog_name);
             tvDescription = itemView.findViewById(R.id.tv_backlog_description);
+            tvStatus = itemView.findViewById(R.id.tv_backlog_status);
 
             itemView.setOnLongClickListener(new View.OnLongClickListener() {
                 @Override

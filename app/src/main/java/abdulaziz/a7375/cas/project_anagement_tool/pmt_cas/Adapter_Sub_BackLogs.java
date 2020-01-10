@@ -5,13 +5,17 @@ import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.CompoundButton;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.widget.SwitchCompat;
+import androidx.appcompat.widget.AppCompatSpinner;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackLogs.MyViewHolder> {
@@ -35,21 +39,22 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
 
         Model_sub_back_logs model_sub_back_logs = model_sub_back_logsList.get(position);
-        holder.tvTitle.append(model_sub_back_logs.getTitle());
+        holder.tvTitle.setText(model_sub_back_logs.getTitle());
+
         holder.tvDescrition.setText(model_sub_back_logs.getDescription());
         switch (model_sub_back_logs.getStatus()) {
             case "start":
-                holder.tvStatus.setText("todo");
-                holder.tvStatus.setBackgroundColor(Color.YELLOW);
+                holder.spinnerStatus.setSelection(0);
+                holder.cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaYellow));
                 break;
             case "progress":
+                holder.cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaGreen));
 
-                holder.tvStatus.setText("in progress");
-                holder.tvStatus.setBackgroundColor(Color.RED);
+                holder.spinnerStatus.setSelection(1);
                 break;
             case "done":
-                holder.tvStatus.setText("done");
-                holder.tvStatus.setBackgroundColor(Color.GREEN);
+                holder.spinnerStatus.setSelection(2);
+                holder.cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaRed));
 
                 break;
 
@@ -67,14 +72,53 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
 
     class MyViewHolder extends RecyclerView.ViewHolder {
 
-        TextView tvTitle, tvDescrition, tvStatus;
+        TextView tvTitle, tvDescrition;
+        AppCompatSpinner spinnerStatus;
+        CardView cardView;
 
-        public MyViewHolder(@NonNull View itemView) {
+        public MyViewHolder(@NonNull final View itemView) {
             super(itemView);
             tvTitle = itemView.findViewById(R.id.tvTitle_Act_Sub_backLog);
             tvDescrition = itemView.findViewById(R.id.description_Act_Sub_backLog);
-            tvStatus = itemView.findViewById(R.id.tvStatus_Act_Sub_backLog);
+            spinnerStatus = itemView.findViewById(R.id.spinnerStatus_Act_Sub_backLog);
+            cardView = itemView.findViewById(R.id.card_View_Act_Sub_backLog);
+            final List<String> statusList = new ArrayList<String>();
+            statusList.add("ToDO");
+            statusList.add("in Progress");
+            statusList.add("done");
 
+            ArrayAdapter<String> stringArrayAdapter = new ArrayAdapter<>(context, android.R.layout.simple_spinner_item, statusList);
+
+            spinnerStatus.setAdapter(stringArrayAdapter);
+            spinnerStatus.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+
+                    switch (i) {
+                        case 0:
+                            cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaYellow));
+
+                            break;
+                        case 1:
+                            cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaGreen));
+
+                            break;
+                        case 2:
+                            cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaRed));
+
+                            break;
+                        default:
+                            break;
+
+                    }
+                    Toast.makeText(context, "selected: " + statusList.get(i), Toast.LENGTH_SHORT).show();
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> adapterView) {
+
+                }
+            });
         }
     }
 

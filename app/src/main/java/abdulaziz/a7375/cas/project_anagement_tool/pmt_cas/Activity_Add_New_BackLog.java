@@ -27,14 +27,14 @@ import java.util.List;
 import de.hdodenhof.circleimageview.CircleImageView;
 
 public class Activity_Add_New_BackLog extends AppCompatActivity implements Bottom_Sheet_Assignee.ItemClickListener, Bottom_Sheet_Attachment.ItemAttachmentClickListener {
-    Button add_attachment, btnPost, btnSubTasks;
+    Button add_attachment, btnCreate, btnSubTasks;
     RecyclerView recyclerView;
     Adapter_Add_Attachments adapter_attachments;
     List<Bitmap> bitmapList;
     EditText etComment;
     Toolbar toolbarrr;
     ConstraintLayout cl_comment_container;
-    TextView tvComment;
+    EditText etCommentInitial;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,12 +42,25 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         setContentView(R.layout.activity__add__new__back_log);
 
          add_attachment = findViewById(R.id.btn_add_attachment);
-        etComment = findViewById(R.id.etComments);
-        btnPost = findViewById(R.id.btnPostComment);
+//        etComment = findViewById(R.id.etComments);
+//        btnPost = findViewById(R.id.btnPostComment);
         cl_comment_container = findViewById(R.id.cl_comment_container);
         cl_comment_container.setVisibility(View.GONE);
         btnSubTasks = findViewById(R.id.btn_sub_task_Add_new_Bl_);
-        tvComment = findViewById(R.id.textView5);
+        etCommentInitial = findViewById(R.id.etCommenInitial_act_add_new_Bl);
+
+
+        btnCreate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //get object
+                //add  to firebase
+
+
+            }
+        });
+
+
 
         getSupportActionBar().setTitle("Add New BackLog");
         //toolbar = findViewById(R.id.toolbar);
@@ -84,15 +97,15 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
             }
         });
 
-        btnPost.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (!etComment.getText().toString().isEmpty()) {
-                    cl_comment_container.setVisibility(View.VISIBLE);
-                    tvComment.setText(etComment.getText().toString());
-                }
-            }
-        });
+//        btnPost.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                if (!etComment.getText().toString().isEmpty()) {
+//                    cl_comment_container.setVisibility(View.VISIBLE);
+//                    tvComment.setText(etComment.getText().toString());
+//                }
+//            }
+//        });
     }
 
     @Override

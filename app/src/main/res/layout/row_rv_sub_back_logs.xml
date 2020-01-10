@@ -3,24 +3,28 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="5dp"
-
+    android:layout_margin="10dp"
+    android:background="@color/color_start_gradient"
     android:orientation="vertical">
 
-
     <androidx.cardview.widget.CardView
-        android:id="@+id/cardView_Act_Sub_backLog"
+        android:id="@+id/card_View_Act_Sub_backLog"
+
         android:layout_width="match_parent"
+
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:elevation="15dp"
+
         app:cardCornerRadius="20dp">
 
         <LinearLayout
-            android:layout_margin="5dp"
+
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:layout_margin="5dp"
+            android:orientation="vertical"
+            android:padding="10dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -36,12 +40,12 @@
                     android:layout_weight="7"
                     android:text=" title: " />
 
-                <TextView
-
-                    android:id="@+id/tvStatus_Act_Sub_backLog"
+                <androidx.appcompat.widget.AppCompatSpinner
+                    android:id="@+id/spinnerStatus_Act_Sub_backLog"
                     android:layout_width="wrap_content"
+
                     android:layout_height="wrap_content"
-                    android:text="status:" />
+                    android:spinnerMode="dropdown" />
             </LinearLayout>
 
             <LinearLayout

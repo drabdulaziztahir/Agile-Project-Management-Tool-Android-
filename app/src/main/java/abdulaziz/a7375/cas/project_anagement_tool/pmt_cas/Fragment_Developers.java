@@ -1,0 +1,46 @@
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.DividerItemDecoration;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Fragment_Developers extends Fragment {
+
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.fragment_developers, container, false);
+        RecyclerView recyclerView;
+        recyclerView = view.findViewById(R.id.rc_developers_container);
+        recyclerView.setHasFixedSize(true);
+        recyclerView.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
+        recyclerView.setAdapter(new Adapter_All_Developers(generateDevelopers()));
+        recyclerView.addItemDecoration(new DividerItemDecoration(view.getContext(),DividerItemDecoration.VERTICAL));
+        return view;
+    }
+
+
+    private List<Model_Developer> generateDevelopers() {
+        List<Model_Developer> list = new ArrayList<>();
+        list.add(new Model_Developer("Ali", "HardWorking",  false));
+        list.add(new Model_Developer("Raza", "HardWorking",  false));
+        list.add(new Model_Developer("Noman", "HardWorking",  false));
+        list.add(new Model_Developer("Salman", "HardWorking",  false));
+        list.add(new Model_Developer("Masood",  "HardWorking",  false));
+        list.add(new Model_Developer("Daniyal", "HardWorking",  false));
+        list.add(new Model_Developer("Muddassir", "HardWorking",  false));
+        return list;
+    }
+
+}

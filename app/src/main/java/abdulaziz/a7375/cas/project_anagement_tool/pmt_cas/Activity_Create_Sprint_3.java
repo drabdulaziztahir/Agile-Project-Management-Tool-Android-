@@ -1,0 +1,49 @@
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.DividerItemDecoration;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Activity_Create_Sprint_3 extends AppCompatActivity {
+    Button btn_finish;
+    RecyclerView rv_select_developers;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity__create__sprint_3);
+
+        btn_finish = findViewById(R.id.btn_finish);
+        btn_finish.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+            }
+        });
+
+        rv_select_developers = findViewById(R.id.rv_select_developers_for_sprint);
+        rv_select_developers.setHasFixedSize(true);
+        rv_select_developers.setLayoutManager(new LinearLayoutManager(this));
+        rv_select_developers.setAdapter(new Adapter_All_Developers(generateDevelopers()));
+        rv_select_developers.addItemDecoration(new DividerItemDecoration(this,DividerItemDecoration.VERTICAL));
+    }
+
+    private List<Model_Developer> generateDevelopers() {
+        List<Model_Developer> list = new ArrayList<>();
+        list.add(new Model_Developer("Ali", "HardWorking",  false));
+        list.add(new Model_Developer("Raza", "HardWorking",  false));
+        list.add(new Model_Developer("Noman", "HardWorking",  false));
+        list.add(new Model_Developer("Salman", "HardWorking",  false));
+        list.add(new Model_Developer("Masood",  "HardWorking",  false));
+        list.add(new Model_Developer("Daniyal", "HardWorking",  false));
+        list.add(new Model_Developer("Muddassir", "HardWorking",  false));
+        return list;
+    }
+}

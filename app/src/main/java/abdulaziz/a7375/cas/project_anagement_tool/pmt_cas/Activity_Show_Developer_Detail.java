@@ -1,0 +1,27 @@
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.FragmentManager;
+import androidx.fragment.app.FragmentTransaction;
+
+import android.os.Bundle;
+
+public class Activity_Show_Developer_Detail extends AppCompatActivity {
+    FragmentManager fragmentManager;
+    FragmentTransaction fragmentTransaction;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity__show__developer__detail);
+
+        fragmentManager = getSupportFragmentManager();
+        fragmentTransaction = fragmentManager.beginTransaction();
+
+        Fragment_Profile developer = new Fragment_Profile();
+        //FragmentShowAllDoctors doctors = new FragmentShowAllDoctors();
+        fragmentTransaction.add(R.id.developer_profile_container, developer);
+        fragmentTransaction.commit();
+
+    }
+}

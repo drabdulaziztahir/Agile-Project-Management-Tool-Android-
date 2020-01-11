@@ -36,13 +36,12 @@ public class MainActivity extends AppCompatActivity {
         ActionBar actionBar = getSupportActionBar();
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
         //frameLayout = findViewById(R.id.fragment_container);
-
         fragmentManager = getSupportFragmentManager();
         fragmentTransaction = fragmentManager.beginTransaction();
 
         Fragment_BackLogs fragment_backLogs = new Fragment_BackLogs();
         //FragmentShowAllDoctors doctors = new FragmentShowAllDoctors();
-        fragmentTransaction.add(R.id.fragment_container, fragment_backLogs);
+        fragmentTransaction.add(R.id.developer_profile_container, fragment_backLogs);
         fragmentTransaction.commit();
 
         bottomNavigationView.setOnNavigationItemSelectedListener(new BottomNavigationView.OnNavigationItemSelectedListener() {
@@ -56,7 +55,7 @@ public class MainActivity extends AppCompatActivity {
                         Toast.makeText(MainActivity.this, "BackLogs", Toast.LENGTH_SHORT).show();
                         fragmentTransaction = fragmentManager.beginTransaction();
                         Fragment_BackLogs fragment_backLogs = new Fragment_BackLogs();
-                        fragmentTransaction.replace(R.id.fragment_container, fragment_backLogs, "BackLogs");
+                        fragmentTransaction.replace(R.id.developer_profile_container, fragment_backLogs, "BackLogs");
                         fragmentTransaction.commit();
 
                         break;
@@ -65,7 +64,7 @@ public class MainActivity extends AppCompatActivity {
                         Toast.makeText(MainActivity.this, "Sprint", Toast.LENGTH_SHORT).show();
                         fragmentTransaction = fragmentManager.beginTransaction();
                         Fragment_Sprint fragment_sprint = new Fragment_Sprint();
-                        fragmentTransaction.replace(R.id.fragment_container, fragment_sprint, "Sprint");
+                        fragmentTransaction.replace(R.id.developer_profile_container, fragment_sprint, "Sprint");
                         fragmentTransaction.commit();
 
                         break;
@@ -74,7 +73,7 @@ public class MainActivity extends AppCompatActivity {
                         Toast.makeText(MainActivity.this, "Developers", Toast.LENGTH_SHORT).show();
                         fragmentTransaction = fragmentManager.beginTransaction();
                         Fragment_Developers fragment_developers = new Fragment_Developers();
-                        fragmentTransaction.replace(R.id.fragment_container, fragment_developers, "Developers");
+                        fragmentTransaction.replace(R.id.developer_profile_container, fragment_developers, "Developers");
                         fragmentTransaction.commit();
                         break;
 
@@ -82,7 +81,7 @@ public class MainActivity extends AppCompatActivity {
                         Toast.makeText(MainActivity.this, "Project", Toast.LENGTH_SHORT).show();
                         fragmentTransaction = fragmentManager.beginTransaction();
                         Fragment_Project project = new Fragment_Project();
-                        fragmentTransaction.replace(R.id.fragment_container, project, "Developers");
+                        fragmentTransaction.replace(R.id.developer_profile_container, project, "Developers");
                         fragmentTransaction.commit();
                         break;
 
@@ -90,7 +89,7 @@ public class MainActivity extends AppCompatActivity {
                         Toast.makeText(MainActivity.this, "Account", Toast.LENGTH_SHORT).show();
                         fragmentTransaction = fragmentManager.beginTransaction();
                         Fragment_Profile profile = new Fragment_Profile();
-                        fragmentTransaction.replace(R.id.fragment_container, profile, "Profile_Fragment");
+                        fragmentTransaction.replace(R.id.developer_profile_container, profile, "Profile_Fragment");
                         fragmentTransaction.commit();
                         break;
 

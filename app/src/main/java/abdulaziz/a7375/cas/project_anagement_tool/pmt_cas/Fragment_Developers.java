@@ -1,5 +1,6 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -31,6 +32,7 @@ public class Fragment_Developers extends Fragment {
             public void developerOnClick(int position) {
                 //Model_Developer developer= list.get
                 Toast.makeText(getContext(), "Developer Name", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(getContext(),Activity_Show_Developer_Detail.class));
             }
         }));
         recyclerView.addItemDecoration(new DividerItemDecoration(view.getContext(),DividerItemDecoration.VERTICAL));

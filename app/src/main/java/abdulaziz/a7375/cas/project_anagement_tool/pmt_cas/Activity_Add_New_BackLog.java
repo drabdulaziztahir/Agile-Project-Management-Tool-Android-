@@ -31,10 +31,10 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
     RecyclerView recyclerView;
     Adapter_Add_Attachments adapter_attachments;
     List<Bitmap> bitmapList;
-    EditText etComment;
-    Toolbar toolbarrr;
+//    EditText etComment;
+  //  Toolbar toolbarrr;
     ConstraintLayout cl_comment_container;
-    EditText etCommentInitial;
+    EditText etCommentInitial,etDescription,etBackLogTitle;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,15 +45,27 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
 //        etComment = findViewById(R.id.etComments);
 //        btnPost = findViewById(R.id.btnPostComment);
         cl_comment_container = findViewById(R.id.cl_comment_container);
-        cl_comment_container.setVisibility(View.GONE);
+     //   cl_comment_container.setVisibility(View.GONE);
         btnSubTasks = findViewById(R.id.btn_sub_task_Add_new_Bl_);
+
         etCommentInitial = findViewById(R.id.etCommenInitial_act_add_new_Bl);
-
-
+   etDescription=findViewById(R.id.etBackLogDescription);
+etBackLogTitle=findViewById(R.id.etBackLogTitle);
+btnCreate=findViewById(R.id.btnCreateBl_act_add_new_bl);
         btnCreate.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 //get object
+
+                String title,description,initialComment;
+                title=etCommentInitial.getText().toString();
+                description=etDescription.getText().toString();
+                initialComment=etBackLogTitle.getText().toString();
+
+
+
+
+
                 //add  to firebase
 
 

@@ -107,7 +107,7 @@
         app:layout_constraintGuide_percent="0.0" />
 
     <EditText
-        android:id="@+id/etBackLogName"
+        android:id="@+id/etBackLogTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
@@ -131,7 +131,7 @@
         android:inputType="textPersonName"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/etBackLogName" />
+        app:layout_constraintTop_toBottomOf="@+id/etBackLogTitle" />
 
     <LinearLayout
         android:id="@+id/linearLayout2"
@@ -219,16 +219,15 @@
     <Button
         android:id="@+id/btnCreateBl_act_add_new_bl"
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-        android:layout_width="88dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="160dp"
-        android:layout_marginTop="280dp"
-        android:layout_marginEnd="163dp"
+        android:layout_marginTop="132dp"
+        android:layout_marginEnd="160dp"
         android:text="Create"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btn_sub_task_Add_new_Bl_" />
+        app:layout_constraintTop_toBottomOf="@+id/btn_sub_task_Add_new_Bl_"
+        app:layout_constraintVertical_bias="0.0" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

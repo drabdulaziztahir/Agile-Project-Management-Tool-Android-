@@ -39,6 +39,11 @@ public class Fragment_BackLogs extends Fragment {
             public void onBackLogClick(int position) {
                 startActivity(new Intent(view.getContext(), Activity_Show_BackLog_detail.class));
             }
+
+            @Override
+            public void onAssigneeClick(int position) {
+
+            }
         });
         rv_all_backLogs.setAdapter(mBackLogAdapter);
 

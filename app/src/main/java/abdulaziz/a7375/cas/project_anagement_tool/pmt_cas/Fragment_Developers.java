@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -25,7 +26,13 @@ public class Fragment_Developers extends Fragment {
         recyclerView = view.findViewById(R.id.rc_developers_container);
         recyclerView.setHasFixedSize(true);
         recyclerView.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
-        recyclerView.setAdapter(new Adapter_All_Developers(generateDevelopers()));
+        recyclerView.setAdapter(new Adapter_All_Developers(generateDevelopers(), new Adapter_All_Developers.DeveloperOnClick() {
+            @Override
+            public void developerOnClick(int position) {
+                //Model_Developer developer= list.get
+                Toast.makeText(getContext(), "Developer Name", Toast.LENGTH_SHORT).show();
+            }
+        }));
         recyclerView.addItemDecoration(new DividerItemDecoration(view.getContext(),DividerItemDecoration.VERTICAL));
         return view;
     }

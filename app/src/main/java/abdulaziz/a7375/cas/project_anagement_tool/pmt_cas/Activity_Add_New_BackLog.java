@@ -179,7 +179,6 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == ID_DONE_MENU_ITEM) {
-
             finish();
         }
         return true;

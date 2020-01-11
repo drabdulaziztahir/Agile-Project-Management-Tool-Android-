@@ -32,7 +32,13 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
         rv_select_developers = findViewById(R.id.rv_select_developers_for_sprint);
         rv_select_developers.setHasFixedSize(true);
         rv_select_developers.setLayoutManager(new LinearLayoutManager(this));
-        rv_select_developers.setAdapter(new Adapter_All_Developers(generateDevelopers()));
+        rv_select_developers.setAdapter(new Adapter_All_Developers(generateDevelopers(), new Adapter_All_Developers.DeveloperOnClick() {
+            @Override
+            public void developerOnClick(int position) {
+                // Go to activity that shows details of developer
+
+            }
+        }));
         rv_select_developers.addItemDecoration(new DividerItemDecoration(this,DividerItemDecoration.VERTICAL));
     }
 

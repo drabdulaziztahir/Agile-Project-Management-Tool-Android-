@@ -52,8 +52,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:orientation="vertical"
-                    app:layout_constraintBottom_toBottomOf="@+id/tv_backlog_serial"
-                    app:layout_constraintStart_toEndOf="@+id/tv_backlog_serial"
+                    app:layout_constraintBottom_toBottomOf="@+id/iv_assignee"
+                    app:layout_constraintStart_toEndOf="@+id/iv_assignee"
                     app:layout_constraintTop_toBottomOf="parent">
 
                     <TextView
@@ -94,15 +94,16 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <TextView
-                    android:id="@+id/tv_backlog_serial"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/iv_assignee"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
                     android:layout_marginStart="16dp"
-                    android:text="Sr"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+                    android:src="@drawable/ic_not_assgined"
+                    />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
 

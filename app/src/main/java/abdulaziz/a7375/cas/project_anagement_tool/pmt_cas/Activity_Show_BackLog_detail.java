@@ -24,6 +24,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
     Button btnSubBackLogs;
     String name, description;
     TextView tvName, tvDescription;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -42,7 +43,6 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
         tvDescription = findViewById(R.id.backlog_description);
         nothing_to_show = findViewById(R.id.lottie_nothing_to_show);
         rv_attachment_list = findViewById(R.id.attachments_list_show_backLog_detail);
-        btnSubBackLogs = findViewById(R.id.tv_sub_bl_title_detail_act);
         rv_Sub_Bl = findViewById(R.id.rv_subtasks_act_show_bl_details);
 
         nothing_to_show.setAnimation(R.raw.nothing_to_show);
@@ -52,8 +52,8 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
         tvName.setText(name);
         tvDescription.setText(description);
 
-
-        //sub backLogs RecyclerView setup
+        btnSubBackLogs = findViewById(R.id.btnSubAct_act_show_bl_details);
+        //  sub backLogs RecyclerView setup
         btnSubBackLogs.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

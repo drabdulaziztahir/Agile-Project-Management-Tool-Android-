@@ -43,9 +43,9 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
 
         add_attachment = findViewById(R.id.btn_add_attachment);
        // etComment = findViewById(R.id.etComments);
-       // btnPost = findViewById(R.id.btnPostComment);
-        cl_comment_container = findViewById(R.id.cl_comment_container);
-        cl_comment_container.setVisibility(View.GONE);
+      btnPost = findViewById(R.id.btnCreateBl_act_add_new_bl);
+        //cl_comment_container = findViewById(R.id.cl_comment_container);
+      //  cl_comment_container.setVisibility(View.GONE);
         btnSubTasks = findViewById(R.id.btn_sub_task_Add_new_Bl_);
        // tvComment = findViewById(R.id.textView5);
 

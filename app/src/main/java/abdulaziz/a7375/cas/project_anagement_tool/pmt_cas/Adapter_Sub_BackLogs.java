@@ -9,6 +9,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -81,6 +82,7 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
         TextView tvTitle, tvDescrition;
         AppCompatSpinner spinnerStatus;
         CardView cardView;
+        LinearLayout linearLayout;
 
         public MyViewHolder(@NonNull final View itemView) {
             super(itemView);
@@ -88,7 +90,7 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
             tvDescrition = itemView.findViewById(R.id.description_Act_Sub_backLog);
             spinnerStatus = itemView.findViewById(R.id.spinnerStatus_Act_Sub_backLog);
             cardView = itemView.findViewById(R.id.card_View_Act_Sub_backLog);
-
+            linearLayout = itemView.findViewById(R.id.linearParentViewRowSubBl);
             itemView.setOnCreateContextMenuListener(this);
 
             final List<String> statusList = new ArrayList<String>();
@@ -106,14 +108,16 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
                     switch (i) {
                         case 0:
                             cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaYellow));
-
+                            linearLayout.setBackgroundColor(context.getResources().getColor(R.color.alphaYellow));
                             break;
                         case 1:
-                            cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaGreen));
+                            cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaRed));
+                            linearLayout.setBackgroundColor(context.getResources().getColor(R.color.alphaRed));
 
                             break;
                         case 2:
-                            cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaRed));
+                            cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaGreen));
+                            linearLayout.setBackgroundColor(context.getResources().getColor(R.color.alphaGreen));
 
                             break;
                         default:

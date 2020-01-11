@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "272851098724",
+    "firebase_url": "https://pmt-cas.firebaseio.com",
+    "project_id": "pmt-cas",
+    "storage_bucket": "pmt-cas.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:272851098724:android:1a55385ca69a593a0d5371",
+        "android_client_info": {
+          "package_name": "abdulaziz.a7375.cas.project_anagement_tool.pmt_cas"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "272851098724-3jprnbcqsntig1s3iv3g6b2c4kjss0nn.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "abdulaziz.a7375.cas.project_anagement_tool.pmt_cas",
+            "certificate_hash": "227452f5e33e354c508df408e0cf128d8ebb162f"
+          }
+        },
+        {
+          "client_id": "272851098724-ccsvrg2vvfpf9nf7giuc16bi87r6c0ue.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCEjOx6lQe6_rfy1KZ5lvTFMmawai3jWfg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "272851098724-ccsvrg2vvfpf9nf7giuc16bi87r6c0ue.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

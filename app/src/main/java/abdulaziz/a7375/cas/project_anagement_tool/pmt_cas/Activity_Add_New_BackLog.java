@@ -169,18 +169,4 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
     }
 
 
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        //getMenuInflater().inflate(R.menu.options_menu, menu);
-        menu.add(0,ID_DONE_MENU_ITEM,0,"Done");
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == ID_DONE_MENU_ITEM) {
-            finish();
-        }
-        return true;
-    }
 }

@@ -9,6 +9,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.HorizontalScrollView;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.airbnb.lottie.LottieAnimationView;
@@ -22,36 +23,29 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
     Adapter_Sub_BackLogs adapter_sub_backLogs;
     List<Model_sub_back_logs> model_sub_back_logsList;
     Button btnSubBackLogs;
-    String name, description;
-    TextView tvName, tvDescription;
+    String name, description, status;
+    TextView tvName, tvDescription, tvStatus;
+    ImageView ivAssigne;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__show__back_log_detail);
+        initViews();
 
         //Getting Intent
         Intent intent = getIntent();
         name = intent.getStringExtra("name");
         description = intent.getStringExtra("description");
-        intent.getStringExtra("backlog_id");
+        status = intent.getStringExtra("status");
 
         getSupportActionBar().setTitle("BackLog Detail");
-
-        //Finding Objects
-        tvName = findViewById(R.id.backlog_name);
-        tvDescription = findViewById(R.id.backlog_description);
-        nothing_to_show = findViewById(R.id.lottie_nothing_to_show);
-        rv_attachment_list = findViewById(R.id.attachments_list_show_backLog_detail);
-        rv_Sub_Bl = findViewById(R.id.rv_subtasks_act_show_bl_details);
+//        tvName.setText(name);
+//        tvDescription.setText(description);
+//        tvStatus.setText(status);
 
         nothing_to_show.setAnimation(R.raw.nothing_to_show);
         nothing_to_show.playAnimation();
-
-
-        tvName.setText(name);
-        tvDescription.setText(description);
-
         btnSubBackLogs = findViewById(R.id.btnSubAct_act_show_bl_details);
         //  sub backLogs RecyclerView setup
         btnSubBackLogs.setOnClickListener(new View.OnClickListener() {
@@ -68,7 +62,17 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
         rv_Sub_Bl.setAdapter(adapter_sub_backLogs);
         adapter_sub_backLogs.notifyDataSetChanged();
         rv_Sub_Bl.setHasFixedSize(true);
+    }
 
+    private void initViews() {
+        //Finding Objects
+        tvName = findViewById(R.id.backlog_name);
+        tvDescription = findViewById(R.id.backlog_description_show_bl_details);
+        tvStatus = findViewById(R.id.tv_bl_status_act_show_details);
+        ivAssigne = findViewById(R.id.iv_act_show_bl_details);
+        nothing_to_show = findViewById(R.id.lottie_nothing_to_show);
+        rv_attachment_list = findViewById(R.id.attachments_list_show_backLog_detail);
+        rv_Sub_Bl = findViewById(R.id.rv_subtasks_act_show_bl_details);
     }
 
     private List<Model_sub_back_logs> generateDate() {

@@ -112,6 +112,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                     Intent intent = new Intent(context, Activity_Show_BackLog_detail.class);
                     intent.putExtra("name", model_backLog.getName());
                     intent.putExtra("description", model_backLog.getDescription());
+                    intent.putExtra("status",model_backLog.getCurrentStatus());
                     //intent.putExtra("backlog_id", model_backLog.);
                     context.startActivity(intent);
                 }

@@ -196,14 +196,14 @@
             android:layout_weight="8"
             android:hint="Comment here" />
 
-        <Button
+        <ImageView
 
             android:id="@+id/btnPostComment"
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:layout_gravity="clip_horizontal|center_vertical"
             android:layout_weight="1"
-            app:srcCompat="@drawable/ic_edit_black_24dp" />
+            app:srcCompat="@drawable/plane" />
     </LinearLayout>
 
     <Button

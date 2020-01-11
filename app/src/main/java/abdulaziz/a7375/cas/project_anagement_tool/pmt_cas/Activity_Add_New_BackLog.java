@@ -1,5 +1,6 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -14,9 +15,12 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.util.Log;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -24,10 +28,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Create_Sprint.Activity_Create_New_Sprint;
 import de.hdodenhof.circleimageview.CircleImageView;
 
 public class Activity_Add_New_BackLog extends AppCompatActivity implements Bottom_Sheet_Assignee.ItemClickListener, Bottom_Sheet_Attachment.ItemAttachmentClickListener {
     Button add_attachment, btnPost, btnSubTasks;
+    ImageView ivPost;
     RecyclerView recyclerView;
     Adapter_Add_Attachments adapter_attachments;
     List<Bitmap> bitmapList;
@@ -35,6 +41,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
     Toolbar toolbarrr;
     ConstraintLayout cl_comment_container;
     TextView tvComment;
+    public static final int ID_DONE_MENU_ITEM = 444;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,7 +50,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
 
         add_attachment = findViewById(R.id.btn_add_attachment);
         etComment = findViewById(R.id.etComments);
-        btnPost = findViewById(R.id.btnPostComment);
+        ivPost = findViewById(R.id.btnPostComment);
         cl_comment_container = findViewById(R.id.cl_comment_container);
         cl_comment_container.setVisibility(View.GONE);
         btnSubTasks = findViewById(R.id.btn_sub_task_Add_new_Bl_);
@@ -84,7 +91,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
             }
         });
 
-        btnPost.setOnClickListener(new View.OnClickListener() {
+        ivPost.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 if (!etComment.getText().toString().isEmpty()) {
@@ -159,5 +166,22 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                 Log.d("aaaaaaaaaaa", "bitmap" + data.getData().toString());
             }
         }
+    }
+
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        //getMenuInflater().inflate(R.menu.options_menu, menu);
+        menu.add(0,ID_DONE_MENU_ITEM,0,"Done");
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == ID_DONE_MENU_ITEM) {
+
+            finish();
+        }
+        return true;
     }
 }

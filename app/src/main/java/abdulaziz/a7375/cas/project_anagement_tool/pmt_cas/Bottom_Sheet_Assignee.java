@@ -10,12 +10,16 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import de.hdodenhof.circleimageview.CircleImageView;
@@ -24,6 +28,8 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
 
     private ItemClickListener mListener;
     private List<Model_Developer> developerList;
+    private RecyclerView rv_assign_developers;
+    private Adapter_All_Developers adapter_all_developers;
 //
 //    public Bottom_Sheet_Assignee(List<Model_Developer> developerList) {
 //        this.developerList = developerList;
@@ -44,8 +50,21 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.bottom_sheet_dialog_assignee, container, false);
-        LinearLayout parentLayout = view.findViewById(R.id.parent_layout_assignee);
-        View childView = getLayoutInflater().inflate(R.layout.bottom_sheet_dialog_assignee_row, null);
+
+        //View childView = getLayoutInflater().inflate(R.layout.bottom_sheet_dialog_assignee_row, null);
+        rv_assign_developers = view.findViewById(R.id.rv_assign_developers);
+        rv_assign_developers.setHasFixedSize(true);
+        rv_assign_developers.setLayoutManager(new LinearLayoutManager(getContext()));
+        developerList = generateDevelopers();
+        adapter_all_developers = new Adapter_All_Developers(developerList, new Adapter_All_Developers.DeveloperOnClick() {
+            @Override
+            public void developerOnClick(int position) {
+                Model_Developer developer = developerList.get(position);
+                Toast.makeText(getContext(), ""+developer.getName(), Toast.LENGTH_SHORT).show();
+            }
+        });
+        rv_assign_developers.setAdapter(adapter_all_developers);
+
 //        CircleImageView circleImageView = childView.findViewById(R.id.assignee_person);
 //        TextView tvProjectName = childView.findViewById(R.id.tv_assignee_name);
 //        Model_Developer developer = developerList.get(0);
@@ -58,18 +77,12 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
     }
 
     @Override
-    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
-
-    }
-
-    @Override
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
         if (context instanceof ItemClickListener){
             mListener = (ItemClickListener) context;
         }else{
-            throw new RuntimeException(context.toString()+"Must implement ItemClickListener");
+           // throw new RuntimeException(context.toString()+"Must implement ItemClickListener");
         }
     }
 
@@ -80,6 +93,19 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
     }
 
     public interface ItemClickListener {
-        void onItemClick(String item);
+        void onItemClick(String itemId);
+    }
+
+
+    private List<Model_Developer> generateDevelopers() {
+        List<Model_Developer> list = new ArrayList<>();
+        list.add(new Model_Developer("Ali", "HardWorking",  false));
+        list.add(new Model_Developer("Raza", "HardWorking",  false));
+        list.add(new Model_Developer("Noman", "HardWorking",  false));
+        list.add(new Model_Developer("Salman", "HardWorking",  false));
+        list.add(new Model_Developer("Masood",  "HardWorking",  false));
+        list.add(new Model_Developer("Daniyal", "HardWorking",  false));
+        list.add(new Model_Developer("Muddassir", "HardWorking",  false));
+        return list;
     }
 }

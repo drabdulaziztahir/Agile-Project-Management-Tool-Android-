@@ -53,6 +53,11 @@ public class Fragment_Sprint extends Fragment implements Bottom_Sheet_MoveTo.Mov
             public void onBackLogClick(int position) {
 
             }
+
+            @Override
+            public void onAssigneeClick(int position) {
+
+            }
         });
         rvTodo.setAdapter(adapter_all_backLogs);
         rvInProgress.setAdapter(adapter_all_backLogs);

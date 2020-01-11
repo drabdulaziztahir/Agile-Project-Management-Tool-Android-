@@ -11,6 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -27,6 +28,7 @@
                 android:layout_marginStart="24dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginEnd="24dp"
+                app:cardCornerRadius="10dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
@@ -49,8 +51,8 @@
                         android:id="@+id/tvTextProjects"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="20dp"
-                        android:layout_marginStart="20dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginTop="30dp"
                         android:text="Project 1"
                         app:layout_constraintStart_toEndOf="@+id/ivImageProjects"
                         app:layout_constraintTop_toTopOf="parent" />
@@ -59,7 +61,7 @@
                         android:id="@+id/tvDescriptionProjects"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="20dp"
+                        android:layout_marginStart="10dp"
                         android:layout_marginTop="10dp"
                         android:text="Description"
                         app:layout_constraintStart_toEndOf="@+id/ivImageProjects"
@@ -69,9 +71,9 @@
                         android:id="@+id/tvEstimatedTimeProjects"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Estimated Time"
-                        android:layout_marginStart="20dp"
+                        android:layout_marginStart="10dp"
                         android:layout_marginTop="10dp"
+                        android:text="Estimated Time"
                         app:layout_constraintStart_toEndOf="@+id/ivImageProjects"
                         app:layout_constraintTop_toBottomOf="@+id/tvDescriptionProjects" />/>
 
@@ -86,11 +88,11 @@
                 android:layout_marginStart="24dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginEnd="24dp"
+                app:cardCornerRadius="10dp"
                 app:cardElevation="5dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/cvCardViewProjects"
-                >
+                app:layout_constraintTop_toBottomOf="@id/cvCardViewProjects">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
@@ -104,7 +106,6 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="22dp"
                         android:layout_marginTop="8dp"
-                        android:padding="8dp"
                         android:text="Total"
                         app:layout_constraintEnd_toStartOf="@+id/textView29"
                         app:layout_constraintHorizontal_bias="0.5"
@@ -116,10 +117,8 @@
                         style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox.Dense"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:padding="8dp"
                         android:text="Done"
                         app:layout_constraintEnd_toStartOf="@+id/textView30"
-                        app:layout_constraintHorizontal_bias="0.5"
                         app:layout_constraintStart_toEndOf="@+id/textView28"
                         app:layout_constraintTop_toTopOf="@+id/textView28" />
 
@@ -128,8 +127,6 @@
                         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginEnd="32dp"
-                        android:padding="8dp"
                         android:text="Remaining"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintHorizontal_bias="0.5"
@@ -141,7 +138,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:padding="7dp"
                         android:text="100"
                         app:layout_constraintEnd_toEndOf="@+id/textView28"
                         app:layout_constraintStart_toStartOf="@+id/textView28"
@@ -152,7 +148,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:padding="8dp"
                         android:text="59"
                         app:layout_constraintEnd_toEndOf="@+id/textView29"
                         app:layout_constraintStart_toStartOf="@+id/textView29"
@@ -163,7 +158,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:padding="8dp"
                         android:text="41"
                         app:layout_constraintEnd_toEndOf="@+id/textView30"
                         app:layout_constraintStart_toStartOf="@+id/textView30"
@@ -185,18 +179,87 @@
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </androidx.cardview.widget.CardView>
 
+
             <androidx.cardview.widget.CardView
-                android:id="@+id/cardView4"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:id="@+id/cvCardViewSprint"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
                 android:layout_marginStart="24dp"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="10dp"
                 android:layout_marginEnd="24dp"
+                app:cardCornerRadius="10dp"
                 app:cardElevation="5dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/cvCardViewBacklog">
 
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <TextView
+                        android:id="@+id/tvSprintHading"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:padding="5dp"
+                        android:text="Sprint"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvTotalSprint"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+                        android:layout_marginStart="50dp"
+                        android:layout_marginTop="5dp"
+                        android:text="Total Sprint"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvSprintHading" />
+
+                    <androidx.core.widget.NestedScrollView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_constraintStart_toStartOf="@+id/tvTotalSprint"
+                        app:layout_constraintTop_toBottomOf="@+id/tvTotalSprint"
+                        >
+                    <TextView
+                        android:id="@+id/tvList"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" text view\n text view \n text view"
+                        />
+
+                    </androidx.core.widget.NestedScrollView>
+
+
+                    <TextView
+                        android:id="@+id/tvActiveSprint"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+                        android:layout_marginEnd="50dp"
+                        android:layout_marginTop="5dp"
+                        android:text="Active Sprint"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toBottomOf="@+id/tvSprintHading"
+                        />
+
+                    <TextView
+                        android:id="@+id/tvActiveSprintList"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" text view"
+                        app:layout_constraintStart_toStartOf="@+id/tvActiveSprint"
+                        app:layout_constraintTop_toBottomOf="@+id/tvActiveSprint" />
+
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
 
             </androidx.cardview.widget.CardView>
 
@@ -207,9 +270,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="22dp"
                 android:text="Show Selected Developers"
-                app:layout_constraintEnd_toEndOf="@+id/cardView4"
-                app:layout_constraintStart_toStartOf="@+id/cardView4"
-                app:layout_constraintTop_toBottomOf="@+id/cardView4" />
+                app:layout_constraintEnd_toEndOf="@+id/cvCardViewSprint"
+                app:layout_constraintStart_toStartOf="@+id/cvCardViewSprint"
+                app:layout_constraintTop_toBottomOf="@+id/cvCardViewSprint" />
 
 
             <com.github.mikephil.charting.charts.LineChart

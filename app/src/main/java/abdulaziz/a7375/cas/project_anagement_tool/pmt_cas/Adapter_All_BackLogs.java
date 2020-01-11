@@ -1,5 +1,6 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
@@ -20,8 +21,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.UtilityClasses.ItemTouchHelperAdapter;
+import de.hdodenhof.circleimageview.CircleImageView;
 
-public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackLogs.All_BackLogs_ViewHolder>  implements ItemTouchHelperAdapter {
+public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackLogs.All_BackLogs_ViewHolder>  implements ItemTouchHelperAdapter , Bottom_Sheet_Assignee.ItemClickListener{
     private List<Model_BackLog> list_backlogs;
     private Context context;
     OnBackLogListener mOnBackLogListener;
@@ -48,7 +50,12 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
         final Model_BackLog model__backLog = list_backlogs.get(position);
         holder.tvName.setText(model__backLog.getName());
         holder.tvDescription.setText(model__backLog.getDescription());
-        holder.tvSerial.setText(String.valueOf(model__backLog.getSerialNo()));
+
+
+                //------------Download thumbnail and set here---------------
+        //model__backLog.getAssignee_thumbnail();
+        //holder.iv_assignee.setImageResource();
+        //holder.tvSerial.setText(String.valueOf(model__backLog.getSerialNo()));
 
         holder.ivExpand.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -65,6 +72,15 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                     holder.comments_container.setVisibility(View.GONE);
                  */
                 notifyItemChanged(position);
+            }
+        });
+        holder.iv_assignee.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Bottom_Sheet_Assignee assignee = new Bottom_Sheet_Assignee();
+
+                assignee.show(((MainActivity)context).getSupportFragmentManager(), "Attachment_Bottom_Sheet");
+                mOnBackLogListener.onAssigneeClick(position);
             }
         });
     }
@@ -85,18 +101,26 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
         Log.d("aaaaaaaaaaaaaa", "Item Swiped form "+position+"Direction "+direction);
     }
 
+    //On Assignee Click Listener
+    @Override
+    public void onItemClick(String itemId) {
+        Toast.makeText(context, itemId+"", Toast.LENGTH_SHORT).show();
+
+    }
+
     public class All_BackLogs_ViewHolder extends RecyclerView.ViewHolder {
 
         GestureDetector gestureDetector;
         OnBackLogListener mOnBackLogListener;
-        TextView tvSerial, tvName, tvDescription;
+        TextView tvName, tvDescription;
         ImageView ivExpand;
         Button btnPost;
         View comments_container;
+        CircleImageView iv_assignee;
 
         public All_BackLogs_ViewHolder(@NonNull View itemView, OnBackLogListener  listener) {
             super(itemView);
-            tvSerial = itemView.findViewById(R.id.tv_backlog_serial);
+            iv_assignee = itemView.findViewById(R.id.iv_assignee);
             tvName = itemView.findViewById(R.id.tv_backlog_name);
             tvDescription = itemView.findViewById(R.id.tv_backlog_description);
             ivExpand = itemView.findViewById(R.id.iv_toogle_expanded);
@@ -165,6 +189,8 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
     }
     public interface OnBackLogListener{
         void onBackLogClick(int position);
+
+        void onAssigneeClick(int position);
     }
 }
 

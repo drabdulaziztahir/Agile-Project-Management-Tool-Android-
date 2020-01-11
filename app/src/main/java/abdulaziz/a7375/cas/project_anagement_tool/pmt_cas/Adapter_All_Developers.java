@@ -16,9 +16,15 @@ import de.hdodenhof.circleimageview.CircleImageView;
 public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Developers.All_Developers_ViewHolder> {
     List<Model_Developer> list;
     private Context context;
+    private DeveloperOnClick mDeveloperOnClick;
 
-    public Adapter_All_Developers(List<Model_Developer> list) {
+    public Adapter_All_Developers(List<Model_Developer> list, DeveloperOnClick mDeveloperOnClick) {
         this.list = list;
+        this.mDeveloperOnClick = mDeveloperOnClick;
+    }
+
+    public interface DeveloperOnClick{
+        void developerOnClick(int position);
     }
 
     @NonNull
@@ -57,6 +63,7 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
                 }
                 list.set(position,developer);
 
+
             }
         });
     }
@@ -78,6 +85,13 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
             iv_developer_picture = itemView.findViewById(R.id.iv_developer_picture);
             lottieDone = itemView.findViewById(R.id.lottie_done);
 
+            itemView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Toast.makeText(context, "Developer.....", Toast.LENGTH_SHORT).show();
+                    mDeveloperOnClick.developerOnClick(getAdapterPosition());
+                }
+            });
         }
     }
 }

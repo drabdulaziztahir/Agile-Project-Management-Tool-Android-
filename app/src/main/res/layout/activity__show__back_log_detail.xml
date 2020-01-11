@@ -64,8 +64,15 @@
                                     android:id="@+id/backlog_name"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
+                                    android:textSize="16sp"
+                                    android:textStyle="bold"
+                                    android:text="Create Recycler View" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
                                     android:padding="5dp"
-                                    android:text="Create Recycler View"
+                                    android:text="status"
                                     android:textSize="16sp"
                                     android:textStyle="bold" />
 
@@ -73,31 +80,40 @@
                                     android:id="@+id/tv_bl_status_act_show_details"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="status: \n    in Todo" />
+                                    android:paddingLeft="20dp"
+                                    android:text="status" />
                             </LinearLayout>
 
                             <LinearLayout
 
-                                android:orientation="vertical"
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent">
+                                android:layout_height="match_parent"
+                                android:orientation="vertical">
+
                                 <ImageView
-                                    android:src="@drawable/person"
                                     android:id="@+id/iv_act_show_bl_details"
                                     android:layout_width="match_parent"
-                                    android:layout_height="match_parent"/>
+                                    android:layout_height="match_parent"
+                                    android:src="@drawable/person" />
 
                             </LinearLayout>
 
                         </LinearLayout>
 
                         <TextView
-                            android:id="@+id/backlog_description_show_bl_details"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginBottom="2dp"
-                            android:padding="2dp"
-                            android:text="Descripton: \n     Recycler view providing all details of subtasks of the backlog." />
+                            android:padding="5dp"
+                            android:text="Descripton:"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/backlog_description_show_bl_details"
+                            android:layout_width="wrap_content"
+                            android:text="this is the desccription"
+                            android:layout_height="wrap_content"
+                            android:paddingLeft="20dp" />
 
                     </LinearLayout>
 

@@ -22,19 +22,38 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
     Adapter_Sub_BackLogs adapter_sub_backLogs;
     List<Model_sub_back_logs> model_sub_back_logsList;
     Button btnSubBackLogs;
-
+    String name, description;
+    TextView tvName, tvDescription;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__show__back_log_detail);
 
+        //Getting Intent
+        Intent intent = getIntent();
+        name = intent.getStringExtra("name");
+        description = intent.getStringExtra("description");
+        intent.getStringExtra("backlog_id");
+
         getSupportActionBar().setTitle("BackLog Detail");
+
+        //Finding Objects
+        tvName = findViewById(R.id.backlog_name);
+        tvDescription = findViewById(R.id.backlog_description);
         nothing_to_show = findViewById(R.id.lottie_nothing_to_show);
+        rv_attachment_list = findViewById(R.id.attachments_list_show_backLog_detail);
+        btnSubBackLogs = findViewById(R.id.tv_sub_bl_title_detail_act);
+        rv_Sub_Bl = findViewById(R.id.rv_subtasks_act_show_bl_details);
+
         nothing_to_show.setAnimation(R.raw.nothing_to_show);
         nothing_to_show.playAnimation();
-        rv_attachment_list = findViewById(R.id.attachments_list_show_backLog_detail);
+
+
+        tvName.setText(name);
+        tvDescription.setText(description);
+
+
         //sub backLogs RecyclerView setup
-        btnSubBackLogs = findViewById(R.id.tv_sub_bl_title_detail_act);
         btnSubBackLogs.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -44,13 +63,11 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
 
 
         model_sub_back_logsList = new ArrayList<>();
-        rv_Sub_Bl = findViewById(R.id.rv_subtasks_act_show_bl_details);
         rv_Sub_Bl.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false));
         adapter_sub_backLogs = new Adapter_Sub_BackLogs(this, generateDate());
         rv_Sub_Bl.setAdapter(adapter_sub_backLogs);
         adapter_sub_backLogs.notifyDataSetChanged();
         rv_Sub_Bl.setHasFixedSize(true);
-
 
     }
 

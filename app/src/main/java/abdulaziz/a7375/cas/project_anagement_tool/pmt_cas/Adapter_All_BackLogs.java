@@ -56,7 +56,6 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
 
                 Log.d("aaaaaaaaaaaaa", "Is Selected" + model__backLog.isExpanded());
                 model__backLog.setExpanded(!model__backLog.isExpanded());
-
                 holder.comments_container.setVisibility(model__backLog.isExpanded()? View.VISIBLE : View.GONE);
 
                 /*
@@ -108,7 +107,13 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
             itemView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    context.startActivity(new Intent(context, Activity_Task.class));
+                    Model_BackLog model_backLog = list_backlogs.get(getAdapterPosition());
+
+                    Intent intent = new Intent(context, Activity_Show_BackLog_detail.class);
+                    intent.putExtra("name", model_backLog.getName());
+                    intent.putExtra("description", model_backLog.getDescription());
+                    //intent.putExtra("backlog_id", model_backLog.);
+                    context.startActivity(intent);
                 }
             });
 

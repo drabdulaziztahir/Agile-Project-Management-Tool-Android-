@@ -25,7 +25,7 @@ public class Adapter_Select_BackLogs_For_Sprint extends RecyclerView.Adapter<Ada
     @Override
     public All_BackLogs_ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         context = parent.getContext();
-        return new All_BackLogs_ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.rc_select_backlog_for_sprint, parent,false));
+        return new All_BackLogs_ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.rc_select_backlog_for_sprint, parent, false));
     }
 
     @Override
@@ -39,9 +39,9 @@ public class Adapter_Select_BackLogs_For_Sprint extends RecyclerView.Adapter<Ada
             @Override
             public void onClick(View v) {
                 model__backLog.setSelected(!model__backLog.isSelected());
-                if (model__backLog.isSelected()){
+                if (model__backLog.isSelected()) {
                     holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.color_light));
-                }else{
+                } else {
                     holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.white));
 
                 }
@@ -54,10 +54,10 @@ public class Adapter_Select_BackLogs_For_Sprint extends RecyclerView.Adapter<Ada
         return list_backlogs.size();
     }
 
-    public List<Model_BackLog> getSelectedBackLogs(){
-        List<Model_BackLog> list =new ArrayList<>();
-        for (Model_BackLog model:list_backlogs) {
-            if (model.isSelected()){
+    public List<Model_BackLog> getSelectedBackLogs() {
+        List<Model_BackLog> list = new ArrayList<>();
+        for (Model_BackLog model : list_backlogs) {
+            if (model.isSelected()) {
                 list.add(model);
             }
         }
@@ -77,7 +77,13 @@ public class Adapter_Select_BackLogs_For_Sprint extends RecyclerView.Adapter<Ada
             itemView.setOnLongClickListener(new View.OnLongClickListener() {
                 @Override
                 public boolean onLongClick(View v) {
-                    context.startActivity(new Intent(context, Activity_Show_BackLog_detail.class));
+                    Model_BackLog model_backLog = list_backlogs.get(getAdapterPosition());
+
+                    Intent intent = new Intent(context, Activity_Show_BackLog_detail.class);
+                    intent.putExtra("name", model_backLog.getName());
+                    intent.putExtra("description", model_backLog.getDescription());
+                    //intent.putExtra("backlog_id", model_backLog.);
+                    context.startActivity(intent);
                     return true;
                 }
             });

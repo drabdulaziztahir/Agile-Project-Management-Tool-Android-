@@ -27,52 +27,27 @@ import java.util.List;
 import de.hdodenhof.circleimageview.CircleImageView;
 
 public class Activity_Add_New_BackLog extends AppCompatActivity implements Bottom_Sheet_Assignee.ItemClickListener, Bottom_Sheet_Attachment.ItemAttachmentClickListener {
-    Button add_attachment, btnCreate, btnSubTasks;
+    Button add_attachment, btnPost, btnSubTasks;
     RecyclerView recyclerView;
     Adapter_Add_Attachments adapter_attachments;
     List<Bitmap> bitmapList;
-//    EditText etComment;
-  //  Toolbar toolbarrr;
+    EditText etComment;
+    Toolbar toolbarrr;
     ConstraintLayout cl_comment_container;
-    EditText etCommentInitial,etDescription,etBackLogTitle;
+    TextView tvComment;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__add__new__back_log);
 
-         add_attachment = findViewById(R.id.btn_add_attachment);
-//        etComment = findViewById(R.id.etComments);
-//        btnPost = findViewById(R.id.btnPostComment);
+        add_attachment = findViewById(R.id.btn_add_attachment);
+       // etComment = findViewById(R.id.etComments);
+       // btnPost = findViewById(R.id.btnPostComment);
         cl_comment_container = findViewById(R.id.cl_comment_container);
-     //   cl_comment_container.setVisibility(View.GONE);
+        cl_comment_container.setVisibility(View.GONE);
         btnSubTasks = findViewById(R.id.btn_sub_task_Add_new_Bl_);
-
-        etCommentInitial = findViewById(R.id.etCommenInitial_act_add_new_Bl);
-   etDescription=findViewById(R.id.etBackLogDescription);
-etBackLogTitle=findViewById(R.id.etBackLogTitle);
-btnCreate=findViewById(R.id.btnCreateBl_act_add_new_bl);
-        btnCreate.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                //get object
-
-                String title,description,initialComment;
-                title=etCommentInitial.getText().toString();
-                description=etDescription.getText().toString();
-                initialComment=etBackLogTitle.getText().toString();
-
-
-
-
-
-                //add  to firebase
-
-
-            }
-        });
-
-
+       // tvComment = findViewById(R.id.textView5);
 
         getSupportActionBar().setTitle("Add New BackLog");
         //toolbar = findViewById(R.id.toolbar);
@@ -109,15 +84,15 @@ btnCreate=findViewById(R.id.btnCreateBl_act_add_new_bl);
             }
         });
 
-//        btnPost.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//                if (!etComment.getText().toString().isEmpty()) {
-//                    cl_comment_container.setVisibility(View.VISIBLE);
-//                    tvComment.setText(etComment.getText().toString());
-//                }
-//            }
-//        });
+        btnPost.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (!etComment.getText().toString().isEmpty()) {
+                    cl_comment_container.setVisibility(View.VISIBLE);
+                    tvComment.setText(etComment.getText().toString());
+                }
+            }
+        });
     }
 
     @Override

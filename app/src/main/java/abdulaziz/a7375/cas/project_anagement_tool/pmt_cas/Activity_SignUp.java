@@ -15,7 +15,8 @@ public class Activity_SignUp extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_signup);
 
-        Button btn_signup = findViewById(R.id.btn_login);
+        //when sign up is successful go to signIn activity
+        Button btn_signup = findViewById(R.id.btn_signUp_act_signUp1);
         btn_signup.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

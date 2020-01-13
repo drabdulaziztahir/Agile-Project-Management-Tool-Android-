@@ -9,5 +9,10 @@
     <item
         android:id="@+id/item_create_sprint"
         android:title="Create Sprint"
-        app:showAsAction="always"/>
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/logOut"
+        android:title="Log out" />
+
 </menu>

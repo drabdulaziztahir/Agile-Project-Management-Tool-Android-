@@ -25,36 +25,122 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.facebook.login.LoginResult;
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInClient;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FacebookAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.GoogleAuthProvider;
 
-import java.util.Arrays;
 import java.util.Objects;
 
 public class Activity_SignUp extends AppCompatActivity {
+
     TextInputEditText et_signup_email;
     TextInputEditText et_signup_password;
     Button btn_signup;
-
     TextView tv_goto_signin;
-
     //firebase auth
     FirebaseAuth mAuth;
-
     //fbLogin
     private CallbackManager callbackManager;
-    com.facebook.login.widget.LoginButton fbLogInButton;
+    private com.facebook.login.widget.LoginButton fbLogInButton;
+    private com.google.android.gms.common.SignInButton googleLoginBtn;
 
+
+    //google
+    private static final int RC_SIGN_IN = 13;
+    private GoogleSignInOptions gso;
+    private GoogleSignInClient mGoogleSignInClient;
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+
+        if (mAuth.getCurrentUser() != null) {
+
+            Intent intentToMainActivity = new Intent(Activity_SignUp.this, MainActivity.class);
+            startActivity(intentToMainActivity);
+            finish();
+
+        }
+
+    }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        callbackManager.onActivityResult(requestCode, resultCode, data);
+
         super.onActivityResult(requestCode, resultCode, data);
+//for facebook
+        callbackManager.onActivityResult(requestCode, resultCode, data);
+        // for google login
+        if (requestCode == RC_SIGN_IN) {
+            Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
+            try {
+                // Google Sign In was successful, authenticate with Firebase
+                GoogleSignInAccount account = task.getResult(ApiException.class);
+
+                firebaseAuthWithGoogle(account);
+
+
+            } catch (ApiException e) {
+                // Google Sign In failed, update UI appropriately
+                Log.w("mytag", "Google sign in failed", e);
+                // ...
+            }
+        }
+
+
+    }
+
+    private void firebaseAuthWithGoogle(GoogleSignInAccount account) {
+        final ProgressDialog progressDialog = new ProgressDialog(Activity_SignUp.this);
+        progressDialog.setTitle("Logging in");
+        progressDialog.show();
+
+        AuthCredential credential = GoogleAuthProvider.getCredential(account.getIdToken(), null);
+        mAuth.signInWithCredential(credential).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+            @Override
+            public void onComplete(@NonNull Task<AuthResult> task) {
+
+                if (task.isSuccessful()) {
+                    progressDialog.dismiss();
+                    Log.d("mytag", "fbUser= " + mAuth.getCurrentUser().getEmail());
+                    Toast.makeText(Activity_SignUp.this, "logged in", Toast.LENGTH_SHORT).show();
+                    Intent intentToMainActivity = new Intent(Activity_SignUp.this, MainActivity.class);
+                    startActivity(intentToMainActivity);
+                    finish();
+                } else {
+                    Log.d("myfbtag", "error:::: in else login");
+                    progressDialog.dismiss();
+                    AlertDialog alertDialog = new AlertDialog.Builder(Activity_SignUp.this)
+                            .setTitle("error cause")
+                            .setMessage(Objects.requireNonNull(task.getException()).getLocalizedMessage())
+                            .setPositiveButton("cancel", new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialogInterface, int i) {
+                                    dialogInterface.dismiss();
+                                }
+                            })
+                            .create();
+                    alertDialog.show();
+                    Toast.makeText(Activity_SignUp.this, "login failed", Toast.LENGTH_SHORT).show();
+
+                }
+
+
+            }
+        });
+
+
     }
 
     @Override
@@ -62,11 +148,32 @@ public class Activity_SignUp extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_signup);
         getSupportActionBar().hide();
+
+
         initViews();
+        //to signOut
+        /////FireBaseAuth.getInstance().signOut();
+
         mAuth = FirebaseAuth.getInstance();
         FacebookSdk.sdkInitialize(this.getBaseContext());
 //        AppEventsLogger.activateApp(this.getBaseContext());
 
+
+        //googleLogin
+        gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestIdToken(getString(R.string.default_web_client_id))
+                .requestEmail()
+                .build();
+        mGoogleSignInClient = GoogleSignIn.getClient(this, gso);
+        googleLoginBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                signInWithGoogle();
+            }
+        });
+
+
+        //facebook authentication
         fbLogInButton.setReadPermissions("email", "public_profile", "user_friends");
         callbackManager = CallbackManager.Factory.create();
         fbLogInButton.registerCallback(callbackManager, new FacebookCallback<LoginResult>() {
@@ -82,7 +189,7 @@ public class Activity_SignUp extends AppCompatActivity {
 
             @Override
             public void onCancel() {
-               Log.d("myfbtag","cancel");
+                Log.d("myfbtag", "cancel");
             }
 
             @Override
@@ -108,14 +215,11 @@ public class Activity_SignUp extends AppCompatActivity {
         btn_signup.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
                 //if signup is sucessfull go to second signUp2 step
 //                startActivity(new Intent(Activity_SignUp.this, Activity_SignUp_Step2.class));
                 final String email, password;
-
                 email = et_signup_email.getText().toString().trim();
                 password = et_signup_password.getText().toString().trim();
-
                 if (email.equals("") || password.equals("")) {
                     Toast.makeText(Activity_SignUp.this, "enter in all fields", Toast.LENGTH_SHORT).show();
                 } else {
@@ -167,8 +271,6 @@ public class Activity_SignUp extends AppCompatActivity {
                     });
 
                 }
-
-
             }
         });
 
@@ -181,13 +283,22 @@ public class Activity_SignUp extends AppCompatActivity {
     }
 
 
-    //gotTokkenLoginWithIt
+    private void signInWithGoogle() {
 
+        Intent signInIntent = mGoogleSignInClient.getSignInIntent();
+        startActivityForResult(signInIntent, RC_SIGN_IN);
+
+
+    }
+
+    //gotTokkenLoginWithIt
     private void handleFacebookAccessToken(AccessToken accessToken) {
 
         final ProgressDialog progressDialog = new ProgressDialog(Activity_SignUp.this);
         progressDialog.setTitle("Logging in");
         progressDialog.show();
+
+
         AuthCredential credential = FacebookAuthProvider.getCredential(accessToken.getToken());
         Log.d("accesstokenn", accessToken.getToken().toString());
         mAuth.signInWithCredential(credential).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
@@ -223,11 +334,16 @@ public class Activity_SignUp extends AppCompatActivity {
 
     }
 
+
     private void initViews() {
+
+        googleLoginBtn = findViewById(R.id.continue_with_google);
         fbLogInButton = findViewById(R.id.btn_continue_with_facebook);
         tv_goto_signin = findViewById(R.id.tv_goto_sign_in);
         btn_signup = findViewById(R.id.btn_signup);
         et_signup_email = findViewById(R.id.et_signup_email);
         et_signup_password = findViewById(R.id.et_signup_password);
     }
+
+
 }

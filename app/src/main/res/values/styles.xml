@@ -25,5 +25,22 @@
         <!-- Additionally if you want animations when dialog opening -->
     </style>
 
+    <style name="WhiteOutlineBox" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/colorWhite </item>
+        <item name="hintTextAppearance">@style/TextLabel</item>
+        <item name="android:textColorHint">@color/colorWhite</item>
+        <item name="passwordToggleTint">@color/colorWhite</item>
+        <item name="colorControlNormal">@color/colorWhite</item>
+        <item name="colorControlActivated">@color/colorWhite</item>
+        <item name="colorControlHighlight">@color/colorWhite</item>
+
+    </style>
+
+    <!--  this style for the hint text lable in textInputLayout -->
+    <style name="TextLabel" parent="TextAppearance.Design.Hint">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/colorWhite</item>
+    </style>
+
 
 </resources>

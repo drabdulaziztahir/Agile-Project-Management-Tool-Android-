@@ -189,11 +189,11 @@
             android:hint="User Name"
             android:text="Continue With Google" />
 
-        <TextView
-            android:id="@+id/continue_with_facebook"
+        <com.facebook.login.widget.LoginButton
+            android:id="@+id/btn_continue_with_facebook"
+            style="@style/com_facebook_activity_theme"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-
             android:layout_marginStart="20dp"
             android:layout_marginEnd="20dp"
             android:layout_weight="2"

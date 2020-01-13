@@ -37,7 +37,7 @@
                     android:layout_height="match_parent">
 
                     <LinearLayout
-                        android:id="@+id/linearLayout4_addnewBL"
+                        android:id="@+id/linearLayout4"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
@@ -60,7 +60,7 @@
                                 android:layout_height="wrap_content"
                                 android:orientation="vertical">
 
-                                <EditText
+                                <TextView
                                     android:id="@+id/backlog_name"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
@@ -68,7 +68,7 @@
                                     android:textStyle="bold"
                                     android:text="Create Recycler View" />
 
-                                <EditText
+                                <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:padding="5dp"
@@ -76,7 +76,7 @@
                                     android:textSize="16sp"
                                     android:textStyle="bold" />
 
-                                <EditText
+                                <TextView
                                     android:id="@+id/tv_bl_status_act_show_details"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
@@ -100,7 +100,7 @@
 
                         </LinearLayout>
 
-                        <EditText
+                        <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:padding="5dp"
@@ -108,7 +108,7 @@
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
-                        <EditText
+                        <TextView
                             android:id="@+id/backlog_description_show_bl_details"
                             android:layout_width="wrap_content"
                             android:text="this is the desccription"
@@ -131,14 +131,14 @@
                         app:layout_constraintStart_toStartOf="@+id/linearLayout4"
                         app:layout_constraintTop_toBottomOf="@+id/linearLayout4">
 
-                        <EditText
+                        <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="Last Comment"
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
-                        <EditText
+                        <TextView
                             android:id="@+id/textView27"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -150,14 +150,14 @@
                             android:layout_gravity="right"
                             android:orientation="horizontal">
 
-                            <EditText
+                            <TextView
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:gravity="right"
                                 android:text="Posted by:"
                                 android:textStyle="bold" />
 
-                            <EditText
+                            <TextView
                                 android:id="@+id/textView36"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
@@ -182,7 +182,7 @@
                         app:layout_constraintStart_toStartOf="@+id/linearLayout4"
                         app:layout_constraintTop_toBottomOf="@+id/linearLayout5">
 
-                        <EditText
+                        <TextView
                             android:id="@+id/textView38"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -215,7 +215,7 @@
 
                             />
 
-                        <EditText
+                        <TextView
                             android:id="@+id/textView37"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -240,7 +240,7 @@
                         app:layout_constraintStart_toStartOf="@+id/linearLayout4"
                         app:layout_constraintTop_toBottomOf="@+id/linearLayout7">
 
-                        <EditText
+                        <TextView
                             android:id="@+id/tv_sub_bl_title_detail_act"
                             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                             android:layout_width="147dp"

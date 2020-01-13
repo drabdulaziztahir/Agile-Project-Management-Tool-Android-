@@ -33,4 +33,6 @@
 
     <color name="color_border">#7A8AF8</color>
     <!--    <color name="colorPrimaryDark">#7b1fa2</color>-->
+    <color name="mtrl_textinput_default_box_stroke_color">#BDC3C7</color>
+
 </resources>

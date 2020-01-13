@@ -19,7 +19,8 @@ public class Activity_SignUp extends AppCompatActivity {
         btn_signup.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(Activity_SignUp.this, Activity_SignUp_Step2.class));
+                Dialog_Create_Join_Company dialog =new Dialog_Create_Join_Company();
+                dialog.show(getSupportFragmentManager(), "Dialog_join_create");
             }
         });
 

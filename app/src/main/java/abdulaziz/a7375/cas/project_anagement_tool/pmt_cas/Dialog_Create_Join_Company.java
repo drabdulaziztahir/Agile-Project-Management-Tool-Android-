@@ -1,0 +1,53 @@
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+
+import android.app.Dialog;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.DialogFragment;
+
+public class Dialog_Create_Join_Company extends DialogFragment {
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable final ViewGroup container, @Nullable Bundle savedInstanceState) {
+        setStyle(DialogFragment.STYLE_NO_TITLE,R.style.FullScreenDialogStyle);
+        View v = inflater.inflate(R.layout.dialog_create_join_company, container);
+
+        Button continue_as_admin, continue_as_developer;
+        continue_as_admin = v.findViewById(R.id.btn_continue_as_admin);
+        continue_as_developer = v.findViewById(R.id.btn_continue_as_developer);
+
+        continue_as_admin.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(getContext(), Activity_Create_Company.class));
+            }
+        });
+
+        continue_as_developer.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+            }
+        });
+        return v;
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+
+        Dialog dialog = getDialog();
+        if (dialog != null) {
+            int width = ViewGroup.LayoutParams.MATCH_PARENT;
+            int height = ViewGroup.LayoutParams.MATCH_PARENT;
+            dialog.getWindow().setLayout(width, height);
+        }
+    }
+}

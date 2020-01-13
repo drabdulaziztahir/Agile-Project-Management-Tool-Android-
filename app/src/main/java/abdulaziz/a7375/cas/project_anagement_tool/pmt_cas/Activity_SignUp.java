@@ -15,11 +15,11 @@ public class Activity_SignUp extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_signup);
 
-        Button btn_signup = findViewById(R.id.btn_login);
+        Button btn_signup = findViewById(R.id.btn_signup);
         btn_signup.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(Activity_SignUp.this, Activity_SignIn.class));
+                startActivity(new Intent(Activity_SignUp.this, Activity_SignUp_Step2.class));
             }
         });
 

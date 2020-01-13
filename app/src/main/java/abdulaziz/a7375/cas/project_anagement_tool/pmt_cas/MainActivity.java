@@ -111,7 +111,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == R.id.item_tab_view) {
-            startActivity(new Intent(MainActivity.this, Main2Activity.class));
+            Toast.makeText(this, "Nothing", Toast.LENGTH_SHORT).show();
+            //startActivity(new Intent(MainActivity.this, Main2Activity.class));
         } else if (item.getItemId() == R.id.item_create_sprint) {
             startActivity(new Intent(MainActivity.this, Activity_Create_New_Sprint.class));
         }

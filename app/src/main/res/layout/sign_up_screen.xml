@@ -61,6 +61,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
+                    android:padding="8dp"
                     android:text="Sign Up To Continue."
                     android:textColor="@color/colorWhite"
                     android:textSize="20sp"
@@ -199,7 +200,7 @@
             android:text="Continue With Facebook" />
 
         <TextView
-            android:id="@+id/link_signup"
+            android:id="@+id/btnGotoSignUp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"

@@ -6,6 +6,9 @@ public class Model_Project {
 
     Drawable project_image;
     String project_name;
+    String project_description;
+    String project_estimated_time;
+
 
     public String getProject_description() {
         return project_description;
@@ -23,8 +26,6 @@ public class Model_Project {
         this.project_estimated_time = project_estimated_time;
     }
 
-    String project_description;
-    String project_estimated_time;
 
     public Model_Project() {
     }

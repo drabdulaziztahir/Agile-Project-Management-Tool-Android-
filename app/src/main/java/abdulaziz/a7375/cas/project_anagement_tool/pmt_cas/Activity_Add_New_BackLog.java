@@ -87,10 +87,10 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         btnPost.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (!etComment.getText().toString().isEmpty()) {
-                    cl_comment_container.setVisibility(View.VISIBLE);
-                    tvComment.setText(etComment.getText().toString());
-                }
+//                if (!etComment.getText().toString().isEmpty()) {
+//                    cl_comment_container.setVisibility(View.VISIBLE);
+//                    tvComment.setText(etComment.getText().toString());
+//                }
             }
         });
     }

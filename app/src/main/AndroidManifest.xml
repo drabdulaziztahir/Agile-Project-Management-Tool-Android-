@@ -23,18 +23,16 @@
         <activity android:name=".Activity_Add_New_BackLog" />
         <activity android:name=".Activity_ProjectSetting" />
         <activity android:name=".Activity_AllProjects" />
-        <activity android:name=".Activity_SignIn" >
+        <activity android:name=".Activity_SignIn" />
+        <activity android:name=".MainActivity" />
+
+        <activity android:name=".Activity_SignUp">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
-        <activity android:name=".MainActivity" />
-
-        <activity android:name=".Activity_SignUp">
-
         </activity>
 
 

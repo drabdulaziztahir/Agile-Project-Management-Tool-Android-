@@ -13,7 +13,7 @@ public class Activity_SignUp extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.sign_up_screen);
+        setContentView(R.layout.activity_signup);
 
         Button btn_signup = findViewById(R.id.btn_login);
         btn_signup.setOnClickListener(new View.OnClickListener() {

@@ -21,7 +21,7 @@ public class Activity_SignIn extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_login);
+        setContentView(R.layout);
 
         btnLogin= findViewById(R.id.btn_login);
         tv_goto_signup = findViewById(R.id.tv_goto_sign_up);

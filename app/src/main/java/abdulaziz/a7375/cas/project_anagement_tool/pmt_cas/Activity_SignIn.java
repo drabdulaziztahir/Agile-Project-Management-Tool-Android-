@@ -15,8 +15,8 @@ public class Activity_SignIn extends AppCompatActivity {
 
     TextInputLayout textInputLayout;
     TextInputEditText editText;
-    Button btnSignUp, btnLogin;
-    TextView tv_goto_signin;
+    Button  btnLogin;
+    TextView tv_goto_signup;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,7 +24,7 @@ public class Activity_SignIn extends AppCompatActivity {
         setContentView(R.layout.login_screen);
 
         btnLogin= findViewById(R.id.btn_login);
-        tv_goto_signin = findViewById(R.id.btnGotoSignUp);
+        tv_goto_signup = findViewById(R.id.tv_goto_sign_up);
         getSupportActionBar().hide();
         btnLogin.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -33,7 +33,7 @@ public class Activity_SignIn extends AppCompatActivity {
             }
         });
 
-        tv_goto_signin.setOnClickListener(new View.OnClickListener() {
+        tv_goto_signup.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(Activity_SignIn.this, Activity_SignUp.class));

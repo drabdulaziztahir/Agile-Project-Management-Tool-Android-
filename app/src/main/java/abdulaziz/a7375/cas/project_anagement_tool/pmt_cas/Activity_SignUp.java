@@ -70,7 +70,6 @@ public class Activity_SignUp extends AppCompatActivity {
             Intent intentToMainActivity = new Intent(Activity_SignUp.this, MainActivity.class);
             startActivity(intentToMainActivity);
             finish();
-
         }
 
     }

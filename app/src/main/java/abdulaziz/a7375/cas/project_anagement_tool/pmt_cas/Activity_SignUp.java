@@ -83,15 +83,29 @@ public class Activity_SignUp extends AppCompatActivity {
         callbackManager.onActivityResult(requestCode, resultCode, data);
         // for google login
         if (requestCode == RC_SIGN_IN) {
-            Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
             try {
                 // Google Sign In was successful, authenticate with Firebase
+                Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
                 GoogleSignInAccount account = task.getResult(ApiException.class);
                 firebaseAuthWithGoogle(account);
 
             } catch (ApiException e) {
                 // Google Sign In failed, update UI appropriately
+                AlertDialog alertDialog = new AlertDialog.Builder(Activity_SignUp.this)
+                        .setTitle("error cause")
+                        .setMessage(Objects.requireNonNull(e.getLocalizedMessage()))
+                        .setPositiveButton("cancel", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialogInterface, int i) {
+                                dialogInterface.dismiss();
+                            }
+                        })
+                        .create();
+                alertDialog.show();
+                Toast.makeText(Activity_SignUp.this, "login failed", Toast.LENGTH_SHORT).show();
+
                 Log.w("mytag", "Google sign in failed", e);
+
                 // ...
             }
         }

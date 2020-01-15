@@ -22,8 +22,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import java.util.ArrayList;
 import java.util.List;
 
-import de.hdodenhof.circleimageview.CircleImageView;
-
 public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements View.OnClickListener {
 
     private ItemClickListener mListener;

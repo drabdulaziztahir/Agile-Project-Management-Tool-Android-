@@ -60,13 +60,13 @@
                                 android:layout_height="wrap_content"
                                 android:orientation="vertical">
 
-                                <TextView
-                                    android:id="@+id/backlog_name"
+                                <EditText
+                                    android:id="@+id/backlog_name_add_new_bl"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
+                                    android:hint="title of backLog"
                                     android:textSize="16sp"
-                                    android:textStyle="bold"
-                                    android:text="Create Recycler View" />
+                                    android:textStyle="bold" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
@@ -76,12 +76,12 @@
                                     android:textSize="16sp"
                                     android:textStyle="bold" />
 
-                                <TextView
-                                    android:id="@+id/tv_bl_status_act_show_details"
+                                <EditText
+                                    android:id="@+id/tv_bl_status_add_new_bl"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:paddingLeft="20dp"
-                                    android:text="status" />
+                                    android:hint="included in sprint"
+                                    android:paddingLeft="20dp" />
                             </LinearLayout>
 
                             <LinearLayout
@@ -91,7 +91,7 @@
                                 android:orientation="vertical">
 
                                 <ImageView
-                                    android:id="@+id/iv_act_show_bl_details"
+                                    android:id="@+id/iv_act_add_new_Bl"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:src="@drawable/person" />
@@ -108,11 +108,11 @@
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
-                        <TextView
-                            android:id="@+id/backlog_description_show_bl_details"
+                        <EditText
+                            android:id="@+id/backlog_description_add_new_bl"
                             android:layout_width="wrap_content"
-                            android:text="this is the desccription"
                             android:layout_height="wrap_content"
+                            android:hint="this is the desccription"
                             android:paddingLeft="20dp" />
 
                     </LinearLayout>
@@ -138,11 +138,11 @@
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
-                        <TextView
-                            android:id="@+id/textView27"
+                        <EditText
+                            android:id="@+id/etComment_add_new_bl"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="This task needs Ui as well as firebase" />
+                            android:hint="add comments here" />
 
                         <LinearLayout
                             android:layout_width="wrap_content"
@@ -158,7 +158,7 @@
                                 android:textStyle="bold" />
 
                             <TextView
-                                android:id="@+id/textView36"
+                                android:id="@+id/tvCommentBy_act_add_newBl"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:gravity="right"
@@ -167,6 +167,7 @@
                         </LinearLayout>
 
                     </LinearLayout>
+                    //attahment
 
                     <LinearLayout
                         android:id="@+id/linearLayout7"
@@ -191,7 +192,7 @@
                             android:textStyle="bold" />
 
                         <androidx.recyclerview.widget.RecyclerView
-                            android:id="@+id/attachments_list_show_backLog_detail"
+                            android:id="@+id/rv_attachments_list__add_new_bl"
                             android:layout_width="match_parent"
                             android:layout_height="300dp"
                             android:layout_marginStart="7dp"
@@ -200,7 +201,7 @@
                             android:visibility="gone" />
 
                         <com.airbnb.lottie.LottieAnimationView
-                            android:id="@+id/lottie_nothing_to_show"
+                            android:id="@+id/lottie_nothing_to_show_act_add_newBl"
                             android:layout_width="match_parent"
                             android:layout_height="200dp"
                             android:layout_marginEnd="16dp"
@@ -216,14 +217,16 @@
                             />
 
                         <TextView
-                            android:id="@+id/textView37"
+                            android:id="@+id/tvAddNewAttachMntBl_add_new_bl"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center"
                             android:padding="3dp"
-                            android:text="No attachments were added." />
-
+                            android:text="No attachments were added. Click here to Add new"
+                            android:textColor="#0625F1"
+                            android:textStyle="italic" />
                     </LinearLayout>
+                    //subTask
 
                     <LinearLayout
                         android:id="@+id/linearLayout6"
@@ -251,12 +254,12 @@
                             android:textStyle="bold|italic" />
 
                         <androidx.recyclerview.widget.RecyclerView
-                            android:id="@+id/rv_subtasks_act_show_bl_details"
+                            android:id="@+id/rv_subtasks__add_new_bl"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content" />
 
                         <androidx.appcompat.widget.AppCompatButton
-                            android:id="@+id/btnSubAct_act_show_bl_details"
+                            android:id="@+id/btnSubAct__add_new_bl"
                             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
@@ -267,6 +270,14 @@
                             android:textColor="#0C0CEE"
                             android:textSize="12sp"
                             android:textStyle="italic" />
+
+                        <Button
+
+                            android:id="@+id/btnCreateNewBLFinal"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="CREATE NEW BACKLOG" />
+
 
                     </LinearLayout>
 

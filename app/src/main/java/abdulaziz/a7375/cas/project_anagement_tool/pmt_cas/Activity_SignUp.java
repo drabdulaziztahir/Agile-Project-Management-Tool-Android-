@@ -3,16 +3,11 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-
-
 import com.facebook.AccessToken;
 import com.facebook.CallbackManager;
 import com.facebook.FacebookCallback;
 import com.facebook.FacebookException;
 import com.facebook.FacebookSdk;
-import com.facebook.appevents.AppEventsLogger;
-
-
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
 import android.content.DialogInterface;
@@ -23,7 +18,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import com.facebook.login.LoginResult;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
@@ -31,7 +25,6 @@ import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.AuthCredential;
@@ -54,31 +47,152 @@ public class Activity_SignUp extends AppCompatActivity {
     private CallbackManager callbackManager;
     private com.facebook.login.widget.LoginButton fbLogInButton;
     private com.google.android.gms.common.SignInButton googleLoginBtn;
-
-
     //google
     private static final int RC_SIGN_IN = 13;
     private GoogleSignInOptions gso;
     private GoogleSignInClient mGoogleSignInClient;
 
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_signup);
+        getSupportActionBar().hide();
+
+
+        initViews();
+        //to signOut
+        /////FireBaseAuth.getInstance().signOut();
+
+        mAuth = FirebaseAuth.getInstance();
+        FacebookSdk.sdkInitialize(this.getBaseContext());
+//        AppEventsLogger.activateApp(this.getBaseContext());
+
+
+        //googleLogin
+        gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestIdToken(getString(R.string.default_web_client_id))
+                .requestEmail()
+                .build();
+        mGoogleSignInClient = GoogleSignIn.getClient(this, gso);
+        googleLoginBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                signInWithGoogle();
+            }
+        });
+
+
+        //facebook authentication
+        fbLogInButton.setReadPermissions("email", "public_profile", "user_friends");
+        callbackManager = CallbackManager.Factory.create();
+        fbLogInButton.registerCallback(callbackManager, new FacebookCallback<LoginResult>() {
+            @Override
+            public void onSuccess(LoginResult loginResult) {
+                ///
+                Log.d("myfbtag", "facebook:onSuccess:" + loginResult);
+                handleFacebookAccessToken(loginResult.getAccessToken());
+            }
+
+            @Override
+            public void onCancel() {
+                Log.d("myfbtag", "cancel");
+                Toast.makeText(Activity_SignUp.this, "Cancelled", Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onError(FacebookException error) {
+                Log.d("myfbtag", "error:::: " + error.toString());
+                AlertDialog alertDialog = new AlertDialog.Builder(Activity_SignUp.this)
+                        .setTitle("Error cause")
+                        .setCancelable(false)
+                        .setMessage(Objects.requireNonNull(error.getLocalizedMessage()))
+                        .setPositiveButton("Cancel", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialogInterface, int i) {
+                                dialogInterface.dismiss();
+                            }
+                        })
+                        .create();
+                alertDialog.show();
+
+            }
+        });
+
+
+        btn_signup.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                //if signup is sucessfull go to second signUp2 step
+//                startActivity(new Intent(Activity_SignUp.this, Activity_SignUp_Step2.class));
+                final String email, password;
+                email = et_signup_email.getText().toString().trim();
+                password = et_signup_password.getText().toString().trim();
+                if (email.equals("") || password.equals("")) {
+                    Toast.makeText(Activity_SignUp.this, "enter in all fields", Toast.LENGTH_SHORT).show();
+                } else {
+
+                    final ProgressDialog progressDialog = new ProgressDialog(Activity_SignUp.this);
+                    progressDialog.setTitle("Signing up");
+                    progressDialog.show();
+                    //create authentication user
+                    mAuth.createUserWithEmailAndPassword(email, password).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+                        @Override
+                        public void onComplete(@NonNull Task<AuthResult> task) {
+
+                            if (task.isSuccessful()) {
+                                //user created
+                                Toast.makeText(Activity_SignUp.this, "User added successfully", Toast.LENGTH_LONG).show();
+                                progressDialog.dismiss();
+                                //goTO next Process of signUp
+                                Log.d("loginException", email + " \n  " + password);
+                            }
+                            //user creation failed
+                            else {
+                                Log.d("loginException", email + " \n  " + password);
+                                Toast.makeText(Activity_SignUp.this, "user Creation Failed", Toast.LENGTH_LONG).show();
+                                progressDialog.dismiss();
+
+                                AlertDialog alertDialog = new AlertDialog.Builder(Activity_SignUp.this)
+                                        .setTitle("Error cause")
+                                        .setMessage(Objects.requireNonNull(task.getException()).getLocalizedMessage())
+                                        .setPositiveButton("Cancel", new DialogInterface.OnClickListener() {
+                                            @Override
+                                            public void onClick(DialogInterface dialogInterface, int i) {
+                                                dialogInterface.dismiss();
+                                            }
+                                        })
+                                        .create();
+                                alertDialog.show();
+                                //goto second process
+                            }
+                        }
+                    });
+                }
+            }
+        });
+
+        tv_goto_signin.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(Activity_SignUp.this, Activity_SignIn.class));
+            }
+        });
+    }
+
     @Override
     protected void onStart() {
         super.onStart();
-
         if (mAuth.getCurrentUser() != null) {
-
             Intent intentToMainActivity = new Intent(Activity_SignUp.this, MainActivity.class);
             startActivity(intentToMainActivity);
             finish();
         }
-
     }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-
         super.onActivityResult(requestCode, resultCode, data);
-
         //for facebook
         callbackManager.onActivityResult(requestCode, resultCode, data);
         // for google login
@@ -92,11 +206,8 @@ public class Activity_SignUp extends AppCompatActivity {
             } catch (ApiException e) {
                 // Google Sign In failed, update UI appropriately
                 Log.w("mytag", "Google sign in failed", e);
-                // ...
             }
         }
-
-
     }
 
     private void firebaseAuthWithGoogle(GoogleSignInAccount account) {
@@ -141,152 +252,9 @@ public class Activity_SignUp extends AppCompatActivity {
 
     }
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_signup);
-        getSupportActionBar().hide();
-
-
-        initViews();
-        //to signOut
-        /////FireBaseAuth.getInstance().signOut();
-
-        mAuth = FirebaseAuth.getInstance();
-        FacebookSdk.sdkInitialize(this.getBaseContext());
-//        AppEventsLogger.activateApp(this.getBaseContext());
-
-
-        //googleLogin
-        gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-                .requestIdToken(getString(R.string.default_web_client_id))
-                .requestEmail()
-                .build();
-        mGoogleSignInClient = GoogleSignIn.getClient(this, gso);
-        googleLoginBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                signInWithGoogle();
-            }
-        });
-
-
-        //facebook authentication
-        fbLogInButton.setReadPermissions("email", "public_profile", "user_friends");
-        callbackManager = CallbackManager.Factory.create();
-        fbLogInButton.registerCallback(callbackManager, new FacebookCallback<LoginResult>() {
-            @Override
-            public void onSuccess(LoginResult loginResult) {
-                ///
-
-
-                Log.d("myfbtag", "facebook:onSuccess:" + loginResult);
-                handleFacebookAccessToken(loginResult.getAccessToken());
-
-            }
-
-            @Override
-            public void onCancel() {
-                Log.d("myfbtag", "cancel");
-            }
-
-            @Override
-            public void onError(FacebookException error) {
-                Log.d("myfbtag", "error:::: " + error.toString());
-                AlertDialog alertDialog = new AlertDialog.Builder(Activity_SignUp.this)
-                        .setTitle("error cause")
-                        .setMessage(Objects.requireNonNull(error.getLocalizedMessage()))
-                        .setPositiveButton("cancel", new DialogInterface.OnClickListener() {
-                            @Override
-                            public void onClick(DialogInterface dialogInterface, int i) {
-                                dialogInterface.dismiss();
-                            }
-                        })
-                        .create();
-                alertDialog.show();
-
-
-            }
-        });
-
-
-        btn_signup.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                //if signup is sucessfull go to second signUp2 step
-//                startActivity(new Intent(Activity_SignUp.this, Activity_SignUp_Step2.class));
-                final String email, password;
-                email = et_signup_email.getText().toString().trim();
-                password = et_signup_password.getText().toString().trim();
-                if (email.equals("") || password.equals("")) {
-                    Toast.makeText(Activity_SignUp.this, "enter in all fields", Toast.LENGTH_SHORT).show();
-                } else {
-
-                    final ProgressDialog progressDialog = new ProgressDialog(Activity_SignUp.this);
-                    progressDialog.setTitle("signing up");
-                    progressDialog.show();
-
-//create authentication user
-                    mAuth.createUserWithEmailAndPassword(email, password).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
-                        @Override
-                        public void onComplete(@NonNull Task<AuthResult> task) {
-
-                            if (task.isSuccessful()) {
-                                //user created
-                                Toast.makeText(Activity_SignUp.this, "user added successfully", Toast.LENGTH_LONG).show();
-                                progressDialog.dismiss();
-                                //goTO next Process of signUp
-                                Log.d("loginException", email + " \n  " + password);
-
-
-                            }
-                            //user creation failed
-                            else {
-                                Log.d("loginException", email + " \n  " + password);
-
-                                Toast.makeText(Activity_SignUp.this, "user Creation Failed", Toast.LENGTH_LONG).show();
-                                progressDialog.dismiss();
-
-                                AlertDialog alertDialog = new AlertDialog.Builder(Activity_SignUp.this)
-                                        .setTitle("error cause")
-                                        .setMessage(Objects.requireNonNull(task.getException()).getLocalizedMessage())
-                                        .setPositiveButton("cancel", new DialogInterface.OnClickListener() {
-                                            @Override
-                                            public void onClick(DialogInterface dialogInterface, int i) {
-                                                dialogInterface.dismiss();
-                                            }
-                                        })
-                                        .create();
-                                alertDialog.show();
-
-
-                                //goto second process
-
-
-                            }
-
-                        }
-                    });
-
-                }
-            }
-        });
-
-        tv_goto_signin.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                startActivity(new Intent(Activity_SignUp.this, Activity_SignIn.class));
-            }
-        });
-    }
-
-
     private void signInWithGoogle() {
-
         Intent signInIntent = mGoogleSignInClient.getSignInIntent();
         startActivityForResult(signInIntent, RC_SIGN_IN);
-
-
     }
 
     //gotTokkenLoginWithIt
@@ -295,7 +263,6 @@ public class Activity_SignUp extends AppCompatActivity {
         final ProgressDialog progressDialog = new ProgressDialog(Activity_SignUp.this);
         progressDialog.setTitle("Logging in");
         progressDialog.show();
-
 
         AuthCredential credential = FacebookAuthProvider.getCredential(accessToken.getToken());
         Log.d("accesstokenn", accessToken.getToken().toString());
@@ -306,16 +273,15 @@ public class Activity_SignUp extends AppCompatActivity {
                     progressDialog.dismiss();
                     Log.d("mytag", "fbUser= " + mAuth.getCurrentUser().getEmail());
                     Toast.makeText(Activity_SignUp.this, "logged in", Toast.LENGTH_SHORT).show();
-                    Intent intentToMainActivity = new Intent(Activity_SignUp.this, MainActivity.class);
-                    startActivity(intentToMainActivity);
+                    startActivity(new Intent(Activity_SignUp.this, MainActivity.class));
                     finish();
                 } else {
                     Log.d("myfbtag", "error:::: in else login");
                     progressDialog.dismiss();
                     AlertDialog alertDialog = new AlertDialog.Builder(Activity_SignUp.this)
-                            .setTitle("error cause")
+                            .setTitle("Error cause")
                             .setMessage(Objects.requireNonNull(task.getException()).getLocalizedMessage())
-                            .setPositiveButton("cancel", new DialogInterface.OnClickListener() {
+                            .setPositiveButton("Cancel", new DialogInterface.OnClickListener() {
                                 @Override
                                 public void onClick(DialogInterface dialogInterface, int i) {
                                     dialogInterface.dismiss();
@@ -323,15 +289,11 @@ public class Activity_SignUp extends AppCompatActivity {
                             })
                             .create();
                     alertDialog.show();
-                    Toast.makeText(Activity_SignUp.this, "login failed", Toast.LENGTH_SHORT).show();
-
+                    Toast.makeText(Activity_SignUp.this, "Login failed", Toast.LENGTH_SHORT).show();
                 }
             }
         });
-
-
     }
-
 
     private void initViews() {
 
@@ -342,6 +304,4 @@ public class Activity_SignUp extends AppCompatActivity {
         et_signup_email = findViewById(R.id.et_signup_email);
         et_signup_password = findViewById(R.id.et_signup_password);
     }
-
-
 }

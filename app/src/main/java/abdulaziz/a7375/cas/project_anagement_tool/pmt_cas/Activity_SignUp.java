@@ -78,7 +78,8 @@ public class Activity_SignUp extends AppCompatActivity {
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
 
         super.onActivityResult(requestCode, resultCode, data);
-//for facebook
+
+        //for facebook
         callbackManager.onActivityResult(requestCode, resultCode, data);
         // for google login
         if (requestCode == RC_SIGN_IN) {
@@ -86,9 +87,7 @@ public class Activity_SignUp extends AppCompatActivity {
             try {
                 // Google Sign In was successful, authenticate with Firebase
                 GoogleSignInAccount account = task.getResult(ApiException.class);
-
                 firebaseAuthWithGoogle(account);
-
 
             } catch (ApiException e) {
                 // Google Sign In failed, update UI appropriately

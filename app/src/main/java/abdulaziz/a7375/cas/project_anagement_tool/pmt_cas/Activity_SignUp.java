@@ -146,6 +146,9 @@ public class Activity_SignUp extends AppCompatActivity {
                                 progressDialog.dismiss();
                                 //goTO next Process of signUp
                                 Log.d("loginException", email + " \n  " + password);
+                                Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company();
+                                dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
+
                             }
                             //user creation failed
                             else {
@@ -224,9 +227,11 @@ public class Activity_SignUp extends AppCompatActivity {
                     progressDialog.dismiss();
                     Log.d("mytag", "fbUser= " + mAuth.getCurrentUser().getEmail());
                     Toast.makeText(Activity_SignUp.this, "logged in", Toast.LENGTH_SHORT).show();
-                    Intent intentToMainActivity = new Intent(Activity_SignUp.this, MainActivity.class);
-                    startActivity(intentToMainActivity);
-                    finish();
+                    //Intent intentToMainActivity = new Intent(Activity_SignUp.this, MainActivity.class);
+                    //startActivity(intentToMainActivity);
+                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company();
+                    dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
+
                 } else {
                     Log.d("myfbtag", "error:::: in else login");
                     progressDialog.dismiss();
@@ -273,8 +278,9 @@ public class Activity_SignUp extends AppCompatActivity {
                     progressDialog.dismiss();
                     Log.d("mytag", "fbUser= " + mAuth.getCurrentUser().getEmail());
                     Toast.makeText(Activity_SignUp.this, "logged in", Toast.LENGTH_SHORT).show();
-                    startActivity(new Intent(Activity_SignUp.this, MainActivity.class));
-                    finish();
+                    //startActivity(new Intent(Activity_SignUp.this, MainActivity.class));
+                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company();
+                    dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
                 } else {
                     Log.d("myfbtag", "error:::: in else login");
                     progressDialog.dismiss();

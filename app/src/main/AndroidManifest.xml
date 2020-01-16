@@ -30,7 +30,7 @@
                 <data android:scheme="@string/fb_login_protocol_scheme" />
             </intent-filter>
         </activity>
-        <activity android:name=".Activity_SignUp_Step2"></activity>
+        <activity android:name=".Activity_SignUp_Step2"/>
         <activity android:name=".Activity_Create_Sprint_4" />
         <activity android:name=".Activity_Sub_BackLogs" />
         <activity android:name=".Activity_Show_BackLog_detail" />

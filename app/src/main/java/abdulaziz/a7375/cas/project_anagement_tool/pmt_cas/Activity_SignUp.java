@@ -84,7 +84,7 @@ public class Activity_SignUp extends AppCompatActivity {
 
 
         //facebook authentication
-        fbLogInButton.setReadPermissions("email", "public_profile", "user_friends");
+        fbLogInButton.setReadPermissions("email");
         callbackManager = CallbackManager.Factory.create();
         fbLogInButton.registerCallback(callbackManager, new FacebookCallback<LoginResult>() {
             @Override

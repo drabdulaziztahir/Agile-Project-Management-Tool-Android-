@@ -94,7 +94,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:padding="8dp"
-                android:text="Finish" />
+                android:text="Next" />
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>

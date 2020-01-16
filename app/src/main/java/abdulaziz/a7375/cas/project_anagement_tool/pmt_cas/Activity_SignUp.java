@@ -34,6 +34,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.GoogleAuthProvider;
 
 import java.util.Objects;
+import java.util.Set;
 
 public class Activity_SignUp extends AppCompatActivity {
 
@@ -146,7 +147,7 @@ public class Activity_SignUp extends AppCompatActivity {
                                 progressDialog.dismiss();
                                 //goTO next Process of signUp
                                 Log.d("loginException", email + " \n  " + password);
-                                Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company();
+                                Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(email);
                                 dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
 
                             }
@@ -213,12 +214,12 @@ public class Activity_SignUp extends AppCompatActivity {
         }
     }
 
-    private void firebaseAuthWithGoogle(GoogleSignInAccount account) {
+    private void firebaseAuthWithGoogle(final GoogleSignInAccount account) {
         final ProgressDialog progressDialog = new ProgressDialog(Activity_SignUp.this);
         progressDialog.setTitle("Logging in");
         progressDialog.show();
 
-        AuthCredential credential = GoogleAuthProvider.getCredential(account.getIdToken(), null);
+        final AuthCredential credential = GoogleAuthProvider.getCredential(account.getIdToken(), null);
         mAuth.signInWithCredential(credential).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
             @Override
             public void onComplete(@NonNull Task<AuthResult> task) {
@@ -227,9 +228,10 @@ public class Activity_SignUp extends AppCompatActivity {
                     progressDialog.dismiss();
                     Log.d("mytag", "fbUser= " + mAuth.getCurrentUser().getEmail());
                     Toast.makeText(Activity_SignUp.this, "logged in", Toast.LENGTH_SHORT).show();
-                    //Intent intentToMainActivity = new Intent(Activity_SignUp.this, MainActivity.class);
-                    //startActivity(intentToMainActivity);
-                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company();
+
+
+                    /////////////////----------------------------Pass actual Email here--------------------------------
+                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(account.getEmail());
                     dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
 
                 } else {
@@ -263,7 +265,7 @@ public class Activity_SignUp extends AppCompatActivity {
     }
 
     //gotTokkenLoginWithIt
-    private void handleFacebookAccessToken(AccessToken accessToken) {
+    private void handleFacebookAccessToken(final AccessToken accessToken) {
 
         final ProgressDialog progressDialog = new ProgressDialog(Activity_SignUp.this);
         progressDialog.setTitle("Logging in");
@@ -279,7 +281,10 @@ public class Activity_SignUp extends AppCompatActivity {
                     Log.d("mytag", "fbUser= " + mAuth.getCurrentUser().getEmail());
                     Toast.makeText(Activity_SignUp.this, "logged in", Toast.LENGTH_SHORT).show();
                     //startActivity(new Intent(Activity_SignUp.this, MainActivity.class));
-                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company();
+                    /////////////////----------------------------Pass actual Email here--------------------------------
+                    Set<String> permissions = accessToken.getPermissions();
+
+                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company("TEMP_EMAIL");
                     dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
                 } else {
                     Log.d("myfbtag", "error:::: in else login");

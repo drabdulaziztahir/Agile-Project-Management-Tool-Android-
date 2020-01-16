@@ -4,7 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Activity_AllProjects">
+    tools:context=".Activity_AllProjects"
+    >
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvProjects"
@@ -35,7 +36,7 @@
             android:layout_height="0dp"
             android:layout_marginStart="16dp"
             android:layout_marginTop="8dp"
-            android:fontFamily="@font/f_montserrat_alternate_medium"
+            android:fontFamily="cursive"
             android:text="All Projects"
             android:textColor="@color/colorWhite"
             android:textSize="25sp"
@@ -49,8 +50,9 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_marginStart="16dp"
-            android:fontFamily="@font/f_montserrat_alternate_medium"
-            android:text="All your projects are here"
+            android:layout_marginEnd="16dp"
+            android:fontFamily="cursive"
+            android:text="All your projects wil appear here."
             android:textColor="@color/colorWhite"
             android:textSize="18sp"
             app:layout_constraintBottom_toBottomOf="parent"

@@ -1,4 +1,4 @@
-package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -8,10 +8,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 
-import java.util.HashMap;
-import java.util.Map;
-
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_Create_Company extends AppCompatActivity {
     Button btnCreateCompany;

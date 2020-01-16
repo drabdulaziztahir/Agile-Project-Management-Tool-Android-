@@ -1,14 +1,12 @@
-package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.app.Dialog;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
@@ -17,10 +15,12 @@ import android.widget.Toast;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
-import org.w3c.dom.Text;
-
 import java.util.ArrayList;
 import java.util.List;
+
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Sub_BackLogs;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Model_sub_back_logs;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_Sub_BackLogs extends AppCompatActivity {
     RecyclerView rvSubBackLog;

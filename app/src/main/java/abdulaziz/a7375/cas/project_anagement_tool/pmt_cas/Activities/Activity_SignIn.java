@@ -1,10 +1,9 @@
-package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.app.AlertDialog;
-import android.app.DatePickerDialog;
 import android.app.ProgressDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -18,11 +17,13 @@ import android.widget.Toast;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.textfield.TextInputEditText;
-import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.Objects;
+
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.MainActivity;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_SignIn extends AppCompatActivity {
 

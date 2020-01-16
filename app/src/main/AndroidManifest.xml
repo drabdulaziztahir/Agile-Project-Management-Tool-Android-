@@ -13,7 +13,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".Activity_Developer_Approval"></activity>
+        <activity android:name=".Activities.Activity_Developer_Approval"></activity>
 
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
@@ -35,21 +35,21 @@
                 <data android:scheme="@string/fb_login_protocol_scheme" />
             </intent-filter>
         </activity>
-        <activity android:name=".Activity_SignUp_Step2" />
-        <activity android:name=".Activity_Create_Sprint_4" />
-        <activity android:name=".Activity_Sub_BackLogs" />
-        <activity android:name=".Activity_Show_BackLog_detail" />
-        <activity android:name=".Activity_Profile" />
-        <activity android:name=".Activity_Create_Sprint_3" />
-        <activity android:name=".Activity_Create_Sprint2" />
-        <activity android:name=".Activity_Create_Sprint1" />
+        <activity android:name=".Activities.Activity_SignUp_Step2" />
+        <activity android:name=".Activities.Activity_Create_Sprint_4" />
+        <activity android:name=".Activities.Activity_Sub_BackLogs" />
+        <activity android:name=".Activities.Activity_Show_BackLog_detail" />
+        <activity android:name=".Activities.Activity_Profile" />
+        <activity android:name=".Activities.Activity_Create_Sprint_3" />
+        <activity android:name=".Activities.Activity_Create_Sprint2" />
+        <activity android:name=".Activities.Activity_Create_Sprint1" />
         <activity android:name=".Create_Sprint.Activity_Create_New_Sprint" />
-        <activity android:name=".Activity_Add_New_BackLog" />
-        <activity android:name=".Activity_ProjectSetting" />
-        <activity android:name=".Activity_AllProjects" />
-        <activity android:name=".Activity_SignIn" />
+        <activity android:name=".Activities.Activity_Add_New_BackLog" />
+        <activity android:name=".Activities.Activity_ProjectSetting" />
+        <activity android:name=".Activities.Activity_AllProjects" />
+        <activity android:name=".Activities.Activity_SignIn" />
         <activity android:name=".MainActivity" />
-        <activity android:name=".Activity_SignUp">
+        <activity android:name=".Activities.Activity_SignUp">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <action android:name="android.intent.action.VIEW" />
@@ -57,7 +57,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".Activity_Create_Company" />
+        <activity android:name=".Activities.Activity_Create_Company" />
     </application>
 
 </manifest>

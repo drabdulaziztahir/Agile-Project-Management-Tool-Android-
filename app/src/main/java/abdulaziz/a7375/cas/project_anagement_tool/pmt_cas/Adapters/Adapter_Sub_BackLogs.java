@@ -1,7 +1,6 @@
-package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.os.Build;
 import android.view.ContextMenu;
 import android.view.LayoutInflater;
@@ -11,7 +10,6 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
@@ -21,6 +19,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Model_sub_back_logs;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackLogs.MyViewHolder> {
 

@@ -1,4 +1,4 @@
-package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -7,10 +7,12 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
-import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 import com.airbnb.lottie.LottieAnimationView;
 import java.util.List;
+
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Model_Developer;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import de.hdodenhof.circleimageview.CircleImageView;
 
 public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Developers.All_Developers_ViewHolder> {

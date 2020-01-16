@@ -1,4 +1,4 @@
-package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 
 import android.content.Context;
 import android.content.Intent;
@@ -12,8 +12,12 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.util.ArrayList;
 import java.util.List;
+
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_ProjectSetting;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.MainActivity;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Model_Project;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Adapter_All_Projects extends  RecyclerView.Adapter<Adapter_All_Projects.ProjectViewHolder>{
     List<Model_Project> list ;

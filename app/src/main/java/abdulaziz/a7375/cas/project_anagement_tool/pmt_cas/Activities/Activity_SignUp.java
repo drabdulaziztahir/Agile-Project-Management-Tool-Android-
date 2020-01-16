@@ -1,4 +1,4 @@
-package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -19,7 +19,6 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.facebook.login.LoginManager;
 import com.facebook.login.LoginResult;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
@@ -37,6 +36,10 @@ import com.google.firebase.auth.GoogleAuthProvider;
 
 import java.util.Objects;
 import java.util.Set;
+
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Dialog_Create_Join_Company;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.MainActivity;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_SignUp extends AppCompatActivity {
 

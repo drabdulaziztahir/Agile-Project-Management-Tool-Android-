@@ -1,4 +1,4 @@
-package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -17,6 +17,11 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Show_Developer_Detail;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_Developers;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Model_Developer;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
+
 public class Fragment_Developers extends Fragment {
 
     @Nullable
@@ -32,7 +37,7 @@ public class Fragment_Developers extends Fragment {
             public void developerOnClick(int position) {
                 //Model_Developer developer= list.get
                 Toast.makeText(getContext(), "Developer Name", Toast.LENGTH_SHORT).show();
-                startActivity(new Intent(getContext(),Activity_Show_Developer_Detail.class));
+                startActivity(new Intent(getContext(), Activity_Show_Developer_Detail.class));
             }
         }));
         recyclerView.addItemDecoration(new DividerItemDecoration(view.getContext(),DividerItemDecoration.VERTICAL));

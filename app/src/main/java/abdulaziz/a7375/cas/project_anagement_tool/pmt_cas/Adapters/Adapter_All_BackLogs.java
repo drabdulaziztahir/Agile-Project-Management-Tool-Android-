@@ -1,6 +1,5 @@
-package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
@@ -20,10 +19,15 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Show_BackLog_detail;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Bottom_Sheet_Assignee;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.MainActivity;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Model_BackLog;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.UtilityClasses.ItemTouchHelperAdapter;
 import de.hdodenhof.circleimageview.CircleImageView;
 
-public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackLogs.All_BackLogs_ViewHolder>  implements ItemTouchHelperAdapter , Bottom_Sheet_Assignee.ItemClickListener{
+public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackLogs.All_BackLogs_ViewHolder>  implements ItemTouchHelperAdapter , Bottom_Sheet_Assignee.ItemClickListener {
     private List<Model_BackLog> list_backlogs;
     private Context context;
     OnBackLogListener mOnBackLogListener;

@@ -1,4 +1,4 @@
-package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment;
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -18,10 +18,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_BackLogs;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Bottom_Sheet_MoveTo;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Model_BackLog;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.UtilityClasses.BackLogItemTouchHelper;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.UtilityClasses.ItemTouchHelperAdapter;
 
-public class Fragment_Sprint extends Fragment implements Bottom_Sheet_MoveTo.MoveToClickListener{
+public class Fragment_Sprint extends Fragment implements Bottom_Sheet_MoveTo.MoveToClickListener {
     RecyclerView rvTodo, rvInProgress, rvDone;
     Context context;
     @Nullable

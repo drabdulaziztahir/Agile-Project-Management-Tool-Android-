@@ -88,7 +88,7 @@
                 android:text="UserName" />
 
             <Button
-                android:id="@+id/button"
+                android:id="@+id/btn_set_username"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

@@ -13,9 +13,14 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
 public class Dialog_Create_Join_Company extends DialogFragment {
+
+    private String userPrimaryKey;
+    Dialog_Create_Join_Company(String userPrimaryKey){
+        this.userPrimaryKey = userPrimaryKey;
+    }
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable final ViewGroup container, @Nullable Bundle savedInstanceState) {
+    public View onCreateView(@NonNull final LayoutInflater inflater, @Nullable final ViewGroup container, @Nullable Bundle savedInstanceState) {
         setStyle(DialogFragment.STYLE_NO_TITLE,R.style.FullScreenDialogStyle);
         View v = inflater.inflate(R.layout.dialog_create_join_company, container);
 
@@ -26,14 +31,22 @@ public class Dialog_Create_Join_Company extends DialogFragment {
         continue_as_admin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(getContext(), Activity_Create_Company.class));
+                Intent intent = new Intent(getContext(), Activity_SignUp_Step2.class);
+                intent.putExtra("UserPrimaryKey", userPrimaryKey);
+                intent.putExtra("IsAdmin",true);
+                startActivity(intent);
+                getActivity().finish();
             }
         });
 
         continue_as_developer.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
+                Intent intent = new Intent(getContext(), Activity_SignUp_Step2.class);
+                intent.putExtra("UserPrimaryKey", userPrimaryKey);
+                intent.putExtra("IsAdmin",false);
+                startActivity(intent);
+                getActivity().finish();
             }
         });
         return v;

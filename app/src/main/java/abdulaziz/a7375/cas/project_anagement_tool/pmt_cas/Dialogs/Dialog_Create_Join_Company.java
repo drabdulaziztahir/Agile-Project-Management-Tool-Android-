@@ -1,4 +1,4 @@
-package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Dialogs;
 
 import android.app.Dialog;
 import android.content.Intent;
@@ -13,6 +13,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_SignUp_Step2;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Dialog_Create_Join_Company extends DialogFragment {
 
@@ -23,7 +24,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull final LayoutInflater inflater, @Nullable final ViewGroup container, @Nullable Bundle savedInstanceState) {
-        setStyle(DialogFragment.STYLE_NO_TITLE,R.style.FullScreenDialogStyle);
+        setStyle(DialogFragment.STYLE_NO_TITLE, R.style.FullScreenDialogStyle);
         View v = inflater.inflate(R.layout.dialog_create_join_company, container);
 
         Button continue_as_admin, continue_as_developer;

@@ -1,4 +1,4 @@
-package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Create_Sprint;
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -12,7 +12,6 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.Calendar;
 
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Create_Sprint1;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_Create_New_Sprint extends AppCompatActivity {

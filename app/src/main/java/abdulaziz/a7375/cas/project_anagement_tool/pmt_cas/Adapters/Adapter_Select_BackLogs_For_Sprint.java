@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Show_BackLog_detail;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Model_BackLog;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Adapter_Select_BackLogs_For_Sprint extends RecyclerView.Adapter<Adapter_Select_BackLogs_For_Sprint.All_BackLogs_ViewHolder> {

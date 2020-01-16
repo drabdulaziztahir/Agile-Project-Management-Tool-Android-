@@ -1,4 +1,4 @@
-package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets;
 
 import android.content.Context;
 import android.content.Intent;
@@ -16,6 +16,9 @@ import androidx.annotation.Nullable;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 
 import java.util.List;
+
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Bottom_Sheet_Attachment extends BottomSheetDialogFragment implements View.OnClickListener {
 

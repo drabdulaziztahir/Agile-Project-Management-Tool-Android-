@@ -14,7 +14,7 @@ import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Select_BackLogs_For_Sprint;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Show_BackLogs_For_Sprint;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Model_BackLog;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_Create_Sprint_4 extends AppCompatActivity {

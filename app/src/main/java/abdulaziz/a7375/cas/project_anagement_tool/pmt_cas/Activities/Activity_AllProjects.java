@@ -23,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_Projects;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Model_Project;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Project;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_AllProjects extends AppCompatActivity {

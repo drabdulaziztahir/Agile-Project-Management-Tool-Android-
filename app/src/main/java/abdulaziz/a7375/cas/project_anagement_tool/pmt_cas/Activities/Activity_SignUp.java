@@ -37,8 +37,7 @@ import com.google.firebase.auth.GoogleAuthProvider;
 import java.util.Objects;
 import java.util.Set;
 
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Dialog_Create_Join_Company;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.MainActivity;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Dialogs.Dialog_Create_Join_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_SignUp extends AppCompatActivity {

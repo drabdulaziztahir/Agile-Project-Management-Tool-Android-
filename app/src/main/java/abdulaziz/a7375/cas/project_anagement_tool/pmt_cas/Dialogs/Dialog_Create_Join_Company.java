@@ -18,7 +18,7 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 public class Dialog_Create_Join_Company extends DialogFragment {
 
     private String userPrimaryKey;
-    Dialog_Create_Join_Company(String userPrimaryKey){
+    public Dialog_Create_Join_Company(String userPrimaryKey){
         this.userPrimaryKey = userPrimaryKey;
     }
     @Nullable

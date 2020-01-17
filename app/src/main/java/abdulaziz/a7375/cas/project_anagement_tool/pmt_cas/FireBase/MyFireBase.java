@@ -5,8 +5,8 @@ import com.google.firebase.database.FirebaseDatabase;
 
 public class MyFireBase {
 
-    public static FirebaseDatabase database = FirebaseDatabase.getInstance();
-    public static DatabaseReference rootRef = database.getReference("PMT_CAS");
-
+    public static FirebaseDatabase databaseInstance = FirebaseDatabase.getInstance();
+    public static DatabaseReference rootReference =  databaseInstance.getReference("PMT_CAS");
+    
 
 }

@@ -41,7 +41,6 @@ public class Activity_Create_Company extends AppCompatActivity {
                 //create company in firebase with name as primary key and description from et
 
 
-
                 Intent intent = new Intent(Activity_Create_Company.this, Activity_AllProjects.class);
                 startActivity(intent);
             }

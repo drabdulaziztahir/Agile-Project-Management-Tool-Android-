@@ -1,4 +1,4 @@
-package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Dialogs;
 
 import android.app.Dialog;
 import android.content.Intent;
@@ -13,6 +13,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_SignUp_Step2;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Dialog_Create_Join_Company extends DialogFragment {
 

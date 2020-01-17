@@ -3,11 +3,13 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+
 import com.facebook.AccessToken;
 import com.facebook.CallbackManager;
 import com.facebook.FacebookCallback;
 import com.facebook.FacebookException;
 import com.facebook.FacebookSdk;
+
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
 import android.content.DialogInterface;
@@ -133,49 +135,58 @@ public class Activity_SignUp extends AppCompatActivity {
                 final String email, password;
                 email = et_signup_email.getText().toString().trim();
                 password = et_signup_password.getText().toString().trim();
-                if (email.equals("") || password.equals("")) {
-                    Toast.makeText(Activity_SignUp.this, "enter in all fields", Toast.LENGTH_SHORT).show();
-                } else {
 
-                    final ProgressDialog progressDialog = new ProgressDialog(Activity_SignUp.this);
-                    progressDialog.setTitle("Signing up");
-                    progressDialog.show();
-                    //create authentication user
-                    mAuth.createUserWithEmailAndPassword(email, password).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
-                        @Override
-                        public void onComplete(@NonNull Task<AuthResult> task) {
+                if (email.isEmpty()) {
 
-                            if (task.isSuccessful()) {
-                                //user created
-                                Toast.makeText(Activity_SignUp.this, "User added successfully", Toast.LENGTH_LONG).show();
-                                progressDialog.dismiss();
-                                //goTO next Process of signUp
-                                Log.d("loginException", email + " \n  " + password);
-                                Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(email);
-                                dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
+                    if (password.isEmpty()) {
 
+                        final ProgressDialog progressDialog = new ProgressDialog(Activity_SignUp.this);
+                        progressDialog.setTitle("Signing up");
+                        progressDialog.show();
+                        //create authentication user
+                        mAuth.createUserWithEmailAndPassword(email, password).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+                            @Override
+                            public void onComplete(@NonNull Task<AuthResult> task) {
+
+                                if (task.isSuccessful()) {
+                                    //user created
+                                    Toast.makeText(Activity_SignUp.this, "User added successfully", Toast.LENGTH_LONG).show();
+                                    progressDialog.dismiss();
+                                    //goTO next Process of signUp
+                                    Log.d("loginException", email + " \n  " + password);
+                                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid());
+                                    dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
+
+                                }
+                                //user creation failed
+                                else {
+                                    Log.d("loginException", email + " \n  " + password);
+                                    Toast.makeText(Activity_SignUp.this, "user Creation Failed", Toast.LENGTH_LONG).show();
+                                    progressDialog.dismiss();
+
+                                    AlertDialog alertDialog = new AlertDialog.Builder(Activity_SignUp.this)
+                                            .setTitle("Error cause")
+                                            .setMessage(Objects.requireNonNull(task.getException()).getLocalizedMessage())
+                                            .setPositiveButton("Cancel", new DialogInterface.OnClickListener() {
+                                                @Override
+                                                public void onClick(DialogInterface dialogInterface, int i) {
+                                                    dialogInterface.dismiss();
+                                                }
+                                            })
+                                            .create();
+                                    alertDialog.show();
+                                    //goto second process
+                                }
                             }
-                            //user creation failed
-                            else {
-                                Log.d("loginException", email + " \n  " + password);
-                                Toast.makeText(Activity_SignUp.this, "user Creation Failed", Toast.LENGTH_LONG).show();
-                                progressDialog.dismiss();
+                        });
+                    }else{
+                        et_signup_password.setError("Empty Password");
+                        Toast.makeText(Activity_SignUp.this,"Empty Password" , Toast.LENGTH_SHORT).show();
+                    }
 
-                                AlertDialog alertDialog = new AlertDialog.Builder(Activity_SignUp.this)
-                                        .setTitle("Error cause")
-                                        .setMessage(Objects.requireNonNull(task.getException()).getLocalizedMessage())
-                                        .setPositiveButton("Cancel", new DialogInterface.OnClickListener() {
-                                            @Override
-                                            public void onClick(DialogInterface dialogInterface, int i) {
-                                                dialogInterface.dismiss();
-                                            }
-                                        })
-                                        .create();
-                                alertDialog.show();
-                                //goto second process
-                            }
-                        }
-                    });
+                }else{
+                    et_signup_email.setError("Empty Email");
+                    Toast.makeText(Activity_SignUp.this,"Email Password" , Toast.LENGTH_SHORT).show();
                 }
             }
         });
@@ -235,7 +246,7 @@ public class Activity_SignUp extends AppCompatActivity {
 
 
                     /////////////////----------------------------Pass actual Email here--------------------------------
-                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(account.getEmail());
+                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid());
                     dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
 
                 } else {
@@ -288,7 +299,7 @@ public class Activity_SignUp extends AppCompatActivity {
                     /////////////////----------------------------Pass actual Email here--------------------------------
                     Set<String> permissions = accessToken.getPermissions();
 
-                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company("TEMP_EMAIL");
+                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid());
                     dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
                 } else {
                     Log.d("myfbtag", "error:::: in else login");

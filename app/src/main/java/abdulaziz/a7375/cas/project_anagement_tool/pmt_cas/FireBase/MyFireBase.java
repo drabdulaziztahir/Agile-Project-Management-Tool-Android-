@@ -7,6 +7,5 @@ public class MyFireBase {
 
     public static FirebaseDatabase databaseInstance = FirebaseDatabase.getInstance();
     public static DatabaseReference rootReference =  databaseInstance.getReference("PMT_CAS");
-    
 
 }

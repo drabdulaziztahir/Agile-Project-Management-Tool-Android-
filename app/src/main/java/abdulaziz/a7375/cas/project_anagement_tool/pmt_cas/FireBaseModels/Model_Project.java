@@ -4,10 +4,10 @@ import android.graphics.drawable.Drawable;
 
 public class Model_Project {
 
-    Drawable project_image;
-    String project_name;
-    String project_description;
-    String project_estimated_time;
+    public Drawable project_image;
+    public String project_name;
+    public String project_description;
+    public String project_estimated_time;
 
 
     public String getProject_description() {

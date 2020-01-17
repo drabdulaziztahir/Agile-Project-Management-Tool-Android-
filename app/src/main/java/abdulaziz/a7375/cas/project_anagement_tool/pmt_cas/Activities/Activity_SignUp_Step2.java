@@ -39,10 +39,9 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 username = etGetUsername.getText().toString();
-                FirebaseDatabase database = FirebaseDatabase.getInstance("");
+                FirebaseDatabase database = FirebaseDatabase.getInstance();
                 DatabaseReference dbref = null;
-
-                dbref = isAdmin ? database.getReference("Admins") : database.getReference("Developers");
+                dbref = isAdmin ? database.getReference("PMT_CAS").child("Users").child("Admins") : database.getReference("PMT_CAS").child("Users").child("Developers");
 
                 dbref.child(userPrimaryKey).child("name").setValue(username).addOnCompleteListener(new OnCompleteListener<Void>() {
                     @Override

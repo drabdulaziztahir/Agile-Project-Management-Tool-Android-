@@ -10,23 +10,23 @@
         android:id="@+id/etCompanyNameCreateComp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
         android:ems="10"
+        android:hint="Name"
         android:inputType="textPersonName"
-        android:text="Name"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <EditText
-        android:id="@+id/etCompanyDescCreateComp"
+        android:id="@+id/etCompanyDescription"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="2dp"
         android:layout_marginTop="8dp"
         android:ems="10"
+        android:hint="Description"
         android:inputType="textPersonName"
-        android:text="Description"
         app:layout_constraintStart_toStartOf="@+id/etCompanyNameCreateComp"
         app:layout_constraintTop_toBottomOf="@+id/etCompanyNameCreateComp" />
 
@@ -34,8 +34,18 @@
         android:id="@+id/btnCreateComp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
         android:text="Create"
-        app:layout_constraintStart_toStartOf="@+id/etCompanyDescCreateComp"
-        app:layout_constraintTop_toBottomOf="@+id/etCompanyDescCreateComp" />
+        app:layout_constraintStart_toStartOf="@+id/etUniqueDomain"
+        app:layout_constraintTop_toBottomOf="@+id/etUniqueDomain" />
+
+    <EditText
+        android:id="@+id/etUniqueDomain"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:ems="10"
+        android:hint="Domain"
+        android:inputType="textPersonName"
+        app:layout_constraintStart_toStartOf="@+id/etCompanyDescription"
+        app:layout_constraintTop_toBottomOf="@+id/etCompanyDescription" />
 </androidx.constraintlayout.widget.ConstraintLayout>

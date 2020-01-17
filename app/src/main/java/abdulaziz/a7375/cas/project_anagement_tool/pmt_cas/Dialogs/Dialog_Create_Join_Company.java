@@ -12,12 +12,18 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
+import com.google.android.gms.auth.api.Auth;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_SignUp_Step2;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Dialog_Create_Join_Company extends DialogFragment {
 
     private String userPrimaryKey;
+
+
     public Dialog_Create_Join_Company(String userPrimaryKey){
         this.userPrimaryKey = userPrimaryKey;
     }
@@ -26,6 +32,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
     public View onCreateView(@NonNull final LayoutInflater inflater, @Nullable final ViewGroup container, @Nullable Bundle savedInstanceState) {
         setStyle(DialogFragment.STYLE_NO_TITLE, R.style.FullScreenDialogStyle);
         View v = inflater.inflate(R.layout.dialog_create_join_company, container);
+
 
         Button continue_as_admin, continue_as_developer;
         continue_as_admin = v.findViewById(R.id.btn_continue_as_admin);

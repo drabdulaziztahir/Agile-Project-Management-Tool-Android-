@@ -41,7 +41,6 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         mAuth = FirebaseAuth.getInstance();
 
-
         //toolbar = findViewById(R.id.toolbar);
         //setSupportActionBar(toolbar);
         //toolbar.setTitle("PMT_CAS");

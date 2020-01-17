@@ -110,6 +110,7 @@ public class Activity_Create_Company extends AppCompatActivity {
                                     if (task.isSuccessful()) {
                                         Toast.makeText(Activity_Create_Company.this, "Company Created Successfully", Toast.LENGTH_SHORT).show();
                                         Intent intent = new Intent(Activity_Create_Company.this, Activity_AllProjects.class);
+                                        intent.putExtra("isUserNameInserted",true);
                                         startActivity(intent);
                                     } else {
                                         Toast.makeText(Activity_Create_Company.this, "Some Error Occured", Toast.LENGTH_SHORT).show();

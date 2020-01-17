@@ -69,7 +69,9 @@ public class Activity_AllProjects extends AppCompatActivity {
         adapter_all_projects.notifyDataSetChanged();
         //getComapny key From intent while creatin new company
         Intent intent = getIntent();
-
+        if (!intent.getBooleanExtra("isUserNameInserted", false)){
+            startActivity(new Intent(Activity_AllProjects.this, Activity_SignUp_Step2.class));
+        }
         getSupportActionBar().hide();
 
         fabAddProject = findViewById(R.id.fab_add_project);

@@ -19,8 +19,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_BackLogs;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Bottom_Sheet_MoveTo;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Model_BackLog;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets.Bottom_Sheet_MoveTo;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.UtilityClasses.BackLogItemTouchHelper;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.UtilityClasses.ItemTouchHelperAdapter;

@@ -37,6 +37,8 @@ import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_Projects;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.All_Projects_Model;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Project;
+
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 
@@ -56,7 +58,7 @@ public class Activity_AllProjects extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__all_projects);
 //firebase
-        mRef = MyFireBase.rootRef;
+        mRef = MyFireBase.rootReference;
 
         recyclerView = findViewById(R.id.rvProjects);
         recyclerView.setLayoutManager(new LinearLayoutManager(Activity_AllProjects.this, LinearLayoutManager.VERTICAL, false));

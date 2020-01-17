@@ -1,4 +1,4 @@
-package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas;
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
@@ -19,13 +19,12 @@ import com.facebook.login.LoginManager;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_SignIn;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Create_Sprint.Activity_Create_New_Sprint;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment.Fragment_BackLogs;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment.Fragment_Developers;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment.Fragment_Profile;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment.Fragment_Project;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment.Fragment_Sprint;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class MainActivity extends AppCompatActivity {
     Toolbar toolbar;
@@ -41,7 +40,6 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         mAuth = FirebaseAuth.getInstance();
-
 
         //toolbar = findViewById(R.id.toolbar);
         //setSupportActionBar(toolbar);

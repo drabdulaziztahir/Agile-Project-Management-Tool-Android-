@@ -22,7 +22,6 @@ import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.Objects;
 
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_SignIn extends AppCompatActivity {

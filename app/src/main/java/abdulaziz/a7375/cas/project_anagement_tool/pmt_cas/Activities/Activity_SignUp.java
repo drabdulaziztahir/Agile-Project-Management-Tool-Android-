@@ -34,6 +34,7 @@ import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FacebookAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
 
 import java.util.Objects;
@@ -65,8 +66,7 @@ public class Activity_SignUp extends AppCompatActivity {
         setContentView(R.layout.activity_signup);
         getSupportActionBar().hide();
 
-
-        initViews();
+initViews();
         //to signOut
         /////FireBaseAuth.getInstance().signOut();
 
@@ -202,7 +202,8 @@ public class Activity_SignUp extends AppCompatActivity {
     protected void onStart() {
         super.onStart();
         if (mAuth.getCurrentUser() != null) {
-            Intent intentToMainActivity = new Intent(Activity_SignUp.this, MainActivity.class);
+            Intent intentToMainActivity = new Intent(Activity_SignUp.this, Activity_AllProjects.class);
+             intentToMainActivity.putExtra("flag","fromSignUp");
             startActivity(intentToMainActivity);
             finish();
         }

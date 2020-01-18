@@ -23,7 +23,7 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.All_Pro
 
 public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Projects.ProjectViewHolder> {
     //    List<Model_Project> list ;
-        List<All_Projects_Model> list;
+    List<All_Projects_Model> list;
 
     Context context;
 
@@ -40,7 +40,6 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
 //    }
 
 
-
     @NonNull
     @Override
     public ProjectViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -53,7 +52,7 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
     public void onBindViewHolder(@NonNull ProjectViewHolder holder, int position) {
         All_Projects_Model project = list.get(position);
         //holder.imageView.setImageDrawable(project.getProjectImages());
-        Log.d("bindviewholder",project.getProjectName()+" listsize"+ list.size());
+        Log.d("bindviewholder", project.getProjectName() + " listsize" + list.size());
         holder.tvProjectName.setText(project.getProjectName());
         holder.tvProjectDescription.setText(project.getProjectDescription());
         holder.tvProjectEstimatedTime.setText(project.getProjectEstimatedTime());
@@ -89,7 +88,13 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
             itemView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    context.startActivity(new Intent(context, MainActivity.class));
+                    //pass project id along
+                    Intent intent = new Intent(context, MainActivity.class);
+
+                    intent.putExtra("projectId", list.get(getAdapterPosition()).getProjectId());
+                    context.startActivity(intent);
+
+
                 }
             });
 

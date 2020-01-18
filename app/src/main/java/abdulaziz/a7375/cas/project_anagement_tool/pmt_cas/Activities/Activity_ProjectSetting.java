@@ -23,7 +23,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.All_Projects_Model;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Model_BackLog;
+
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
@@ -32,6 +32,7 @@ public class Activity_ProjectSetting extends AppCompatActivity {
     String projectUpdateKey;
     String companyKey;
     static String updateImageUrl;
+
     ImageView ivUpdateImage;
     TextView tvUpdateImage;
     TextInputEditText etEditProjectName;
@@ -54,11 +55,12 @@ public class Activity_ProjectSetting extends AppCompatActivity {
         initViews();
 
         Intent intent = getIntent();
+
         projectUpdateKey = intent.getStringExtra("updateKey");
         companyKey = intent.getStringExtra("companyKey");
         adapterPosition = intent.getIntExtra("adapterPosition", -1);
 
-        Log.d("mytag", "pkey to update  " + projectUpdateKey + "   cKey:  " + companyKey);
+       // Log.d("mytag", "pkey to update  " + Activity_AllProjects.all_projects_modelsList.get(adapterPosition).getProjectId()+ "   cKey:  " + companyKey+" adapterpos: "+adapterPosition);
 
         tvUpdateImage.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -79,11 +81,13 @@ public class Activity_ProjectSetting extends AppCompatActivity {
 
 
                     final All_Projects_Model updatedModel = new All_Projects_Model();
-                    updatedModel.setProjectImages(updateImageUrl);
-                    updatedModel.setProjectEstimatedTime("estTime");
-                    updatedModel.setProjectDescription(updatedProjectDes);
+                    updatedModel.setProjectName("updatedName");
+                    updatedModel.setProjectDescription("updated Des");
+                    updatedModel.setProjectEstimatedTime("updated etsTime");
+                    updatedModel.setProjectImages("update img");
+
                     Map updateMap = new HashMap();
-                    updateMap.put(Activity_AllProjects.all_projects_modelsList.get(adapterPosition).getProjectName(), updatedModel);
+                    updateMap.put(projectUpdateKey, updatedModel);
 
                     mRef.child("Projects").child(companyKey).updateChildren(updateMap).addOnCompleteListener(new OnCompleteListener() {
                         @Override
@@ -91,7 +95,7 @@ public class Activity_ProjectSetting extends AppCompatActivity {
                             if (task.isSuccessful()) {
                                 //updation successful
                                 Toast.makeText(Activity_ProjectSetting.this, "updation Successful", Toast.LENGTH_SHORT).show();
-                                Log.d("updation success", adapterPosition + "  listsize=" + Activity_AllProjects.all_projects_modelsList.size());
+         //                       Log.d("updation success", adapterPosition + "  listsize=" + Activity_AllProjects.all_projects_modelsList.size());
                                 //Activity_AllProjects.all_projects_modelsList.set(adapterPosition, updatedModel);
                                 //Activity_AllProjects.adapter_all_projects.notifyDataSetChanged();
                                 Intent backIntent = new Intent(Activity_ProjectSetting.this, Activity_AllProjects.class);

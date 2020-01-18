@@ -22,18 +22,19 @@ import java.util.List;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Show_BackLog_detail;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets.Bottom_Sheet_Assignee;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.All_Projects_Model;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.UtilityClasses.ItemTouchHelperAdapter;
 import de.hdodenhof.circleimageview.CircleImageView;
 
-public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackLogs.All_BackLogs_ViewHolder>  implements ItemTouchHelperAdapter , Bottom_Sheet_Assignee.ItemClickListener {
+public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackLogs.All_BackLogs_ViewHolder> implements ItemTouchHelperAdapter, Bottom_Sheet_Assignee.ItemClickListener {
     private List<Model_BackLog> list_backlogs;
     private Context context;
     OnBackLogListener mOnBackLogListener;
     private ItemTouchHelper mTouchHelper;
 
-    public void setTouchHelper(ItemTouchHelper touchHelper){
+    public void setTouchHelper(ItemTouchHelper touchHelper) {
         this.mTouchHelper = touchHelper;
     }
 
@@ -46,17 +47,18 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
     @Override
     public All_BackLogs_ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         context = parent.getContext();
-        return new All_BackLogs_ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.rc_show_all_backlogs, parent,false),mOnBackLogListener);
+        return new All_BackLogs_ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.rc_show_all_backlogs, parent, false), mOnBackLogListener);
     }
 
     @Override
     public void onBindViewHolder(@NonNull final All_BackLogs_ViewHolder holder, final int position) {
         final Model_BackLog model__backLog = list_backlogs.get(position);
+
         holder.tvName.setText(model__backLog.getName());
         holder.tvDescription.setText(model__backLog.getDescription());
 
 
-                //------------Download thumbnail and set here---------------
+        //------------Download thumbnail and set here---------------
         //model__backLog.getAssignee_thumbnail();
         //holder.iv_assignee.setImageResource();
         //holder.tvSerial.setText(String.valueOf(model__backLog.getSerialNo()));
@@ -67,7 +69,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
 
                 Log.d("aaaaaaaaaaaaa", "Is Selected" + model__backLog.isExpanded());
                 model__backLog.setExpanded(!model__backLog.isExpanded());
-                holder.comments_container.setVisibility(model__backLog.isExpanded()? View.VISIBLE : View.GONE);
+                holder.comments_container.setVisibility(model__backLog.isExpanded() ? View.VISIBLE : View.GONE);
 
                 /*
                 if (model__backLog.isExpanded())
@@ -83,7 +85,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
             public void onClick(View v) {
                 Bottom_Sheet_Assignee assignee = new Bottom_Sheet_Assignee();
 
-                assignee.show(((MainActivity)context).getSupportFragmentManager(), "Attachment_Bottom_Sheet");
+                assignee.show(((MainActivity) context).getSupportFragmentManager(), "Attachment_Bottom_Sheet");
                 mOnBackLogListener.onAssigneeClick(position);
             }
         });
@@ -97,18 +99,18 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
     @Override
     public void onItemMove(int fromPosition, int toPosition) {
         Toast.makeText(context, "On Item Move", Toast.LENGTH_SHORT).show();
-        Log.d("aaaaaaaaaaaaaa", "Item moved form "+fromPosition+"TO "+toPosition);
+        Log.d("aaaaaaaaaaaaaa", "Item moved form " + fromPosition + "TO " + toPosition);
     }
 
     @Override
     public void onItemSwiped(int position, int direction) {
-        Log.d("aaaaaaaaaaaaaa", "Item Swiped form "+position+"Direction "+direction);
+        Log.d("aaaaaaaaaaaaaa", "Item Swiped form " + position + "Direction " + direction);
     }
 
     //On Assignee Click Listener
     @Override
     public void onItemClick(String itemId) {
-        Toast.makeText(context, itemId+"", Toast.LENGTH_SHORT).show();
+        Toast.makeText(context, itemId + "", Toast.LENGTH_SHORT).show();
 
     }
 
@@ -122,27 +124,27 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
         View comments_container;
         CircleImageView iv_assignee;
 
-        public All_BackLogs_ViewHolder(@NonNull View itemView, OnBackLogListener  listener) {
+        public All_BackLogs_ViewHolder(@NonNull View itemView, OnBackLogListener listener) {
             super(itemView);
-            iv_assignee = itemView.findViewById(R.id.iv_assignee);
             tvName = itemView.findViewById(R.id.tv_backlog_name);
-            tvDescription = itemView.findViewById(R.id.tv_backlog_description);
             ivExpand = itemView.findViewById(R.id.iv_toogle_expanded);
+            tvDescription = itemView.findViewById(R.id.tv_backlog_description);
+            iv_assignee = itemView.findViewById(R.id.iv_assignee);
             btnPost = itemView.findViewById(R.id.btnPost);
-            this.mOnBackLogListener = listener;
             comments_container = itemView.findViewById(R.id.expanded_comment_container);
 
+            this.mOnBackLogListener = listener;
             itemView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     Model_BackLog model_backLog = list_backlogs.get(getAdapterPosition());
 
-                    Intent intent = new Intent(context, Activity_Show_BackLog_detail.class);
-                    intent.putExtra("name", model_backLog.getName());
-                    intent.putExtra("description", model_backLog.getDescription());
-                    intent.putExtra("status",model_backLog.getCurrentStatus());
-                    //intent.putExtra("backlog_id", model_backLog.);
-                    context.startActivity(intent);
+//                    Intent intent = new Intent(context, Activity_Show_BackLog_detail.class);
+//                    intent.putExtra("name", model_backLog.getName());
+//                    intent.putExtra("description", model_backLog.getDescription());
+//                    intent.putExtra("status",model_backLog.getCurrentStatus());
+//                    //intent.putExtra("backlog_id", model_backLog.);
+                    //  context.startActivity(intent);
                 }
             });
 
@@ -154,7 +156,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                 }
             });
 
-            gestureDetector = new GestureDetector(context,new GestureDetector.OnGestureListener() {
+            gestureDetector = new GestureDetector(context, new GestureDetector.OnGestureListener() {
                 @Override
                 public boolean onDown(MotionEvent e) {
                     Toast.makeText(context, "On Down Called", Toast.LENGTH_SHORT).show();
@@ -191,7 +193,8 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
             });
         }
     }
-    public interface OnBackLogListener{
+
+    public interface OnBackLogListener {
         void onBackLogClick(int position);
 
         void onAssigneeClick(int position);

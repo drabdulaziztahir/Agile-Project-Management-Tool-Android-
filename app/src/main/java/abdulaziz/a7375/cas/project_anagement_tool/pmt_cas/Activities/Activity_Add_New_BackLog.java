@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
@@ -37,6 +38,8 @@ public class Activity_Add_New_BackLog extends AppCompatActivity {
     TextView tvName, tvDescription, tvStatus, tvCommentBy, tvAddNewAttchMent;
     ImageView ivAssigne;
 
+    String projectId;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -45,6 +48,10 @@ public class Activity_Add_New_BackLog extends AppCompatActivity {
         getSupportActionBar().setTitle("Add new BackLog");
         initViews();
         //dont open keyboard auto
+        Intent intent = getIntent();
+        projectId = intent.getStringExtra("projectId");
+        Log.d("mytag", "projectId in creatBl " + projectId);
+
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
 
         tvAddNewAttchMent.setOnClickListener(new View.OnClickListener() {
@@ -76,6 +83,8 @@ public class Activity_Add_New_BackLog extends AppCompatActivity {
         btnSubBackLogs.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                //create BackLogObject and put it in fireBase pass it back and update it in list
+
                 startActivity(new Intent(Activity_Add_New_BackLog.this, Activity_Sub_BackLogs.class));
             }
         });

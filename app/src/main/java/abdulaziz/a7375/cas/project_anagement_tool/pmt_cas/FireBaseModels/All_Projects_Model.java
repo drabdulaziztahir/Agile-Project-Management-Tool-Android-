@@ -78,28 +78,6 @@ public class All_Projects_Model {           ///-----0
     }
 
 
-    /////subClass BackLogs ----1
-    public class All_Projects_BackLogs {
-
-        private String backLogid;
-        private String backLogName;
-        private String backLogDescription;
-        private String backLogStatus;     //toodo inprogress or done
-        private String backLogImage;
-        private String backLogAssignedTo;
-        private String backLogAttachment;
-
-        public class Sub_BackLogs {    //----2
-
-            private String subBackLogId;
-            private String subBackLogTitle;
-            private String subBackLogDescriptoin;
-            private String getSubBackLogStatus;
-
-        }
-
-
-    }
 
 
 }

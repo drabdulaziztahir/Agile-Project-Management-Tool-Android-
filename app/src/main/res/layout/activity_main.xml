@@ -26,7 +26,8 @@
         app:layout_constraintTop_toTopOf="@+id/guideline13"
         app:menu="@menu/bottom_navigation_bar_menu"
         android:clipChildren="true"
-        style="@style/Widget.MaterialComponents.BottomNavigationView"/>
+        style="@style/Widget.MaterialComponents.BottomNavigationView"
+        />
 <!--        app:itemIconSize=""-->
 
     <androidx.constraintlayout.widget.Guideline

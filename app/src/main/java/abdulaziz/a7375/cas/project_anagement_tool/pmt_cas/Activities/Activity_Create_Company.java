@@ -32,13 +32,12 @@ public class Activity_Create_Company extends AppCompatActivity {
     EditText etCompanyName;
     EditText etCompanyDescrip, etCompanyDomain;
     DatabaseReference companyRef;
-    String userPrimaryKey;
+    String userPrimaryKey, name, description, domain;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__create__company);
-        final String name, description, domain;
         //Firebase Instane
         companyRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Company");
 
@@ -50,13 +49,9 @@ public class Activity_Create_Company extends AppCompatActivity {
         companyRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                try {
-                    Log.d("aaaaaaaaaaaaaa", dataSnapshot.getValue().toString());
-                    Model_Company company = dataSnapshot.getValue(Model_Company.class);
-                    reservedDomains.add(company.getDescription());
-
-                } catch (Exception e) {
-                    Log.d("aaaaaaaaaaaaaa", "Exception" + e.getMessage());
+                for (DataSnapshot iterator : dataSnapshot.getChildren()) {
+                    String str = iterator.child("domainUnique").getValue(String.class);
+                    reservedDomains.add(str);
                 }
             }
 
@@ -80,8 +75,10 @@ public class Activity_Create_Company extends AppCompatActivity {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (reservedDomains.contains(s.toString())) {
-                    etCompanyDomain.setError("Domain Already Exists");
+                for (String str :reservedDomains){
+                    if (str.equals(s.toString())){
+                        etCompanyDomain.setError("Domain Already Exists");
+                    }
                 }
             }
 
@@ -91,27 +88,29 @@ public class Activity_Create_Company extends AppCompatActivity {
             }
         });
 
-        name = etCompanyName.getText().toString();
-        description = etCompanyDescrip.getText().toString();
-        domain = etCompanyDomain.getText().toString();
-        final Model_Company company = new Model_Company(name, description, domain);
-
-        btnCreateCompany = findViewById(R.id.btnCreateComp);
+        btnCreateCompany = findViewById(R.id.btnCreateCompany);
         btnCreateCompany.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+
+                name = etCompanyName.getText().toString();
+                description = etCompanyDescrip.getText().toString();
+                domain = etCompanyDomain.getText().toString();
+                final Model_Company company = new Model_Company(name, domain, description);
+
                 if (!name.isEmpty()) {
 
                     if (!description.isEmpty()) {
 
-                        if (reservedDomains.contains(domain)) {
-                            //create company with DOMAIN as primary key
+                        if (!reservedDomains.contains(domain)) {
+
                             companyRef.child(domain).setValue(company).addOnCompleteListener(new OnCompleteListener<Void>() {
                                 @Override
                                 public void onComplete(@NonNull Task<Void> task) {
                                     if (task.isSuccessful()) {
                                         Toast.makeText(Activity_Create_Company.this, "Company Created Successfully", Toast.LENGTH_SHORT).show();
                                         Intent intent = new Intent(Activity_Create_Company.this, Activity_AllProjects.class);
+                                        intent.putExtra("isUserNameInserted",true);
                                         startActivity(intent);
                                     } else {
                                         Toast.makeText(Activity_Create_Company.this, "Some Error Occured", Toast.LENGTH_SHORT).show();
@@ -119,11 +118,23 @@ public class Activity_Create_Company extends AppCompatActivity {
                                 }
                             });
 
+                        } else {//Domain Already Exists..
+                            etCompanyDomain.setError("Domain Already Exists");
+                            Toast.makeText(Activity_Create_Company.this, "Domain Must be Unique", Toast.LENGTH_SHORT).show();
                         }
+                    } else {
+                        //Description Empty..
+                        etCompanyDescrip.setError("Empty Description");
+                        Toast.makeText(Activity_Create_Company.this, "Empty Description", Toast.LENGTH_SHORT).show();
                     }
-                }
+                } else {
+                    //Name Empty..
+                    etCompanyName.setError("Empty Name");
+                    Toast.makeText(Activity_Create_Company.this, "Empty Name", Toast.LENGTH_SHORT).show();
 
-            }
+                }
+            }//On CLick
+
         });//Create Company Click Listener..
 
     }//On Create

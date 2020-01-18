@@ -325,7 +325,7 @@ public class Activity_SignUp extends AppCompatActivity {
         if(!userId.isEmpty()){
             sharedPreferences = Activity_SignUp.this.getSharedPreferences(getResources().getString(R.string.Shared_Preferences),Context.MODE_PRIVATE);
             editor = sharedPreferences.edit();
-            editor.putString("",userId);
+            editor.putString(getString(R.string.Shared_Preferences_Get_Current_User),userId);
             editor.apply();
 
             Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(userId);

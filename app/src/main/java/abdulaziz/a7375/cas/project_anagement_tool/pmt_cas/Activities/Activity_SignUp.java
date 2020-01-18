@@ -12,8 +12,10 @@ import com.facebook.FacebookSdk;
 
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -34,12 +36,10 @@ import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FacebookAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
 
 import java.util.Objects;
-import java.util.Set;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Dialog_Create_Join_Company;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Dialogs.Dialog_Create_Join_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_SignUp extends AppCompatActivity {
@@ -58,6 +58,10 @@ public class Activity_SignUp extends AppCompatActivity {
     private static final int RC_SIGN_IN = 13;
     private GoogleSignInOptions gso;
     private GoogleSignInClient mGoogleSignInClient;
+    //Shared Preferences..
+    SharedPreferences sharedPreferences;
+    SharedPreferences.Editor editor;
+    public static final String SHARED_PREFERENCE_NAME = "cas.org.pk";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,7 +69,7 @@ public class Activity_SignUp extends AppCompatActivity {
         setContentView(R.layout.activity_signup);
         getSupportActionBar().hide();
 
-initViews();
+        initViews();
         //to signOut
         /////FireBaseAuth.getInstance().signOut();
 
@@ -151,10 +155,7 @@ initViews();
                                     Toast.makeText(Activity_SignUp.this, "User added successfully", Toast.LENGTH_LONG).show();
                                     progressDialog.dismiss();
                                     //goTO next Process of signUp
-                                    Log.d("loginException", email + " \n  " + password);
-                                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid());
-                                    dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
-
+                                    gotoNext(mAuth.getUid());
                                 }
                                 //user creation failed
                                 else {
@@ -240,13 +241,8 @@ initViews();
 
                 if (task.isSuccessful()) {
                     progressDialog.dismiss();
-                    Log.d("mytag", "fbUser= " + mAuth.getCurrentUser().getEmail());
                     Toast.makeText(Activity_SignUp.this, "logged in", Toast.LENGTH_SHORT).show();
-
-
-                    /////////////////----------------------------Pass actual Email here--------------------------------
-                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid());
-                    dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
+                    gotoNext(mAuth.getUid());
 
                 } else {
                     Log.d("myfbtag", "error:::: in else login");
@@ -292,14 +288,9 @@ initViews();
             public void onComplete(@NonNull Task<AuthResult> task) {
                 if (task.isSuccessful()) {
                     progressDialog.dismiss();
-                    Log.d("mytag", "fbUser= " + mAuth.getCurrentUser().getEmail());
                     Toast.makeText(Activity_SignUp.this, "logged in", Toast.LENGTH_SHORT).show();
-                    //startActivity(new Intent(Activity_SignUp.this, MainActivity.class));
-                    /////////////////----------------------------Pass actual Email here--------------------------------
-                    Set<String> permissions = accessToken.getPermissions();
+                    gotoNext(mAuth.getUid());
 
-                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid());
-                    dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
                 } else {
                     Log.d("myfbtag", "error:::: in else login");
                     progressDialog.dismiss();
@@ -328,5 +319,20 @@ initViews();
         btn_signup = findViewById(R.id.btn_signup);
         et_signup_email = findViewById(R.id.et_signup_email);
         et_signup_password = findViewById(R.id.et_signup_password);
+    }
+
+    private void gotoNext(String userId){
+        if(!userId.isEmpty()){
+            sharedPreferences = Activity_SignUp.this.getSharedPreferences(getResources().getString(R.string.Shared_Preferences),Context.MODE_PRIVATE);
+            editor = sharedPreferences.edit();
+            editor.putString("",userId);
+            editor.apply();
+
+            Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(userId);
+            dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
+
+        }else{
+            Toast.makeText(this, "Can't Go further UserId is Empty", Toast.LENGTH_LONG).show();
+        }
     }
 }

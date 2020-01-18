@@ -2,7 +2,11 @@
     <string name="app_name">PMT_CAS</string>
 
 
-    //facebook resources
+    //facebook resources..
     <string name="facebook_app_id">2542605022660182</string>
     <string name="fb_login_protocol_scheme">fb2542605022660182</string>
+
+    //Shared Preferences..
+    <string name="Shared_Preferences">PMT_CAS_COMMON_SHARED_PREFERENCES</string>
+    <string name="Shared_Preferences_Get_Current_User"></string>
 </resources>

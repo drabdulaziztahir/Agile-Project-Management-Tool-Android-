@@ -3,13 +3,11 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-
 import com.facebook.AccessToken;
 import com.facebook.CallbackManager;
 import com.facebook.FacebookCallback;
 import com.facebook.FacebookException;
 import com.facebook.FacebookSdk;
-
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
 import android.content.DialogInterface;
@@ -20,7 +18,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import com.facebook.login.LoginResult;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
@@ -34,13 +31,10 @@ import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FacebookAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
-
 import java.util.Objects;
 import java.util.Set;
-
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Dialog_Create_Join_Company;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Dialogs.Dialog_Create_Join_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_SignUp extends AppCompatActivity {

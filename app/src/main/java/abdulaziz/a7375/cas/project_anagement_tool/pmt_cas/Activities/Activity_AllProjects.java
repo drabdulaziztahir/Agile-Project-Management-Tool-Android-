@@ -61,7 +61,7 @@ public class Activity_AllProjects extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__all_projects);
 //firebase
-        mRef = MyFireBase.rootReference;
+        mRef = MyFireBase.ROOT_REFERENCE;
         all_projects_modelsList = new ArrayList<>();
         all_projects_modelsList = getDataFromFireBase();
 

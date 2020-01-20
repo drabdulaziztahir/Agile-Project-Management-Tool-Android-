@@ -1,6 +1,7 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -21,19 +22,24 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import com.facebook.all.All;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.firebase.database.ChildEventListener;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_Projects;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.All_Projects_Model;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Project;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
@@ -43,9 +49,10 @@ public class Activity_AllProjects extends AppCompatActivity {
     RecyclerView recyclerView;
     FloatingActionButton fabAddProject;
 
-    static List<All_Projects_Model> all_projects_modelsList = new ArrayList<>();
+    List<All_Projects_Model> all_projects_modelsList;
 
-    static Adapter_All_Projects adapter_all_projects;
+
+    Adapter_All_Projects adapter_all_projects;
     DatabaseReference mRef;
     static int toBeUpdateAdapterPos;
 
@@ -54,12 +61,15 @@ public class Activity_AllProjects extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__all_projects);
 //firebase
-        mRef = MyFireBase.ROOT_REFERENCE;
+        mRef = MyFireBase.rootReference;
+        all_projects_modelsList = new ArrayList<>();
+        all_projects_modelsList = getDataFromFireBase();
 
         recyclerView = findViewById(R.id.rvProjects);
         recyclerView.setLayoutManager(new LinearLayoutManager(Activity_AllProjects.this, LinearLayoutManager.VERTICAL, false));
-        all_projects_modelsList = getDataFromFireBase();
+
         adapter_all_projects = new Adapter_All_Projects(all_projects_modelsList);
+
         recyclerView.setAdapter(adapter_all_projects);
         recyclerView.setHasFixedSize(true);
         adapter_all_projects.notifyDataSetChanged();
@@ -78,23 +88,24 @@ public class Activity_AllProjects extends AppCompatActivity {
 
                 dialog.setContentView(R.layout.dialog_add_project);
 
+                final EditText etProjectId = dialog.findViewById(R.id.et_project_id);
                 final EditText etProjectName = dialog.findViewById(R.id.et_project_name);
                 final EditText etProjectDescription = dialog.findViewById(R.id.et_project_description);
-                     EditText projectId=dialog.findViewById(R.id.et_project_id);
-/////////////////....to be continue
-
+                final EditText etEstimatedTime = dialog.findViewById(R.id.et_estimated_time);
                 Button btnCreateProject = dialog.findViewById(R.id.btn_create_project);
+
                 btnCreateProject.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
 
+                        String id = etProjectId.getText().toString();
                         String name = etProjectName.getText().toString();
                         String description = etProjectDescription.getText().toString();
-
+                        String estimatedTIme = etEstimatedTime.getText().toString();
 
                         if (!name.isEmpty()) {
                             if (!description.isEmpty()) {
-                                createProject(name, description, "companykey", "estTime", "imagePath");
+                                createProject(id, name, description, estimatedTIme);
                                 dialog.dismiss();
                             }
                         }
@@ -114,47 +125,50 @@ public class Activity_AllProjects extends AppCompatActivity {
 
     }
 
-    //createProject in fireBase
-    private void createProject(final String name, String description, String companykey, String estTime, String imagePath) {
+
+    //create project in firebase
+    private void createProject(String id, final String name, String description, String etEstimatedTime) {
 
         final All_Projects_Model all_projects_model = new All_Projects_Model();
 
-        all_projects_model.setProjectDescription(description);
-        all_projects_model.setProjectEstimatedTime(estTime);
-        all_projects_model.setProjectImages(imagePath);
+        all_projects_model.setProjectId(id);
         all_projects_model.setProjectName(name);
+        all_projects_model.setProjectDescription(description);
+        all_projects_model.setProjectEstimatedTime(etEstimatedTime);
+        all_projects_model.setProjectImages("imagePaht");
 
-        mRef.child("Projects").child("companykey").child(name).setValue(all_projects_model).addOnCompleteListener(new OnCompleteListener<Void>() {
+
+        mRef.child("Projects").child("companyKey").child(id).setValue(all_projects_model).addOnCompleteListener(new OnCompleteListener<Void>() {
             @Override
             public void onComplete(@NonNull Task<Void> task) {
 
                 if (task.isSuccessful()) {
 
-                    Toast.makeText(Activity_AllProjects.this, "project added succssfully::" + name, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Activity_AllProjects.this, "project added success: " + name, Toast.LENGTH_SHORT).show();
                     all_projects_modelsList.add(all_projects_model);
                     adapter_all_projects.notifyDataSetChanged();
-
-
                 } else {
-                    Toast.makeText(Activity_AllProjects.this, "failed to add project :" + task.getException().getLocalizedMessage(), Toast.LENGTH_SHORT).show();
-
+                    Toast.makeText(Activity_AllProjects.this, "failed" + task.getException().getLocalizedMessage(), Toast.LENGTH_SHORT).show();
                 }
             }
         });
+
 
     }
 
     //get dataFromFireBase add listeners here
     private List<All_Projects_Model> getDataFromFireBase() {
 
-        mRef.child("Projects").child("companykey").addListenerForSingleValueEvent(new ValueEventListener() {
+        mRef.child("Projects").child("companyKey").addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 Toast.makeText(Activity_AllProjects.this, "onDataChangeCalled", Toast.LENGTH_SHORT).show();
                 for (DataSnapshot userSnapshot : dataSnapshot.getChildren()) {
+
                     All_Projects_Model project = userSnapshot.getValue(All_Projects_Model.class);
                     Log.d("mytag", "onDataChangeCalled");
-                    all_projects_modelsList.add(userSnapshot.getValue(All_Projects_Model.class));
+                    Log.d("mytag", project.getProjectName());
+                    all_projects_modelsList.add(project);
 
                 }
                 adapter_all_projects.notifyDataSetChanged();
@@ -220,11 +234,12 @@ public class Activity_AllProjects extends AppCompatActivity {
 //        });
 
         return all_projects_modelsList;
+
     }
 
 
     @Override
-    public boolean onContextItemSelected(@NonNull MenuItem item) {
+    public boolean onContextItemSelected(@NonNull final MenuItem item) {
 
 
         switch (item.getItemId()) {
@@ -232,13 +247,14 @@ public class Activity_AllProjects extends AppCompatActivity {
             case 0:
                 //delete adapter position is item.getGroupId()
                 final All_Projects_Model all_projects_model = all_projects_modelsList.get(item.getGroupId());
-                Log.d("delete", all_projects_model.getProjectName());
-                mRef.child("projects").child("companykey").child(all_projects_model.getProjectName()).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
+
+                Log.d("delete", all_projects_model.getProjectId());
+                mRef.child("Projects").child("companyKey").child(all_projects_model.getProjectId()).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
                     @Override
                     public void onComplete(@NonNull Task<Void> task) {
                         if (task.isSuccessful()) {
-
                             Toast.makeText(Activity_AllProjects.this, "project removed", Toast.LENGTH_SHORT).show();
+
                             all_projects_modelsList.remove(all_projects_model);
                             adapter_all_projects.notifyDataSetChanged();
                         } else {
@@ -248,19 +264,70 @@ public class Activity_AllProjects extends AppCompatActivity {
                 });
                 break;
 
-            case 1: //update
 
-                toBeUpdateAdapterPos = item.getGroupId();
-                Intent intent = new Intent(Activity_AllProjects.this, Activity_ProjectSetting.class);
-                //set intent extrasss and start setting activity
-                intent.putExtra("companyKey", "companykey");
-                intent.putExtra("updateKey", all_projects_modelsList.get(item.getGroupId()).getProjectName());
-                intent.putExtra("adapterPosition", item.getGroupId());
-                startActivity(intent);
+            case 1: //cancel
+
+                final All_Projects_Model projects_model = all_projects_modelsList.get(item.getGroupId());
+                Log.d("mytag", projects_model.getProjectId() + " adapter pos:: " + item.getGroupId() + "listsize:: " + all_projects_modelsList.size());
+                final Dialog dialog = new Dialog(Activity_AllProjects.this);
+                dialog.setContentView(R.layout.dialog_add_project);
 
 
+                de.hdodenhof.circleimageview.CircleImageView iv = dialog.findViewById(R.id.ivProjectImage);
+
+                final EditText etProjectId = dialog.findViewById(R.id.et_project_id);
+                etProjectId.setText(projects_model.getProjectId());
+                etProjectId.setEnabled(false);
+
+                final EditText etProjectName = dialog.findViewById(R.id.et_project_name);
+                final EditText etProjectDescription = dialog.findViewById(R.id.et_project_description);
+                final EditText etEstimatedTime = dialog.findViewById(R.id.et_estimated_time);
+
+                Button btnCreateProject = dialog.findViewById(R.id.btn_create_project);
+                btnCreateProject.setText("update");
+                btnCreateProject.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+
+                        String id = projects_model.getProjectId();
+                        String name = etProjectName.getText().toString();
+                        String description = etProjectDescription.getText().toString();
+                        String estimatedTIme = etEstimatedTime.getText().toString();
+                        String imgPath = "imagePaht";
+
+                        projects_model.setProjectId(id);
+                        projects_model.setProjectName(name);
+                        projects_model.setProjectImages(imgPath);
+                        projects_model.setProjectDescription(description);
+                        projects_model.setProjectEstimatedTime(estimatedTIme);
+                        Map map = new HashMap();
+                        map.put(id, projects_model);
+
+                        Log.d("mytag", "c update " + "key " + id + ",, " + map);
+                        mRef.child("Projects").child("companyKey").updateChildren(map).addOnCompleteListener(new OnCompleteListener() {
+                            @Override
+                            public void onComplete(@NonNull Task task) {
+                                if (task.isSuccessful()) {
+                                    all_projects_modelsList.set(item.getGroupId(), projects_model);
+                                    adapter_all_projects.notifyDataSetChanged();
+                                    Toast.makeText(Activity_AllProjects.this, "updation successfull", Toast.LENGTH_SHORT).show();
+                                    dialog.dismiss();
+                                } else {
+
+                                    Toast.makeText(Activity_AllProjects.this, "updation error" + task.getException().getLocalizedMessage(), Toast.LENGTH_SHORT).show();
+
+                                    Log.d("mytag", task.getException().getLocalizedMessage());
+                                }
+                            }
+                        });
+
+                    }
+                });
+                dialog.create();
+                dialog.show();
                 break;
             case 2: //cancel
+
 
                 break;
             default:

@@ -113,13 +113,13 @@ public class Fragment_Sprint extends Fragment implements Bottom_Sheet_MoveTo.Mov
     }
     public List<Model_BackLog> generateBackLogs() {
         List<Model_BackLog> list = new ArrayList<>();
-        list.add(new Model_BackLog(1, "Task 1", "Task 1 description","ToDo", false,false));
-        list.add(new Model_BackLog(2, "Task 2", "Task 2 description","ToDo", false,false));
-        list.add(new Model_BackLog(3, "Task 3", "Task 3 description", "ToDo",false,false));
-        list.add(new Model_BackLog(4, "Task 4", "Task 4 description", "ToDo",false,false));
-        list.add(new Model_BackLog(5, "Task 5", "Task 5 description","ToDo", false,false));
-        list.add(new Model_BackLog(6, "Task 6", "Task 6 description", "ToDo",false,false));
-        list.add(new Model_BackLog(7, "Task 7", "Task 7 description", "ToDo",false,false));
+        list.add(new Model_BackLog("as", "Task 1", "Task 1 description","ToDo", false,false));
+        list.add(new Model_BackLog("sd", "Task 2", "Task 2 description","ToDo", false,false));
+        list.add(new Model_BackLog("sd", "Task 3", "Task 3 description", "ToDo",false,false));
+        list.add(new Model_BackLog("sd", "Task 4", "Task 4 description", "ToDo",false,false));
+        list.add(new Model_BackLog("sd", "Task 5", "Task 5 description","ToDo", false,false));
+        list.add(new Model_BackLog("ds", "Task 6", "Task 6 description", "ToDo",false,false));
+        list.add(new Model_BackLog("s", "Task 7", "Task 7 description", "ToDo",false,false));
         return list;
     }
 

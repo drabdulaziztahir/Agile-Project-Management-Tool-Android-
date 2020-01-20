@@ -56,12 +56,12 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
 
         holder.tvName.setText(model__backLog.getName());
         holder.tvDescription.setText(model__backLog.getDescription());
-
+           holder.tvStatus.setText(model__backLog.getCurrentStatus());
 
         //------------Download thumbnail and set here---------------
         //model__backLog.getAssignee_thumbnail();
         //holder.iv_assignee.setImageResource();
-        //holder.tvSerial.setText(String.valueOf(model__backLog.getSerialNo()));
+        //holder.tvSerial.setText(String.valueOf(model__backLog.getBackLogId()));
 
         holder.ivExpand.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -118,7 +118,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
 
         GestureDetector gestureDetector;
         OnBackLogListener mOnBackLogListener;
-        TextView tvName, tvDescription;
+        TextView tvName, tvDescription, tvStatus;
         ImageView ivExpand;
         Button btnPost;
         View comments_container;
@@ -127,11 +127,12 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
         public All_BackLogs_ViewHolder(@NonNull View itemView, OnBackLogListener listener) {
             super(itemView);
             tvName = itemView.findViewById(R.id.tv_backlog_name);
-            ivExpand = itemView.findViewById(R.id.iv_toogle_expanded);
             tvDescription = itemView.findViewById(R.id.tv_backlog_description);
+            tvStatus = itemView.findViewById(R.id.tv_backlog_status);
+            ivExpand = itemView.findViewById(R.id.iv_toogle_expanded);
+            comments_container = itemView.findViewById(R.id.expanded_comment_container);
             iv_assignee = itemView.findViewById(R.id.iv_assignee);
             btnPost = itemView.findViewById(R.id.btnPost);
-            comments_container = itemView.findViewById(R.id.expanded_comment_container);
 
             this.mOnBackLogListener = listener;
             itemView.setOnClickListener(new View.OnClickListener() {

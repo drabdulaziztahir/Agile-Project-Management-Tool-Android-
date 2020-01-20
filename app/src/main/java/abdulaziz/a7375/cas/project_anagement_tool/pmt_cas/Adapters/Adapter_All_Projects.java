@@ -13,13 +13,17 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.request.RequestOptions;
+
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_ProjectSetting;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Project;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.All_Projects_Model;
+import de.hdodenhof.circleimageview.CircleImageView;
 
 public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Projects.ProjectViewHolder> {
     //    List<Model_Project> list ;
@@ -30,14 +34,6 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
     public Adapter_All_Projects(List<All_Projects_Model> list) {
         this.list = list;
     }
-
-    //    public Adapter_All_Projects(List<Model_Project> list) {
-//        this.list = list;
-//    }
-
-//    public Adapter_All_Projects(List<All_Projects_Model> model_projectsList) {
-//        this.list = model_projectsList;
-//    }
 
 
     @NonNull
@@ -57,6 +53,13 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
         holder.tvProjectDescription.setText(project.getProjectDescription());
         holder.tvProjectEstimatedTime.setText(project.getProjectEstimatedTime());
 
+           if(!project.getProjectImageThumb().equals("")) {
+               Glide.with(context)
+                       .load(project.getProjectImageThumb())
+                       .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
+                       .into(holder.imageView);
+           }
+
     }
 
     @Override
@@ -65,32 +68,25 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
     }
 
     public class ProjectViewHolder extends RecyclerView.ViewHolder implements View.OnCreateContextMenuListener {
-        ImageView imageView;
+        CircleImageView imageView;
         TextView tvProjectName, tvProjectDescription, tvProjectEstimatedTime;
 
         public ProjectViewHolder(@NonNull final View itemView) {
             super(itemView);
 
-            imageView = itemView.findViewById(R.id.ivProjectImage);
-            tvProjectName = itemView.findViewById(R.id.tvProjectName);
-            tvProjectDescription = itemView.findViewById(R.id.tv_project_description);
-            tvProjectEstimatedTime = itemView.findViewById(R.id.tv_project_estimated_time);
+            imageView = itemView.findViewById(R.id.ivProjectImageAllProject);
+            tvProjectName = itemView.findViewById(R.id.tvProjectNameAllProject);
+            tvProjectDescription = itemView.findViewById(R.id.tv_project_descriptionAllProject);
+            tvProjectEstimatedTime = itemView.findViewById(R.id.tv_project_estimated_timeAllProject);
 
             itemView.setOnCreateContextMenuListener(this);
 
-//            itemView.setOnLongClickListener(new View.OnLongClickListener() {
-//                @Override
-//                public boolean onLongClick(View v) {
-//                    context.startActivity(new Intent(context, Activity_ProjectSetting.class));
-//                    return false;
-//                }
-//            });
             itemView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     //pass project id along
                     Intent intent = new Intent(context, MainActivity.class);
-
+//projectId getting from list
                     intent.putExtra("projectId", list.get(getAdapterPosition()).getProjectId());
                     context.startActivity(intent);
 

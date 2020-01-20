@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -23,20 +22,20 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <ImageView
-                android:id="@+id/ivProjectImage"
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/ivProjectImageAllProject"
                 android:layout_width="100dp"
                 android:layout_height="100dp"
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
-
+                android:src="@drawable/ic_project"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
-                android:id="@+id/tvProjectName"
+                android:id="@+id/tvProjectNameAllProject"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
@@ -44,8 +43,8 @@
                 android:hint="Project Name"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                app:layout_constraintStart_toEndOf="@+id/ivProjectImage"
-                app:layout_constraintTop_toTopOf="@+id/ivProjectImage" />
+                app:layout_constraintStart_toEndOf="@+id/ivProjectImageAllProject"
+                app:layout_constraintTop_toTopOf="@+id/ivProjectImageAllProject" />
 
             <TextView
 
@@ -56,8 +55,8 @@
                 android:text="Description:"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/tvProjectName"
-                app:layout_constraintTop_toBottomOf="@+id/tvProjectName" />
+                app:layout_constraintStart_toStartOf="@+id/tvProjectNameAllProject"
+                app:layout_constraintTop_toBottomOf="@+id/tvProjectNameAllProject" />
 
             <TextView
 
@@ -70,21 +69,21 @@
                 android:textSize="18sp"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/ivProjectImage" />
+                app:layout_constraintStart_toEndOf="@+id/ivProjectImageAllProject" />
 
             <TextView
-                android:id="@+id/tv_project_estimated_time"
+                android:id="@+id/tv_project_estimated_timeAllProject"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="13dp"
                 android:text="TextView"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/textView4"
-                app:layout_constraintTop_toBottomOf="@+id/tv_project_description"
+                app:layout_constraintTop_toBottomOf="@+id/tv_project_descriptionAllProject"
                 app:layout_constraintVertical_bias="1.0" />
 
             <TextView
-                android:id="@+id/tv_project_description"
+                android:id="@+id/tv_project_descriptionAllProject"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="TextView"

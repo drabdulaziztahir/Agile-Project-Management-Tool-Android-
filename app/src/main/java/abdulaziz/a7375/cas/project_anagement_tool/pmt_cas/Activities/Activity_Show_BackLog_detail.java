@@ -6,6 +6,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -13,10 +14,12 @@ import android.widget.TextView;
 
 import com.airbnb.lottie.LottieAnimationView;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Sub_BackLogs;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_sub_back_logs;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -29,6 +32,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
     String name, description, status;
     TextView tvName, tvDescription, tvStatus;
     ImageView ivAssigne;
+    String backLogKey;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,7 +41,11 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
         initViews();
 
         //Getting Intent
+
         Intent intent = getIntent();
+        backLogKey = intent.getStringExtra("backLogKey");
+        Log.d("mytag", "BackLogKey in showblDetails ::" + backLogKey);
+
         name = intent.getStringExtra("name");
         description = intent.getStringExtra("description");
         status = intent.getStringExtra("status");
@@ -54,7 +62,10 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
         btnSubBackLogs.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(Activity_Show_BackLog_detail.this, Activity_Sub_BackLogs.class));
+
+                Intent intent = new Intent(Activity_Show_BackLog_detail.this, Activity_Sub_BackLogs.class);
+                intent.putExtra("backLogKey", backLogKey);
+                startActivity(intent);
             }
         });
 
@@ -79,11 +90,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
     }
 
     private List<Model_sub_back_logs> generateDate() {
-        model_sub_back_logsList.add(new Model_sub_back_logs(1, "ttile", "desc", "start"));
-        model_sub_back_logsList.add(new Model_sub_back_logs(1, "ttile", "desc", "start"));
-        model_sub_back_logsList.add(new Model_sub_back_logs(1, "ttile", "desc", "start"));
-        model_sub_back_logsList.add(new Model_sub_back_logs(1, "ttile", "desc", "start"));
-
+                   //get data with backLogKey
         return model_sub_back_logsList;
     }
 }

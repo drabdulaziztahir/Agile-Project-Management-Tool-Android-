@@ -8,6 +8,7 @@ public class All_Projects_Model {           ///-----0
     private String projectName; //pKey
     private String projectDescription;
     private String projectImages;
+    private String projectImageThumb;
     private String projectEstimatedTime;
     private String projectAdmin;
 
@@ -15,18 +16,27 @@ public class All_Projects_Model {           ///-----0
 //constructor
 
 
-    public All_Projects_Model(String projectId, String projectName, String projectDescription, String projectImages, String projectEstimatedTime, String projectAdmin) {
-        this.projectId = projectId;
-        this.projectName = projectName;
-        this.projectDescription = projectDescription;
-        this.projectImages = projectImages;
-        this.projectEstimatedTime = projectEstimatedTime;
-        this.projectAdmin = projectAdmin;
-    }
 
     public All_Projects_Model() {
     }
 
+    public All_Projects_Model(String projectId, String projectName, String projectDescription, String projectImages, String projectImageThumb, String projectEstimatedTime, String projectAdmin) {
+        this.projectId = projectId;
+        this.projectName = projectName;
+        this.projectDescription = projectDescription;
+        this.projectImages = projectImages;
+        this.projectImageThumb = projectImageThumb;
+        this.projectEstimatedTime = projectEstimatedTime;
+        this.projectAdmin = projectAdmin;
+    }
+
+    public String getProjectImageThumb() {
+        return projectImageThumb;
+    }
+
+    public void setProjectImageThumb(String projectImageThumb) {
+        this.projectImageThumb = projectImageThumb;
+    }
 
     //getter and setters
     public String getProjectId() {

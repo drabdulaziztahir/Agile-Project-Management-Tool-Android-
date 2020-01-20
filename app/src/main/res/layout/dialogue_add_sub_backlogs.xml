@@ -43,6 +43,15 @@
                 android:hint="description"
                 android:paddingLeft="15dp" />
 
+            <EditText
+                android:id="@+id/et_Status_dialogue_add_new_sub_Bl"
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Status spinner"
+                android:paddingLeft="15dp" />
+
+
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"

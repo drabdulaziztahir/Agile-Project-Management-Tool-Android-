@@ -1,13 +1,21 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
+
 public class Model_BackLog {
-    private int serialNo;
+    private String backLogId;
     private boolean isSelected;
     private boolean isExpanded;
-    private String currentStatus, assignee_thumbnail, assignee_id;
+    private String currentStatus,
+            assignee_thumbnail,
+            assignee_id;
 
-    public Model_BackLog(int serialNo, String name, String description, String currentStatus, boolean isExpanded,boolean isSelected) {
-        this.serialNo = serialNo;
+    public Model_BackLog()  {
+
+    }
+
+    public Model_BackLog(String backLogId, String name, String description, String currentStatus, boolean isExpanded, boolean isSelected) {
+        this.backLogId = backLogId;
         this.name = name;
         this.description = description;
         this.currentStatus = currentStatus;
@@ -23,12 +31,12 @@ public class Model_BackLog {
         isSelected = selected;
     }
 
-    public int getSerialNo() {
-        return serialNo;
+    public String getBackLogId() {
+        return backLogId;
     }
 
-    public void setSerialNo(int serialNo) {
-        this.serialNo = serialNo;
+    public void setBackLogId(String backLogId) {
+        this.backLogId = backLogId;
     }
 
     private String name;

@@ -1,26 +1,50 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Dialogs;
 
 import android.app.Dialog;
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.SimpleAdapter;
+import android.widget.Spinner;
+import android.widget.SpinnerAdapter;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.ValueEventListener;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Show_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_SignUp_Step2;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Dialog_Create_Join_Company extends DialogFragment {
 
     private String userPrimaryKey;
+    private List<Model_Company> companies;
+    private Spinner spinner_companies;
+    private SharedPreferences sharedPreferences;
+    private SharedPreferences.Editor editor;
+
     public Dialog_Create_Join_Company(String userPrimaryKey){
         this.userPrimaryKey = userPrimaryKey;
     }
+
     @Nullable
     @Override
     public View onCreateView(@NonNull final LayoutInflater inflater, @Nullable final ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -30,15 +54,47 @@ public class Dialog_Create_Join_Company extends DialogFragment {
         Button continue_as_admin, continue_as_developer;
         continue_as_admin = v.findViewById(R.id.btn_continue_as_admin);
         continue_as_developer = v.findViewById(R.id.btn_continue_as_developer);
+        TextView tvSelectDevelopers;
+        tvSelectDevelopers = v.findViewById(R.id.textView40);
+
+        sharedPreferences = v.getContext().getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
+
+
+        tvSelectDevelopers.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(getContext(), Activity_Show_Companies.class));
+            }
+        });
+
+        spinner_companies = v.findViewById(R.id.spinner_companies);
+
+
+//        spinner_companies.setAdapter();
+//        ArrayAdapter<Model_Company> adapter = new ArrayAdapter<>();
+        companies = new ArrayList<>();
 
         continue_as_admin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(getContext(), Activity_SignUp_Step2.class);
+                editor = sharedPreferences.edit();
+                editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),true);
+                editor.apply();
                 intent.putExtra("UserPrimaryKey", userPrimaryKey);
                 intent.putExtra("IsAdmin",true);
+
                 startActivity(intent);
                 getActivity().finish();
+            }
+        });
+
+
+        tvSelectDevelopers.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+
             }
         });
 
@@ -46,6 +102,10 @@ public class Dialog_Create_Join_Company extends DialogFragment {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(getContext(), Activity_SignUp_Step2.class);
+                editor = sharedPreferences.edit();
+                editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),false);
+                editor.apply();
+
                 intent.putExtra("UserPrimaryKey", userPrimaryKey);
                 intent.putExtra("IsAdmin",false);
                 startActivity(intent);
@@ -58,7 +118,6 @@ public class Dialog_Create_Join_Company extends DialogFragment {
     @Override
     public void onStart() {
         super.onStart();
-
         Dialog dialog = getDialog();
         if (dialog != null) {
             int width = ViewGroup.LayoutParams.MATCH_PARENT;

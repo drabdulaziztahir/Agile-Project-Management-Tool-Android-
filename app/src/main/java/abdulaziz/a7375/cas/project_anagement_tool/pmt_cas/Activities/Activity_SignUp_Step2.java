@@ -39,7 +39,7 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
             //Get user Primary Key from Shared Preferences...
             //Activity_SignUp.SHARED_PREFERENCE_NAME;
             SharedPreferences sharedPreferences = getApplicationContext().getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
-            userPrimaryKey = sharedPreferences.getString(getString(R.string.Shared_Preferences_Get_Current_User), null);
+            userPrimaryKey = sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null);
 
         }
 

@@ -15,7 +15,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
 
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_ProjectSetting;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Project;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
@@ -23,8 +22,7 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.All_Pro
 
 public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Projects.ProjectViewHolder> {
     //    List<Model_Project> list ;
-        List<All_Projects_Model> list;
-
+    List<All_Projects_Model> list;
     Context context;
 
     public Adapter_All_Projects(List<All_Projects_Model> list) {
@@ -38,8 +36,6 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
 //    public Adapter_All_Projects(List<All_Projects_Model> model_projectsList) {
 //        this.list = model_projectsList;
 //    }
-
-
 
     @NonNull
     @Override

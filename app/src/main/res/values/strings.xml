@@ -8,5 +8,8 @@
 
     //Shared Preferences..
     <string name="Shared_Preferences">PMT_CAS_COMMON_SHARED_PREFERENCES</string>
-    <string name="Shared_Preferences_Get_Current_User"></string>
+    <string name="Shared_Preferences_Key_Get_Current_User">CURRENT_USER_UID</string>
+    <string name="Shared_Preferences_Key_Is_Current_User_Admin">IS_CURRENT_USER_ADMIN</string>
+    <string name="Shared_Preferences_Key_Get_Current_UserName">CURRENT_USER_NAME</string>
+
 </resources>

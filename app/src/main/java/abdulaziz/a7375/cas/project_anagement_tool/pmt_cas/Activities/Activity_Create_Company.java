@@ -33,6 +33,7 @@ public class Activity_Create_Company extends AppCompatActivity {
     EditText etCompanyDescrip, etCompanyDomain;
     DatabaseReference companyRef;
     String userPrimaryKey, name, description, domain;
+    List<String> reservedDomains;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,7 +45,7 @@ public class Activity_Create_Company extends AppCompatActivity {
         Intent intent = getIntent();
         userPrimaryKey = intent.getStringExtra("UserPrimaryKey");
 
-        final List<String> reservedDomains = new ArrayList<>();
+        reservedDomains = new ArrayList<>();
 
         companyRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
@@ -75,10 +76,14 @@ public class Activity_Create_Company extends AppCompatActivity {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                for (String str :reservedDomains){
-                    if (str.equals(s.toString())){
-                        etCompanyDomain.setError("Domain Already Exists");
+                if (!reservedDomains.isEmpty()) {
+                    Log.d("aaaaaaaaaaaaaaaaaaa","Reserved domains"+reservedDomains.toString());
+                    for (String str : reservedDomains) {
+                        //if (str.equals(s.toString())) {
+                          //  etCompanyDomain.setError("Domain Already Exists");
+                        //}
                     }
+
                 }
             }
 
@@ -96,7 +101,7 @@ public class Activity_Create_Company extends AppCompatActivity {
                 name = etCompanyName.getText().toString();
                 description = etCompanyDescrip.getText().toString();
                 domain = etCompanyDomain.getText().toString();
-                final Model_Company company = new Model_Company(name, domain, description);
+                final Model_Company company = new Model_Company(name, domain, description, userPrimaryKey);
 
                 if (!name.isEmpty()) {
 
@@ -109,8 +114,8 @@ public class Activity_Create_Company extends AppCompatActivity {
                                 public void onComplete(@NonNull Task<Void> task) {
                                     if (task.isSuccessful()) {
                                         Toast.makeText(Activity_Create_Company.this, "Company Created Successfully", Toast.LENGTH_SHORT).show();
-                                        Intent intent = new Intent(Activity_Create_Company.this, Activity_AllProjects.class);
-                                        intent.putExtra("isUserNameInserted",true);
+                                        Intent intent = new Intent(Activity_Create_Company.this, Activity_Show_Companies.class);
+                                        intent.putExtra("isUserNameInserted", true);
                                         startActivity(intent);
                                     } else {
                                         Toast.makeText(Activity_Create_Company.this, "Some Error Occured", Toast.LENGTH_SHORT).show();

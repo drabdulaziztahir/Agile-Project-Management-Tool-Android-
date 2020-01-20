@@ -66,10 +66,11 @@ public class Activity_SignIn extends AppCompatActivity {
                                     //Store User In Shared Preferences
                                     SharedPreferences sharedPreferences = Activity_SignIn.this.getSharedPreferences(getResources().getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
                                     SharedPreferences.Editor editor = sharedPreferences.edit();
-                                    editor.putString(getString(R.string.Shared_Preferences_Get_Current_User), mAuth.getUid());
+                                    editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User), mAuth.getUid());
+                                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),true);
                                     editor.apply();
 
-                                    startActivity(new Intent(Activity_SignIn.this, MainActivity.class));
+                                    startActivity(new Intent(Activity_SignIn.this, Activity_Show_Companies.class));
                                     finish();
 
                                 } else {

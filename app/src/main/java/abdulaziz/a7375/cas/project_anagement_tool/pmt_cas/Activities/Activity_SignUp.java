@@ -37,9 +37,13 @@ import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FacebookAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.GoogleAuthProvider;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.ValueEventListener;
 
 import java.util.Objects;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Dialogs.Dialog_Create_Join_Company;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_SignUp extends AppCompatActivity {
@@ -203,9 +207,11 @@ public class Activity_SignUp extends AppCompatActivity {
         super.onStart();
         if (mAuth.getCurrentUser() != null) {
             Intent intentToMainActivity = new Intent(Activity_SignUp.this, Activity_AllProjects.class);
-             intentToMainActivity.putExtra("flag","fromSignUp");
+            intentToMainActivity.putExtra("flag","fromSignUp");
             startActivity(intentToMainActivity);
             finish();
+        }else{
+            MyFireBase.
         }
     }
 
@@ -273,7 +279,6 @@ public class Activity_SignUp extends AppCompatActivity {
         Intent signInIntent = mGoogleSignInClient.getSignInIntent();
         startActivityForResult(signInIntent, RC_SIGN_IN);
     }
-
     //gotTokkenLoginWithIt
     private void handleFacebookAccessToken(final AccessToken accessToken) {
 
@@ -321,12 +326,52 @@ public class Activity_SignUp extends AppCompatActivity {
         et_signup_password = findViewById(R.id.et_signup_password);
     }
 
-    private void gotoNext(String userId){
+    private void gotoNext(final String userId){
+
         if(!userId.isEmpty()){
             sharedPreferences = Activity_SignUp.this.getSharedPreferences(getResources().getString(R.string.Shared_Preferences),Context.MODE_PRIVATE);
-            editor = sharedPreferences.edit();
-            editor.putString(getString(R.string.Shared_Preferences_Get_Current_User),userId);
-            editor.apply();
+
+            MyFireBase.ADMINS_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
+                @Override
+                public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                    for (DataSnapshot snapshot : dataSnapshot.getChildren()){
+                        if (userId.equals(snapshot.getKey())){
+                            editor = sharedPreferences.edit();
+                            editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User),userId);
+                            editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),true);
+                            editor.apply();
+                            startActivity(new Intent(Activity_SignUp.this, Activity_Show_Companies.class));
+                            finish();
+                        }
+                    }
+                }
+
+                @Override
+                public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                }
+            });
+
+            MyFireBase.DEVELOPERS_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
+                @Override
+                public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                    for (DataSnapshot snapshot :dataSnapshot.getChildren()){
+                        if (userId.equals(snapshot.getKey())){
+                            editor = sharedPreferences.edit();
+                            editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User),userId);
+                            editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),true);
+                            editor.apply();
+                            startActivity(new Intent(Activity_SignUp.this, Activity_Show_Companies.class));
+                            finish();
+                        }
+                    }
+                }
+
+                @Override
+                public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                }
+            });
 
             Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(userId);
             dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");

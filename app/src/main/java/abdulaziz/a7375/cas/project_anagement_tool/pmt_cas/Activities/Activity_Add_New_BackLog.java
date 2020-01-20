@@ -1,5 +1,6 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -8,6 +9,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
@@ -17,15 +19,25 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.airbnb.lottie.LottieAnimationView;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Sub_BackLogs;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_sub_back_logs;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment.Fragment_BackLogs;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_Add_New_BackLog extends AppCompatActivity {
+
+
+    FirebaseDatabase database;
+    DatabaseReference mRef;
 
     LottieAnimationView nothing_to_show;
     RecyclerView rv_attachment_list, rv_Sub_Bl;
@@ -33,9 +45,14 @@ public class Activity_Add_New_BackLog extends AppCompatActivity {
     List<Model_sub_back_logs> model_sub_back_logsList;
     Button btnSubBackLogs, btnCreateNewBLFinal;
     String name, description, status;
+
     EditText etCommentEditAble;
     TextView tvName, tvDescription, tvStatus, tvCommentBy, tvAddNewAttchMent;
     ImageView ivAssigne;
+
+    String projectId;
+    String backLogKey;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,8 +60,20 @@ public class Activity_Add_New_BackLog extends AppCompatActivity {
 
         setContentView(R.layout.activity__add__new__back_log);
         getSupportActionBar().setTitle("Add new BackLog");
+
+
+        database = FirebaseDatabase.getInstance();
+        mRef = database.getReference("PMT_CAS");
+
         initViews();
         //dont open keyboard auto
+        Intent intent = getIntent();
+        projectId = intent.getStringExtra("projectId");
+        Log.d("mytag", "projectId in creatBl " + projectId);
+
+        //////////////////////////////////backlog id getting early so that we can create subbackLog along it....////////////
+        backLogKey = mRef.child("BackLogs").child(projectId).push().getKey();
+
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
 
         tvAddNewAttchMent.setOnClickListener(new View.OnClickListener() {
@@ -76,7 +105,49 @@ public class Activity_Add_New_BackLog extends AppCompatActivity {
         btnSubBackLogs.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(Activity_Add_New_BackLog.this, Activity_Sub_BackLogs.class));
+                //create BackLogObject and put it in fireBase pass it back and update it in list
+                Intent intent=new Intent(Activity_Add_New_BackLog.this, Activity_Sub_BackLogs.class);
+                intent.putExtra("projectId",backLogKey);
+                startActivity(intent);
+            }
+        });
+
+        btnCreateNewBLFinal.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //create model and set in firebase
+
+
+                final Model_BackLog model_backLog = new Model_BackLog();
+
+                model_backLog.setBackLogId(backLogKey);
+                model_backLog.setAssignee_id("assigneyId");
+                model_backLog.setCurrentStatus("todo");
+                model_backLog.setExpanded(false);
+                model_backLog.setName("backLogName");
+                model_backLog.setAssignee_thumbnail("assignThumbNail");
+
+                mRef.child("BackLogs").child(projectId).child(backLogKey).setValue(model_backLog).addOnCompleteListener(new OnCompleteListener<Void>() {
+                    @Override
+                    public void onComplete(@NonNull Task<Void> task) {
+
+                        if (task.isSuccessful()) {
+                            Toast.makeText(Activity_Add_New_BackLog.this, "backLog added successfull", Toast.LENGTH_SHORT).show();
+                            //   Fragment_BackLogs.backLogsList.add(model_backLog);
+                            // Fragment_BackLogs.mBackLogAdapter.notifyDataSetChanged();
+
+                               finish();
+
+                        } else {
+
+                            Toast.makeText(Activity_Add_New_BackLog.this, "backLogAdded failed: " + task.getException().getLocalizedMessage(), Toast.LENGTH_SHORT).show();
+
+                        }
+
+                    }
+                });
+
+
             }
         });
 
@@ -113,10 +184,6 @@ public class Activity_Add_New_BackLog extends AppCompatActivity {
     }
 
     private List<Model_sub_back_logs> generateDate() {
-        model_sub_back_logsList.add(new Model_sub_back_logs(1, "ttile", "desc", "start"));
-        model_sub_back_logsList.add(new Model_sub_back_logs(1, "ttile", "desc", "start"));
-        model_sub_back_logsList.add(new Model_sub_back_logs(1, "ttile", "desc", "start"));
-        model_sub_back_logsList.add(new Model_sub_back_logs(1, "ttile", "desc", "start"));
 
         return model_sub_back_logsList;
     }

@@ -2,12 +2,12 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels;
 
 public class Model_sub_back_logs {
 
-    private int id;
+    private String id;
     private String title;
     private String description;
     private String status;
 
-    public Model_sub_back_logs(int id, String title, String description, String status) {
+    public Model_sub_back_logs(String id, String title, String description, String status) {
         this.id = id;
         this.title = title;
         this.description = description;
@@ -26,11 +26,11 @@ public class Model_sub_back_logs {
     }
 
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 

@@ -2,6 +2,7 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 
 import android.content.Context;
 import android.os.Build;
+import android.util.Log;
 import android.view.ContextMenu;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -17,9 +18,13 @@ import androidx.appcompat.widget.AppCompatSpinner;
 import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+
 import java.util.ArrayList;
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Sub_BackLogs;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_sub_back_logs;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -27,6 +32,8 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
 
     Context context;
     List<Model_sub_back_logs> model_sub_back_logsList;
+    FirebaseDatabase database = FirebaseDatabase.getInstance();
+    DatabaseReference mRef = database.getReference("PMT_CAS");
 
     public Adapter_Sub_BackLogs(Context context, List<Model_sub_back_logs> model_sub_back_logsList) {
         this.context = context;
@@ -47,14 +54,13 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
 
         Model_sub_back_logs model_sub_back_logs = model_sub_back_logsList.get(position);
         holder.tvTitle.setText(model_sub_back_logs.getTitle());
-
         holder.tvDescrition.setText(model_sub_back_logs.getDescription());
         switch (model_sub_back_logs.getStatus()) {
-            case "start":
+            case "todo":
                 holder.spinnerStatus.setSelection(0);
                 holder.cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaYellow));
                 break;
-            case "progress":
+            case "inprogress":
                 holder.cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaGreen));
 
                 holder.spinnerStatus.setSelection(1);
@@ -108,15 +114,37 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
 
                     switch (i) {
                         case 0:
+                            Activity_Sub_BackLogs.adapterPositionToChangeStatus = getAdapterPosition();
+                            //todoo  //update in firebase and in list
+                            Log.d("mytag", "bid in change status todo" + Activity_Sub_BackLogs.backLogKey);
+                            //    Activity_Sub_BackLogs.updateToDoStatusFor(getAdapterPosition());
+                            mRef.child("SubBackLogs").child(Activity_Sub_BackLogs.backLogKey).child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("todo");
+
+
                             cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaYellow));
                             linearLayout.setBackgroundColor(context.getResources().getColor(R.color.alphaYellow));
-                            break;
-                        case 1:
-                            cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaRed));
-                            linearLayout.setBackgroundColor(context.getResources().getColor(R.color.alphaRed));
+
 
                             break;
-                        case 2:
+                        case 1://progesss
+                            Activity_Sub_BackLogs.adapterPositionToChangeStatus = getAdapterPosition();
+
+                            Log.d("mytag", "bid in change status inprogress" + Activity_Sub_BackLogs.backLogKey);
+
+
+                            //  Activity_Sub_BackLogs.updateProgessStatusFor(getAdapterPosition());
+                            mRef.child("SubBackLogs").child(Activity_Sub_BackLogs.backLogKey).child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("inprogress");
+
+                            cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaRed));
+                            linearLayout.setBackgroundColor(context.getResources().getColor(R.color.alphaRed));
+                            break;
+                        case 2:///done
+                            Activity_Sub_BackLogs.adapterPositionToChangeStatus = getAdapterPosition();
+
+                            Log.d("mytag", "bid in change status done" + Activity_Sub_BackLogs.backLogKey);
+
+                            //    Activity_Sub_BackLogs.updateDoneStatusFor(getAdapterPosition());
+                            mRef.child("SubBackLogs").child(Activity_Sub_BackLogs.backLogKey).child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("done");
                             cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaGreen));
                             linearLayout.setBackgroundColor(context.getResources().getColor(R.color.alphaGreen));
 

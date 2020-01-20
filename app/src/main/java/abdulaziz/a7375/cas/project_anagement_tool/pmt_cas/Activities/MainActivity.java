@@ -33,7 +33,7 @@ public class MainActivity extends AppCompatActivity {
     FragmentManager fragmentManager;
     FragmentTransaction fragmentTransaction;
     FirebaseAuth mAuth;
-
+    public static String projectId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,17 +41,17 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         mAuth = FirebaseAuth.getInstance();
 
-        //toolbar = findViewById(R.id.toolbar);
-        //setSupportActionBar(toolbar);
-        //toolbar.setTitle("PMT_CAS");
+
+        Intent intent = getIntent();
+        projectId = intent.getStringExtra("projectId");
+        Log.d("mytag", "projectId in mainAct= " + projectId);
+
         ActionBar actionBar = getSupportActionBar();
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
-        //frameLayout = findViewById(R.id.fragment_container);
         fragmentManager = getSupportFragmentManager();
         fragmentTransaction = fragmentManager.beginTransaction();
 
         Fragment_BackLogs fragment_backLogs = new Fragment_BackLogs();
-        //FragmentShowAllDoctors doctors = new FragmentShowAllDoctors();
         fragmentTransaction.add(R.id.developer_profile_container, fragment_backLogs);
         fragmentTransaction.commit();
 

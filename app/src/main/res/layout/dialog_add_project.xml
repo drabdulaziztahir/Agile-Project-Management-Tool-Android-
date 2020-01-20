@@ -12,7 +12,8 @@
         android:text="The Project you want to add to this Company" />
 
     <de.hdodenhof.circleimageview.CircleImageView
-        android:id="@+id/projecIv"
+
+        android:id="@+id/projecIvDilgAddProject"
         android:layout_width="100dp"
         android:layout_height="100dp"
         android:layout_gravity="center"
@@ -20,19 +21,12 @@
         android:src="@drawable/ic_project" />
 
     <TextView
+        android:id="@+id/tvAddProjectImgDilgAddProject"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:text="add new pic?" />
 
-    <EditText
-        android:id="@+id/et_project_id"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:hint="Project Id" />
 
     <EditText
         android:id="@+id/et_project_name"

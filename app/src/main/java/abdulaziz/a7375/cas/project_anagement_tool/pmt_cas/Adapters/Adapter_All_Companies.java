@@ -1,6 +1,7 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 
 import android.content.Context;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -30,14 +31,18 @@ public class Adapter_All_Companies extends RecyclerView.Adapter<Adapter_All_Comp
     @NonNull
     @Override
     public Companies_ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(context).inflate(R.layout.rc_row_select_company,null);
+        context = parent.getContext();
+        View view = LayoutInflater.from(context).inflate(R.layout.rc_row_select_company,parent , false);
         return new Companies_ViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull Companies_ViewHolder holder, int position) {
         Model_Company company = list.get(position);
+        //Log.d("yyyyyyy","POsition adapter"+position);
+        //Log.d("yyyyyyy",company.getDomainUnique());
         holder.tvCompanyName.setText(company.getName());
+
         holder.tvCompanyDescription.setText(company.getDescription());
 
     }
@@ -60,7 +65,7 @@ public class Adapter_All_Companies extends RecyclerView.Adapter<Adapter_All_Comp
                 @Override
                 public void onClick(View v) {
                     Model_Company company = list.get(getAdapterPosition());
-                    listener.onItemClick(company.getAdminId(), company.getName());
+                    listener.onItemClick(company.getDomainUnique(), company.getName());
                 }
             });
         }

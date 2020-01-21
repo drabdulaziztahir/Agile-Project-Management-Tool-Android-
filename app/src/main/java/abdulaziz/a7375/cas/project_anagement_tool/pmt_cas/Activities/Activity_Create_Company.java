@@ -42,9 +42,7 @@ public class Activity_Create_Company extends AppCompatActivity {
         //Firebase Instane
         companyReference = MyFireBase.COMPANY_REFERENCE;
 
-        Intent intent = getIntent();
-
-        userPrimaryKey = intent.getStringExtra("UserPrimaryKey");
+        userPrimaryKey = Activity_Show_Companies.currentUserKey;
 
         reservedDomains = new ArrayList<>();
 
@@ -105,7 +103,6 @@ public class Activity_Create_Company extends AppCompatActivity {
                 domain = etCompanyDomain.getText().toString();
 
                 final Model_Company company = new Model_Company(name, domain, description, userPrimaryKey);
-                company.setAdminId(userPrimaryKey);
 
                 if (!name.isEmpty()) {
 
@@ -113,6 +110,7 @@ public class Activity_Create_Company extends AppCompatActivity {
 
                         if (!reservedDomains.contains(domain)) {
 
+                            Log.d("vvvvvvvvvvv", company.getAdminId());
                             companyReference.child(domain).child("CompanyDetails").setValue(company).addOnCompleteListener(new OnCompleteListener<Void>() {
                                 @Override
                                 public void onComplete(@NonNull Task<Void> task) {

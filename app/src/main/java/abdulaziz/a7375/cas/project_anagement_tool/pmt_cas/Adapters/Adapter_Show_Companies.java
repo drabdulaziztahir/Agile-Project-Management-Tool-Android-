@@ -1,6 +1,7 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 
 import android.content.Context;
+import android.content.Intent;
 import android.util.Log;
 import android.view.ContextMenu;
 import android.view.LayoutInflater;
@@ -58,17 +59,12 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
             itemView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-
+                    Intent intent = new Intent();
+                    intent.putExtra("companyKey", companyList.get(getAdapterPosition()).getDomainUnique());
+                    intent.putExtra("adminKey", companyList.get(getAdapterPosition()).getAdminId());
                 }
             });
 
-            itemView.setOnLongClickListener(new View.OnLongClickListener() {
-                @Override
-                public boolean onLongClick(View v) {
-
-                    return true;
-                }
-            });
         }
 
         @Override

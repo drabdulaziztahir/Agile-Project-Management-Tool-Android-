@@ -6,15 +6,20 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 
+import com.facebook.login.LoginManager;
+import com.google.android.gms.auth.api.Auth;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.ValueEventListener;
@@ -31,10 +36,13 @@ public class Activity_Show_Companies extends AppCompatActivity {
     RecyclerView rvShowCompanies;
     Adapter_Show_Companies adapterRvCompanies;
     List<Model_Company> companyList, filteredList;
-    String currentUserKey;
+    static String currentUserKey;
     Boolean isCurrentUserAdmin;
     FloatingActionButton fabCreateNewCompany;
     public static final int CREATE_COMPANY_REQUEST = 1;
+    public static final int ID_LOGOUT = 99;
+    FirebaseAuth mAuth;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -44,14 +52,14 @@ public class Activity_Show_Companies extends AppCompatActivity {
         rvShowCompanies = findViewById(R.id.rv_show_companies);
         fabCreateNewCompany = findViewById(R.id.fabCreateNewCompnay);
         companyList = new ArrayList<>();
+        mAuth = FirebaseAuth.getInstance();
 
         rvShowCompanies.setHasFixedSize(true);
         rvShowCompanies.setLayoutManager(new LinearLayoutManager(this));
 
-        SharedPreferences preferences = Activity_Show_Companies.this.getPreferences(Activity_Show_Companies.MODE_PRIVATE);
-        isCurrentUserAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),false);
-        currentUserKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User),null);
-
+        SharedPreferences preferences = Activity_Show_Companies.this.getSharedPreferences(getString(R.string.Shared_Preferences), Activity_Show_Companies.MODE_PRIVATE);
+        isCurrentUserAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
+        currentUserKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null);
         //companyList = getAllCompanies();
         getFilteredCompanies();
 
@@ -60,7 +68,7 @@ public class Activity_Show_Companies extends AppCompatActivity {
         fabCreateNewCompany.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivityForResult(new Intent(Activity_Show_Companies.this, Activity_Create_Company.class),CREATE_COMPANY_REQUEST);
+                startActivityForResult(new Intent(Activity_Show_Companies.this, Activity_Create_Company.class), CREATE_COMPANY_REQUEST);
             }
         });
 
@@ -92,31 +100,31 @@ public class Activity_Show_Companies extends AppCompatActivity {
         return super.onContextItemSelected(item);
     }
 
-    public List<Model_Company> getFilteredCompanies(){
+    public List<Model_Company> getFilteredCompanies() {
         MyFireBase.COMPANY_REFERENCE.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                for (DataSnapshot snapshot : dataSnapshot.getChildren()){
-                    Model_Company company = snapshot.getValue(Model_Company.class);
+                for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                    Model_Company company = snapshot.child("CompanyDetails").getValue(Model_Company.class);
+
                     //isCurrentUserAdmin
-                    Log.d("aaaaaaaaaaaaaShoW", "isCurrentUserAdmin" +isCurrentUserAdmin);
-
-                    if (true){
+                    if (isCurrentUserAdmin) {
                         //Matching Admins....
-                        Log.d("aaaaaaaaaaaaaaaShoW", "isCurrentUserAdmin" +isCurrentUserAdmin);
+                        Log.d("aaaaaaaaaaaaaaaShoW", "isCurrentUserAdmin" + isCurrentUserAdmin);
                         String adminId = company.getAdminId();
-                        if (currentUserKey!=null){
+                        if (currentUserKey != null) {
 
-                            Log.d("aaaaaaaaaaaaaaShoW", "isCurrentUserKey not null....yes");
-                            if (currentUserKey.equals(adminId)){
-                                Log.d("aaaaaaaaaaaaaShoW", "Company added"+company.getName());
+                            //Log.d("aaaaaaaaaaaaaaShoW", "isCurrentUserKey not null....yes");
+                            Log.d("aaaaaaaaaaaaaaShoW", "isCurrentUserKey not null....CurrentUserKEy" + currentUserKey + "adminId" + adminId);
+                            if (currentUserKey.equals(adminId)) {
+                                Log.d("aaaaaaaaaaaaaShoW", "Company added" + company.getName());
                                 companyList.add(company);
                                 Toast.makeText(Activity_Show_Companies.this, "Company Added", Toast.LENGTH_SHORT).show();
                             }
-                        }else{
+                        } else {
                             Toast.makeText(Activity_Show_Companies.this, "Current User Key not found", Toast.LENGTH_SHORT).show();
                         }
-                    }else{
+                    } else {
                         //Check developers....
 
                     }
@@ -138,10 +146,35 @@ public class Activity_Show_Companies extends AppCompatActivity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode== CREATE_COMPANY_REQUEST && resultCode == RESULT_OK){
+        if (requestCode == CREATE_COMPANY_REQUEST && resultCode == RESULT_OK) {
             //data.getStringExtra("")
             Toast.makeText(this, "Company Created", Toast.LENGTH_SHORT).show();
             //rvShowCompanies.notifyAll();
         }
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        menu.add(0, ID_LOGOUT, 0, "Log Out");
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+
+        if (item.getItemId() == ID_LOGOUT) {
+            if (mAuth != null) {
+                mAuth.signOut();
+                LoginManager.getInstance().logOut();
+                SharedPreferences sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
+                SharedPreferences.Editor editor = sharedPreferences.edit();
+                editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), false);
+                editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
+                editor.apply();
+                startActivity(new Intent(Activity_Show_Companies.this, Activity_SignIn.class));
+                finish();
+            }
+        }
+        return true;
     }
 }

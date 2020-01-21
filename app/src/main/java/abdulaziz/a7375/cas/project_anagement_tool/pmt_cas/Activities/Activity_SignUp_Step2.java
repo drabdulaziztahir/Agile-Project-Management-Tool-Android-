@@ -23,7 +23,7 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_D
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_SignUp_Step2 extends AppCompatActivity {
-    private String userPrimaryKey, username;
+    private String userPrimaryKey, username, devSelectedCompanyName, devSelectedCompanyId;
     private boolean isAdmin;
     EditText etGetUsername;
     SharedPreferences sharedPreferences;
@@ -35,25 +35,31 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
         setContentView(R.layout.activity__sign_up__step2);
 
         Button btnSetUsername = findViewById(R.id.btn_set_username);
-        Intent intent = getIntent();
-        sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
-
-
-        if (intent.getStringExtra("UserPrimaryKey") != null) {
-            userPrimaryKey = intent.getStringExtra("UserPrimaryKey");
-        } else {
-            //Get user Primary Key from Shared Preferences...
-            //Activity_SignUp.SHARED_PREFERENCE_NAME;
-            SharedPreferences sharedPreferences = getApplicationContext().getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
-            userPrimaryKey = sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null);
-            editor = sharedPreferences.edit();
-            editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),true);
-            editor.apply();
-
+        final Intent intent = getIntent();
+        userPrimaryKey = intent.getStringExtra("UserPrimaryKey");
+        if (!isAdmin) {
+            devSelectedCompanyId = intent.getStringExtra("SelectedCompanyId");
+            devSelectedCompanyName = intent.getStringExtra("SelectedCompanyName");
         }
 
-        isAdmin = intent.getBooleanExtra("IsAdmin", false);
 
+        sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
+
+//
+//        if (intent.getStringExtra("UserPrimaryKey") != null) {
+//
+//        } else {
+//            //Get user Primary Key from Shared Preferences...
+//            //Activity_SignUp.SHARED_PREFERENCE_NAME;
+//            SharedPreferences sharedPreferences = getApplicationContext().getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
+//            userPrimaryKey = sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null);
+//            editor = sharedPreferences.edit();
+//            // editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),true);
+//            editor.apply();
+//        }
+
+
+        isAdmin = intent.getBooleanExtra("IsAdmin", false);
         etGetUsername = findViewById(R.id.et_username_signup);
 
         btnSetUsername.setOnClickListener(new View.OnClickListener() {
@@ -75,16 +81,16 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
                                 if (task.isSuccessful()) {
                                     Toast.makeText(Activity_SignUp_Step2.this, "UserName Inserted Sucessfully.", Toast.LENGTH_SHORT).show();
 
-                                    //
                                     editor = sharedPreferences.edit();
-                                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete),true);
+                                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), true);
+                                    editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User), userPrimaryKey);
                                     editor.apply();
 
                                     //Goto Admin page
-                                        Intent intent = new Intent(Activity_SignUp_Step2.this, Activity_Show_Companies.class);
-                                        intent.putExtra("UserPrimaryKey", userPrimaryKey);
-                                        startActivity(intent);
-                                        finish();
+                                    Intent intent = new Intent(Activity_SignUp_Step2.this, Activity_Show_Companies.class);
+                                    intent.putExtra("UserPrimaryKey", userPrimaryKey);
+                                    startActivity(intent);
+                                    finish();
 
                                 } else {
                                     //IF Any Error Occurs...Task Unsccessful
@@ -108,17 +114,33 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
                                     Toast.makeText(Activity_SignUp_Step2.this, "UserName Inserted Sucessfully.", Toast.LENGTH_SHORT).show();
 
                                     editor = sharedPreferences.edit();
-                                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete),true);
-                                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),false);
+                                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), true);
+                                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
                                     editor.apply();
 
-
+                                    MyFireBase.COMPANY_REFERENCE.child(devSelectedCompanyId)
+                                            .child("Developers")
+                                            .child(userPrimaryKey)
+                                            .child("Status")
+                                            .setValue("Request_Is_Pending")
+                                            .addOnCompleteListener(new OnCompleteListener<Void>() {
+                                        @Override
+                                        public void onComplete(@NonNull Task<Void> task) {
+                                            if (task.isSuccessful()){
+                                                Intent intent1 = new Intent(Activity_SignUp_Step2.this, Activity_Developer_Approval.class);
+                                                intent1.putExtra("CompanyName", devSelectedCompanyName);
+                                                intent1.putExtra("CompanyId", devSelectedCompanyId);
+                                                intent1.putExtra("RequestedDeveloperId", userPrimaryKey);
+                                                startActivity(intent1);
+                                            }
+                                        }
+                                    });
                                     //FirebaseDatabase database1 = FirebaseDatabase.getInstance().getReference();
                                     //Goto Admin page
-                                        Intent intent = new Intent(Activity_SignUp_Step2.this, Activity_Show_Companies.class);
-                                        intent.putExtra("UserPrimaryKey", userPrimaryKey);
-                                        startActivity(intent);
-                                        finish();
+                                    Intent intent = new Intent(Activity_SignUp_Step2.this, Activity_Show_Companies.class);
+                                    intent.putExtra("UserPrimaryKey", userPrimaryKey);
+                                    startActivity(intent);
+                                    finish();
 
                                 } else {
                                     //IF Any Error Occurs...Task Unsccessful

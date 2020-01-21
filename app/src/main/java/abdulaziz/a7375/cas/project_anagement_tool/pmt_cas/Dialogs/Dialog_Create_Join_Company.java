@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,6 +15,7 @@ import android.widget.SimpleAdapter;
 import android.widget.Spinner;
 import android.widget.SpinnerAdapter;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -42,6 +44,8 @@ public class Dialog_Create_Join_Company extends DialogFragment {
     private SharedPreferences sharedPreferences;
     private SharedPreferences.Editor editor;
     TextView tvSelectDevelopers;
+    String selectedCompanyName, selectedCompanyId;
+
 
     public Dialog_Create_Join_Company(String userPrimaryKey){
         this.userPrimaryKey = userPrimaryKey;
@@ -61,16 +65,19 @@ public class Dialog_Create_Join_Company extends DialogFragment {
 
         sharedPreferences = v.getContext().getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
 
-
-        tvSelectDevelopers.setOnClickListener(new View.OnClickListener() {
+        final Bottom_Sheet_Select_Company selectCompany = new Bottom_Sheet_Select_Company(new Bottom_Sheet_Select_Company.ItemClickListener() {
             @Override
-            public void onClick(View v) {
-                startActivity(new Intent(getContext(), Activity_Show_Companies.class));
+            public void onItemClick(String itemId, String itemName) {
+                Toast.makeText(getContext(), itemName+" Selected.", Toast.LENGTH_SHORT).show();
+                tvSelectDevelopers.setText(itemName);
+                Log.d("bbbbbb", "Selected company name"+itemName);
+                selectedCompanyId = itemId;
+                selectedCompanyName = itemName;
             }
         });
 
-        spinner_companies = v.findViewById(R.id.spinner_companies);
 
+        spinner_companies = v.findViewById(R.id.spinner_companies);
 
 //        spinner_companies.setAdapter();
 //        ArrayAdapter<Model_Company> adapter = new ArrayAdapter<>();
@@ -95,12 +102,6 @@ public class Dialog_Create_Join_Company extends DialogFragment {
         tvSelectDevelopers.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Bottom_Sheet_Select_Company selectCompany = new Bottom_Sheet_Select_Company(new Bottom_Sheet_Select_Company.ItemClickListener() {
-                    @Override
-                    public void onItemClick(String itemId, String itemName) {
-                        tvSelectDevelopers.setText(itemName);
-                    }
-                });
                 selectCompany.show(getFragmentManager(), "Bottom_Sheet_Select_Company");
 
             }
@@ -109,16 +110,18 @@ public class Dialog_Create_Join_Company extends DialogFragment {
         continue_as_developer.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getContext(), Activity_SignUp_Step2.class);
-                editor = sharedPreferences.edit();
-                editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),false);
-                editor.apply();
+                if (selectedCompanyId !=null){
+                    Intent intent = new Intent(getContext(), Activity_SignUp_Step2.class);
+                    intent.putExtra("UserPrimaryKey", userPrimaryKey);
+                    intent.putExtra("IsAdmin",false);
+                    intent.putExtra("SelectedCompanyName", selectedCompanyName);
+                    intent.putExtra("SelectedCompanyId",selectedCompanyId);
+                    startActivity(intent);
+                    getActivity().finish();
+                }else{
+                    Toast.makeText(getContext(), "Select Company First", Toast.LENGTH_SHORT).show();
 
-
-                intent.putExtra("UserPrimaryKey", userPrimaryKey);
-                intent.putExtra("IsAdmin",false);
-                startActivity(intent);
-                getActivity().finish();
+                }
             }
         });
         return v;

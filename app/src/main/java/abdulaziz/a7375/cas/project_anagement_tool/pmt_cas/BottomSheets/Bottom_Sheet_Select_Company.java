@@ -53,15 +53,15 @@ public class Bottom_Sheet_Select_Company extends BottomSheetDialogFragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.bottom_sheet_dialog_assignee, container, false);
+        View view = inflater.inflate(R.layout.bottom_sheet_dialog_show_all_companies, container, false);
 
         //View childView = getLayoutInflater().inflate(R.layout.bottom_sheet_dialog_assignee_row, null);
-        rv_assign_company = view.findViewById(R.id.rv_assign_developers);
+        rv_assign_company = view.findViewById(R.id.rv_all_companies);
         rv_assign_company.setHasFixedSize(true);
         rv_assign_company.setLayoutManager(new LinearLayoutManager(getContext()));
 
         companyList = new ArrayList<>();
-        companyList = generateData();
+        generateData();
 
 //        CircleImageView circleImageView = childView.findViewById(R.id.assignee_person);
 //        TextView tvProjectName = childView.findViewById(R.id.tv_assignee_name);
@@ -80,11 +80,12 @@ public class Bottom_Sheet_Select_Company extends BottomSheetDialogFragment {
     }
 
     private List<Model_Company> generateData() {
+        Log.d("aaaaaaaaaaaaaa", "Getting all Companies");
         MyFireBase.COMPANY_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 for (DataSnapshot dataSnapshot1 : dataSnapshot.getChildren()){
-
+                    Log.d("aaaaaaaaaaaaaa", "Getting all Companies ...IN_METHOD");
                     Model_Company company = dataSnapshot1.child("CompanyDetails").getValue(Model_Company.class);
                     //Log.d("aaaaaaaaaaaaaaaaa", "Company adding"+ company.getName());
                     Log.d("aaaaaaaaaaaaaaaaaaa", dataSnapshot1.toString());

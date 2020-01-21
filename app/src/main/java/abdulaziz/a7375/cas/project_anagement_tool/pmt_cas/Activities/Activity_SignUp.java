@@ -12,8 +12,10 @@ import com.facebook.FacebookSdk;
 
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -203,10 +205,12 @@ public class Activity_SignUp extends AppCompatActivity {
     protected void onStart() {
         super.onStart();
         if (mAuth.getCurrentUser() != null) {
-            Intent intentToMainActivity = new Intent(Activity_SignUp.this, Activity_AllProjects.class);
-             intentToMainActivity.putExtra("flag","fromSignUp");
-            startActivity(intentToMainActivity);
-            finish();
+            SharedPreferences sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
+            if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete),false)){
+                startActivity( new Intent(Activity_SignUp.this, Activity_Show_Companies.class));
+                finish();
+            }
+
         }
     }
 

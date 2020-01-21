@@ -73,7 +73,6 @@ public class Activity_AllProjects extends AppCompatActivity {
     public String thumbImg = "";
 
     ProgressDialog progressDialog;
-
     de.hdodenhof.circleimageview.CircleImageView circleImageView;    //of Dialouge
 
     @Override
@@ -85,18 +84,13 @@ public class Activity_AllProjects extends AppCompatActivity {
         progressDialog.setMessage("uploading image please wait");
         progressDialog.setCanceledOnTouchOutside(false);
 
-
-//firebase
-
+        //firebase
         mRef = MyFireBase.ROOT_REFERENCE;
         all_projects_modelsList = new ArrayList<>();
-
         mRef = MyFireBase.ROOT_REFERENCE;
-
 
         //    firebaseStorage
         firebaseStorage = FirebaseStorage.getInstance().getReference("PMT_CAS");
-
 
         mRef.keepSynced(true);
         all_projects_modelsList = new ArrayList<>();
@@ -108,17 +102,10 @@ public class Activity_AllProjects extends AppCompatActivity {
         recyclerView.setAdapter(adapter_all_projects);
         recyclerView.setHasFixedSize(true);
         adapter_all_projects.notifyDataSetChanged();
-        //getComapny key From intent while creatin new company
 
 
-        final Intent intent = getIntent();
-        //   companyKey = intent.getStringExtra("companyKey");
-//for testing
-        companyKey = "comapnyKey";
-        if (!intent.getBooleanExtra("isUserNameInserted", false)) {
-            startActivity(new Intent(Activity_AllProjects.this, Activity_SignUp_Step2.class));
-        }
-
+        Intent intent = getIntent();
+        companyKey = intent.getStringExtra("companyKey");
 
         getSupportActionBar().hide();
         //add new project

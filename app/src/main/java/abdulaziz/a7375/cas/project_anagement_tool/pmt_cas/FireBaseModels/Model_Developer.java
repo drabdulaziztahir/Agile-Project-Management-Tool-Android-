@@ -1,8 +1,47 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels;
 
 public class Model_Developer {
-    private String name, description, picture, uid;
+    private String name;
+    private String description;
+    private String picture;
+    private String uid;
+    private String phoneNumber;
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    private String email;
     private boolean selected;
+    private int assignedTasks, doneTasks;
+
+    public int getAssignedTasks() {
+        return assignedTasks;
+    }
+
+    public void setAssignedTasks(int assignedTasks) {
+        this.assignedTasks = assignedTasks;
+    }
+
+    public int getDoneTasks() {
+        return doneTasks;
+    }
+
+    public void setDoneTasks(int doneTasks) {
+        this.doneTasks = doneTasks;
+    }
 
     public Model_Developer(String name, String description, boolean selected) {
         this.name = name;

@@ -17,6 +17,8 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Admin;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -24,6 +26,8 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
     private String userPrimaryKey, username;
     private boolean isAdmin;
     EditText etGetUsername;
+    SharedPreferences sharedPreferences;
+    SharedPreferences.Editor editor;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,6 +36,8 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
 
         Button btnSetUsername = findViewById(R.id.btn_set_username);
         Intent intent = getIntent();
+        sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
+
 
         if (intent.getStringExtra("UserPrimaryKey") != null) {
             userPrimaryKey = intent.getStringExtra("UserPrimaryKey");
@@ -40,6 +46,9 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
             //Activity_SignUp.SHARED_PREFERENCE_NAME;
             SharedPreferences sharedPreferences = getApplicationContext().getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
             userPrimaryKey = sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null);
+            editor = sharedPreferences.edit();
+            editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),true);
+            editor.apply();
 
         }
 
@@ -54,40 +63,81 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
                 FirebaseDatabase database = FirebaseDatabase.getInstance();
                 DatabaseReference dbref = null;
                 dbref = isAdmin ? database.getReference("PMT_CAS").child("Users").child("Admins") : database.getReference("PMT_CAS").child("Users").child("Developers");
+                if (isAdmin) {
+                    Model_Admin admin = new Model_Admin();
+                    admin.setName(username);
+                    admin.setUid(userPrimaryKey);
 
-                if (userPrimaryKey != null) {
-                    dbref.child(userPrimaryKey).child("name").setValue(username).addOnCompleteListener(new OnCompleteListener<Void>() {
-                        @Override
-                        public void onComplete(@NonNull Task<Void> task) {
-                            if (task.isSuccessful()) {
-                                Toast.makeText(Activity_SignUp_Step2.this, "UserName Inserted Sucessfully.", Toast.LENGTH_SHORT).show();
-                                if (isAdmin) {
+                    if (userPrimaryKey != null) {
+                        dbref.child(userPrimaryKey).setValue(admin).addOnCompleteListener(new OnCompleteListener<Void>() {
+                            @Override
+                            public void onComplete(@NonNull Task<Void> task) {
+                                if (task.isSuccessful()) {
+                                    Toast.makeText(Activity_SignUp_Step2.this, "UserName Inserted Sucessfully.", Toast.LENGTH_SHORT).show();
+
+                                    //
+                                    editor = sharedPreferences.edit();
+                                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete),true);
+                                    editor.apply();
+
                                     //Goto Admin page
-                                    Intent intent = new Intent(Activity_SignUp_Step2.this, Activity_Create_Company.class);
-                                    intent.putExtra("UserPrimaryKey", userPrimaryKey);
-                                    startActivity(intent);
-                                    finish();
+                                        Intent intent = new Intent(Activity_SignUp_Step2.this, Activity_Show_Companies.class);
+                                        intent.putExtra("UserPrimaryKey", userPrimaryKey);
+                                        startActivity(intent);
+                                        finish();
+
                                 } else {
-                                    //Goto Developer page
-                                    Intent intent = new Intent(Activity_SignUp_Step2.this, Activity_Developer_Approval.class);
-                                    intent.putExtra("UserPrimaryKey", userPrimaryKey);
-                                    startActivity(intent);
-                                    finish();
+                                    //IF Any Error Occurs...Task Unsccessful
+                                    Toast.makeText(Activity_SignUp_Step2.this, "Some Error Occured Please try again", Toast.LENGTH_SHORT).show();
                                 }
-
-                            } else {
-                                //IF Any Error Occurs...Task Unsccessful
-                                Toast.makeText(Activity_SignUp_Step2.this, "Some Error Occured Please try again", Toast.LENGTH_SHORT).show();
                             }
-                        }
-                    });
+                        });
 
-                }//User Null..
+                    }//User Null..
+
+
+                } else {
+                    Model_Developer developer = new Model_Developer(username, "My Description", false);
+                    developer.setUid(userPrimaryKey);
+
+                    if (userPrimaryKey != null) {
+                        dbref.child(userPrimaryKey).setValue(developer).addOnCompleteListener(new OnCompleteListener<Void>() {
+                            @Override
+                            public void onComplete(@NonNull Task<Void> task) {
+                                if (task.isSuccessful()) {
+                                    Toast.makeText(Activity_SignUp_Step2.this, "UserName Inserted Sucessfully.", Toast.LENGTH_SHORT).show();
+
+                                    editor = sharedPreferences.edit();
+                                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete),true);
+                                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),false);
+                                    editor.apply();
+
+
+                                    //FirebaseDatabase database1 = FirebaseDatabase.getInstance().getReference();
+                                    //Goto Admin page
+                                        Intent intent = new Intent(Activity_SignUp_Step2.this, Activity_Show_Companies.class);
+                                        intent.putExtra("UserPrimaryKey", userPrimaryKey);
+                                        startActivity(intent);
+                                        finish();
+
+                                } else {
+                                    //IF Any Error Occurs...Task Unsccessful
+                                    Toast.makeText(Activity_SignUp_Step2.this, "Some Error Occured Please try again", Toast.LENGTH_SHORT).show();
+                                }
+                            }
+                        });
+
+                    }//User Null..
+
+                }//user is developer.
 
             }//On Click.
 
         });//Button Click listener.
 
     }//On create.
+
+    public void gotoNext(Object obj) {
+    }
 
 }

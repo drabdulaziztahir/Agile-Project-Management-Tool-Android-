@@ -11,5 +11,6 @@
     <string name="Shared_Preferences_Key_Get_Current_User">CURRENT_USER_UID</string>
     <string name="Shared_Preferences_Key_Is_Current_User_Admin">IS_CURRENT_USER_ADMIN</string>
     <string name="Shared_Preferences_Key_Get_Current_UserName">CURRENT_USER_NAME</string>
+    <string name="Shared_Preferences_Key_Initial_Setup_Complete">INITIAL_SETTINGS_PROFILE</string>
 
 </resources>

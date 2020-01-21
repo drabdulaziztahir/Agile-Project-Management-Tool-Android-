@@ -1,16 +1,20 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MenuItem;
+import android.view.View;
 import android.widget.Toast;
 
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.ValueEventListener;
@@ -29,28 +33,36 @@ public class Activity_Show_Companies extends AppCompatActivity {
     List<Model_Company> companyList, filteredList;
     String currentUserKey;
     Boolean isCurrentUserAdmin;
+    FloatingActionButton fabCreateNewCompany;
+    public static final int CREATE_COMPANY_REQUEST = 1;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__show__companies);
 
-        companyList = new ArrayList<>();
+        //Initializing...
         rvShowCompanies = findViewById(R.id.rv_show_companies);
+        fabCreateNewCompany = findViewById(R.id.fabCreateNewCompnay);
+        companyList = new ArrayList<>();
+
         rvShowCompanies.setHasFixedSize(true);
         rvShowCompanies.setLayoutManager(new LinearLayoutManager(this));
 
-        SharedPreferences preferences = this.getPreferences(Activity_Show_Companies.MODE_PRIVATE);
+        SharedPreferences preferences = Activity_Show_Companies.this.getPreferences(Activity_Show_Companies.MODE_PRIVATE);
         isCurrentUserAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),false);
         currentUserKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User),null);
 
         //companyList = getAllCompanies();
-
         getFilteredCompanies();
 
         //Setting adapter
 
-
-
+        fabCreateNewCompany.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivityForResult(new Intent(Activity_Show_Companies.this, Activity_Create_Company.class),CREATE_COMPANY_REQUEST);
+            }
+        });
 
     }
 
@@ -81,19 +93,23 @@ public class Activity_Show_Companies extends AppCompatActivity {
     }
 
     public List<Model_Company> getFilteredCompanies(){
-        MyFireBase.COMPANY_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
+        MyFireBase.COMPANY_REFERENCE.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()){
                     Model_Company company = snapshot.getValue(Model_Company.class);
                     //isCurrentUserAdmin
-                    if (isCurrentUserAdmin){
+                    Log.d("aaaaaaaaaaaaaShoW", "isCurrentUserAdmin" +isCurrentUserAdmin);
+
+                    if (true){
                         //Matching Admins....
+                        Log.d("aaaaaaaaaaaaaaaShoW", "isCurrentUserAdmin" +isCurrentUserAdmin);
                         String adminId = company.getAdminId();
                         if (currentUserKey!=null){
 
+                            Log.d("aaaaaaaaaaaaaaShoW", "isCurrentUserKey not null....yes");
                             if (currentUserKey.equals(adminId)){
+                                Log.d("aaaaaaaaaaaaaShoW", "Company added"+company.getName());
                                 companyList.add(company);
                                 Toast.makeText(Activity_Show_Companies.this, "Company Added", Toast.LENGTH_SHORT).show();
                             }
@@ -117,5 +133,15 @@ public class Activity_Show_Companies extends AppCompatActivity {
         });
 
         return companyList;
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode== CREATE_COMPANY_REQUEST && resultCode == RESULT_OK){
+            //data.getStringExtra("")
+            Toast.makeText(this, "Company Created", Toast.LENGTH_SHORT).show();
+            //rvShowCompanies.notifyAll();
+        }
     }
 }

@@ -29,6 +29,7 @@ import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Show_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_SignUp_Step2;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets.Bottom_Sheet_Select_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
@@ -40,6 +41,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
     private Spinner spinner_companies;
     private SharedPreferences sharedPreferences;
     private SharedPreferences.Editor editor;
+    TextView tvSelectDevelopers;
 
     public Dialog_Create_Join_Company(String userPrimaryKey){
         this.userPrimaryKey = userPrimaryKey;
@@ -54,7 +56,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
         Button continue_as_admin, continue_as_developer;
         continue_as_admin = v.findViewById(R.id.btn_continue_as_admin);
         continue_as_developer = v.findViewById(R.id.btn_continue_as_developer);
-        TextView tvSelectDevelopers;
+        getDialog().setCancelable(false);
         tvSelectDevelopers = v.findViewById(R.id.textView40);
 
         sharedPreferences = v.getContext().getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
@@ -93,7 +95,13 @@ public class Dialog_Create_Join_Company extends DialogFragment {
         tvSelectDevelopers.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
+                Bottom_Sheet_Select_Company selectCompany = new Bottom_Sheet_Select_Company(new Bottom_Sheet_Select_Company.ItemClickListener() {
+                    @Override
+                    public void onItemClick(String itemId, String itemName) {
+                        tvSelectDevelopers.setText(itemName);
+                    }
+                });
+                selectCompany.show(getFragmentManager(), "Bottom_Sheet_Select_Company");
 
             }
         });
@@ -105,6 +113,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
                 editor = sharedPreferences.edit();
                 editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),false);
                 editor.apply();
+
 
                 intent.putExtra("UserPrimaryKey", userPrimaryKey);
                 intent.putExtra("IsAdmin",false);
@@ -125,4 +134,5 @@ public class Dialog_Create_Join_Company extends DialogFragment {
             dialog.getWindow().setLayout(width, height);
         }
     }
+
 }

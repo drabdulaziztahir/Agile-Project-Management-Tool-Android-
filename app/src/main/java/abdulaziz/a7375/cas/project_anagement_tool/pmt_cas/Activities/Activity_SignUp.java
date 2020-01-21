@@ -67,7 +67,7 @@ public class Activity_SignUp extends AppCompatActivity {
         setContentView(R.layout.activity_signup);
         getSupportActionBar().hide();
 
-initViews();
+        initViews();
         //to signOut
         /////FireBaseAuth.getInstance().signOut();
 

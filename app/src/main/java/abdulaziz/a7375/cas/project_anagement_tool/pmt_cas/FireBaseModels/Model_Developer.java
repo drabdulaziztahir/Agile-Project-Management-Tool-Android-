@@ -7,6 +7,9 @@ public class Model_Developer {
     private String uid;
     private String phoneNumber;
 
+    public Model_Developer() {
+    }
+
     public String getPhoneNumber() {
         return phoneNumber;
     }

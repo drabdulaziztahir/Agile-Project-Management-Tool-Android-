@@ -18,6 +18,8 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_D
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_Create_Sprint_3 extends AppCompatActivity {
+    //Activity For Selecting Developers for Sprint.........
+
     Button btn_finish;
     RecyclerView rv_select_developers;
     @Override
@@ -29,6 +31,7 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
         btn_finish.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+
                 startActivity(new Intent(Activity_Create_Sprint_3.this, Activity_Create_Sprint_4.class));
             }
         });
@@ -38,9 +41,11 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
         rv_select_developers.setLayoutManager(new LinearLayoutManager(this));
         rv_select_developers.setAdapter(new Adapter_All_Developers(generateDevelopers(), new Adapter_All_Developers.DeveloperOnClick() {
             @Override
-            public void developerOnClick(int position) {
+            public void developerOnClick(int position, String id) {
                 // Go to activity that shows details of developer
-
+                Intent intent = new Intent(Activity_Create_Sprint_3.this, Activity_Profile.class);
+                intent.putExtra("DeveloperId",id);
+                startActivity(intent);
             }
         }));
         rv_select_developers.addItemDecoration(new DividerItemDecoration(this,DividerItemDecoration.VERTICAL));

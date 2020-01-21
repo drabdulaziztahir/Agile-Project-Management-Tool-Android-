@@ -2,7 +2,6 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 
 import android.content.Context;
 import android.content.Intent;
-import android.util.Log;
 import android.view.ContextMenu;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -15,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -55,16 +55,15 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
             tvDescription = itemView.findViewById(R.id.row_company_description);
 
             itemView.setOnCreateContextMenuListener(this);
-
             itemView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    Intent intent = new Intent();
+                    Intent intent = new Intent(context, Activity_AllProjects.class);
                     intent.putExtra("companyKey", companyList.get(getAdapterPosition()).getDomainUnique());
                     intent.putExtra("adminKey", companyList.get(getAdapterPosition()).getAdminId());
+                    context.startActivity(intent);
                 }
             });
-
         }
 
         @Override

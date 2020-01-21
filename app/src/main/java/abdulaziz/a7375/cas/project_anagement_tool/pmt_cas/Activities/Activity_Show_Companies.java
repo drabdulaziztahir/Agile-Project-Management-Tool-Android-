@@ -63,6 +63,9 @@ public class Activity_Show_Companies extends AppCompatActivity {
         //companyList = getAllCompanies();
         getFilteredCompanies();
 
+        if (!isCurrentUserAdmin){
+            fabCreateNewCompany.setEnabled(false);
+        }
         //Setting adapter
 
         fabCreateNewCompany.setOnClickListener(new View.OnClickListener() {
@@ -119,7 +122,6 @@ public class Activity_Show_Companies extends AppCompatActivity {
                             if (currentUserKey.equals(adminId)) {
                                 Log.d("aaaaaaaaaaaaaShoW", "Company added" + company.getName());
                                 companyList.add(company);
-                                Toast.makeText(Activity_Show_Companies.this, "Company Added", Toast.LENGTH_SHORT).show();
                             }
                         } else {
                             Toast.makeText(Activity_Show_Companies.this, "Current User Key not found", Toast.LENGTH_SHORT).show();

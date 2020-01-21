@@ -282,7 +282,6 @@ public class Activity_AllProjects extends AppCompatActivity {
                         .into(circleImageView);
 
 
-
                 final EditText etProjectName = dialog.findViewById(R.id.et_project_name);
                 etProjectName.setText(projects_model.getProjectName());
 

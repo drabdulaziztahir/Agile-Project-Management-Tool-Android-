@@ -26,21 +26,6 @@ public class Activity_Create_Sprint2 extends AppCompatActivity {
                 startActivity(new Intent(Activity_Create_Sprint2.this, Activity_Create_Sprint_3.class));
             }
         });
-        DatePickerTimeline end_date_picker = findViewById(R.id.end_date_picker);
-// Set a Start date (Default, 1 Jan 1970)
-        end_date_picker.setInitialDate(2019, 3, 21);
-// Set a date Selected Listener
-        end_date_picker.setOnDateSelectedListener(new OnDateSelectedListener() {
-            @Override
-            public void onDateSelected(int year, int month, int day, int dayOfWeek) {
-                // Do Something
-            }
-
-            @Override
-            public void onDisabledDateSelected(int year, int month, int day, int dayOfWeek, boolean isDisabled) {
-                // Do Something
-            }
-        });
 
 
         DatePickerTimeline start_date_picker = findViewById(R.id.start_date_picker);
@@ -58,6 +43,24 @@ public class Activity_Create_Sprint2 extends AppCompatActivity {
                 // Do Something
             }
         });
+
+
+        DatePickerTimeline end_date_picker = findViewById(R.id.end_date_picker);
+// Set a Start date (Default, 1 Jan 1970)
+        end_date_picker.setInitialDate(2019, 3, 21);
+// Set a date Selected Listener
+        end_date_picker.setOnDateSelectedListener(new OnDateSelectedListener() {
+            @Override
+            public void onDateSelected(int year, int month, int day, int dayOfWeek) {
+                // Do Something
+            }
+
+            @Override
+            public void onDisabledDateSelected(int year, int month, int day, int dayOfWeek, boolean isDisabled) {
+                // Do Something
+            }
+        });
+
 
 // Disable date
         //Date[] dates = {Calendar.getInstance().getTime()};

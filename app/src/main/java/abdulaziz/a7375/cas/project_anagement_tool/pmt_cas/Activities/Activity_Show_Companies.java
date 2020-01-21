@@ -59,7 +59,7 @@ public class Activity_Show_Companies extends AppCompatActivity {
 
         SharedPreferences preferences = Activity_Show_Companies.this.getSharedPreferences(getString(R.string.Shared_Preferences), Activity_Show_Companies.MODE_PRIVATE);
         isCurrentUserAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
-        currentUserKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null);
+        currentUserKey = mAuth.getUid();
         //companyList = getAllCompanies();
         getFilteredCompanies();
 
@@ -112,7 +112,7 @@ public class Activity_Show_Companies extends AppCompatActivity {
                         //Matching Admins....
                         Log.d("aaaaaaaaaaaaaaaShoW", "isCurrentUserAdmin" + isCurrentUserAdmin);
                         String adminId = company.getAdminId();
-                        if (currentUserKey != null) {
+                        if (!currentUserKey.isEmpty()) {
 
                             //Log.d("aaaaaaaaaaaaaaShoW", "isCurrentUserKey not null....yes");
                             Log.d("aaaaaaaaaaaaaaShoW", "isCurrentUserKey not null....CurrentUserKEy" + currentUserKey + "adminId" + adminId);
@@ -126,7 +126,21 @@ public class Activity_Show_Companies extends AppCompatActivity {
                         }
                     } else {
                         //Check developers....
+                        Log.d("pppppppppp","I'm a developer");
+                        for (DataSnapshot snapshot1:snapshot.child("Developers").getChildren()){
+                            Log.d("pppppppppp","Snapshot"+snapshot1.toString());
+                            String str = snapshot1.getKey();
+                            if (currentUserKey.equals(str)){
+                                Log.d("pppppppppp","Snapshot maching with devName"+snapshot1.toString());
+                                if (snapshot1.child("Status").getValue().equals("Ok")){
 
+                                    companyList.add(company);
+                                    if (adapterRvCompanies!=null){
+                                        adapterRvCompanies.notifyDataSetChanged();
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
                 adapterRvCompanies = new Adapter_Show_Companies(companyList);

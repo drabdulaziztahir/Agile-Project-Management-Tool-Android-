@@ -3,7 +3,9 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
@@ -25,6 +27,8 @@ public class Activity_Developer_Approval extends AppCompatActivity {
     String userPrimaryKey, companyId, companyName;
     LottieAnimationView lottieWaiting;
     FirebaseAuth mAuth;
+    SharedPreferences sharedPreferences;
+    SharedPreferences.Editor editor;
     TextView tvShowInfo;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,28 +37,42 @@ public class Activity_Developer_Approval extends AppCompatActivity {
         Intent intent = getIntent();
 
         mAuth = FirebaseAuth.getInstance();
-        userPrimaryKey = intent.getStringExtra("RequestedDeveloperId");
-        companyId = intent.getStringExtra("CompanyId");
-        companyName = intent.getStringExtra("CompnayName");
+        sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
+
+        //First try to get data from intent..
+        if (intent.getStringExtra("CompanyId") !=null){
+            userPrimaryKey = intent.getStringExtra("RequestedDeveloperId");
+            companyId = intent.getStringExtra("CompanyId");
+            companyName = intent.getStringExtra("CompnayName");
+        }else{
+            //Else from Shared Preferences..
+            userPrimaryKey = mAuth.getUid();
+            companyId = sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Developer_Waiting_CompanyId),null);
+
+        }
         tvShowInfo = findViewById(R.id.textView39);
         tvShowInfo.setText("We have sent your request to Administrator of \""+companyName+"\" \n As soon as they Accept your request we'll redirect you to Select Project.");
 
+        //Log.d("zzzzzzzzzzzzz","COMPANY_REFERENCE...."+MyFireBase.COMPANY_REFERENCE.getKey()+  companyId+"+companyId+"+   userPrimaryKey+"userPrimaryKey");
         MyFireBase.COMPANY_REFERENCE.child(companyId)
                 .child("Developers")
                 .child(userPrimaryKey)
-                .addListenerForSingleValueEvent(new ValueEventListener() {
-
+                .addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                if (dataSnapshot.getValue().equals("Ok")){
-                    Intent intent1 = new Intent(Activity_Developer_Approval.this, Activity_Show_Companies.class);
-
-                    startActivity(intent1);
-                }
                 Log.d("zzzzz", "Key"+dataSnapshot.getKey());
                 Log.d("zzzzz", "Snapshot"+dataSnapshot.toString());
                 Log.d("zzzzz", "GET String"+dataSnapshot.getValue());
-            }
+                String status = (String) dataSnapshot.child("Status").getValue();
+                if (status.equals("Ok")){
+                    editor = sharedPreferences.edit();
+                    editor.putString(getString(R.string.Shared_Preferences_Key_Developer_Waiting_CompanyId),null);
+                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting),true);
+                    Intent intent1 = new Intent(Activity_Developer_Approval.this, Activity_Show_Companies.class);
+                    startActivity(intent1);
+                    finish();
+                }
+               }
 
             @Override
             public void onCancelled(@NonNull DatabaseError databaseError) {

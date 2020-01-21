@@ -127,6 +127,10 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
                                         @Override
                                         public void onComplete(@NonNull Task<Void> task) {
                                             if (task.isSuccessful()){
+                                                editor = sharedPreferences.edit();
+                                                editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting),true);
+                                                editor.putString(getString(R.string.Shared_Preferences_Key_Developer_Waiting_CompanyId),devSelectedCompanyId);
+                                                editor.apply();
                                                 Intent intent1 = new Intent(Activity_SignUp_Step2.this, Activity_Developer_Approval.class);
                                                 intent1.putExtra("CompanyName", devSelectedCompanyName);
                                                 intent1.putExtra("CompanyId", devSelectedCompanyId);

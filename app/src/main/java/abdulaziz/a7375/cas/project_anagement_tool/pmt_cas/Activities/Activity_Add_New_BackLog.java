@@ -71,10 +71,11 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
     private List<Model_sub_back_logs> model_sub_back_logsList;
 
     Button btnSubBackLogs, btnCreateNewBLFinal;
-    String name, description, status;
 
-    EditText etCommentEditAble;
-    TextView tvName, tvDescription, tvStatus, tvCommentBy, tvAddNewAttchMent, tvAddNewComment;
+    EditText etBackLogName, etBackLogDescription, etCommentEditAble;
+
+    TextView tvStatus, tvCommentBy, tvAddNewAttchMent, tvAddNewComment;
+
     ImageView ivAssigne;
 
     static String projectKey;
@@ -123,6 +124,8 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         Log.d("mytag", "backLogKey in creatBl " + projectKey);
 
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
+
+
         tvAddNewAttchMent.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -132,6 +135,8 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                 bottomSheetAttachment.show(getSupportFragmentManager(), Bottom_Sheet_Attachment.TAG);
             }
         });
+
+
         ivAssigne.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -144,6 +149,8 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         nothing_to_show.setAnimation(R.raw.nothing_to_show);
         nothing_to_show.playAnimation();
         //add sub backLogs
+
+
         btnSubBackLogs.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -153,6 +160,10 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                 dialogAddNewSubBL.setContentView(R.layout.dialogue_add_sub_backlogs);
                 final EditText etTitle = dialogAddNewSubBL.findViewById(R.id.etTitle_dialogue_add_new_sub_Bl);
                 final EditText etDescription = dialogAddNewSubBL.findViewById(R.id.etDescription_dialogue_add_new_sub_Bl);
+                EditText etStatusSpinner = dialogAddNewSubBL.findViewById(R.id.et_Status_dialogue_add_new_sub_Bl);
+                etStatusSpinner.setText("To do");
+                etStatusSpinner.setEnabled(false);
+
                 Button btnAdd = dialogAddNewSubBL.findViewById(R.id.btnAdd_dialogue_add_new_sub_Bl);
                 Button btnCancel = dialogAddNewSubBL.findViewById(R.id.btnCancel_dialogue_add_new_sub_Bl);
 
@@ -161,6 +172,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                     public void onClick(View view) {
 
                         String pushId = mRef.child("BackLogs").child(projectKey).child(backLogKey).child("SubBackLogs").push().getKey();
+
                         Model_sub_back_logs subBackLogs = new Model_sub_back_logs();
                         subBackLogs.setId(pushId);
                         subBackLogs.setStatus("todo");
@@ -194,54 +206,70 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
             @Override
             public void onClick(View view) {
                 //create model and set in firebase
-                progressDialog.create();
-                progressDialog.setCancelable(false);
-                progressDialog.show();
-                progressDialog.setMessage("please wait uploading images");
-                //    ProgressDialog.show(Activity_Add_New_BackLog.this,"please wait","uploading Images",false,false);
 
-                //uploading sub Tasks First
-                progressDialog.setMessage("uploading subBackLog");
-                uploadSubTasks(model_sub_back_logsList);
+                if (!etBackLogName.getText().toString().equals("")) {
 
-                //updating node for  AttachMents
-                progressDialog.setMessage("uploading attachMents");
-                generataMetaDataOfImageUpload();
+                    if (!etBackLogDescription.getText().toString().equals("")) {
+
+                        progressDialog.create();
+                        progressDialog.setCancelable(false);
+                        progressDialog.show();
+                        progressDialog.setMessage("please wait Uploading");
+                        //    ProgressDialog.show(Activity_Add_New_BackLog.this,"please wait","uploading Images",false,false);
+
+                        //uploading sub Tasks First
+                        progressDialog.setMessage("uploading SubBackLog");
+                        uploadSubTasks(model_sub_back_logsList);
+
+                        //updating node for  AttachMents
+                        progressDialog.setMessage("uploading Attachments");
+                        generataMetaDataOfImageUpload();
+
+                        //create comments node and add initial comment
+                        progressDialog.setMessage("uploading Comments");
+                        String CommentNodePushId = uploadCOmments(etCommentEditAble.getText().toString());
 
 
-                //updating node for backLog Profile
-                progressDialog.setMessage("uploading backLog Profile");
-                Map<String, Object> backLogProfileMap = new HashMap<>();
-                backLogProfileMap.put("backLogId", backLogKey);
-                backLogProfileMap.put("isSelected", false);
-                backLogProfileMap.put("assignee_thumbnail", "asssginedToId");
-                backLogProfileMap.put("assignee_id", "assignedToId");
-                backLogProfileMap.put("currentStatus", "todo");
-                backLogProfileMap.put("backLogName", "backLogname");
-                backLogProfileMap.put("commentId", "initialCommentId");
-                Log.d("downloadurlll", Thread.currentThread().getName() + "");
-                //parent
-                Map<String, Object> parentMap = new HashMap<>();
-                parentMap.put("BackLogProfile", backLogProfileMap);
+                        //updating node for backLog Profile
+                        progressDialog.setMessage("uploading backLog Profile");
 
-                mRef.child("BackLogs").child(projectKey).child(backLogKey).updateChildren(parentMap).addOnCompleteListener(new OnCompleteListener<Void>() {
-                    @Override
-                    public void onComplete(@NonNull Task<Void> task) {
-                        if (task.isSuccessful()) {
-                            Toast.makeText(Activity_Add_New_BackLog.this, "backLog added successfull", Toast.LENGTH_SHORT).show();
-                            //   Fragment_BackLogs.backLogsList.add(model_backLog);
-                            // Fragment_BackLogs.mBackLogAdapter.notifyDataSetChanged();
-                            Log.d("downloadurlll", "upload db finished");
-                            progressDialog.setMessage("task created");
-                            progressDialog.dismiss();
-                            finish();
-                        } else {
-                            Toast.makeText(Activity_Add_New_BackLog.this, "backLogAdded failed: " + task.getException().getLocalizedMessage(), Toast.LENGTH_SHORT).show();
-                            progressDialog.setMessage("task creation failed");
-                            progressDialog.setCancelable(true);
-                        }
+                        Map<String, Object> backLogProfileMap = new HashMap<>();
+                        backLogProfileMap.put("backLogId", backLogKey);
+                        backLogProfileMap.put("isSelected", false);
+                        backLogProfileMap.put("assignee_thumbnail", "asssginedToId");
+                        backLogProfileMap.put("assignee_id", "assignedToId");
+                        backLogProfileMap.put("currentStatus", "todo");
+                        backLogProfileMap.put("backLogName", etBackLogName.getText().toString());
+                        backLogProfileMap.put("description", etBackLogDescription.getText().toString());
+                        backLogProfileMap.put("commentId", CommentNodePushId);
+                        Log.d("downloadurlll", Thread.currentThread().getName() + "");
+
+                        mRef.child("BackLogs").child(projectKey).child(backLogKey).child("BackLogProfile").updateChildren(backLogProfileMap).addOnCompleteListener(new OnCompleteListener<Void>() {
+                            @Override
+                            public void onComplete(@NonNull Task<Void> task) {
+                                if (task.isSuccessful()) {
+                                    Toast.makeText(Activity_Add_New_BackLog.this, "backLog added successfull", Toast.LENGTH_SHORT).show();
+                                    //   Fragment_BackLogs.backLogsList.add(model_backLog);
+                                    // Fragment_BackLogs.mBackLogAdapter.notifyDataSetChanged();
+                                    Log.d("downloadurlll", "upload db finished");
+                                    progressDialog.setMessage("task created");
+                                    progressDialog.dismiss();
+                                    finish();
+                                } else {
+                                    Toast.makeText(Activity_Add_New_BackLog.this, "backLogAdded failed: " + task.getException().getLocalizedMessage(), Toast.LENGTH_SHORT).show();
+                                    progressDialog.setMessage("task creation failed");
+                                    progressDialog.setCancelable(true);
+                                }
+                            }
+                        });
+
+
                     }
-                });
+                    Toast.makeText(Activity_Add_New_BackLog.this, "Enter BackLog Description", Toast.LENGTH_SHORT).show();
+                }
+                Toast.makeText(Activity_Add_New_BackLog.this, "Enter BackLog Name", Toast.LENGTH_SHORT).show();
+
+
             }
         });
         //if no subTask gone rv sub logs else show details
@@ -253,6 +281,21 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         rv_Sub_Bl.setHasFixedSize(true);
 
         bottomSheetAssignee = new Bottom_Sheet_Assignee();
+    }
+
+    private String uploadCOmments(String initialComment) {
+
+        String CommentNodePushId = mRef.child("BackLogs").child(projectKey).child(backLogKey).child("Commnets").push().getKey();
+
+        String initialCommentPushId = mRef.child("BackLogs").child(projectKey).child(backLogKey).child("Commnets").child(CommentNodePushId).push().getKey();
+
+        if (!initialComment.equals("")) {
+            Map<String, Object> initialCommentMap = new HashMap<>();
+            initialCommentMap.put(initialCommentPushId, initialComment);
+            mRef.child("BackLogs").child(projectKey).child(backLogKey).child("Commnets").child(CommentNodePushId).updateChildren(initialCommentMap);
+        }
+
+        return CommentNodePushId;
     }
 
     private void uploadSubTasks(List<Model_sub_back_logs> model_sub_back_logsList) {
@@ -319,6 +362,11 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
 
     private void initViews() {
         //Finding Objects
+
+        etBackLogName = findViewById(R.id.backlog_name_add_new_bl);
+        etBackLogDescription = findViewById(R.id.backlog_description_add_new_bl);
+        etCommentEditAble = findViewById(R.id.etComment_add_new_bl);
+
         btnCreateNewBLFinal = findViewById(R.id.btnCreateNewBLFinal);
         btnSubBackLogs = findViewById(R.id.btnSubAct__add_new_bl);
         tvAddNewComment = findViewById(R.id.tvCommentsAddnewBackLog);
@@ -327,9 +375,6 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         tvAddNewAttchMent.setTextColor(Color.BLUE);
 
         tvCommentBy = findViewById(R.id.tvCommentBy_act_add_newBl);
-        etCommentEditAble = findViewById(R.id.etComment_add_new_bl);
-        tvName = findViewById(R.id.backlog_name_add_new_bl);
-        tvDescription = findViewById(R.id.backlog_description_add_new_bl);
         tvStatus = findViewById(R.id.tv_bl_status_add_new_bl);
         ivAssigne = findViewById(R.id.iv_act_add_new_Bl);
         nothing_to_show = findViewById(R.id.lottie_nothing_to_show_act_add_newBl);

@@ -259,6 +259,40 @@ public class Activity_AllProjects extends AppCompatActivity {
                         if (task.isSuccessful()) {
                             Toast.makeText(Activity_AllProjects.this, "project removed", Toast.LENGTH_SHORT).show();
 
+                            //delete its Picture In fireStorage too
+                            if (!all_projects_model.getProjectImages().equals("")) {
+
+                                if (!all_projects_model.getProjectImageThumb().equals("")) {
+
+//delete its thumbs
+                                    StorageReference imgToDelete = FirebaseStorage.getInstance().getReferenceFromUrl(all_projects_model.getProjectImageThumb());
+
+                                           imgToDelete.delete().addOnCompleteListener(new OnCompleteListener<Void>() {
+                                               @Override
+                                               public void onComplete(@NonNull Task<Void> task) {
+
+                                                   if(task.isSuccessful()) {
+
+                                                       Toast.makeText(Activity_AllProjects.this, "deleted images too", Toast.LENGTH_SHORT).show();
+                                                   }
+                                               }
+                                           });
+                                } else {
+                                    Log.d("mytag", "deleted thumbs");
+                                }
+
+//delete its images
+                                StorageReference imgToDelete = FirebaseStorage.getInstance().getReferenceFromUrl(all_projects_model.getProjectImages());
+                                Log.d("mytag", imgToDelete.toString());
+
+
+                            } else {
+                                Log.d("mytag", "deleted images");
+
+
+                            }
+
+
                             //deleteItsBackLogsToo
                             deleteitsBackLogs(all_projects_model.getProjectId());
 

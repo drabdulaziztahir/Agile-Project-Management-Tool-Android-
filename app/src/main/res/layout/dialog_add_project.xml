@@ -1,18 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-   android:padding="10dp"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:padding="10dp"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
     android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/textView47"
+        android:layout_width="250dp"
+        android:layout_height="wrap_content"
+        android:text="Create New Project"
+        android:textSize="20sp"
+        android:layout_marginEnd="100dp"
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/textView42"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center"
         android:text="The Project you want to add to this Company" />
 
     <de.hdodenhof.circleimageview.CircleImageView
-
         android:id="@+id/projecIvDilgAddProject"
         android:layout_width="100dp"
         android:layout_height="100dp"
@@ -54,13 +63,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
+        android:padding="10dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="8dp"
         android:hint="Estimated Time"
         android:inputType="textPersonName" />
 
     <Button
-
         android:id="@+id/btn_create_project"
         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
         android:layout_width="wrap_content"

@@ -26,7 +26,7 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
     }
 
     public interface DeveloperOnClick{
-        void developerOnClick(int position);
+        void developerOnClick(int position,String id);
     }
 
     @NonNull
@@ -91,7 +91,7 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
                 @Override
                 public void onClick(View v) {
                     Toast.makeText(context, "Developer.....", Toast.LENGTH_SHORT).show();
-                    mDeveloperOnClick.developerOnClick(getAdapterPosition());
+                    mDeveloperOnClick.developerOnClick(getAdapterPosition(),list.get(getAdapterPosition()).getUid());
                 }
             });
         }

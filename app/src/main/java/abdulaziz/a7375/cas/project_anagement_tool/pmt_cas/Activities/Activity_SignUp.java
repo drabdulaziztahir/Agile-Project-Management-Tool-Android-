@@ -12,8 +12,10 @@ import com.facebook.FacebookSdk;
 
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -67,7 +69,7 @@ public class Activity_SignUp extends AppCompatActivity {
         setContentView(R.layout.activity_signup);
         getSupportActionBar().hide();
 
-initViews();
+        initViews();
         //to signOut
         /////FireBaseAuth.getInstance().signOut();
 
@@ -203,10 +205,20 @@ initViews();
     protected void onStart() {
         super.onStart();
         if (mAuth.getCurrentUser() != null) {
-            Intent intentToMainActivity = new Intent(Activity_SignUp.this, Activity_AllProjects.class);
-             intentToMainActivity.putExtra("flag","fromSignUp");
-            startActivity(intentToMainActivity);
-            finish();
+            SharedPreferences sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
+            if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete),false)){
+                if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),false)){
+                    //Means user is admin..So show companies..
+                    startActivity( new Intent(Activity_SignUp.this, Activity_Show_Companies.class));
+                    finish();
+                }else{
+                    //
+                    if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting),true)){
+                        startActivity(new Intent(Activity_SignUp.this, Activity_Developer_Approval.class));
+                    }
+                }
+            }
+
         }
     }
 

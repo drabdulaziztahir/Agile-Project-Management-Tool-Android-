@@ -57,7 +57,7 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
         developerList = generateDevelopers();
         adapter_all_developers = new Adapter_All_Developers(developerList, new Adapter_All_Developers.DeveloperOnClick() {
             @Override
-            public void developerOnClick(int position) {
+            public void developerOnClick(int position, String id) {
                 Model_Developer developer = developerList.get(position);
                 Toast.makeText(getContext(), ""+developer.getName(), Toast.LENGTH_SHORT).show();
             }

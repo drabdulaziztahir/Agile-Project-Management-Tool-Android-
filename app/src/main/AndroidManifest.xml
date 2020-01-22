@@ -14,7 +14,7 @@
         android:supportsRtl="true"
         android:largeHeap="true"
         android:theme="@style/AppTheme">
-
+        <activity android:name=".Activities.Activity_Show_Companies"></activity>
 
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
@@ -50,10 +50,14 @@
         <activity android:name=".Activities.Activity_AllProjects" />
         <activity android:name=".Activities.Activity_SignIn" />
         <activity android:name=".Activities.MainActivity" />
-        <activity android:name=".Activities.Activity_Developer_Approval"/>
+
+        <activity android:name=".Activities.Activity_Developer_Approval" />
+
+
         <activity
             android:name="com.theartofdev.edmodo.cropper.CropImageActivity"
             android:theme="@style/Base.Theme.AppCompat" />
+
         <activity android:name=".Activities.Activity_SignUp">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

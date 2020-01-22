@@ -18,12 +18,12 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -31,26 +31,27 @@ public class Activity_Create_Company extends AppCompatActivity {
     Button btnCreateCompany;
     EditText etCompanyName;
     EditText etCompanyDescrip, etCompanyDomain;
-    DatabaseReference companyRef;
+    DatabaseReference companyReference;
     String userPrimaryKey, name, description, domain;
+    List<String> reservedDomains;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__create__company);
         //Firebase Instane
-        companyRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Company");
+        companyReference = MyFireBase.COMPANY_REFERENCE;
 
-        Intent intent = getIntent();
-        userPrimaryKey = intent.getStringExtra("UserPrimaryKey");
+        userPrimaryKey = Activity_Show_Companies.currentUserKey;
 
-        final List<String> reservedDomains = new ArrayList<>();
+        reservedDomains = new ArrayList<>();
 
-        companyRef.addListenerForSingleValueEvent(new ValueEventListener() {
+        companyReference.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 for (DataSnapshot iterator : dataSnapshot.getChildren()) {
-                    String str = iterator.child("domainUnique").getValue(String.class);
+
+                    String str = iterator.child("CompanyDetails").child("domainUnique").getValue(String.class);
                     reservedDomains.add(str);
                 }
             }
@@ -75,10 +76,14 @@ public class Activity_Create_Company extends AppCompatActivity {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                for (String str :reservedDomains){
-                    if (str.equals(s.toString())){
-                        etCompanyDomain.setError("Domain Already Exists");
+                if (!reservedDomains.isEmpty()) {
+                    Log.d("aaaaaaaaaaaaaaaaaaa","Reserved domains"+reservedDomains.toString());
+                    for (String str : reservedDomains) {
+                        //if (str.equals(s.toString())) {
+                          //  etCompanyDomain.setError("Domain Already Exists");
+                        //}
                     }
+
                 }
             }
 
@@ -96,7 +101,8 @@ public class Activity_Create_Company extends AppCompatActivity {
                 name = etCompanyName.getText().toString();
                 description = etCompanyDescrip.getText().toString();
                 domain = etCompanyDomain.getText().toString();
-                final Model_Company company = new Model_Company(name, domain, description);
+
+                final Model_Company company = new Model_Company(name, domain, description, userPrimaryKey);
 
                 if (!name.isEmpty()) {
 
@@ -104,15 +110,23 @@ public class Activity_Create_Company extends AppCompatActivity {
 
                         if (!reservedDomains.contains(domain)) {
 
-                            companyRef.child(domain).setValue(company).addOnCompleteListener(new OnCompleteListener<Void>() {
+                            Log.d("vvvvvvvvvvv", company.getAdminId());
+                            companyReference.child(domain).child("CompanyDetails").setValue(company).addOnCompleteListener(new OnCompleteListener<Void>() {
                                 @Override
                                 public void onComplete(@NonNull Task<Void> task) {
                                     if (task.isSuccessful()) {
                                         Toast.makeText(Activity_Create_Company.this, "Company Created Successfully", Toast.LENGTH_SHORT).show();
-                                        Intent intent = new Intent(Activity_Create_Company.this, Activity_AllProjects.class);
-                                       intent.putExtra("companyKey",domain);
-                                        intent.putExtra("isUserNameInserted",true);
-                                        startActivity(intent);
+//                                        Intent intent = new Intent(Activity_Create_Company.this, Activity_Show_Companies.class);
+//                                        intent.putExtra("isUserNameInserted", true);
+//                                        intent.putExtra("companyKey",domain);
+//                                        intent.putExtra("isUserNameInserted",true);
+//                                        startActivity(intent);
+                                        Intent intent = new Intent();
+                                        intent.putExtra("IS_COMPANY_CREATED",true);
+                                        setResult(RESULT_OK,intent);
+                                        //close this Activity...
+                                        finish();
+
                                     } else {
                                         Toast.makeText(Activity_Create_Company.this, "Some Error Occured", Toast.LENGTH_SHORT).show();
                                     }

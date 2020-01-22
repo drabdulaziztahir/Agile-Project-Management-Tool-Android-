@@ -34,7 +34,7 @@ public class Fragment_Developers extends Fragment {
         recyclerView.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
         recyclerView.setAdapter(new Adapter_All_Developers(generateDevelopers(), new Adapter_All_Developers.DeveloperOnClick() {
             @Override
-            public void developerOnClick(int position) {
+            public void developerOnClick(int position,String id) {
                 //Model_Developer developer= list.get
                 Toast.makeText(getContext(), "Developer Name", Toast.LENGTH_SHORT).show();
                 startActivity(new Intent(getContext(), Activity_Show_Developer_Detail.class));

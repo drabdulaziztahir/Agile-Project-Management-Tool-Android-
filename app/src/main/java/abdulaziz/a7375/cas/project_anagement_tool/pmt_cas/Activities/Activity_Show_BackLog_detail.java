@@ -1,10 +1,16 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.annotation.SuppressLint;
+import android.app.ProgressDialog;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -13,40 +19,66 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.airbnb.lottie.LottieAnimationView;
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.request.target.CustomTarget;
+import com.bumptech.glide.request.target.SimpleTarget;
+import com.bumptech.glide.request.transition.Transition;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Add_Attachments;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Sub_BackLogs;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_sub_back_logs;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_Show_BackLog_detail extends AppCompatActivity {
     LottieAnimationView nothing_to_show;
+
     RecyclerView rv_attachment_list, rv_Sub_Bl;
     Adapter_Sub_BackLogs adapter_sub_backLogs;
+    Adapter_Add_Attachments adapterAddAttachments;
+
     List<Model_sub_back_logs> model_sub_back_logsList;
+    List<Bitmap> attachMentsList;
+
     Button btnSubBackLogs;
+
     String name, description, status;
-    TextView tvName, tvDescription, tvStatus;
+
+    TextView tvName, tvDescription, tvStatus, tvAsBtnAttachmentDetails;
+
     ImageView ivAssigne;
-    String backLogKey;
+    String backLogKey, projectKey;
+    DatabaseReference mRef;
+
+    ProgressDialog progressDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__show__back_log_detail);
-        initViews();
+        progressDialog = new ProgressDialog(this);
+        progressDialog.setTitle("please wait");
+        progressDialog.setCancelable(false);
+        progressDialog.setCanceledOnTouchOutside(false);
+        progressDialog.create();
 
+        initViews();
+        mRef = FirebaseDatabase.getInstance().getReference("PMT_CAS");
         //Getting Intent
 
         Intent intent = getIntent();
-        backLogKey = intent.getStringExtra("backLogKey");
-        Log.d("mytag", "BackLogKey in showblDetails ::" + backLogKey);
 
-        name = intent.getStringExtra("name");
-        description = intent.getStringExtra("description");
-        status = intent.getStringExtra("status");
+        backLogKey = intent.getStringExtra("backLogKey");
+        projectKey = intent.getStringExtra("projectKey");
+        Log.d("mytag", "BackLogKey in showblDetails ::" + backLogKey);
 
         getSupportActionBar().setTitle("BackLog Detail");
 //        tvName.setText(name);
@@ -56,6 +88,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
         nothing_to_show.setAnimation(R.raw.nothing_to_show);
         nothing_to_show.playAnimation();
         btnSubBackLogs = findViewById(R.id.btnSubAct_act_show_bl_details);
+
         //  sub backLogs RecyclerView setup
         btnSubBackLogs.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -63,22 +96,45 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
 
                 Intent intent = new Intent(Activity_Show_BackLog_detail.this, Activity_Sub_BackLogs.class);
                 intent.putExtra("backLogKey", backLogKey);
-                intent.putExtra("projectKey",MainActivity.projectKey);
+                intent.putExtra("projectKey", MainActivity.projectKey);
                 startActivity(intent);
             }
         });
 
-
+////subBackLogs
         model_sub_back_logsList = new ArrayList<>();
         rv_Sub_Bl.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false));
-        adapter_sub_backLogs = new Adapter_Sub_BackLogs(this, getSubBackLogs(),true);
+        adapter_sub_backLogs = new Adapter_Sub_BackLogs(this, model_sub_back_logsList, false);
         rv_Sub_Bl.setAdapter(adapter_sub_backLogs);
         adapter_sub_backLogs.notifyDataSetChanged();
         rv_Sub_Bl.setHasFixedSize(true);
+
+
+        ///// attachments
+        attachMentsList = new ArrayList<>();
+        rv_attachment_list.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
+        adapterAddAttachments = new Adapter_Add_Attachments(attachMentsList);
+        rv_attachment_list.setAdapter(adapterAddAttachments);
+        rv_attachment_list.setHasFixedSize(true);
+        adapterAddAttachments.notifyDataSetChanged();
+        tvAsBtnAttachmentDetails.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                //activity to show details
+                Intent intent = new Intent(Activity_Show_BackLog_detail.this, Activity_Show_Attachment_Details.class);
+               intent.putExtra("backLogKey",backLogKey);
+               intent.putExtra("projectKey",projectKey);
+               startActivity(intent);
+
+            }
+        });
+
     }
 
     private void initViews() {
         //Finding Objects
+        tvAsBtnAttachmentDetails = findViewById(R.id.textView37);
         tvName = findViewById(R.id.backlog_name);
         tvDescription = findViewById(R.id.backlog_description_show_bl_details);
         tvStatus = findViewById(R.id.tv_bl_status_act_show_details);
@@ -88,12 +144,114 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
         rv_Sub_Bl = findViewById(R.id.rv_subtasks_act_show_bl_details);
     }
 
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        model_sub_back_logsList.clear();
+        model_sub_back_logsList = getSubBackLogs();
+        if (!model_sub_back_logsList.isEmpty()) {
+            rv_Sub_Bl.setVisibility(View.VISIBLE);
+        }
+
+
+        attachMentsList.clear();
+
+        attachMentsList = getAttachments();
+
+        Log.d("mytaggg", "list size in Onresume " + attachMentsList.size());
+
+
+    }
+
     private List<Model_sub_back_logs> getSubBackLogs() {
         //get data with backLogKey
 
+        mRef.child("BackLogs").child(projectKey).child(backLogKey).child("SubBackLogs").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
 
+                if (dataSnapshot.hasChildren()) {
+                    progressDialog.show();
+                    for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+
+                        Log.d("mytag", "subbacklogs in details:: " + snapshot);
+                        model_sub_back_logsList.add(snapshot.getValue(Model_sub_back_logs.class));
+
+
+                    }
+                    adapter_sub_backLogs.notifyDataSetChanged();
+                    progressDialog.dismiss();
+                }
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                progressDialog.dismiss();
+            }
+        });
 
 
         return model_sub_back_logsList;
     }
+
+    private List<Bitmap> getAttachments() {
+
+        mRef.child("BackLogs").child(projectKey).child(backLogKey).child("Attachments").addListenerForSingleValueEvent(new ValueEventListener() {
+            @SuppressLint("SetTextI18n")
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+
+                if (dataSnapshot.hasChildren()) {
+                    nothing_to_show.setVisibility(View.GONE);
+                    rv_attachment_list.setVisibility(View.VISIBLE);
+                    tvAsBtnAttachmentDetails.setText("Show Details");
+
+
+                    progressDialog.show();
+                    for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+
+                        String url = snapshot.getValue(String.class);
+                        Log.d("mytag", "attachemts url in details act::: " + url);
+
+                        Glide.with(Activity_Show_BackLog_detail.this)
+                                .asBitmap()
+                                .load(url)
+                                .into(new CustomTarget<Bitmap>() {
+                                    @Override
+                                    public void onResourceReady(@Nullable Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
+                                        attachMentsList.add(resource);
+                                        adapterAddAttachments.notifyDataSetChanged();
+                                        Log.d("mytaggg", "thread of glide ::" + Thread.currentThread().getName());
+                                        Log.d("mytaggg", resource.toString());
+                                        Log.d("mytaggg", "list size in resource ready " + attachMentsList.size());
+
+                                    }
+
+                                    @Override
+                                    public void onLoadCleared(@Nullable Drawable placeholder) {
+                                    }
+                                });
+                    }
+                    Log.d("mytaggg", "list size in getattachments " + attachMentsList.size());
+
+
+                    adapterAddAttachments.notifyDataSetChanged();
+                    progressDialog.dismiss();
+                }
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+                progressDialog.dismiss();
+            }
+        });
+
+        return attachMentsList;
+    }
+
+
 }

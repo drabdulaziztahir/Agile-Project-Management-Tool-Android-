@@ -62,6 +62,7 @@ public class Fragment_BackLogs extends Fragment {
             public void onBackLogClick(int position) {
 
                 Intent intent = new Intent(view.getContext(), Activity_Show_BackLog_detail.class);
+
                 intent.putExtra("backLogKey", backLogsList.get(position).getBackLogId());
                 intent.putExtra("projectKey", projectKey);
                 startActivity(intent);

@@ -81,13 +81,15 @@ public class Activity_Create_Sprint_4 extends AppCompatActivity {
 
     public List<Model_BackLog> generateBackLogs() {
         List<Model_BackLog> list = new ArrayList<>();
-        list.add(new Model_BackLog("a", "Getting data from Firebase", "Get Data from Root node and fetch sprint id from it", "ToDo", false, false));
-        list.add(new Model_BackLog("b", "Task 2", "Task 2 description", "ToDo", false, false));
-        list.add(new Model_BackLog("a", "Task 3", "Task 3 description", "ToDo", false, false));
-        list.add(new Model_BackLog("as", "Task 4", "Task 4 description", "ToDo", false, false));
-        list.add(new Model_BackLog("as", "Task 5", "Task 5 description", "ToDo", false, false));
-        list.add(new Model_BackLog("as", "Task 6", "Task 6 description", "ToDo", false, false));
-        list.add(new Model_BackLog("asd", "Task 7", "Task 7 description", "ToDo", false, false));
+        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
+        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
+        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
+        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
+        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
+        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
+        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
+
         return list;
+
     }
 }

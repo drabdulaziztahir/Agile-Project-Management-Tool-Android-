@@ -179,14 +179,26 @@ public class Activity_AllProjects extends AppCompatActivity {
     private void createProject(String projectPushKey, final String name, String description, String estimatedTIme) {
 
 
-        Map<String, Object> map = new HashMap<>();
-        map.put("projectId", projectPushKey);
-        map.put("projectName", name);
-        map.put("projectDescription", description);
-        map.put("projectImages", imageUrl);
-        map.put("projectImageThumb", thumbImg);
-        map.put("projectEstimatedTime", estimatedTIme);
-        mRef.child("Projects").child(companyKey).child(projectPushKey).setValue(map).addOnCompleteListener(new OnCompleteListener<Void>() {
+//        Map<String, Object> map = new HashMap<>();
+//        map.put("projectId", projectPushKey);
+//        map.put("projectName", name);
+//        map.put("projectDescription", description);
+//        map.put("projectImages", imageUrl);
+//        map.put("projectImageThumb", thumbImg);
+//        map.put("projectEstimatedTime", estimatedTIme);
+
+        All_Projects_Model all_projects_model = new All_Projects_Model();
+
+        all_projects_model.setProjectId(projectPushKey);
+        all_projects_model.setProjectName(name);
+        all_projects_model.setProjectImageThumb(thumbImg);
+        all_projects_model.setProjectDescription(description);
+        all_projects_model.setProjectImages(imageUrl);
+        all_projects_model.setProjectEstimatedTime(estimatedTIme);
+        all_projects_model.setProjectAdmin("adminKey");
+
+
+        mRef.child("Projects").child(companyKey).child(projectPushKey).setValue(all_projects_model).addOnCompleteListener(new OnCompleteListener<Void>() {
             @Override
             public void onComplete(@NonNull Task<Void> task) {
 
@@ -288,7 +300,6 @@ public class Activity_AllProjects extends AppCompatActivity {
                         .load(projects_model.getProjectImageThumb())
                         .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
                         .into(circleImageView);
-
 
 
                 final EditText etProjectName = dialog.findViewById(R.id.et_project_name);
@@ -421,7 +432,7 @@ public class Activity_AllProjects extends AppCompatActivity {
             CropImage.ActivityResult result = CropImage.getActivityResult(data);
             if (resultCode == RESULT_OK) {
                 Uri resultUri = result.getUri();
-                //file path for saving image cropped //it will be projectId to identity it
+                //file path for saving image cropped //it will be projectKey to identity it
                 final File actualImageFile = new File(resultUri.getPath());
 
                 Bitmap bitmap = new Compressor(this)
@@ -486,5 +497,5 @@ public class Activity_AllProjects extends AppCompatActivity {
         } else if (resultCode == CropImage.CROP_IMAGE_ACTIVITY_RESULT_ERROR_CODE) {
             Toast.makeText(Activity_AllProjects.this, "error crop image activity", Toast.LENGTH_LONG).show();
         }
-    }
-}
+    } //end onactresult
+}//end main

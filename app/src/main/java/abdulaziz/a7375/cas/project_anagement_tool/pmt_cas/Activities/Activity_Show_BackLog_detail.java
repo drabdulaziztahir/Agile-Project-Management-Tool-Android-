@@ -14,12 +14,10 @@ import android.widget.TextView;
 
 import com.airbnb.lottie.LottieAnimationView;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Sub_BackLogs;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_sub_back_logs;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -65,6 +63,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
 
                 Intent intent = new Intent(Activity_Show_BackLog_detail.this, Activity_Sub_BackLogs.class);
                 intent.putExtra("backLogKey", backLogKey);
+                intent.putExtra("projectKey",MainActivity.projectKey);
                 startActivity(intent);
             }
         });
@@ -72,7 +71,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
 
         model_sub_back_logsList = new ArrayList<>();
         rv_Sub_Bl.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false));
-        adapter_sub_backLogs = new Adapter_Sub_BackLogs(this, generateDate());
+        adapter_sub_backLogs = new Adapter_Sub_BackLogs(this, getSubBackLogs(),true);
         rv_Sub_Bl.setAdapter(adapter_sub_backLogs);
         adapter_sub_backLogs.notifyDataSetChanged();
         rv_Sub_Bl.setHasFixedSize(true);
@@ -89,8 +88,12 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
         rv_Sub_Bl = findViewById(R.id.rv_subtasks_act_show_bl_details);
     }
 
-    private List<Model_sub_back_logs> generateDate() {
-                   //get data with backLogKey
+    private List<Model_sub_back_logs> getSubBackLogs() {
+        //get data with backLogKey
+
+
+
+
         return model_sub_back_logsList;
     }
 }

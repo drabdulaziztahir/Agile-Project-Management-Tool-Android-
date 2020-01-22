@@ -35,7 +35,7 @@ public class Adapter_Show_BackLogs_For_Sprint extends RecyclerView.Adapter<Adapt
     @Override
     public void onBindViewHolder(@NonNull final All_BackLogs_ViewHolder holder, final int position) {
         final Model_BackLog model__backLog = list_backlogs.get(position);
-        holder.tvName.setText(model__backLog.getName());
+        holder.tvName.setText(model__backLog.getBackLogName());
         holder.tvDescription.setText(model__backLog.getDescription());
         holder.tvStatus.setText(model__backLog.getCurrentStatus());
 

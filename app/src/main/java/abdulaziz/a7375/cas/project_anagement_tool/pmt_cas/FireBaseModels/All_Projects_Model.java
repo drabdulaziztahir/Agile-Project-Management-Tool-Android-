@@ -5,7 +5,7 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels;
 public class All_Projects_Model {           ///-----0
     //attributs
     private String projectId;
-    private String projectName; //pKey
+    private String projectName;
     private String projectDescription;
     private String projectImages;
     private String projectImageThumb;

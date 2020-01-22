@@ -20,8 +20,13 @@ import android.widget.TextView;
 
 import com.airbnb.lottie.LottieAnimationView;
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.engine.GlideException;
+import com.bumptech.glide.request.ErrorRequestCoordinator;
+import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.target.SimpleTarget;
+import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -123,9 +128,9 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
 
                 //activity to show details
                 Intent intent = new Intent(Activity_Show_BackLog_detail.this, Activity_Show_Attachment_Details.class);
-               intent.putExtra("backLogKey",backLogKey);
-               intent.putExtra("projectKey",projectKey);
-               startActivity(intent);
+                intent.putExtra("backLogKey", backLogKey);
+                intent.putExtra("projectKey", projectKey);
+                startActivity(intent);
 
             }
         });
@@ -213,8 +218,8 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
                     progressDialog.show();
                     for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
 
-                        String url = snapshot.getValue(String.class);
-                        Log.d("mytag", "attachemts url in details act::: " + url);
+                        String url = snapshot.child("url").getValue(String.class);
+                        Log.d("mytaggg", "attachemts url in details act::: " + url);
 
                         Glide.with(Activity_Show_BackLog_detail.this)
                                 .asBitmap()
@@ -225,13 +230,17 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
                                         attachMentsList.add(resource);
                                         adapterAddAttachments.notifyDataSetChanged();
                                         Log.d("mytaggg", "thread of glide ::" + Thread.currentThread().getName());
-                                        Log.d("mytaggg", resource.toString());
+                                        Log.d("mytaggg", "resource ::" + resource.toString());
                                         Log.d("mytaggg", "list size in resource ready " + attachMentsList.size());
 
                                     }
 
                                     @Override
                                     public void onLoadCleared(@Nullable Drawable placeholder) {
+                                        Log.d("mytagg", "loadcleared  ::"+placeholder);
+
+
+
                                     }
                                 });
                     }

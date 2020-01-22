@@ -68,7 +68,6 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
         backLogKey = intent.getStringExtra("backLogKey");
         projectKey = intent.getStringExtra("projectKey");
 
-
         Log.d("mytag", "backLogId in actsubBl :" + backLogKey);
         Log.d("mytag", "projectId in actSUbbl :" + projectKey);
 

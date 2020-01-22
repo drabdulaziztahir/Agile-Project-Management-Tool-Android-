@@ -317,7 +317,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
 
     private void generataMetaDataOfImageUpload() {
         for (int i = 0; i < attachMentList.size(); i++) {
-            String attachmentId = "attachment_" + i;
+            String attachmentId = mRef.child("BackLogs").child(projectKey).child(backLogKey).child("Attachments").push().getKey();
             progressDialog.setMessage("uploading attachment " + attachmentId);
             //get each download urls and upload them into list
             //upload to fireStorage here
@@ -338,22 +338,25 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                     @Override
                     public void onSuccess(Uri uri) {
                         Log.d("downloadurlll", Thread.currentThread().getName() + "");
-                        downloadUrlForImage = uri.toString();
+                       // downloadUrlForImage = uri.toString();
 
                         Map<String, Object> map = new HashMap<>();
-                        map.put(attachmentId, uri.toString());
+                        map.put("url", uri.toString());
+                        map.put("attachmentId",attachmentId);
 
-                        mRef.child("BackLogs").child(projectKey).child(backLogKey).child("Attachments").updateChildren(map);
+
+
+                        mRef.child("BackLogs").child(projectKey).child(backLogKey).child("Attachments").child(attachmentId).updateChildren(map);
                         Log.d("downloadurlll", " url is ok ::" + downloadUrlForImage);
                         progressDialog.setMessage("image uploaded " + attachmentId);
-                        isAttachmentUploadingDone = true;
+                        //isAttachmentUploadingDone = true;
                     }
                 }).addOnFailureListener(new OnFailureListener() {
                     @Override
                     public void onFailure(@NonNull Exception e) {
                         progressDialog.setMessage(" upload failed " + e.getLocalizedMessage());
                         Log.d("downloadurlll", "faileddd");
-                        isAttachmentUploadingDone = true;
+                       // isAttachmentUploadingDone = true;
                     }
                 });
             }
@@ -382,51 +385,51 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         rv_Sub_Bl = findViewById(R.id.rv_subtasks__add_new_bl);
     }
 
-    private List<Model_sub_back_logs> generateDate() {
-
-        mRef.child("BackLogs").child(projectKey).child(backLogKey).addChildEventListener(new ChildEventListener() {
-            @Override
-            public void onChildAdded(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
-
-                for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
-
-                    if (dataSnapshot.child("SubBackLogs").exists()) {
-
-                        Model_sub_back_logs subBackLogs = snapshot.child("SubBackLogs").getValue(Model_sub_back_logs.class);
-                        model_sub_back_logsList.add(subBackLogs);
-                        Log.d("subBackLogs", subBackLogs.getTitle() + "  added");
-                    }
-
-                }
-                adapter_sub_backLogs.notifyDataSetChanged();
-
-
-            }
-
-            @Override
-            public void onChildChanged(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
-
-            }
-
-            @Override
-            public void onChildRemoved(@NonNull DataSnapshot dataSnapshot) {
-
-            }
-
-            @Override
-            public void onChildMoved(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
-
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError databaseError) {
-
-            }
-        });
-
-
-        return model_sub_back_logsList;
-    }
+//    private List<Model_sub_back_logs> generateDate() {
+//
+//        mRef.child("BackLogs").child(projectKey).child(backLogKey).addChildEventListener(new ChildEventListener() {
+//            @Override
+//            public void onChildAdded(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
+//
+//                for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+//
+//                    if (dataSnapshot.child("SubBackLogs").exists()) {
+//
+//                        Model_sub_back_logs subBackLogs = snapshot.child("SubBackLogs").getValue(Model_sub_back_logs.class);
+//                        model_sub_back_logsList.add(subBackLogs);
+//                        Log.d("subBackLogs", subBackLogs.getTitle() + "  added");
+//                    }
+//
+//                }
+//                adapter_sub_backLogs.notifyDataSetChanged();
+//
+//
+//            }
+//
+//            @Override
+//            public void onChildChanged(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
+//
+//            }
+//
+//            @Override
+//            public void onChildRemoved(@NonNull DataSnapshot dataSnapshot) {
+//
+//            }
+//
+//            @Override
+//            public void onChildMoved(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
+//
+//            }
+//
+//            @Override
+//            public void onCancelled(@NonNull DatabaseError databaseError) {
+//
+//            }
+//        });
+//
+//
+//        return model_sub_back_logsList;
+//    }
 
     @Override
     public void onItemClick(String itemId) {

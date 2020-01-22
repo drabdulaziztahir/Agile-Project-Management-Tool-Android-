@@ -171,14 +171,26 @@ public class Activity_AllProjects extends AppCompatActivity {
     private void createProject(String projectPushKey, final String name, String description, String estimatedTIme) {
 
 
-        Map<String, Object> map = new HashMap<>();
-        map.put("projectId", projectPushKey);
-        map.put("projectName", name);
-        map.put("projectDescription", description);
-        map.put("projectImages", imageUrl);
-        map.put("projectImageThumb", thumbImg);
-        map.put("projectEstimatedTime", estimatedTIme);
-        mRef.child("Projects").child(companyKey).child(projectPushKey).setValue(map).addOnCompleteListener(new OnCompleteListener<Void>() {
+//        Map<String, Object> map = new HashMap<>();
+//        map.put("projectId", projectPushKey);
+//        map.put("projectName", name);
+//        map.put("projectDescription", description);
+//        map.put("projectImages", imageUrl);
+//        map.put("projectImageThumb", thumbImg);
+//        map.put("projectEstimatedTime", estimatedTIme);
+
+        All_Projects_Model all_projects_model = new All_Projects_Model();
+
+        all_projects_model.setProjectId(projectPushKey);
+        all_projects_model.setProjectName(name);
+        all_projects_model.setProjectImageThumb(thumbImg);
+        all_projects_model.setProjectDescription(description);
+        all_projects_model.setProjectImages(imageUrl);
+        all_projects_model.setProjectEstimatedTime(estimatedTIme);
+        all_projects_model.setProjectAdmin("adminKey");
+
+
+        mRef.child("Projects").child(companyKey).child(projectPushKey).setValue(all_projects_model).addOnCompleteListener(new OnCompleteListener<Void>() {
             @Override
             public void onComplete(@NonNull Task<Void> task) {
 
@@ -246,6 +258,40 @@ public class Activity_AllProjects extends AppCompatActivity {
                     public void onComplete(@NonNull Task<Void> task) {
                         if (task.isSuccessful()) {
                             Toast.makeText(Activity_AllProjects.this, "project removed", Toast.LENGTH_SHORT).show();
+
+                            //delete its Picture In fireStorage too
+                            if (!all_projects_model.getProjectImages().equals("")) {
+
+                                if (!all_projects_model.getProjectImageThumb().equals("")) {
+
+//delete its thumbs
+                                    StorageReference imgToDelete = FirebaseStorage.getInstance().getReferenceFromUrl(all_projects_model.getProjectImageThumb());
+
+                                           imgToDelete.delete().addOnCompleteListener(new OnCompleteListener<Void>() {
+                                               @Override
+                                               public void onComplete(@NonNull Task<Void> task) {
+
+                                                   if(task.isSuccessful()) {
+
+                                                       Toast.makeText(Activity_AllProjects.this, "deleted images too", Toast.LENGTH_SHORT).show();
+                                                   }
+                                               }
+                                           });
+                                } else {
+                                    Log.d("mytag", "deleted thumbs");
+                                }
+
+//delete its images
+                                StorageReference imgToDelete = FirebaseStorage.getInstance().getReferenceFromUrl(all_projects_model.getProjectImages());
+                                Log.d("mytag", imgToDelete.toString());
+
+
+                            } else {
+                                Log.d("mytag", "deleted images");
+
+
+                            }
+
 
                             //deleteItsBackLogsToo
                             deleteitsBackLogs(all_projects_model.getProjectId());
@@ -412,7 +458,7 @@ public class Activity_AllProjects extends AppCompatActivity {
             CropImage.ActivityResult result = CropImage.getActivityResult(data);
             if (resultCode == RESULT_OK) {
                 Uri resultUri = result.getUri();
-                //file path for saving image cropped //it will be projectId to identity it
+                //file path for saving image cropped //it will be projectKey to identity it
                 final File actualImageFile = new File(resultUri.getPath());
 
                 Bitmap bitmap = new Compressor(this)
@@ -477,5 +523,5 @@ public class Activity_AllProjects extends AppCompatActivity {
         } else if (resultCode == CropImage.CROP_IMAGE_ACTIVITY_RESULT_ERROR_CODE) {
             Toast.makeText(Activity_AllProjects.this, "error crop image activity", Toast.LENGTH_LONG).show();
         }
-    }
-}
+    } //end onactresult
+}//end main

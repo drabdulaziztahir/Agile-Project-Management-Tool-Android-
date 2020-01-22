@@ -33,7 +33,7 @@ public class MainActivity extends AppCompatActivity {
     FragmentManager fragmentManager;
     FragmentTransaction fragmentTransaction;
     FirebaseAuth mAuth;
-    public static String projectId;
+    public static String projectKey;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,8 +43,8 @@ public class MainActivity extends AppCompatActivity {
 
 
         Intent intent = getIntent();
-        projectId = intent.getStringExtra("projectId");
-        Log.d("mytag", "projectId in mainAct= " + projectId);
+        projectKey = intent.getStringExtra("projectKey");
+        Log.d("mytag", "projectKey in mainAct= " + projectKey);
 
         ActionBar actionBar = getSupportActionBar();
         bottomNavigationView = findViewById(R.id.bottomNavigationView);

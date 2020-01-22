@@ -39,6 +39,8 @@ public class Activity_Create_Company extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__create__company);
+
+        getSupportActionBar().setTitle("Create company");
         //Firebase Instane
         companyReference = MyFireBase.COMPANY_REFERENCE;
 

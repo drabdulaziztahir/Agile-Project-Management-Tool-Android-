@@ -26,6 +26,7 @@ import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -42,11 +43,17 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
     Adapter_Sub_BackLogs adapter_sub_backLogs;
     List<Model_sub_back_logs> back_logs_list;
 
+
     public static String backLogKey;
+    public static String projectKey;
+
+    private boolean isFromAddnewBackLog;
+
     public static int adapterPositionToChangeStatus;
     FirebaseDatabase database;
-    DatabaseReference mRef;
+    static DatabaseReference mRef;
 
+    ChildEventListener childEventListener;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,13 +63,19 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
         mRef = database.getReference("PMT_CAS");
         mRef.keepSynced(true);
         Intent intent = getIntent();
+
+        isFromAddnewBackLog = intent.getBooleanExtra("fromAddNewBackLog", false);
         backLogKey = intent.getStringExtra("backLogKey");
-        Log.d("mytag", "pid in actsubBl :" + backLogKey);
+        projectKey = intent.getStringExtra("projectKey");
+
+
+        Log.d("mytag", "backLogId in actsubBl :" + backLogKey);
+        Log.d("mytag", "projectId in actSUbbl :" + projectKey);
 
         initViews();
         back_logs_list = new ArrayList<>();
 
-        adapter_sub_backLogs = new Adapter_Sub_BackLogs(this, back_logs_list);
+        adapter_sub_backLogs = new Adapter_Sub_BackLogs(this, back_logs_list,true);
         rvSubBackLog.setAdapter(adapter_sub_backLogs);
         rvSubBackLog.setHasFixedSize(true);
         rvSubBackLog.setLayoutManager(new LinearLayoutManager(this));
@@ -101,8 +114,7 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
 //
 //                        } else {
                         //push id will be generated and added to firebase sub backlogs
-
-                        String pushId = mRef.child("SubBackLogs").child(backLogKey).push().getKey();
+                        String pushId = mRef.child("BackLogs").child(projectKey).child(backLogKey).child("SubBackLogs").push().getKey();
 
                         final Model_sub_back_logs subBackLogs = new Model_sub_back_logs();
                         subBackLogs.setId(pushId);
@@ -110,7 +122,10 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
                         subBackLogs.setTitle(etTitle.getText().toString());
                         subBackLogs.setDescription(etDescription.getText().toString());
 
-                        mRef.child("SubBackLogs").child(backLogKey).child(pushId).setValue(subBackLogs).addOnCompleteListener(new OnCompleteListener<Void>() {
+
+                        Log.d("mytag", "from details backLog");
+
+                        mRef.child("BackLogs").child(projectKey).child(backLogKey).child("SubBackLogs").child(pushId).setValue(subBackLogs).addOnCompleteListener(new OnCompleteListener<Void>() {
                             @Override
                             public void onComplete(@NonNull Task<Void> task) {
 
@@ -127,9 +142,7 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
                         dialogAddNewSubBL.dismiss();
                     }
 
-                    //}
                 });
-
 
                 btnCancel.setOnClickListener(new View.OnClickListener() {
                     @Override
@@ -145,44 +158,37 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
 
     //loads data from firebase
     private void attachFireBaseListener() {
-        mRef.child("SubBackLogs").child(backLogKey).addChildEventListener(new ChildEventListener() {
+
+        childEventListener = new ChildEventListener() {
             @Override
             public void onChildAdded(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
+
                 back_logs_list.add(dataSnapshot.getValue(Model_sub_back_logs.class));
                 adapter_sub_backLogs.notifyDataSetChanged();
-                Toast.makeText(Activity_Sub_BackLogs.this, "downloaded all", Toast.LENGTH_SHORT).show();
             }
 
             @Override
             public void onChildChanged(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
-                Toast.makeText(Activity_Sub_BackLogs.this, "datachangeCalled", Toast.LENGTH_SHORT).show();
-                Log.d("datachnagedd", "datachange for listItem:: " + adapterPositionToChangeStatus + "");
 
-                back_logs_list.set(adapterPositionToChangeStatus, dataSnapshot.getValue(Model_sub_back_logs.class));
-                adapter_sub_backLogs.notifyDataSetChanged();
-                Log.d("datachangedd", dataSnapshot.getValue(Model_sub_back_logs.class).getStatus() + "");
 
             }
 
             @Override
             public void onChildRemoved(@NonNull DataSnapshot dataSnapshot) {
 
-
             }
 
             @Override
             public void onChildMoved(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
 
-
             }
-
 
             @Override
             public void onCancelled(@NonNull DatabaseError databaseError) {
 
             }
-        });
-
+        };
+        mRef.child("BackLogs").child(projectKey).child(backLogKey).child("SubBackLogs").addChildEventListener(childEventListener);
     }
 
     @Override
@@ -195,7 +201,7 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
                 //delete adapter position is item.getGroupId()
                 Log.d("mytag", "listsize in actsubBl  " + back_logs_list.size());
                 Log.d("mytag", " to be deleted :::" + back_logs_list.get(item.getGroupId()).getTitle());
-                mRef.child("SubBackLogs").child(backLogKey).child(back_logs_list.get(item.getGroupId()).getId()).setValue(null).addOnCompleteListener(new OnCompleteListener<Void>() {
+                mRef.child("BackLogs").child(projectKey).child(backLogKey).child("SubBackLogs").child(back_logs_list.get(item.getGroupId()).getId()).setValue(null).addOnCompleteListener(new OnCompleteListener<Void>() {
                     @Override
                     public void onComplete(@NonNull Task<Void> task) {
                         if (task.isSuccessful()) {
@@ -234,20 +240,23 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
 
                         } else {
 
-                            final Model_sub_back_logs updatedModel = new Model_sub_back_logs();
-                            updatedModel.setTitle(etTitle.getText().toString());
-                            updatedModel.setDescription(etDescription.getText().toString());
-                            updatedModel.setStatus(etStatus.getText().toString());
+                            Map<String, Object> map = new HashMap();
+                            map.put("title", etTitle.getText().toString());
+                            map.put("description", etTitle.getText().toString());
+                            map.put("status", etStatus.getText().toString());
 
+                            final Model_sub_back_logs subBackLogs = new Model_sub_back_logs();
+                            subBackLogs.setStatus(etStatus.getText().toString());
+                            subBackLogs.setTitle(etTitle.getText().toString());
+                            subBackLogs.setDescription(etDescription.getText().toString());
+                            subBackLogs.setId(back_logs_list.get(item.getGroupId()).getId());
 
-                            Map map = new HashMap();
-                            map.put(back_logs_list.get(item.getGroupId()).getId(), updatedModel);
-                            mRef.child("SubBackLogs").child(backLogKey).updateChildren(map).addOnCompleteListener(new OnCompleteListener() {
+                            mRef.child("BackLogs").child(projectKey).child(backLogKey).child("SubBackLogs").child(back_logs_list.get(item.getGroupId()).getId()).updateChildren(map).addOnCompleteListener(new OnCompleteListener() {
                                 @Override
                                 public void onComplete(@NonNull Task task) {
                                     if (task.isSuccessful()) {
 
-                                        back_logs_list.set(item.getGroupId(), updatedModel);
+                                        back_logs_list.set(item.getGroupId(), subBackLogs);
                                         adapter_sub_backLogs.notifyDataSetChanged();
                                         Toast.makeText(Activity_Sub_BackLogs.this, "updation success", Toast.LENGTH_SHORT).show();
                                         dialogAddNewSubBL.dismiss();
@@ -302,16 +311,5 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
         fabAddNewSubBackLog = findViewById(R.id.fab_add_new_sub_backlog);
     }
 
-
-    public static void updateToDoStatusFor(int adapterPosition) {
-
-
-    }
-
-    public static void updateProgessStatusFor(int adapterPosition) {
-    }
-
-    public static void updateDoneStatusFor(int adapterPosition) {
-    }
 
 }

@@ -28,6 +28,7 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
     private List<Model_Developer> developerList;
     private RecyclerView rv_assign_developers;
     private Adapter_All_Developers adapter_all_developers;
+    public  static String TAG="assigneTag";
 //
 //    public Bottom_Sheet_Assignee(List<Model_Developer> developerList) {
 //        this.developerList = developerList;
@@ -106,4 +107,6 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
         list.add(new Model_Developer("Muddassir", "HardWorking",  false));
         return list;
     }
+
+
 }

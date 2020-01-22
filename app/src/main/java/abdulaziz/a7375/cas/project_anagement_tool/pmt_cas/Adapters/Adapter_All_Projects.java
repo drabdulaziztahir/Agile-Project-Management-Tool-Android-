@@ -86,8 +86,8 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
                 public void onClick(View v) {
                     //pass project id along
                     Intent intent = new Intent(context, MainActivity.class);
-//projectId getting from list
-                    intent.putExtra("projectId", list.get(getAdapterPosition()).getProjectId());
+//projectKey getting from list
+                    intent.putExtra("projectKey", list.get(getAdapterPosition()).getProjectId());
                     context.startActivity(intent);
 
 

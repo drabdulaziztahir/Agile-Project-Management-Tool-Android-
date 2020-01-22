@@ -32,12 +32,16 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
 
     Context context;
     List<Model_sub_back_logs> model_sub_back_logsList;
+    boolean isForDetails;
+
+
     FirebaseDatabase database = FirebaseDatabase.getInstance();
     DatabaseReference mRef = database.getReference("PMT_CAS");
 
-    public Adapter_Sub_BackLogs(Context context, List<Model_sub_back_logs> model_sub_back_logsList) {
+    public Adapter_Sub_BackLogs(Context context, List<Model_sub_back_logs> model_sub_back_logsList, boolean isForDetails) {
         this.context = context;
         this.model_sub_back_logsList = model_sub_back_logsList;
+        this.isForDetails = isForDetails;
     }
 
     @RequiresApi(api = Build.VERSION_CODES.M)
@@ -96,6 +100,8 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
             tvTitle = itemView.findViewById(R.id.tvTitle_Act_Sub_backLog);
             tvDescrition = itemView.findViewById(R.id.description_Act_Sub_backLog);
             spinnerStatus = itemView.findViewById(R.id.spinnerStatus_Act_Sub_backLog);
+            spinnerStatus.setEnabled(false);
+
             cardView = itemView.findViewById(R.id.card_View_Act_Sub_backLog);
             linearLayout = itemView.findViewById(R.id.linearParentViewRowSubBl);
             itemView.setOnCreateContextMenuListener(this);
@@ -108,58 +114,60 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
             ArrayAdapter<String> stringArrayAdapter = new ArrayAdapter<>(context, android.R.layout.simple_spinner_item, statusList);
 
             spinnerStatus.setAdapter(stringArrayAdapter);
-            spinnerStatus.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-                @Override
-                public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+            if (isForDetails) {
+                spinnerStatus.setEnabled(true);
+                spinnerStatus.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                    @Override
+                    public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
 
-                    switch (i) {
-                        case 0:
-                            Activity_Sub_BackLogs.adapterPositionToChangeStatus = getAdapterPosition();
-                            //todoo  //update in firebase and in list
-                            Log.d("mytag", "bid in change status todo" + Activity_Sub_BackLogs.backLogKey);
-                            //    Activity_Sub_BackLogs.updateToDoStatusFor(getAdapterPosition());
-                            mRef.child("SubBackLogs").child(Activity_Sub_BackLogs.backLogKey).child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("todo");
-
-
-                            cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaYellow));
-                            linearLayout.setBackgroundColor(context.getResources().getColor(R.color.alphaYellow));
+                        switch (i) {
+                            case 0:
+                                Activity_Sub_BackLogs.adapterPositionToChangeStatus = getAdapterPosition();
+                                //todoo  //update in firebase and in list
+                                Log.d("mytag", "bid in change status todo" + Activity_Sub_BackLogs.backLogKey);
+                                mRef.child("BackLogs").child(Activity_Sub_BackLogs.projectKey).child(Activity_Sub_BackLogs.backLogKey).child("SubBackLogs").child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("todo");
 
 
-                            break;
-                        case 1://progesss
-                            Activity_Sub_BackLogs.adapterPositionToChangeStatus = getAdapterPosition();
-
-                            Log.d("mytag", "bid in change status inprogress" + Activity_Sub_BackLogs.backLogKey);
+                                cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaYellow));
+                                linearLayout.setBackgroundColor(context.getResources().getColor(R.color.alphaYellow));
 
 
-                            //  Activity_Sub_BackLogs.updateProgessStatusFor(getAdapterPosition());
-                            mRef.child("SubBackLogs").child(Activity_Sub_BackLogs.backLogKey).child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("inprogress");
+                                break;
+                            case 1://progesss
+                                Activity_Sub_BackLogs.adapterPositionToChangeStatus = getAdapterPosition();
 
-                            cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaRed));
-                            linearLayout.setBackgroundColor(context.getResources().getColor(R.color.alphaRed));
-                            break;
-                        case 2:///done
-                            Activity_Sub_BackLogs.adapterPositionToChangeStatus = getAdapterPosition();
+                                Log.d("mytag", "bid in change status inprogress" + Activity_Sub_BackLogs.backLogKey);
 
-                            Log.d("mytag", "bid in change status done" + Activity_Sub_BackLogs.backLogKey);
 
-                            //    Activity_Sub_BackLogs.updateDoneStatusFor(getAdapterPosition());
-                            mRef.child("SubBackLogs").child(Activity_Sub_BackLogs.backLogKey).child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("done");
-                            cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaGreen));
-                            linearLayout.setBackgroundColor(context.getResources().getColor(R.color.alphaGreen));
 
-                            break;
-                        default:
-                            break;
+                                mRef.child("BackLogs").child(Activity_Sub_BackLogs.projectKey).child(Activity_Sub_BackLogs.backLogKey).child("SubBackLogs").child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("inprogress");
+
+                                cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaRed));
+                                linearLayout.setBackgroundColor(context.getResources().getColor(R.color.alphaRed));
+                                break;
+                            case 2:///done
+                                Activity_Sub_BackLogs.adapterPositionToChangeStatus = getAdapterPosition();
+
+                                Log.d("mytag", "bid in change status done" + Activity_Sub_BackLogs.backLogKey);
+
+                                mRef.child("BackLogs").child(Activity_Sub_BackLogs.projectKey).child(Activity_Sub_BackLogs.backLogKey).child("SubBackLogs").child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("done");
+
+                                cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaGreen));
+                                linearLayout.setBackgroundColor(context.getResources().getColor(R.color.alphaGreen));
+
+                                break;
+                            default:
+                                break;
+
+                        }
+                    }
+
+                    @Override
+                    public void onNothingSelected(AdapterView<?> adapterView) {
 
                     }
-                }
-
-                @Override
-                public void onNothingSelected(AdapterView<?> adapterView) {
-
-                }
-            });
+                });
+            }
         }
 
 

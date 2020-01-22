@@ -35,7 +35,7 @@ public class Adapter_Select_BackLogs_For_Sprint extends RecyclerView.Adapter<Ada
     @Override
     public void onBindViewHolder(@NonNull final All_BackLogs_ViewHolder holder, final int position) {
         final Model_BackLog model__backLog = list_backlogs.get(position);
-        holder.tvName.setText(model__backLog.getName());
+        holder.tvName.setText(model__backLog.getBackLogName());
         holder.tvDescription.setText(model__backLog.getDescription());
         holder.tvStatus.setText(model__backLog.getCurrentStatus());
 
@@ -84,7 +84,7 @@ public class Adapter_Select_BackLogs_For_Sprint extends RecyclerView.Adapter<Ada
                     Model_BackLog model_backLog = list_backlogs.get(getAdapterPosition());
 
                     Intent intent = new Intent(context, Activity_Show_BackLog_detail.class);
-                    intent.putExtra("name", model_backLog.getName());
+                    intent.putExtra("name", model_backLog.getBackLogName());
                     intent.putExtra("description", model_backLog.getDescription());
                     //intent.putExtra("backlog_id", model_backLog.);
                     context.startActivity(intent);

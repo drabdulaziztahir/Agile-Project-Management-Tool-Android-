@@ -135,6 +135,7 @@ public class Activity_AllProjects extends AppCompatActivity {
                     }
                 });
 
+
                 Button btnCreateProject = dialog.findViewById(R.id.btn_create_project);
                 btnCreateProject.setOnClickListener(new View.OnClickListener() {
                     @Override
@@ -433,11 +434,11 @@ public class Activity_AllProjects extends AppCompatActivity {
     public static void setStatusBarGradiant(Activity activity) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             Window window = activity.getWindow();
-            Drawable background = activity.getResources().getDrawable(R.drawable.all_projects_gradient);
+           // Drawable background = activity.getResources().getDrawable(R.drawable.all_projects_gradient);
             window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
             window.setStatusBarColor(activity.getResources().getColor(android.R.color.transparent));
             window.setNavigationBarColor(activity.getResources().getColor(android.R.color.transparent));
-            window.setBackgroundDrawable(background);
+           // window.setBackgroundDrawable(background);
         }
     }
 

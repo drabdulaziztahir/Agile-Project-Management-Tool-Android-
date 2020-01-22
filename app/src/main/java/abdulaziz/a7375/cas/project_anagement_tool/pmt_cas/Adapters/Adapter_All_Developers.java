@@ -42,32 +42,32 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
         holder.tvName.setText(developer.getName());
         holder.tvDescription.setText(developer.getName());
         //holder.iv_developer_picture.setImageDrawable(Drawable.createFromPath(context.getResources().getResourceName(R.drawable.ic_android_black_24dp)));
-        holder.lottieDone.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                developer.setSelected(!developer.isSelected());
-                if (developer.isSelected()) {
-                    Toast.makeText(context, "Added to Project", Toast.LENGTH_SHORT).show();
-                    holder.lottieDone.setVisibility(View.VISIBLE);
-                    holder.lottieDone.setAnimation(R.raw.done_button_lottie);
-                    holder.lottieDone.setBackgroundColor(context.getResources().getColor(R.color.color_light));
-                    holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.color_light));
-                    holder.lottieDone.playAnimation();
-                } else {
-                    Toast.makeText(context, "Removed from Project", Toast.LENGTH_SHORT).show();
-                    //holder.lottieDone.clearAnimation();
+//        holder.lottieDone.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                developer.setSelected(!developer.isSelected());
+//                if (developer.isSelected()) {
+//                    Toast.makeText(context, "Added to Project", Toast.LENGTH_SHORT).show();
+//                    holder.lottieDone.setVisibility(View.VISIBLE);
+//                    holder.lottieDone.setAnimation(R.raw.done_button_lottie);
+//                    holder.lottieDone.setBackgroundColor(context.getResources().getColor(R.color.color_light));
+//                    holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.color_light));
+//                    holder.lottieDone.playAnimation();
+//                } else {
+//                    Toast.makeText(context, "Removed from Project", Toast.LENGTH_SHORT).show();
+//                    //holder.lottieDone.clearAnimation();
+//
+//                   //holder.lottieDone.setAnimation(R.raw.done_button_lottie);
+//                    holder.lottieDone.setVisibility(View.GONE);
+//                    holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.white));
+//                    //holder.lottieDone.playAnimation();
+//
+//                }
+//                list.set(position,developer);
 
-                   //holder.lottieDone.setAnimation(R.raw.done_button_lottie);
-                    holder.lottieDone.setVisibility(View.GONE);
-                    holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.white));
-                    //holder.lottieDone.playAnimation();
 
-                }
-                list.set(position,developer);
-
-
-            }
-        });
+//            }
+//        });
     }
 
     @Override
@@ -78,14 +78,14 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
     public class All_Developers_ViewHolder extends RecyclerView.ViewHolder {
         TextView tvName, tvDescription;
         CircleImageView iv_developer_picture;
-        LottieAnimationView lottieDone;
+        //LottieAnimationView lottieDone;
 
         public All_Developers_ViewHolder(@NonNull View itemView) {
             super(itemView);
             tvName = itemView.findViewById(R.id.tv_developer_name);
             tvDescription = itemView.findViewById(R.id.tv_developer_description);
             iv_developer_picture = itemView.findViewById(R.id.iv_developer_picture);
-            lottieDone = itemView.findViewById(R.id.lottie_done);
+           //lottie findviewbyid
 
             itemView.setOnClickListener(new View.OnClickListener() {
                 @Override

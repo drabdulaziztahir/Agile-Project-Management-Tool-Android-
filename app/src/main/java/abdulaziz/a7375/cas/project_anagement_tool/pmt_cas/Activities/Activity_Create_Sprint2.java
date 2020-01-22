@@ -27,11 +27,12 @@ public class Activity_Create_Sprint2 extends AppCompatActivity {
             }
         });
 
-
         DatePickerTimeline start_date_picker = findViewById(R.id.start_date_picker);
-// Set a Start date (Default, 1 Jan 1970)
+
+        // Set a Start date (Default, 1 Jan 1970)
         start_date_picker.setInitialDate(2019, 3, 21);
-// Set a date Selected Listener
+
+        // Set a date Selected Listener
         start_date_picker.setOnDateSelectedListener(new OnDateSelectedListener() {
             @Override
             public void onDateSelected(int year, int month, int day, int dayOfWeek) {

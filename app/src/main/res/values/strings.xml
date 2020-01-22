@@ -14,6 +14,7 @@
     <string name="Shared_Preferences_Key_Initial_Setup_Complete">INITIAL_SETTINGS_PROFILE</string>
     <string name="Shared_Preferences_Key_Is_Developer_Waiting">IS_DEVELOPER_WAITING_FOR_APPROVAL</string>
     <string name="Shared_Preferences_Key_Developer_Waiting_CompanyId">DEVELOPER_WAITING_COMPANY_ID</string>
+    <string name="Shared_Preferences_Key_Get_Current_Company_ID">CURRENT_COMPANY_ID</string>
     <string name="click_here_to_add_subtasks">Click Here to Add SubTasks</string>
 
 </resources>

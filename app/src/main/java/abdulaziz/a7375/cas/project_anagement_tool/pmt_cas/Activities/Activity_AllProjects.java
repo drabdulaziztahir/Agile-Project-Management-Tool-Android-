@@ -10,7 +10,9 @@ import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.Dialog;
 import android.app.ProgressDialog;
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
@@ -65,7 +67,7 @@ public class Activity_AllProjects extends AppCompatActivity {
     List<All_Projects_Model> all_projects_modelsList;
     Adapter_All_Projects adapter_all_projects;
     DatabaseReference mRef;
-    private static String companyKey;
+    public static String companyKey;
     ///firestorge
     private StorageReference firebaseStorage;
     public static String projectPushKey;           ///used to update to create a project and its image for updation and creation
@@ -106,6 +108,9 @@ public class Activity_AllProjects extends AppCompatActivity {
 
         Intent intent = getIntent();
         companyKey = intent.getStringExtra("companyKey");
+        SharedPreferences sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
+        sharedPreferences.edit().putString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID),companyKey).apply();
+
 
         getSupportActionBar().hide();
         //add new project

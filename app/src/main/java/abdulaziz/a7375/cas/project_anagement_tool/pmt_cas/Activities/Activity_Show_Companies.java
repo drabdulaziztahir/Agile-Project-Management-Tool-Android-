@@ -90,11 +90,11 @@ public class Activity_Show_Companies extends AppCompatActivity {
         switch (item.getItemId()) {
 
             case 0:
-                //Delete..
+                //Delete.. its projects and images too
                 break;
 
             case 1:
-                //update
+                //update its projects and images too
 
                 break;
             case 2:

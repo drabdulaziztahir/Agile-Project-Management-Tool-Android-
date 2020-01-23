@@ -18,6 +18,8 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.MediaStore;
+import android.text.LoginFilter;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
@@ -32,6 +34,7 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.GlideBuilder;
 import com.bumptech.glide.request.RequestOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -39,6 +42,7 @@ import com.google.firebase.database.ChildEventListener;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
@@ -46,6 +50,7 @@ import com.theartofdev.edmodo.cropper.CropImage;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -53,15 +58,16 @@ import java.util.Map;
 import java.util.Objects;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_Projects;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets.Bottom_Sheet_Attachment;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.All_Projects_Model;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import id.zelory.compressor.Compressor;
 
-public class Activity_AllProjects extends AppCompatActivity {
+public class Activity_AllProjects extends AppCompatActivity implements Bottom_Sheet_Attachment.ItemAttachmentClickListener {
 
-    private static final int REQUEST_CODE = 13;    ///image pic request code from gallery intent
+
     RecyclerView recyclerView;
     FloatingActionButton fabAddProject;
     List<All_Projects_Model> all_projects_modelsList;
@@ -69,47 +75,40 @@ public class Activity_AllProjects extends AppCompatActivity {
     DatabaseReference mRef;
     public static String companyKey;
     ///firestorge
-    private StorageReference firebaseStorage;
     public static String projectPushKey;           ///used to update to create a project and its image for updation and creation
-    public String imageUrl = "";
+
     public String thumbImg = "";
 
     ProgressDialog progressDialog;
     de.hdodenhof.circleimageview.CircleImageView circleImageView;    //of Dialouge
+    private Bitmap projectBitmap;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__all_projects);
+
+        Intent intent = getIntent();
+        companyKey = intent.getStringExtra("companyKey");
+        SharedPreferences sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
+        sharedPreferences.edit().putString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID), companyKey).apply();
+
         progressDialog = new ProgressDialog(this);
         progressDialog.setTitle("uploading image");
         progressDialog.setMessage("uploading image please wait");
         progressDialog.setCanceledOnTouchOutside(false);
 
         //firebase
-        mRef = MyFireBase.ROOT_REFERENCE;
-        all_projects_modelsList = new ArrayList<>();
-        mRef = MyFireBase.ROOT_REFERENCE;
 
-        //    firebaseStorage
-        firebaseStorage = FirebaseStorage.getInstance().getReference("PMT_CAS");
-
+        mRef = MyFireBase.ROOT_REFERENCE;
         mRef.keepSynced(true);
         all_projects_modelsList = new ArrayList<>();
         recyclerView = findViewById(R.id.rvProjects);
-        recyclerView.setLayoutManager(new LinearLayoutManager(Activity_AllProjects.this, LinearLayoutManager.VERTICAL, false));
-
         adapter_all_projects = new Adapter_All_Projects(all_projects_modelsList);
-
         recyclerView.setAdapter(adapter_all_projects);
+        recyclerView.setLayoutManager(new LinearLayoutManager(Activity_AllProjects.this, LinearLayoutManager.VERTICAL, false));
         recyclerView.setHasFixedSize(true);
-        adapter_all_projects.notifyDataSetChanged();
-
-
-        Intent intent = getIntent();
-        companyKey = intent.getStringExtra("companyKey");
-        SharedPreferences sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
-        sharedPreferences.edit().putString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID),companyKey).apply();
 
 
         getSupportActionBar().hide();
@@ -118,10 +117,7 @@ public class Activity_AllProjects extends AppCompatActivity {
         fabAddProject.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
                 projectPushKey = mRef.child("Projects").child(companyKey).push().getKey();
-
-
                 final Dialog dialog = new Dialog(Activity_AllProjects.this);
                 dialog.setContentView(R.layout.dialog_add_project);
                 circleImageView = dialog.findViewById(R.id.projecIvDilgAddProject);
@@ -133,26 +129,24 @@ public class Activity_AllProjects extends AppCompatActivity {
                 tvAddPic.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        Intent gallaryIntent = new Intent();
-                        gallaryIntent.setType("image/*");
-                        gallaryIntent.setAction(Intent.ACTION_GET_CONTENT);
-                        startActivityForResult(Intent.createChooser(gallaryIntent, "Select Image"), REQUEST_CODE);
+                        projectBitmap = null;
+                        Bottom_Sheet_Attachment bottomSheetAttachment = new Bottom_Sheet_Attachment();
+                        bottomSheetAttachment.show(getSupportFragmentManager(), "add project images");
                     }
                 });
-
 
                 Button btnCreateProject = dialog.findViewById(R.id.btn_create_project);
                 btnCreateProject.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
-
                         String name = etProjectName.getText().toString();
                         String description = etProjectDescription.getText().toString();
                         String estimatedTIme = etEstimatedTime.getText().toString();
 
                         if (!name.isEmpty()) {
                             if (!description.isEmpty()) {
-                                createProject(projectPushKey, name, description, estimatedTIme);
+
+                                createProject(projectPushKey, name, description, estimatedTIme, projectBitmap);
                                 dialog.dismiss();
                             }
                         }
@@ -163,38 +157,23 @@ public class Activity_AllProjects extends AppCompatActivity {
             }
 
         });
-
         getWindow().setFlags(
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
         setStatusBarGradiant(this);
 
-//attaching listener
-        attachChildListener();
 
     }
 
-    private void createProject(String projectPushKey, final String name, String description, String estimatedTIme) {
-
-
-//        Map<String, Object> map = new HashMap<>();
-//        map.put("projectId", projectPushKey);
-//        map.put("projectName", name);
-//        map.put("projectDescription", description);
-//        map.put("projectImages", imageUrl);
-//        map.put("projectImageThumb", thumbImg);
-//        map.put("projectEstimatedTime", estimatedTIme);
+    private void createProject(final String projectPushKey, final String name, String description, String estimatedTIme, final Bitmap projectBitmap) {
 
         All_Projects_Model all_projects_model = new All_Projects_Model();
-
         all_projects_model.setProjectId(projectPushKey);
         all_projects_model.setProjectName(name);
-        all_projects_model.setProjectImageThumb(thumbImg);
+        all_projects_model.setProjectImageThumb("");
         all_projects_model.setProjectDescription(description);
-        all_projects_model.setProjectImages(imageUrl);
         all_projects_model.setProjectEstimatedTime(estimatedTIme);
         all_projects_model.setProjectAdmin("adminKey");
-
 
         mRef.child("Projects").child(companyKey).child(projectPushKey).setValue(all_projects_model).addOnCompleteListener(new OnCompleteListener<Void>() {
             @Override
@@ -202,7 +181,15 @@ public class Activity_AllProjects extends AppCompatActivity {
 
                 if (task.isSuccessful()) {
 
-                    Toast.makeText(Activity_AllProjects.this, "project added success: " + name, Toast.LENGTH_SHORT).show();
+                    if (projectBitmap != null) {
+                        uploadProjectImage(projectPushKey, projectBitmap);
+                    }
+
+
+                    //listenChanges
+                    all_projects_modelsList.clear();
+                    attachChildListener();
+                    Toast.makeText(Activity_AllProjects.this, "Project Added : " + name, Toast.LENGTH_SHORT).show();
                 } else {
                     Toast.makeText(Activity_AllProjects.this, "failed" + Objects.requireNonNull(task.getException()).getLocalizedMessage(), Toast.LENGTH_SHORT).show();
                 }
@@ -211,30 +198,55 @@ public class Activity_AllProjects extends AppCompatActivity {
 
     }
 
+    private void uploadProjectImage(final String projectPushKey, Bitmap projectBitmap) {
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        projectBitmap.compress(Bitmap.CompressFormat.JPEG, 10, baos);
+        byte[] data = baos.toByteArray();
+        final StorageReference mStorageRef = FirebaseStorage.getInstance().getReference("PMT_CAS").child("ProjectImages").child(companyKey).child(projectPushKey);
+        mStorageRef.putBytes(data).addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
+            @Override
+            public void onSuccess(UploadTask.TaskSnapshot taskSnapshot) {
+                mStorageRef.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
+                    @Override
+                    public void onSuccess(Uri uri) {
+                        String thumbUrl = uri.toString();
+
+                        mRef.child("Projects").child(companyKey).child(projectPushKey).child("projectImageThumb").setValue(thumbUrl).addOnSuccessListener(new OnSuccessListener<Void>() {
+                            @Override
+                            public void onSuccess(Void aVoid) {
+                               //listenChanges
+                                all_projects_modelsList.clear();
+                                attachChildListener();
+                                progressDialog.dismiss();
+
+                            }
+                        });
+                        Log.d("mytagg", thumbUrl + "   added too");
+                    }
+                });
+            }
+        }).addOnFailureListener(new OnFailureListener() {
+            @Override
+            public void onFailure(@NonNull Exception e) {
+                Toast.makeText(Activity_AllProjects.this, "Project Logo Add Failed", Toast.LENGTH_SHORT).show();
+                progressDialog.dismiss();
+            }
+        });
+
+
+    }
+
     private void attachChildListener() {
 
-        mRef.child("Projects").child(companyKey).addChildEventListener(new ChildEventListener() {
+
+        mRef.child("Projects").child(companyKey).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
-            public void onChildAdded(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
-
-                all_projects_modelsList.add(dataSnapshot.getValue(All_Projects_Model.class));
-                adapter_all_projects.notifyDataSetChanged();
-
-            }
-
-            @Override
-            public void onChildChanged(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
-
-            }
-
-            @Override
-            public void onChildRemoved(@NonNull DataSnapshot dataSnapshot) {
-
-            }
-
-            @Override
-            public void onChildMoved(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
-
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                    Log.d("projectsss", snapshot.getValue() + "");
+                    all_projects_modelsList.add(snapshot.getValue(All_Projects_Model.class));
+                    adapter_all_projects.notifyDataSetChanged();
+                }
             }
 
             @Override
@@ -242,10 +254,7 @@ public class Activity_AllProjects extends AppCompatActivity {
 
             }
         });
-
     }
-
-
     //create project in firebase
 
     @Override
@@ -265,49 +274,37 @@ public class Activity_AllProjects extends AppCompatActivity {
                         if (task.isSuccessful()) {
                             Toast.makeText(Activity_AllProjects.this, "project removed", Toast.LENGTH_SHORT).show();
 
-                            //delete its Picture In fireStorage too
-                            if (!all_projects_model.getProjectImages().equals("")) {
-
-                                if (!all_projects_model.getProjectImageThumb().equals("")) {
+                            if (!all_projects_model.getProjectImageThumb().equals("")) {
 
 //delete its thumbs
-                                    StorageReference imgToDelete = FirebaseStorage.getInstance().getReferenceFromUrl(all_projects_model.getProjectImageThumb());
+                                StorageReference imgThumbsToDelete = FirebaseStorage.getInstance().getReferenceFromUrl(all_projects_model.getProjectImageThumb());
+                                imgThumbsToDelete.delete().addOnCompleteListener(new OnCompleteListener<Void>() {
+                                    @Override
+                                    public void onComplete(@NonNull Task<Void> task) {
 
-                                           imgToDelete.delete().addOnCompleteListener(new OnCompleteListener<Void>() {
-                                               @Override
-                                               public void onComplete(@NonNull Task<Void> task) {
+                                        if (task.isSuccessful()) {
 
-                                                   if(task.isSuccessful()) {
-
-                                                       Toast.makeText(Activity_AllProjects.this, "deleted images too", Toast.LENGTH_SHORT).show();
-                                                   }
-                                               }
-                                           });
-                                } else {
-                                    Log.d("mytag", "deleted thumbs");
-                                }
-
-//delete its images
-                                StorageReference imgToDelete = FirebaseStorage.getInstance().getReferenceFromUrl(all_projects_model.getProjectImages());
-                                Log.d("mytag", imgToDelete.toString());
-
-
+                                            Toast.makeText(Activity_AllProjects.this, "Deleted Thumb Images", Toast.LENGTH_SHORT).show();
+                                        }
+                                    }
+                                });
                             } else {
-                                Log.d("mytag", "deleted images");
-
-
+                                Log.d("mytag", "deleted thumbs error no thumb");
                             }
+//delete its images
 
-
-                            //deleteItsBackLogsToo
-                            deleteitsBackLogs(all_projects_model.getProjectId());
-
-                            all_projects_modelsList.remove(all_projects_model);
-                            adapter_all_projects.notifyDataSetChanged();
                         } else {
-                            Toast.makeText(Activity_AllProjects.this, "project removed failed " + task.getException().getLocalizedMessage(), Toast.LENGTH_SHORT).show();
+                            Log.d("mytag", "deleted images error no img");
                         }
+                        //deleteItsBackLogsToo
+                        deleteitsBackLogs(all_projects_model.getProjectId());
+
+                        //listenChanges
+                        all_projects_modelsList.clear();
+                        attachChildListener();
+
                     }
+
                 });
                 break;
 
@@ -317,22 +314,18 @@ public class Activity_AllProjects extends AppCompatActivity {
 
 
                 final All_Projects_Model projects_model = all_projects_modelsList.get(item.getGroupId());
-
                 projectPushKey = projects_model.getProjectId();
-
                 Log.d("mytag", projects_model.getProjectId() + " adapter pos:: " + item.getGroupId() + "listsize:: " + all_projects_modelsList.size());
-
-
                 final Dialog dialog = new Dialog(Activity_AllProjects.this);
                 dialog.setContentView(R.layout.dialog_add_project);
 
                 circleImageView = dialog.findViewById(R.id.projecIvDilgAddProject);
-
-                Glide.with(Activity_AllProjects.this)
-                        .load(projects_model.getProjectImageThumb())
-                        .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.ic_error_outline_black_24dp))
-                        .into(circleImageView);
-
+                if (!projects_model.getProjectImageThumb().equals("")) {
+                    Glide.with(Activity_AllProjects.this)
+                            .load(projects_model.getProjectImageThumb())
+                            .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.ic_error_outline_black_24dp))
+                            .into(circleImageView);
+                }
 
                 final EditText etProjectName = dialog.findViewById(R.id.et_project_name);
                 etProjectName.setText(projects_model.getProjectName());
@@ -354,10 +347,11 @@ public class Activity_AllProjects extends AppCompatActivity {
                 tvAddPic.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        Intent gallaryIntent = new Intent();
-                        gallaryIntent.setType("image/*");
-                        gallaryIntent.setAction(Intent.ACTION_GET_CONTENT);
-                        startActivityForResult(Intent.createChooser(gallaryIntent, "Select Image"), REQUEST_CODE);
+
+                        projectBitmap = null;
+                        Bottom_Sheet_Attachment bottomSheetAttachment = new Bottom_Sheet_Attachment();
+                        bottomSheetAttachment.show(getSupportFragmentManager(), "add project images");
+
                     }
                 });
 
@@ -365,38 +359,42 @@ public class Activity_AllProjects extends AppCompatActivity {
                 btnCreateProject.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
-
-                        String id = projects_model.getProjectId();
-
+                        final String id = projects_model.getProjectId();
                         String name = etProjectName.getText().toString();
                         String description = etProjectDescription.getText().toString();
                         String estimatedTIme = etEstimatedTime.getText().toString();
-
-
                         projects_model.setProjectId(id);
                         projects_model.setProjectName(name);
-                        projects_model.setProjectImages(imageUrl);
-                        projects_model.setProjectImageThumb(thumbImg);
+                        projects_model.setProjectImageThumb("");
                         projects_model.setProjectDescription(description);
                         projects_model.setProjectEstimatedTime(estimatedTIme);
                         Map<String, Object> map = new HashMap<String, Object>();
                         map.put(id, projects_model);
 
                         Log.d("mytag", "c update " + "key " + id + ",, " + map);
-                        mRef.child("Projects").child("companyKey").updateChildren(map).addOnCompleteListener(new OnCompleteListener() {
+                        mRef.child("Projects").child(companyKey).updateChildren(map).addOnSuccessListener(new OnSuccessListener<Void>() {
                             @Override
-                            public void onComplete(@NonNull Task task) {
-                                if (task.isSuccessful()) {
-                                    all_projects_modelsList.set(item.getGroupId(), projects_model);
-                                    adapter_all_projects.notifyDataSetChanged();
-                                    Toast.makeText(Activity_AllProjects.this, "updation successfull", Toast.LENGTH_SHORT).show();
-                                    dialog.dismiss();
-                                } else {
+                            public void onSuccess(Void aVoid) {
 
-                                    Toast.makeText(Activity_AllProjects.this, "updation error" + task.getException().getLocalizedMessage(), Toast.LENGTH_SHORT).show();
-
-                                    Log.d("mytag", task.getException().getLocalizedMessage());
+                                if (projectBitmap != null) {
+                                    uploadProjectImage(id, projectBitmap);
                                 }
+
+                                //listenChanges
+                                all_projects_modelsList.clear();
+                                attachChildListener();
+
+                                Toast.makeText(Activity_AllProjects.this, "updation successfull", Toast.LENGTH_SHORT).show();
+                                dialog.dismiss();
+
+
+                            }
+                        }).addOnFailureListener(new OnFailureListener() {
+                            @Override
+                            public void onFailure(@NonNull Exception e) {
+                                Toast.makeText(Activity_AllProjects.this, "updation error" + e.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
+
+                                Log.d("mytag", e.getLocalizedMessage());
                             }
                         });
 
@@ -413,7 +411,10 @@ public class Activity_AllProjects extends AppCompatActivity {
                 break;
 
         }
-        return super.onContextItemSelected(item);
+        return super.
+
+                onContextItemSelected(item);
+
     }
 
     //called when deleteing projects ,,to delete its backlogs too
@@ -439,11 +440,11 @@ public class Activity_AllProjects extends AppCompatActivity {
     public static void setStatusBarGradiant(Activity activity) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             Window window = activity.getWindow();
-           // Drawable background = activity.getResources().getDrawable(R.drawable.all_projects_gradient);
+            // Drawable background = activity.getResources().getDrawable(R.drawable.all_projects_gradient);
             window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
             window.setStatusBarColor(activity.getResources().getColor(android.R.color.transparent));
             window.setNavigationBarColor(activity.getResources().getColor(android.R.color.transparent));
-           // window.setBackgroundDrawable(background);
+            // window.setBackgroundDrawable(background);
         }
     }
 
@@ -451,83 +452,54 @@ public class Activity_AllProjects extends AppCompatActivity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQUEST_CODE && resultCode == RESULT_OK && data != null) {
 
-            Uri imageUri = data.getData();
-            //start crop image activity
-            CropImage.activity(imageUri).setAspectRatio(1, 1).start(this);
-        }
-        progressDialog.show();
-
-        if (requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE) {
-
-            CropImage.ActivityResult result = CropImage.getActivityResult(data);
-            if (resultCode == RESULT_OK) {
-                Uri resultUri = result.getUri();
-                //file path for saving image cropped //it will be projectKey to identity it
-                final File actualImageFile = new File(resultUri.getPath());
-
-                Bitmap bitmap = new Compressor(this)
-                        .setMaxHeight(200)
-                        .setMaxWidth(200)
-                        .setQuality(50)
-                        .compressToBitmap(actualImageFile);
-                //converting to thumb bit map
-                ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-                //commpressing bitmap into output stream
-                bitmap.compress(Bitmap.CompressFormat.JPEG, 80, outputStream);
-                //output stream into byte array
-                final byte[] thumbsbytesarray = outputStream.toByteArray();
-                //reference in storage
-                final StorageReference filePath = firebaseStorage.child("Projects_images").child(projectPushKey + ".jpg");
-                final StorageReference filePathforthumbs = firebaseStorage.child("Projects_images").child("thumbs").child(projectPushKey + ".jpg");
-
-                filePath.putFile(resultUri).addOnCompleteListener(new OnCompleteListener<UploadTask.TaskSnapshot>() {
-                    @Override
-                    public void onComplete(@NonNull Task<UploadTask.TaskSnapshot> task) {
-
-                        if (task.isSuccessful()) {
-                            //getting download link for image
-                            filePath.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
-                                @Override
-                                public void onSuccess(Uri uri) {
-                                    imageUrl = uri.toString();
-//                                    Map<String, Object> updateurlmapforimage = new HashMap<String, Object>();
-//                                    updateurlmapforimage.put("projectImages", dowloadlinkforimage);
-//                                    mRef.child("Projects").child(companyKey).child(projectPushKey).updateChildren(updateurlmapforimage);
-
-                                }
-                            });
-                            //putting thumbail
-                            UploadTask uploadTask = filePathforthumbs.putBytes(thumbsbytesarray);
-                            uploadTask.addOnCompleteListener(new OnCompleteListener<UploadTask.TaskSnapshot>() {
-                                @Override
-                                public void onComplete(@NonNull Task<UploadTask.TaskSnapshot> task) {
-                                    //thumbnail download url
-                                    filePathforthumbs.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
-                                                                                                @Override
-                                                                                                public void onSuccess(Uri uri) {
-                                                                                                    thumbImg = uri.toString();
-//                                                                                                    Map<String, Object> updateurlmapforthumb = new HashMap<>();
-//                                                                                                    updateurlmapforthumb.put("projectImageThumb", downloadurlforThumbnail);
-//
-                                                                                                    Glide.with(Activity_AllProjects.this)
-                                                                                                            .load(thumbImg)
-                                                                                                            .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
-                                                                                                            .into(circleImageView);
-
-                                                                                                    progressDialog.dismiss();
-                                                                                                }
-                                                                                            }
-                                    );
-                                }
-                            });
-                        }
+        if (resultCode == RESULT_OK) {
+            Log.d("bitmappp", "request code ok");
+            Bitmap bitmap = null;
+            switch (requestCode) {
+                case Bottom_Sheet_Attachment.REQUEST_CODE_CAMERA:
+                    Log.d("bitmappp", "bitmap camera");
+                    bitmap = (Bitmap) data.getExtras().get("data");
+                    break;
+                case Bottom_Sheet_Attachment.REQUEST_CODE_GALLERY:
+                    Log.d("bitmappp", "bitmap gallary");
+                    Uri imageUri = data.getData();
+                    try {
+                        bitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), imageUri);
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                        //       progressDialog.setMessage(e.getLocalizedMessage());
                     }
-                });
+                    break;
+                case Bottom_Sheet_Attachment.REQUEST_CODE_PICK_FILE:
+                    Toast.makeText(this, "not yet implemented this feature", Toast.LENGTH_SHORT).show();
+                    break;
             }
-        } else if (resultCode == CropImage.CROP_IMAGE_ACTIVITY_RESULT_ERROR_CODE) {
-            Toast.makeText(Activity_AllProjects.this, "error crop image activity", Toast.LENGTH_LONG).show();
+
+            if (bitmap != null) {
+                projectBitmap = bitmap;
+                circleImageView.setImageBitmap(projectBitmap);
+            }
         }
+
     } //end onactresult
+
+
+    @Override
+    public void onAttachmentItemClick(String item) {
+
+    }
+
+    @Override
+    protected void onResume() {
+        //attaching listener
+        Log.d("innnnn", "onpuseee");
+        //attachlistener
+        all_projects_modelsList.clear();
+        attachChildListener();
+
+        super.onResume();
+    }
+
+
 }//end main

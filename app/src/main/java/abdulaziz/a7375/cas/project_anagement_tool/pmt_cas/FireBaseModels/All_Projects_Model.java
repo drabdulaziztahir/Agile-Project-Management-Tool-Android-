@@ -7,14 +7,12 @@ public class All_Projects_Model {           ///-----0
     private String projectId;
     private String projectName;
     private String projectDescription;
-    private String projectImages;
     private String projectImageThumb;
     private String projectEstimatedTime;
     private String projectAdmin;
 
 
 //constructor
-
 
 
     public All_Projects_Model() {
@@ -24,7 +22,7 @@ public class All_Projects_Model {           ///-----0
         this.projectId = projectId;
         this.projectName = projectName;
         this.projectDescription = projectDescription;
-        this.projectImages = projectImages;
+
         this.projectImageThumb = projectImageThumb;
         this.projectEstimatedTime = projectEstimatedTime;
         this.projectAdmin = projectAdmin;
@@ -71,13 +69,6 @@ public class All_Projects_Model {           ///-----0
         this.projectDescription = projectDescription;
     }
 
-    public String getProjectImages() {
-        return projectImages;
-    }
-
-    public void setProjectImages(String projectImages) {
-        this.projectImages = projectImages;
-    }
 
     public String getProjectEstimatedTime() {
         return projectEstimatedTime;
@@ -86,8 +77,6 @@ public class All_Projects_Model {           ///-----0
     public void setProjectEstimatedTime(String projectEstimatedTime) {
         this.projectEstimatedTime = projectEstimatedTime;
     }
-
-
 
 
 }

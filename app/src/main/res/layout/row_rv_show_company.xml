@@ -15,16 +15,16 @@
             android:id="@+id/imageView2"
             android:layout_width="100dp"
             android:layout_height="100dp"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="8dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="8dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:srcCompat="@tools:sample/avatars" />
+            android:src="@drawable/download" />
 
         <LinearLayout
-            android:layout_width="265dp"
+            android:layout_width="275dp"
             android:layout_height="100dp"
             android:layout_marginStart="8dp"
             android:orientation="vertical"
@@ -37,9 +37,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Name"
+                android:layout_marginTop="10dp"
                 android:textSize="18sp" />
 
             <TextView
+
                 android:id="@+id/row_company_description"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

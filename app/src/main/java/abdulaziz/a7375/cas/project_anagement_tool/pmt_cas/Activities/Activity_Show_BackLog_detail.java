@@ -28,6 +28,7 @@ import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.target.Target;
 import com.bumptech.glide.request.transition.Transition;
+import com.google.firebase.database.ChildEventListener;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -37,6 +38,7 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Add_Attachments;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Sub_BackLogs;
@@ -57,7 +59,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
 
     String name, description, status;
 
-    TextView tvName, tvDescription, tvStatus, tvAsBtnAttachmentDetails;
+    TextView tvName, tvDescription, tvStatus, tvCommetns, tvAsBtnAttachmentDetails;
 
     ImageView ivAssigne;
     String backLogKey, projectKey;
@@ -85,7 +87,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
         projectKey = intent.getStringExtra("projectKey");
         Log.d("mytag", "BackLogKey in showblDetails ::" + backLogKey);
 
-        getSupportActionBar().setTitle("BackLog Detail");
+        getSupportActionBar().setTitle("BackLog Details");
 //        tvName.setText(name);
 //        tvDescription.setText(description);
 //        tvStatus.setText(status);
@@ -122,18 +124,18 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
         rv_attachment_list.setAdapter(adapterAddAttachments);
         rv_attachment_list.setHasFixedSize(true);
         adapterAddAttachments.notifyDataSetChanged();
+
         tvAsBtnAttachmentDetails.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
                 //activity to show details
                 Intent intent = new Intent(Activity_Show_BackLog_detail.this, Activity_Show_Attachment_Details.class);
                 intent.putExtra("backLogKey", backLogKey);
                 intent.putExtra("projectKey", projectKey);
                 startActivity(intent);
-
             }
         });
+
 
     }
 
@@ -143,6 +145,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
         tvName = findViewById(R.id.backlog_name);
         tvDescription = findViewById(R.id.backlog_description_show_bl_details);
         tvStatus = findViewById(R.id.tv_bl_status_act_show_details);
+        tvCommetns = findViewById(R.id.textView27);
         ivAssigne = findViewById(R.id.iv_act_show_bl_details);
         nothing_to_show = findViewById(R.id.lottie_nothing_to_show);
         rv_attachment_list = findViewById(R.id.attachments_list_show_backLog_detail);
@@ -153,19 +156,61 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+
+        //get Profile
+        getBackLogProfile();
+
+//getBackLogs
         model_sub_back_logsList.clear();
         model_sub_back_logsList = getSubBackLogs();
         if (!model_sub_back_logsList.isEmpty()) {
             rv_Sub_Bl.setVisibility(View.VISIBLE);
         }
 
-
+//getAttachments
         attachMentsList.clear();
-
         attachMentsList = getAttachments();
-
         Log.d("mytaggg", "list size in Onresume " + attachMentsList.size());
+    }
 
+    private void getBackLogProfile() {
+
+        mRef.child("BackLogs").child(projectKey).child(backLogKey).child("BackLogProfile").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+
+                Log.d("mytaygg", dataSnapshot.getValue() + "");
+                tvName.setText(dataSnapshot.child("backLogName").getValue(String.class));
+                tvDescription.setText(dataSnapshot.child("description").getValue(String.class));
+                tvStatus.setText(dataSnapshot.child("currentStatus").getValue(String.class));
+
+                mRef.child("BackLogs").child(projectKey).child(backLogKey).child("Comments").orderByKey().limitToLast(1).addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                        Log.d("commetnss", dataSnapshot + "");
+
+                        if (dataSnapshot.hasChildren()) {
+                            for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                                tvCommetns.setText(snapshot.child("comment").getValue(String.class));
+                            }
+                        } else {
+                            tvCommetns.setText("No Comments Added");
+                        }
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                    }
+                });
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
 
     }
 
@@ -237,8 +282,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
 
                                     @Override
                                     public void onLoadCleared(@Nullable Drawable placeholder) {
-                                        Log.d("mytagg", "loadcleared  ::"+placeholder);
-
+                                        Log.d("mytagg", "loadcleared  ::" + placeholder);
 
 
                                     }

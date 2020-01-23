@@ -325,7 +325,7 @@ public class Activity_AllProjects extends AppCompatActivity {
 
                 Glide.with(Activity_AllProjects.this)
                         .load(projects_model.getProjectImageThumb())
-                        .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
+                        .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.ic_error_outline_black_24dp))
                         .into(circleImageView);
 
 

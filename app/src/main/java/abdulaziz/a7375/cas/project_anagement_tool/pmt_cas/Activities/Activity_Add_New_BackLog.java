@@ -227,7 +227,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
 
                         //create comments node and add initial comment
                         progressDialog.setMessage("uploading Comments");
-                        String CommentNodePushId = uploadCOmments(etCommentEditAble.getText().toString());
+                        uploadCOmments(etCommentEditAble.getText().toString());
 
 
                         //updating node for backLog Profile
@@ -241,7 +241,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                         backLogProfileMap.put("currentStatus", "todo");
                         backLogProfileMap.put("backLogName", etBackLogName.getText().toString());
                         backLogProfileMap.put("description", etBackLogDescription.getText().toString());
-                        backLogProfileMap.put("commentId", CommentNodePushId);
+
                         Log.d("downloadurlll", Thread.currentThread().getName() + "");
 
                         mRef.child("BackLogs").child(projectKey).child(backLogKey).child("BackLogProfile").updateChildren(backLogProfileMap).addOnCompleteListener(new OnCompleteListener<Void>() {
@@ -283,19 +283,19 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         bottomSheetAssignee = new Bottom_Sheet_Assignee();
     }
 
-    private String uploadCOmments(String initialComment) {
+    private void uploadCOmments(String initialComment) {
 
-        String CommentNodePushId = mRef.child("BackLogs").child(projectKey).child(backLogKey).child("Commnets").push().getKey();
 
-        String initialCommentPushId = mRef.child("BackLogs").child(projectKey).child(backLogKey).child("Commnets").child(CommentNodePushId).push().getKey();
+        String initialCommentPushId = mRef.child("BackLogs").child(projectKey).child(backLogKey).child("Comments").push().getKey();
 
         if (!initialComment.equals("")) {
             Map<String, Object> initialCommentMap = new HashMap<>();
-            initialCommentMap.put(initialCommentPushId, initialComment);
-            mRef.child("BackLogs").child(projectKey).child(backLogKey).child("Commnets").child(CommentNodePushId).updateChildren(initialCommentMap);
+            initialCommentMap.put("commentKey", initialCommentPushId);
+            initialCommentMap.put("comment",initialComment);
+            mRef.child("BackLogs").child(projectKey).child(backLogKey).child("Comments").child(initialCommentPushId).updateChildren(initialCommentMap);
         }
 
-        return CommentNodePushId;
+
     }
 
     private void uploadSubTasks(List<Model_sub_back_logs> model_sub_back_logsList) {
@@ -338,12 +338,11 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                     @Override
                     public void onSuccess(Uri uri) {
                         Log.d("downloadurlll", Thread.currentThread().getName() + "");
-                       // downloadUrlForImage = uri.toString();
+                        // downloadUrlForImage = uri.toString();
 
                         Map<String, Object> map = new HashMap<>();
                         map.put("url", uri.toString());
-                        map.put("attachmentId",attachmentId);
-
+                        map.put("attachmentId", attachmentId);
 
 
                         mRef.child("BackLogs").child(projectKey).child(backLogKey).child("Attachments").child(attachmentId).updateChildren(map);
@@ -356,7 +355,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                     public void onFailure(@NonNull Exception e) {
                         progressDialog.setMessage(" upload failed " + e.getLocalizedMessage());
                         Log.d("downloadurlll", "faileddd");
-                       // isAttachmentUploadingDone = true;
+                        // isAttachmentUploadingDone = true;
                     }
                 });
             }

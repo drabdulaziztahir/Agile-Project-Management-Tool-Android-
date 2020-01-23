@@ -60,10 +60,9 @@ public class Activity_Show_Companies extends AppCompatActivity {
         SharedPreferences preferences = Activity_Show_Companies.this.getSharedPreferences(getString(R.string.Shared_Preferences), Activity_Show_Companies.MODE_PRIVATE);
         isCurrentUserAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
         currentUserKey = mAuth.getUid();
-        //companyList = getAllCompanies();
-        getFilteredCompanies();
 
-        if (!isCurrentUserAdmin){
+
+        if (!isCurrentUserAdmin) {
             fabCreateNewCompany.setEnabled(false);
         }
         //Setting adapter
@@ -75,6 +74,13 @@ public class Activity_Show_Companies extends AppCompatActivity {
             }
         });
 
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        //companyList = getAllCompanies();
+        getFilteredCompanies();
     }
 
     @Override
@@ -104,7 +110,9 @@ public class Activity_Show_Companies extends AppCompatActivity {
     }
 
     public List<Model_Company> getFilteredCompanies() {
-        MyFireBase.COMPANY_REFERENCE.addValueEventListener(new ValueEventListener() {
+        companyList.clear();
+
+        MyFireBase.COMPANY_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
@@ -128,16 +136,16 @@ public class Activity_Show_Companies extends AppCompatActivity {
                         }
                     } else {
                         //Check developers....
-                        Log.d("pppppppppp","I'm a developer");
-                        for (DataSnapshot snapshot1:snapshot.child("Developers").getChildren()){
-                            Log.d("pppppppppp","Snapshot"+snapshot1.toString());
+                        Log.d("pppppppppp", "I'm a developer");
+                        for (DataSnapshot snapshot1 : snapshot.child("Developers").getChildren()) {
+                            Log.d("pppppppppp", "Snapshot" + snapshot1.toString());
                             String str = snapshot1.getKey();
-                            if (currentUserKey.equals(str)){
-                                Log.d("pppppppppp","Snapshot maching with devName"+snapshot1.toString());
-                                if (snapshot1.child("Status").getValue().equals("Ok")){
+                            if (currentUserKey.equals(str)) {
+                                Log.d("pppppppppp", "Snapshot maching with devName" + snapshot1.toString());
+                                if (snapshot1.child("Status").getValue().equals("Ok")) {
 
                                     companyList.add(company);
-                                    if (adapterRvCompanies!=null){
+                                    if (adapterRvCompanies != null) {
                                         adapterRvCompanies.notifyDataSetChanged();
                                     }
                                 }

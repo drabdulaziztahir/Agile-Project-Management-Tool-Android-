@@ -12,13 +12,16 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.request.RequestOptions;
+
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
-public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Companies.ViewHolder_Show_Companies>{
+public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Companies.ViewHolder_Show_Companies> {
     private Context context;
     private List<Model_Company> companyList;
 
@@ -30,7 +33,7 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
     @Override
     public ViewHolder_Show_Companies onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         context = parent.getContext();
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.row_rv_show_company,  parent,false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.row_rv_show_company, parent, false);
         return new ViewHolder_Show_Companies(view);
     }
 
@@ -39,6 +42,16 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
         Model_Company company = companyList.get(position);
         holder.tvName.setText(company.getName());
         holder.tvDescription.setText(company.getDescription());
+
+        if (!company.getImageThumb().equals("")) {
+
+            Glide.with(context)
+                    .load(company.getImageThumb())
+                    .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.ic_error_outline_black_24dp))
+                    .into(holder.ivCompanyLogo);
+
+        }
+
     }
 
     @Override
@@ -46,13 +59,15 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
         return companyList.size();
     }
 
-    public class ViewHolder_Show_Companies extends RecyclerView.ViewHolder implements  View.OnCreateContextMenuListener {
+    public class ViewHolder_Show_Companies extends RecyclerView.ViewHolder implements View.OnCreateContextMenuListener {
         TextView tvName, tvDescription;
         ImageView ivCompanyLogo;
+
         public ViewHolder_Show_Companies(@NonNull View itemView) {
             super(itemView);
             tvName = itemView.findViewById(R.id.row_company_name);
             tvDescription = itemView.findViewById(R.id.row_company_description);
+            ivCompanyLogo = itemView.findViewById(R.id.imageView2);
 
             itemView.setOnCreateContextMenuListener(this);
             itemView.setOnClickListener(new View.OnClickListener() {

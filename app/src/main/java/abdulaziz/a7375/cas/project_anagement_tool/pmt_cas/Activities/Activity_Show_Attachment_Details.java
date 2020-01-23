@@ -171,7 +171,7 @@ public class Activity_Show_Attachment_Details extends AppCompatActivity implemen
                     break;
             }
 
-            if (null != bitmap) {
+            if (bitmap != null) {
 
                 //upload to fireStorage
 

@@ -63,15 +63,18 @@ public class Activity_Developer_Approval extends AppCompatActivity {
                 Log.d("zzzzz", "Key"+dataSnapshot.getKey());
                 Log.d("zzzzz", "Snapshot"+dataSnapshot.toString());
                 Log.d("zzzzz", "GET String"+dataSnapshot.getValue());
-                String status = (String) dataSnapshot.child("Status").getValue();
-                if (status.equals("Ok")){
-                    editor = sharedPreferences.edit();
-                    editor.putString(getString(R.string.Shared_Preferences_Key_Developer_Waiting_CompanyId),null);
-                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting),true);
-                    Intent intent1 = new Intent(Activity_Developer_Approval.this, Activity_Show_Companies.class);
-                    startActivity(intent1);
-                    finish();
+                if (dataSnapshot.getValue()!=null){
+                    String status = (String) dataSnapshot.child("Status").getValue();
+                    if (status.equals("Ok")){
+                        editor = sharedPreferences.edit();
+                        editor.putString(getString(R.string.Shared_Preferences_Key_Developer_Waiting_CompanyId),null);
+                        editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting),true);
+                        Intent intent1 = new Intent(Activity_Developer_Approval.this, Activity_Show_Companies.class);
+                        startActivity(intent1);
+                        finish();
+                    }
                 }
+
                }
 
             @Override

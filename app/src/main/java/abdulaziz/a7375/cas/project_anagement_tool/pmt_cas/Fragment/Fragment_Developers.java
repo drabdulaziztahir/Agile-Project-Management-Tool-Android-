@@ -2,6 +2,7 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,18 +16,26 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Show_Developer_Detail;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_Developers;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Dialogs.Dialog_Select_Developers;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Fragment_Developers extends Fragment {
     FloatingActionButton fabAddDevelopers;
+    Adapter_All_Developers adapterAllDevelopers;
+    List<Model_Developer> list;
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -34,6 +43,9 @@ public class Fragment_Developers extends Fragment {
         RecyclerView recyclerView;
         recyclerView = view.findViewById(R.id.rc_developers_container);
         fabAddDevelopers = view.findViewById(R.id.fabAddDevelopers);
+
+        list = new ArrayList<>();
+        generateDevelopers();
 
         fabAddDevelopers.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -45,29 +57,58 @@ public class Fragment_Developers extends Fragment {
 
         recyclerView.setHasFixedSize(true);
         recyclerView.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
-        recyclerView.setAdapter(new Adapter_All_Developers(generateDevelopers(), new Adapter_All_Developers.DeveloperOnClick() {
-            @Override
-            public void developerOnClick(int position,String id) {
-                //Model_Developer developer= list.get
-                Toast.makeText(getContext(), "Developer Name", Toast.LENGTH_SHORT).show();
-                startActivity(new Intent(getContext(), Activity_Show_Developer_Detail.class));
-            }
-        }));
+        adapterAllDevelopers = new Adapter_All_Developers(list, new Adapter_All_Developers.DeveloperOnClick() {
+           @Override
+           public void developerOnClick(int position, String id) {
+               //Model_Developer developer= list.get
+               Toast.makeText(getContext(), "Developer Name", Toast.LENGTH_SHORT).show();
+               startActivity(new Intent(getContext(), Activity_Show_Developer_Detail.class));
+
+           }
+       });
+        recyclerView.setAdapter(adapterAllDevelopers);
         recyclerView.addItemDecoration(new DividerItemDecoration(view.getContext(),DividerItemDecoration.VERTICAL));
         return view;
     }
 
 
     private List<Model_Developer> generateDevelopers() {
-        List<Model_Developer> list = new ArrayList<>();
-        list.add(new Model_Developer("Ali", "HardWorking",  false));
-        list.add(new Model_Developer("Raza", "HardWorking",  false));
-        list.add(new Model_Developer("Noman", "HardWorking",  false));
-        list.add(new Model_Developer("Salman", "HardWorking",  false));
-        list.add(new Model_Developer("Masood",  "HardWorking",  false));
-        list.add(new Model_Developer("Daniyal", "HardWorking",  false));
-        list.add(new Model_Developer("Muddassir", "HardWorking",  false));
-        return list;
+        if (MainActivity.projectKey!=null){
+            MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).child("Developers").addListenerForSingleValueEvent(new ValueEventListener() {
+                @Override
+                public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                    for (final DataSnapshot snapshot :dataSnapshot.getChildren()){
+                        Log.d("zzzzzzzzzzzzzz", "Getting project developers....snapshot key"+snapshot.getKey());
+                        MyFireBase.DEVELOPERS_REFERENCE.child(snapshot.getKey()).addListenerForSingleValueEvent(new ValueEventListener() {
+                            @Override
+                            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                                Model_Developer developer = snapshot.getValue(Model_Developer.class);
+                                list.add(developer);
+                                adapterAllDevelopers.notifyDataSetChanged();
+
+                            }
+
+                            @Override
+                            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                            }
+                        });
+                    }
+                    Toast.makeText(getContext(), ""+dataSnapshot.getKey(), Toast.LENGTH_SHORT).show();
+
+                    Log.d("zzzzzzzzzzzzzz", "Getting project developers"+dataSnapshot.getKey());
+                }
+
+                @Override
+                public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                }
+            });
+        }else{
+            Toast.makeText(getContext(), "Project Key null", Toast.LENGTH_SHORT).show();
+        }
+
+    return list;
     }
 
 }

@@ -44,6 +44,7 @@ public class MainActivity extends AppCompatActivity {
 
         Intent intent = getIntent();
         projectKey = intent.getStringExtra("projectKey");
+        Toast.makeText(this, "Project Key"+projectKey, Toast.LENGTH_SHORT).show();
         Log.d("mytag", "projectKey in mainAct= " + projectKey);
 
         ActionBar actionBar = getSupportActionBar();

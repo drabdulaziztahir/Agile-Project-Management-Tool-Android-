@@ -30,9 +30,9 @@ public class Activity_Create_New_Sprint extends AppCompatActivity {
         floatingActionButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                //Dialog_Add_Developers_To_Sprint dialog = new Dialog_Add_Developers_To_Sprint();
+                //Dialog_Select_Developers dialog = new Dialog_Select_Developers();
                 //FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
-                //dialog.show(fragmentTransaction, Dialog_Add_Developers_To_Sprint.TAG);
+                //dialog.show(fragmentTransaction, Dialog_Select_Developers.TAG);
                 startActivity(new Intent(Activity_Create_New_Sprint.this, Activity_Create_Sprint1.class));
             }
         });

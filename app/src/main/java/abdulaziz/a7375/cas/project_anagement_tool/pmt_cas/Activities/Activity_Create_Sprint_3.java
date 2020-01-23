@@ -41,7 +41,6 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
         btn_finish.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
                 startActivity(new Intent(Activity_Create_Sprint_3.this, Activity_Create_Sprint_4.class));
             }
         });

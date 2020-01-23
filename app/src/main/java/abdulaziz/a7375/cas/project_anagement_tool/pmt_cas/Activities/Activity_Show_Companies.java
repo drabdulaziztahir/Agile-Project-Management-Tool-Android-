@@ -147,7 +147,8 @@ public class Activity_Show_Companies extends AppCompatActivity {
                         //
                         FirebaseStorage.getInstance().getReference("PMT_CAS").child("CompanyLogos").child(companyKey).delete();
                         MyFireBase.PROJECTS_REFERENCE.child(companyKey).removeValue();
-                        FirebaseStorage.getInstance().getReference("PMT_CAS").child("ProjectImages").child(companyKey).delete();
+                       FirebaseStorage.getInstance().getReference("PMT_CAS").child("ProjectImages").child(companyKey).child("/*").delete();
+
                     } else {
                         progressDialog.dismiss();
                         Toast.makeText(Activity_Show_Companies.this, "Deletion Failed", Toast.LENGTH_SHORT).show();

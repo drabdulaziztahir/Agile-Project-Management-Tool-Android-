@@ -160,7 +160,7 @@ public class Fragment_BackLogs extends Fragment {
 
                         alertDialog = new Dialog(getActivity());
                         alertDialog.setContentView(R.layout.confirm_delete_alertdlg);
-
+                       alertDialog.setCanceledOnTouchOutside(false);
                         lottieAnimationView = alertDialog.findViewById(R.id.lottieAnimation);
                         lottieAnimationView.setAnimation(R.raw.confirmdelete);
                         lottieAnimationView.loop(true);

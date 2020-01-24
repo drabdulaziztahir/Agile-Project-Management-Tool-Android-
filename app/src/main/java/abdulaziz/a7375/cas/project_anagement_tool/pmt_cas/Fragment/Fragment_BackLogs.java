@@ -174,7 +174,6 @@ public class Fragment_BackLogs extends Fragment {
                                 lottieAnimationView.addAnimatorListener(new Animator.AnimatorListener() {
                                     @Override
                                     public void onAnimationStart(Animator animator) {
-                                        on_Confirm_delete(projectKey, viewHolder.getAdapterPosition());
 
                                     }
 
@@ -189,6 +188,7 @@ public class Fragment_BackLogs extends Fragment {
 
                                     @Override
                                     public void onAnimationRepeat(Animator animator) {
+                                        on_Confirm_delete(projectKey, viewHolder.getAdapterPosition());
 
                                     }
                                 });

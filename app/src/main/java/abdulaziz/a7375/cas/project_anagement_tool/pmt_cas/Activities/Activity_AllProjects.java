@@ -14,7 +14,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
-import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -29,7 +28,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.GlideBuilder;
 import com.bumptech.glide.request.RequestOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
@@ -53,7 +51,7 @@ import java.util.Map;
 import java.util.Objects;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_Projects;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.All_Projects_Model;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Project;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
@@ -64,7 +62,7 @@ public class Activity_AllProjects extends AppCompatActivity {
     private static final int REQUEST_CODE = 13;    ///image pic request code from gallery intent
     RecyclerView recyclerView;
     FloatingActionButton fabAddProject;
-    List<All_Projects_Model> all_projects_modelsList;
+    List<Model_Project> _modelsListProjects;
     Adapter_All_Projects adapter_all_projects;
     DatabaseReference mRef;
     public static String companyKey;
@@ -88,18 +86,18 @@ public class Activity_AllProjects extends AppCompatActivity {
 
         //firebase
         mRef = MyFireBase.ROOT_REFERENCE;
-        all_projects_modelsList = new ArrayList<>();
+        _modelsListProjects = new ArrayList<>();
         mRef = MyFireBase.ROOT_REFERENCE;
 
         //    firebaseStorage
         firebaseStorage = FirebaseStorage.getInstance().getReference("PMT_CAS");
 
         mRef.keepSynced(true);
-        all_projects_modelsList = new ArrayList<>();
+        _modelsListProjects = new ArrayList<>();
         recyclerView = findViewById(R.id.rvProjects);
         recyclerView.setLayoutManager(new LinearLayoutManager(Activity_AllProjects.this, LinearLayoutManager.VERTICAL, false));
 
-        adapter_all_projects = new Adapter_All_Projects(all_projects_modelsList);
+        adapter_all_projects = new Adapter_All_Projects(_modelsListProjects);
 
         recyclerView.setAdapter(adapter_all_projects);
         recyclerView.setHasFixedSize(true);
@@ -185,23 +183,22 @@ public class Activity_AllProjects extends AppCompatActivity {
 //        map.put("projectImageThumb", thumbImg);
 //        map.put("projectEstimatedTime", estimatedTIme);
 
-        All_Projects_Model all_projects_model = new All_Projects_Model();
+        Model_Project _modelProjects = new Model_Project();
 
-        all_projects_model.setProjectId(projectPushKey);
-        all_projects_model.setProjectName(name);
-        all_projects_model.setProjectImageThumb(thumbImg);
-        all_projects_model.setProjectDescription(description);
-        all_projects_model.setProjectImages(imageUrl);
-        all_projects_model.setProjectEstimatedTime(estimatedTIme);
-        all_projects_model.setProjectAdmin("adminKey");
+        _modelProjects.setProjectId(projectPushKey);
+        _modelProjects.setProjectName(name);
+        _modelProjects.setProjectImageThumb(thumbImg);
+        _modelProjects.setProjectDescription(description);
+        _modelProjects.setProjectImages(imageUrl);
+        _modelProjects.setProjectEstimatedTime(estimatedTIme);
+        _modelProjects.setProjectAdmin("adminKey");
 
 
-        mRef.child("Projects").child(companyKey).child(projectPushKey).setValue(all_projects_model).addOnCompleteListener(new OnCompleteListener<Void>() {
+        mRef.child("Projects").child(companyKey).child(projectPushKey).setValue(_modelProjects).addOnCompleteListener(new OnCompleteListener<Void>() {
             @Override
             public void onComplete(@NonNull Task<Void> task) {
 
                 if (task.isSuccessful()) {
-
                     Toast.makeText(Activity_AllProjects.this, "project added success: " + name, Toast.LENGTH_SHORT).show();
                 } else {
                     Toast.makeText(Activity_AllProjects.this, "failed" + Objects.requireNonNull(task.getException()).getLocalizedMessage(), Toast.LENGTH_SHORT).show();
@@ -217,7 +214,7 @@ public class Activity_AllProjects extends AppCompatActivity {
             @Override
             public void onChildAdded(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
 
-                all_projects_modelsList.add(dataSnapshot.getValue(All_Projects_Model.class));
+                _modelsListProjects.add(dataSnapshot.getValue(Model_Project.class));
                 adapter_all_projects.notifyDataSetChanged();
 
             }
@@ -256,22 +253,22 @@ public class Activity_AllProjects extends AppCompatActivity {
 
             case 0:
                 //delete adapter position is item.getGroupId()
-                final All_Projects_Model all_projects_model = all_projects_modelsList.get(item.getGroupId());
+                final Model_Project _modelProjects = _modelsListProjects.get(item.getGroupId());
 
-                Log.d("delete", all_projects_model.getProjectId());
-                mRef.child("Projects").child(companyKey).child(all_projects_model.getProjectId()).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
+                Log.d("delete", _modelProjects.getProjectId());
+                mRef.child("Projects").child(companyKey).child(_modelProjects.getProjectId()).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
                     @Override
                     public void onComplete(@NonNull Task<Void> task) {
                         if (task.isSuccessful()) {
                             Toast.makeText(Activity_AllProjects.this, "project removed", Toast.LENGTH_SHORT).show();
 
                             //delete its Picture In fireStorage too
-                            if (!all_projects_model.getProjectImages().equals("")) {
+                            if (!_modelProjects.getProjectImages().equals("")) {
 
-                                if (!all_projects_model.getProjectImageThumb().equals("")) {
+                                if (!_modelProjects.getProjectImageThumb().equals("")) {
 
 //delete its thumbs
-                                    StorageReference imgToDelete = FirebaseStorage.getInstance().getReferenceFromUrl(all_projects_model.getProjectImageThumb());
+                                    StorageReference imgToDelete = FirebaseStorage.getInstance().getReferenceFromUrl(_modelProjects.getProjectImageThumb());
 
                                            imgToDelete.delete().addOnCompleteListener(new OnCompleteListener<Void>() {
                                                @Override
@@ -288,7 +285,7 @@ public class Activity_AllProjects extends AppCompatActivity {
                                 }
 
 //delete its images
-                                StorageReference imgToDelete = FirebaseStorage.getInstance().getReferenceFromUrl(all_projects_model.getProjectImages());
+                                StorageReference imgToDelete = FirebaseStorage.getInstance().getReferenceFromUrl(_modelProjects.getProjectImages());
                                 Log.d("mytag", imgToDelete.toString());
 
 
@@ -300,9 +297,9 @@ public class Activity_AllProjects extends AppCompatActivity {
 
 
                             //deleteItsBackLogsToo
-                            deleteitsBackLogs(all_projects_model.getProjectId());
+                            deleteitsBackLogs(_modelProjects.getProjectId());
 
-                            all_projects_modelsList.remove(all_projects_model);
+                            _modelsListProjects.remove(_modelProjects);
                             adapter_all_projects.notifyDataSetChanged();
                         } else {
                             Toast.makeText(Activity_AllProjects.this, "project removed failed " + task.getException().getLocalizedMessage(), Toast.LENGTH_SHORT).show();
@@ -316,11 +313,11 @@ public class Activity_AllProjects extends AppCompatActivity {
 /////delete their files too in fileStorage
 
 
-                final All_Projects_Model projects_model = all_projects_modelsList.get(item.getGroupId());
+                final Model_Project projects_model = _modelsListProjects.get(item.getGroupId());
 
                 projectPushKey = projects_model.getProjectId();
 
-                Log.d("mytag", projects_model.getProjectId() + " adapter pos:: " + item.getGroupId() + "listsize:: " + all_projects_modelsList.size());
+                Log.d("mytag", projects_model.getProjectId() + " adapter pos:: " + item.getGroupId() + "listsize:: " + _modelsListProjects.size());
 
 
                 final Dialog dialog = new Dialog(Activity_AllProjects.this);
@@ -387,7 +384,7 @@ public class Activity_AllProjects extends AppCompatActivity {
                             @Override
                             public void onComplete(@NonNull Task task) {
                                 if (task.isSuccessful()) {
-                                    all_projects_modelsList.set(item.getGroupId(), projects_model);
+                                    _modelsListProjects.set(item.getGroupId(), projects_model);
                                     adapter_all_projects.notifyDataSetChanged();
                                     Toast.makeText(Activity_AllProjects.this, "updation successfull", Toast.LENGTH_SHORT).show();
                                     dialog.dismiss();

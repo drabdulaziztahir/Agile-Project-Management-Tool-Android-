@@ -2,7 +2,7 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels;
 
 
 //With this annotation we are going to hide compiler warnings
-public class All_Projects_Model {           ///-----0
+public class Model_Project {           ///-----0
     //attributs
     private String projectId;
     private String projectName;
@@ -12,15 +12,12 @@ public class All_Projects_Model {           ///-----0
     private String projectEstimatedTime;
     private String projectAdmin;
 
-
 //constructor
 
-
-
-    public All_Projects_Model() {
+    public Model_Project() {
     }
 
-    public All_Projects_Model(String projectId, String projectName, String projectDescription, String projectImages, String projectImageThumb, String projectEstimatedTime, String projectAdmin) {
+    public Model_Project(String projectId, String projectName, String projectDescription, String projectImages, String projectImageThumb, String projectEstimatedTime, String projectAdmin) {
         this.projectId = projectId;
         this.projectName = projectName;
         this.projectDescription = projectDescription;
@@ -70,7 +67,6 @@ public class All_Projects_Model {           ///-----0
     public void setProjectDescription(String projectDescription) {
         this.projectDescription = projectDescription;
     }
-
     public String getProjectImages() {
         return projectImages;
     }

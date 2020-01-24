@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.Display;
 import android.view.View;
 import android.widget.Button;
 
@@ -52,7 +51,7 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
             @Override
             public void developerOnClick(int position, String id) {
                 // Go to activity that shows details of developer
-                Intent intent = new Intent(Activity_Create_Sprint_3.this, Activity_Profile.class);
+                Intent intent = new Intent(Activity_Create_Sprint_3.this, Activity_Show_Developer_Profile.class);
                 intent.putExtra("DeveloperId",id);
                 startActivity(intent);
             }

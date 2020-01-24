@@ -24,11 +24,13 @@
             <androidx.cardview.widget.CardView
                 android:id="@+id/cvCardViewProjects"
                 android:layout_width="match_parent"
-                android:layout_height="150dp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="24dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginEnd="24dp"
+                android:padding="8dp"
                 app:cardCornerRadius="10dp"
+                app:cardElevation="10dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
@@ -39,43 +41,44 @@
 
                     <ImageView
                         android:id="@+id/ivImageProjects"
-                        android:layout_width="100dp"
-                        android:layout_height="100dp"
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
                         android:layout_marginStart="30dp"
-                        android:layout_marginTop="20dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="16dp"
                         android:src="@drawable/ic_android_black_24dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
-                        android:id="@+id/tvTextProjects"
+                        android:id="@+id/tvProjectTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
-                        android:layout_marginTop="30dp"
                         android:text="Project 1"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
                         app:layout_constraintStart_toEndOf="@+id/ivImageProjects"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toTopOf="@+id/ivImageProjects" />
 
                     <TextView
-                        android:id="@+id/tvDescriptionProjects"
+                        android:id="@+id/tvProjectDescription"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="8dp"
                         android:text="Description"
-                        app:layout_constraintStart_toEndOf="@+id/ivImageProjects"
-                        app:layout_constraintTop_toBottomOf="@+id/tvTextProjects" />
+                        app:layout_constraintStart_toStartOf="@+id/tvProjectTitle"
+                        app:layout_constraintTop_toBottomOf="@+id/tvProjectTitle" />
 
                     <TextView
                         android:id="@+id/tvEstimatedTimeProjects"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="8dp"
                         android:text="Estimated Time"
-                        app:layout_constraintStart_toEndOf="@+id/ivImageProjects"
-                        app:layout_constraintTop_toBottomOf="@+id/tvDescriptionProjects" />/>
+                        app:layout_constraintStart_toStartOf="@+id/tvProjectDescription"
+                        app:layout_constraintTop_toBottomOf="@+id/tvProjectDescription" />/>
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 

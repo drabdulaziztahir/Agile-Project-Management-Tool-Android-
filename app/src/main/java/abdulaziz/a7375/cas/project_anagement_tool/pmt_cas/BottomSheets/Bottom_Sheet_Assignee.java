@@ -42,7 +42,7 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
     public void onClick(View v) {
         TextView tvSelectedItem = (TextView) v;
         mListener.onItemClick(tvSelectedItem.getText().toString());
-        dismiss();
+        this.dismiss();
     }
 
     @Nullable

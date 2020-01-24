@@ -90,7 +90,6 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
             itemView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    Toast.makeText(context, "Developer.....", Toast.LENGTH_SHORT).show();
                     mDeveloperOnClick.developerOnClick(getAdapterPosition(),list.get(getAdapterPosition()).getUid());
                 }
             });

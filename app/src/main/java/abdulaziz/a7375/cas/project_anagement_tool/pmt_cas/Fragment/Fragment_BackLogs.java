@@ -1,11 +1,17 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment;
 
+import android.animation.Animator;
+import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.Intent;
+import android.graphics.Canvas;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -15,25 +21,30 @@ import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.airbnb.lottie.LottieAnimationView;
+import com.github.mikephil.charting.jobs.AnimatedMoveViewJob;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.firebase.database.ChildEventListener;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
-import com.google.firebase.storage.FirebaseStorage;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Add_New_BackLog;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Show_BackLog_detail;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_BackLogs;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets.Bottom_Sheet_Assignee;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Dialogs.Common_Alerts;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.UtilityClasses.BackLogItemTouchHelper;
+import it.xabaras.android.recyclerview.swipedecorator.RecyclerViewSwipeDecorator;
 
 public class Fragment_BackLogs extends Fragment {
     public RecyclerView rv_all_backLogs;
@@ -41,6 +52,9 @@ public class Fragment_BackLogs extends Fragment {
     public List<Model_BackLog> backLogsList = new ArrayList<>();
     DatabaseReference mRef;
     private String projectKey;
+    private ItemTouchHelper itemTouchHelper;
+    Dialog alertDialog;
+    LottieAnimationView lottieAnimationView;
 
     @Nullable
     @Override
@@ -62,26 +76,27 @@ public class Fragment_BackLogs extends Fragment {
             public void onBackLogClick(int position) {
 
                 Intent intent = new Intent(view.getContext(), Activity_Show_BackLog_detail.class);
-
                 intent.putExtra("backLogKey", backLogsList.get(position).getBackLogId());
                 intent.putExtra("projectKey", projectKey);
-                intent.putExtra("backLogName",backLogsList.get(position).getBackLogName());
-                intent.putExtra("backLogDescriptiob",backLogsList.get(position).getDescription());
                 startActivity(intent);
             }
 
             @Override
             public void onAssigneeClick(int position) {
+                Bottom_Sheet_Assignee assignee = new Bottom_Sheet_Assignee();
+
+                assignee.show(Objects.requireNonNull(getActivity()).getSupportFragmentManager(), "Attachment_Bottom_Sheet");
+
 
             }
         });
         rv_all_backLogs.setAdapter(mBackLogAdapter);
         mBackLogAdapter.notifyDataSetChanged();
 
-        ItemTouchHelper.Callback callback = new BackLogItemTouchHelper(mBackLogAdapter, getContext());
-        ItemTouchHelper itemTouchHelper = new ItemTouchHelper(callback);
-        mBackLogAdapter.setTouchHelper(itemTouchHelper);
-        itemTouchHelper.attachToRecyclerView(rv_all_backLogs);
+//        ItemTouchHelper.Callback callback = new BackLogItemTouchHelper(mBackLogAdapter, getContext());
+//        ItemTouchHelper itemTouchHelper = new ItemTouchHelper(callback);
+//        mBackLogAdapter.setTouchHelper(itemTouchHelper);
+//        itemTouchHelper.attachToRecyclerView(rv_all_backLogs);
 
 
         FloatingActionButton add_new_backLog = view.findViewById(R.id.fab_add_new_backlog);
@@ -95,13 +110,143 @@ public class Fragment_BackLogs extends Fragment {
         });
 
 
+        createSwipeToDelete();
+
         return view;
+
+    }
+
+    private void createSwipeToDelete() {
+
+        itemTouchHelper = new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT) {
+
+            @Override
+            public void onChildDraw(@NonNull Canvas c, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, float dX, float dY, int actionState, boolean isCurrentlyActive) {
+                new RecyclerViewSwipeDecorator.Builder(getActivity(), c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive)
+                        //.addBackgroundColor(ContextCompat.getColor(MainActivity.this, R.color.colorPrimary))
+
+                        .addSwipeLeftLabel("Details")
+                        .addSwipeRightLabel("Delete")
+                        .addSwipeLeftActionIcon(R.drawable.ic_info_black_24dp)
+                        .addSwipeRightActionIcon(R.drawable.ic_delete_sweep_black_24dp)
+                        .setIconHorizontalMargin(20)
+
+                        .create()
+                        .decorate();
+
+                super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
+            }
+
+            @Override
+            public boolean onMove(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, @NonNull RecyclerView.ViewHolder target) {
+                return false;
+            }
+
+            @Override
+            public void onSwiped(@NonNull final RecyclerView.ViewHolder viewHolder, int direction) {
+                switch (direction) {
+
+                    case ItemTouchHelper.LEFT:
+                        //info
+                        Toast.makeText(getActivity(), "left", Toast.LENGTH_SHORT).show();
+
+                        Intent intent = new Intent(getActivity(), Activity_Show_BackLog_detail.class);
+                        intent.putExtra("backLogKey", backLogsList.get(viewHolder.getAdapterPosition()).getBackLogId());
+                        intent.putExtra("projectKey", projectKey);
+                        startActivity(intent);
+                        break;
+                    case ItemTouchHelper.RIGHT:
+                        //show alert dialog to confirm delete
+
+                        alertDialog = new Dialog(getActivity());
+                        alertDialog.setContentView(R.layout.confirm_delete_alertdlg);
+
+                        lottieAnimationView = alertDialog.findViewById(R.id.lottieAnimation);
+                        lottieAnimationView.setAnimation(R.raw.confirmdelete);
+                        lottieAnimationView.loop(true);
+                        Button btnConfirmDelete = alertDialog.findViewById(R.id.btnConfirm);
+                        btnConfirmDelete.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View view) {
+                                lottieAnimationView.setAnimation(R.raw.delete);
+                                lottieAnimationView.playAnimation();
+
+                                lottieAnimationView.addAnimatorListener(new Animator.AnimatorListener() {
+                                    @Override
+                                    public void onAnimationStart(Animator animator) {
+                                        on_Confirm_delete(projectKey, viewHolder.getAdapterPosition());
+
+                                    }
+
+                                    @Override
+                                    public void onAnimationEnd(Animator animator) {
+                                    }
+
+                                    @Override
+                                    public void onAnimationCancel(Animator animator) {
+
+                                    }
+
+                                    @Override
+                                    public void onAnimationRepeat(Animator animator) {
+
+                                    }
+                                });
+                            }
+                        });
+                        Button btnCancel = alertDialog.findViewById(R.id.btnCancel);
+                        btnCancel.setOnClickListener(new View.OnClickListener() {
+                            @Override
+                            public void onClick(View view) {
+                                alertDialog.dismiss();
+                            }
+                        });
+                        alertDialog.create();
+                        alertDialog.show();
+                        break;
+                }
+            }
+        });
+        itemTouchHelper.attachToRecyclerView(rv_all_backLogs);
+
+    }
+
+    //
+    private void on_Confirm_delete(String projectKey, final int adapterPos) {
+        String backLogId = backLogsList.get(adapterPos).getBackLogId();
+        if (alertDialog != null) {
+            TextView textView = alertDialog.findViewById(R.id.deleteAlertDlgBl);
+            textView.setText("Please Wait..");
+        }
+
+        mRef.child("BackLogs").child(projectKey).child(backLogId).removeValue().addOnSuccessListener(new OnSuccessListener<Void>() {
+            @Override
+            public void onSuccess(Void aVoid) {
+
+                ///remove its attachments too
+                backLogsList.remove(adapterPos);
+                mBackLogAdapter.notifyDataSetChanged();
+                alertDialog.dismiss();
+                Toast.makeText(getActivity(), "deleted", Toast.LENGTH_SHORT).show();
+
+
+            }
+
+
+        }).addOnFailureListener(new OnFailureListener() {
+            @Override
+            public void onFailure(@NonNull Exception e) {
+                alertDialog.dismiss();
+                Common_Alerts.ShowAlertDialog(getActivity(), "Error Cause ", e.getLocalizedMessage());
+            }
+        });
 
     }
 
 
     private void attachListerner() {
-
+        backLogsList.clear();
+        mBackLogAdapter.notifyDataSetChanged();
         mRef.child("BackLogs").child(projectKey).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
@@ -125,8 +270,6 @@ public class Fragment_BackLogs extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        backLogsList.clear();
-        mBackLogAdapter.notifyDataSetChanged();
         attachListerner();
     }
 }

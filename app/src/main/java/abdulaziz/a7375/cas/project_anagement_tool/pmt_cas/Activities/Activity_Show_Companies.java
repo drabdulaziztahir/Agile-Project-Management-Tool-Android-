@@ -44,7 +44,7 @@ public class Activity_Show_Companies extends AppCompatActivity {
     Adapter_Show_Companies adapterRvCompanies;
     List<Model_Company> companyList;
     static String currentUserKey;
-    Boolean isCurrentUserAdmin;
+    static Boolean isCurrentUserAdmin;
     FloatingActionButton fabCreateNewCompany;
     public static final int CREATE_COMPANY_REQUEST = 1;
     public static final int ID_LOGOUT = 99;

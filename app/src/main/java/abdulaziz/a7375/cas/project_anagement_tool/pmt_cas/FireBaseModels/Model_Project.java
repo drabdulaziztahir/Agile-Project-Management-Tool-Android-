@@ -2,11 +2,12 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels;
 
 
 //With this annotation we are going to hide compiler warnings
-public class All_Projects_Model {           ///-----0
+public class Model_Project {           ///-----0
     //attributs
     private String projectId;
     private String projectName;
     private String projectDescription;
+    private String projectImages;
     private String projectImageThumb;
     private String projectEstimatedTime;
     private String projectAdmin;
@@ -15,14 +16,15 @@ public class All_Projects_Model {           ///-----0
 //constructor
 
 
-    public All_Projects_Model() {
+
+    public Model_Project() {
     }
 
-    public All_Projects_Model(String projectId, String projectName, String projectDescription, String projectImages, String projectImageThumb, String projectEstimatedTime, String projectAdmin) {
+    public Model_Project(String projectId, String projectName, String projectDescription, String projectImages, String projectImageThumb, String projectEstimatedTime, String projectAdmin) {
         this.projectId = projectId;
         this.projectName = projectName;
         this.projectDescription = projectDescription;
-
+        this.projectImages = projectImages;
         this.projectImageThumb = projectImageThumb;
         this.projectEstimatedTime = projectEstimatedTime;
         this.projectAdmin = projectAdmin;
@@ -69,6 +71,13 @@ public class All_Projects_Model {           ///-----0
         this.projectDescription = projectDescription;
     }
 
+    public String getProjectImages() {
+        return projectImages;
+    }
+
+    public void setProjectImages(String projectImages) {
+        this.projectImages = projectImages;
+    }
 
     public String getProjectEstimatedTime() {
         return projectEstimatedTime;
@@ -77,6 +86,8 @@ public class All_Projects_Model {           ///-----0
     public void setProjectEstimatedTime(String projectEstimatedTime) {
         this.projectEstimatedTime = projectEstimatedTime;
     }
+
+
 
 
 }

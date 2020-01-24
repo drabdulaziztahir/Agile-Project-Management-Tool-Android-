@@ -1,9 +1,11 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment;
 
+import android.app.ProgressDialog;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -11,25 +13,61 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.github.mikephil.charting.charts.LineChart;
-import com.github.mikephil.charting.components.AxisBase;
 import com.github.mikephil.charting.components.XAxis;
 import com.github.mikephil.charting.components.YAxis;
 import com.github.mikephil.charting.data.Entry;
 import com.github.mikephil.charting.data.LineData;
 import com.github.mikephil.charting.data.LineDataSet;
-import com.github.mikephil.charting.formatter.IAxisValueFormatter;
-import com.github.mikephil.charting.formatter.ValueFormatter;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Project;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Fragment_Project extends Fragment {
+    Model_Project project ;
+    TextView tvProjectTitle, tvProjectDescription, tvEstimatedTime;
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View v = inflater.inflate(R.layout.fragment_project,null);
+
         LineChart lineChart  = v.findViewById(R.id.line_chart_project);
+        tvProjectTitle = v.findViewById(R.id.tvProjectTitle);
+        tvProjectDescription = v.findViewById(R.id.tvProjectDescription);
+        tvEstimatedTime = v.findViewById(R.id.tvEstimatedTimeProjects);
+
+        final ProgressDialog progressDialog = new ProgressDialog(getContext());
+        progressDialog.setTitle("Getting Your Data.\n Please Wait..!!");
+        progressDialog.show();
+        MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                project = dataSnapshot.getValue(Model_Project.class);
+                if (project!=null){
+                    tvProjectTitle.setText(project.getProjectName());
+                    tvProjectDescription.setText(project.getProjectDescription());
+                    if (project.getProjectEstimatedTime().isEmpty()){
+                        tvEstimatedTime.setText("Not estimated yet.");
+                    }else{
+                        tvEstimatedTime.setText(project.getProjectEstimatedTime());
+                    }
+                }
+                progressDialog.dismiss();
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
 
 
         ArrayList<Entry> entries = new ArrayList<>();
@@ -41,7 +79,6 @@ public class Fragment_Project extends Fragment {
         LineDataSet dataSet = new LineDataSet(entries, "Customized values");
         dataSet.setColor(ContextCompat.getColor(v.getContext(), R.color.colorPrimary));
         dataSet.setValueTextColor(ContextCompat.getColor(v.getContext(), R.color.colorPrimaryDark));
-
         //****
         // Controlling X axis
         XAxis xAxis = lineChart.getXAxis();

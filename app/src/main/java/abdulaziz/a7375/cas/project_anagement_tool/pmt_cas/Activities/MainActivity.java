@@ -19,9 +19,10 @@ import com.facebook.login.LoginManager;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment.Fragment_Admin_Profile;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment.Fragment_BackLogs;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment.Fragment_Developers;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment.Fragment_Profile;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment.Fragment_Developer_Profile;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment.Fragment_Project;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment.Fragment_Sprint;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
@@ -34,6 +35,7 @@ public class MainActivity extends AppCompatActivity {
     FragmentTransaction fragmentTransaction;
     FirebaseAuth mAuth;
     public static String projectKey;
+    public static boolean isCurrentUserAdmin;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,10 +43,10 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         mAuth = FirebaseAuth.getInstance();
 
-
         Intent intent = getIntent();
         projectKey = intent.getStringExtra("projectKey");
-        Log.d("mytag", "projectKey in mainAct= " + projectKey);
+        isCurrentUserAdmin =Activity_Show_Companies.isCurrentUserAdmin;
+        Toast.makeText(this, "Project Key"+projectKey, Toast.LENGTH_SHORT).show();
 
         ActionBar actionBar = getSupportActionBar();
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
@@ -89,6 +91,7 @@ public class MainActivity extends AppCompatActivity {
                         break;
 
                     case R.id.item_project:
+
                         Toast.makeText(MainActivity.this, "Project", Toast.LENGTH_SHORT).show();
                         fragmentTransaction = fragmentManager.beginTransaction();
                         Fragment_Project project = new Fragment_Project();
@@ -97,16 +100,20 @@ public class MainActivity extends AppCompatActivity {
                         break;
 
                     case R.id.item_account:
-                        Toast.makeText(MainActivity.this, "Account", Toast.LENGTH_SHORT).show();
+
                         fragmentTransaction = fragmentManager.beginTransaction();
-                        Fragment_Profile profile = new Fragment_Profile();
-                        fragmentTransaction.replace(R.id.developer_profile_container, profile, "Profile_Fragment");
+                        if (isCurrentUserAdmin){
+                            Fragment_Admin_Profile profile = new Fragment_Admin_Profile();
+                            fragmentTransaction.replace(R.id.developer_profile_container, profile, "Profile_Fragment");
+                        }else{
+                            Fragment_Developer_Profile profile = new Fragment_Developer_Profile();
+                            fragmentTransaction.replace(R.id.developer_profile_container, profile, "Profile_Fragment");
+                        }
                         fragmentTransaction.commit();
                         break;
 
                     default:
                         Toast.makeText(MainActivity.this, "None selected", Toast.LENGTH_SHORT).show();
-
                 }
                 return true;
             }
@@ -140,9 +147,8 @@ public class MainActivity extends AppCompatActivity {
                 }
 
                 break;
-
-
         }
         return true;
     }
+
 }

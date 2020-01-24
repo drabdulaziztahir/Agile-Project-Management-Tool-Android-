@@ -14,7 +14,7 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
-public class Activity_Profile extends AppCompatActivity {
+public class Activity_Show_Developer_Profile extends AppCompatActivity {
     String developerId;
     @Override
     protected void onCreate(Bundle savedInstanceState) {

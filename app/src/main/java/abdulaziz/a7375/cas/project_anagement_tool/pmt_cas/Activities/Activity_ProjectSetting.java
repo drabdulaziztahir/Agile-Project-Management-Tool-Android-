@@ -5,8 +5,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.Parcelable;
-import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -22,11 +20,7 @@ import com.google.firebase.database.FirebaseDatabase;
 import java.util.HashMap;
 import java.util.Map;
 
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.All_Projects_Model;
-
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
-
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Project;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -62,7 +56,7 @@ public class Activity_ProjectSetting extends AppCompatActivity {
         companyKey = intent.getStringExtra("companyKey");
         adapterPosition = intent.getIntExtra("adapterPosition", -1);
 
-       // Log.d("mytag", "pkey to update  " + Activity_AllProjects.all_projects_modelsList.get(adapterPosition).getProjectId()+ "   cKey:  " + companyKey+" adapterpos: "+adapterPosition);
+       // Log.d("mytag", "pkey to update  " + Activity_AllProjects._modelsListProjects.get(adapterPosition).getProjectId()+ "   cKey:  " + companyKey+" adapterpos: "+adapterPosition);
 
         tvUpdateImage.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -82,7 +76,7 @@ public class Activity_ProjectSetting extends AppCompatActivity {
                 if (!updatedProjectDes.equals("")) {
 
 
-                    final All_Projects_Model updatedModel = new All_Projects_Model();
+                    final Model_Project updatedModel = new Model_Project();
                     updatedModel.setProjectName("updatedName");
                     updatedModel.setProjectDescription("updated Des");
                     updatedModel.setProjectEstimatedTime("updated etsTime");
@@ -97,8 +91,8 @@ public class Activity_ProjectSetting extends AppCompatActivity {
                             if (task.isSuccessful()) {
                                 //updation successful
                                 Toast.makeText(Activity_ProjectSetting.this, "updation Successful", Toast.LENGTH_SHORT).show();
-         //                       Log.d("updation success", adapterPosition + "  listsize=" + Activity_AllProjects.all_projects_modelsList.size());
-                                //Activity_AllProjects.all_projects_modelsList.set(adapterPosition, updatedModel);
+         //                       Log.d("updation success", adapterPosition + "  listsize=" + Activity_AllProjects._modelsListProjects.size());
+                                //Activity_AllProjects._modelsListProjects.set(adapterPosition, updatedModel);
                                 //Activity_AllProjects.adapter_all_projects.notifyDataSetChanged();
                                 Intent backIntent = new Intent(Activity_ProjectSetting.this, Activity_AllProjects.class);
                                 startActivity(backIntent);

@@ -41,7 +41,7 @@
         <activity android:name=".Activities.Activity_Create_Sprint_4" />
         <activity android:name=".Activities.Activity_Sub_BackLogs" />
         <activity android:name=".Activities.Activity_Show_BackLog_detail" />
-        <activity android:name=".Activities.Activity_Profile" />
+        <activity android:name=".Activities.Activity_Show_Developer_Profile" />
         <activity android:name=".Activities.Activity_Create_Sprint_3" />
         <activity android:name=".Activities.Activity_Create_Sprint2" />
         <activity android:name=".Activities.Activity_Create_Sprint1" />
@@ -52,9 +52,12 @@
         <activity android:name=".Activities.Activity_SignIn" />
         <activity android:name=".Activities.MainActivity" />
         <activity android:name=".Activities.Activity_Developer_Approval" />
+        <activity android:name=".Activities.Activity_Show_Developer_Detail"/>
+
         <activity
             android:name="com.theartofdev.edmodo.cropper.CropImageActivity"
             android:theme="@style/Base.Theme.AppCompat" />
+
         <activity android:name=".Activities.Activity_SignUp">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

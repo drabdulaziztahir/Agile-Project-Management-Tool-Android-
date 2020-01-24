@@ -19,7 +19,7 @@ import java.util.ArrayList;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
-public class Fragment_Profile extends Fragment {
+public class Fragment_Developer_Profile extends Fragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {

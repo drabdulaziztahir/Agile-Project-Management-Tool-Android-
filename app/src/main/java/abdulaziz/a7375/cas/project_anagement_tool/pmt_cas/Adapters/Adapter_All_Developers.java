@@ -75,12 +75,12 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
         return list.size();
     }
 
-    public class All_Developers_ViewHolder extends RecyclerView.ViewHolder {
+    class All_Developers_ViewHolder extends RecyclerView.ViewHolder {
         TextView tvName, tvDescription;
         CircleImageView iv_developer_picture;
         //LottieAnimationView lottieDone;
 
-        public All_Developers_ViewHolder(@NonNull View itemView) {
+        All_Developers_ViewHolder(@NonNull View itemView) {
             super(itemView);
             tvName = itemView.findViewById(R.id.tv_developer_name);
             tvDescription = itemView.findViewById(R.id.tv_developer_description);

@@ -7,7 +7,6 @@ import android.view.ContextMenu;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -18,20 +17,18 @@ import com.bumptech.glide.request.RequestOptions;
 
 import java.util.List;
 
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_ProjectSetting;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Project;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.All_Projects_Model;
 import de.hdodenhof.circleimageview.CircleImageView;
 
 public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Projects.ProjectViewHolder> {
     //    List<Model_Project> list ;
-    List<All_Projects_Model> list;
+    List<Model_Project> list;
 
     Context context;
 
-    public Adapter_All_Projects(List<All_Projects_Model> list) {
+    public Adapter_All_Projects(List<Model_Project> list) {
         this.list = list;
     }
 
@@ -46,7 +43,7 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
 
     @Override
     public void onBindViewHolder(@NonNull ProjectViewHolder holder, int position) {
-        All_Projects_Model project = list.get(position);
+        Model_Project project = list.get(position);
         //holder.imageView.setImageDrawable(project.getProjectImages());
       //  Log.d("bindviewholder", project.getProjectName() + " listsize" + list.size());
         holder.tvProjectName.setText(project.getProjectName());

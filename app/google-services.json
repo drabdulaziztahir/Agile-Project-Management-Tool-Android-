@@ -15,6 +15,22 @@
       },
       "oauth_client": [
         {
+          "client_id": "272851098724-nd9pn6eimg273k92g19d5dblsgq922pc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "abdulaziz.a7375.cas.project_anagement_tool.pmt_cas",
+            "certificate_hash": "f3f02ebe0d3c642a97681eefc628f5d88d209577"
+          }
+        },
+        {
+          "client_id": "272851098724-3nm0da2scjpecjeuhijsf8891cd73vf4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "abdulaziz.a7375.cas.project_anagement_tool.pmt_cas",
+            "certificate_hash": "3795b450e67c93db5dc0a74e7d5c9a9fa4ea9441"
+          }
+        },
+        {
           "client_id": "272851098724-3jprnbcqsntig1s3iv3g6b2c4kjss0nn.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {

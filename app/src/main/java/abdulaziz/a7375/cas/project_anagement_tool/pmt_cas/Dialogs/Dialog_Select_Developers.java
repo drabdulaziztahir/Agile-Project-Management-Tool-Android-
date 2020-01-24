@@ -87,7 +87,8 @@ public class Dialog_Select_Developers extends DialogFragment {
                     dbref.child(str).child("DeveloperId").setValue(str).addOnSuccessListener(new OnSuccessListener<Void>() {
                         @Override
                         public void onSuccess(Void aVoid) {
-                            Toast.makeText(getContext(), str+"Added ", Toast.LENGTH_SHORT).show();
+                            //Toast.makeText(, str+"Added ", Toast.LENGTH_SHORT).show();
+                            Log.d("aaaaaaaaaaaaaaaa","Value Is Set"+str);
                         }
                     });
                     Log.d("aaaaaaaaaa", "Setting dev id" + str);
@@ -122,7 +123,7 @@ public class Dialog_Select_Developers extends DialogFragment {
                             selectedDevelopersKeys.add(snapshot.getKey());
                         }
                     }
-                    if (selectedDevelopersKeys.size() > 1) {
+                    if (selectedDevelopersKeys.size() >= 1) {
                         MyFireBase.DEVELOPERS_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
                             @Override
                             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
@@ -148,6 +149,8 @@ public class Dialog_Select_Developers extends DialogFragment {
 
                             }
                         });
+                    }else{
+                        Toast.makeText(getContext(), "No developers are Registered for your Company", Toast.LENGTH_LONG).show();
                     }
 
                 }

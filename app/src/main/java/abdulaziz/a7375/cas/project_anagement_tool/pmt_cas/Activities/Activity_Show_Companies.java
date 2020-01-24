@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -18,11 +19,17 @@ import android.widget.Toast;
 
 import com.facebook.login.LoginManager;
 import com.google.android.gms.auth.api.Auth;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.ValueEventListener;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +42,7 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 public class Activity_Show_Companies extends AppCompatActivity {
     RecyclerView rvShowCompanies;
     Adapter_Show_Companies adapterRvCompanies;
-    List<Model_Company> companyList, filteredList;
+    List<Model_Company> companyList;
     static String currentUserKey;
     static Boolean isCurrentUserAdmin;
     FloatingActionButton fabCreateNewCompany;
@@ -43,10 +50,18 @@ public class Activity_Show_Companies extends AppCompatActivity {
     public static final int ID_LOGOUT = 99;
     FirebaseAuth mAuth;
 
+    ProgressDialog progressDialog;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__show__companies);
+
+        progressDialog = new ProgressDialog(this);
+        progressDialog.setTitle("please wait");
+        progressDialog.setCanceledOnTouchOutside(false);
+        progressDialog.setCancelable(false);
+        progressDialog.create();
 
         //Initializing...
         rvShowCompanies = findViewById(R.id.rv_show_companies);
@@ -60,10 +75,9 @@ public class Activity_Show_Companies extends AppCompatActivity {
         SharedPreferences preferences = Activity_Show_Companies.this.getSharedPreferences(getString(R.string.Shared_Preferences), Activity_Show_Companies.MODE_PRIVATE);
         isCurrentUserAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
         currentUserKey = mAuth.getUid();
-        //companyList = getAllCompanies();
-        getFilteredCompanies();
 
-        if (!isCurrentUserAdmin){
+
+        if (!isCurrentUserAdmin) {
             fabCreateNewCompany.setEnabled(false);
         }
         //Setting adapter
@@ -78,17 +92,27 @@ public class Activity_Show_Companies extends AppCompatActivity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        //companyList = getAllCompanies();
+        getFilteredCompanies();
+    }
+
+    @Override
     public boolean onContextItemSelected(@NonNull MenuItem item) {
 
 
         switch (item.getItemId()) {
 
             case 0:
-                //Delete..
+                //Delete.. its projects and images too
+
+                deleteCompany(item.getGroupId());
+
                 break;
 
             case 1:
-                //update
+                //update its projects and images too
 
                 break;
             case 2:
@@ -103,8 +127,44 @@ public class Activity_Show_Companies extends AppCompatActivity {
         return super.onContextItemSelected(item);
     }
 
+
+    private void deleteCompany(final int adapterPositionItem) {
+
+        final String companyKey = companyList.get(adapterPositionItem).getDomainUnique();
+        if (!companyKey.equals("")) {
+            progressDialog.show();
+            //delete its projects then company then its images...while deleting projects projects images and projects will be deleted along
+            //deleting projects
+
+
+            MyFireBase.COMPANY_REFERENCE.child(companyKey).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
+                @Override
+                public void onComplete(@NonNull Task<Void> task) {
+                    if (task.isSuccessful()) {
+                        progressDialog.dismiss();
+                        companyList.remove(adapterPositionItem);
+                        adapterRvCompanies.notifyDataSetChanged();
+                        //
+                        FirebaseStorage.getInstance().getReference("PMT_CAS").child("CompanyLogos").child(companyKey).delete();
+                        MyFireBase.PROJECTS_REFERENCE.child(companyKey).removeValue();
+                        FirebaseStorage.getInstance().getReference("PMT_CAS").child("ProjectImages").child(companyKey).delete();
+                    } else {
+                        progressDialog.dismiss();
+                        Toast.makeText(Activity_Show_Companies.this, "Deletion Failed", Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
+
+
+        }
+
+    }
+
+
     public List<Model_Company> getFilteredCompanies() {
-        MyFireBase.COMPANY_REFERENCE.addValueEventListener(new ValueEventListener() {
+        companyList.clear();
+
+        MyFireBase.COMPANY_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
@@ -128,16 +188,16 @@ public class Activity_Show_Companies extends AppCompatActivity {
                         }
                     } else {
                         //Check developers....
-                        Log.d("pppppppppp","I'm a developer");
-                        for (DataSnapshot snapshot1:snapshot.child("Developers").getChildren()){
-                            Log.d("pppppppppp","Snapshot"+snapshot1.toString());
+                        Log.d("pppppppppp", "I'm a developer");
+                        for (DataSnapshot snapshot1 : snapshot.child("Developers").getChildren()) {
+                            Log.d("pppppppppp", "Snapshot" + snapshot1.toString());
                             String str = snapshot1.getKey();
-                            if (currentUserKey.equals(str)){
-                                Log.d("pppppppppp","Snapshot maching with devName"+snapshot1.toString());
-                                if (snapshot1.child("Status").getValue().equals("Ok")){
+                            if (currentUserKey.equals(str)) {
+                                Log.d("pppppppppp", "Snapshot maching with devName" + snapshot1.toString());
+                                if (snapshot1.child("Status").getValue().equals("Ok")) {
 
                                     companyList.add(company);
-                                    if (adapterRvCompanies!=null){
+                                    if (adapterRvCompanies != null) {
                                         adapterRvCompanies.notifyDataSetChanged();
                                     }
                                 }

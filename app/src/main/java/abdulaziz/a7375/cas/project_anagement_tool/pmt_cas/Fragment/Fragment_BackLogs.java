@@ -65,6 +65,8 @@ public class Fragment_BackLogs extends Fragment {
 
                 intent.putExtra("backLogKey", backLogsList.get(position).getBackLogId());
                 intent.putExtra("projectKey", projectKey);
+                intent.putExtra("backLogName",backLogsList.get(position).getBackLogName());
+                intent.putExtra("backLogDescriptiob",backLogsList.get(position).getDescription());
                 startActivity(intent);
             }
 

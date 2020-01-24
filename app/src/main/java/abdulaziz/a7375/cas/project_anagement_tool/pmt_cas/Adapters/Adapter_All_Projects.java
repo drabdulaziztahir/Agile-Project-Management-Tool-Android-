@@ -45,7 +45,7 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
     public void onBindViewHolder(@NonNull ProjectViewHolder holder, int position) {
         Model_Project project = list.get(position);
         //holder.imageView.setImageDrawable(project.getProjectImages());
-        Log.d("bindviewholder", project.getProjectName() + " listsize" + list.size());
+      //  Log.d("bindviewholder", project.getProjectName() + " listsize" + list.size());
         holder.tvProjectName.setText(project.getProjectName());
         holder.tvProjectDescription.setText(project.getProjectDescription());
         holder.tvProjectEstimatedTime.setText(project.getProjectEstimatedTime());
@@ -53,7 +53,7 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
            if(!project.getProjectImageThumb().equals("")) {
                Glide.with(context)
                        .load(project.getProjectImageThumb())
-                       .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
+                       .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.ic_error_outline_black_24dp))
                        .into(holder.imageView);
            }
 

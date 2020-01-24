@@ -12,7 +12,10 @@ public class Model_Project {           ///-----0
     private String projectEstimatedTime;
     private String projectAdmin;
 
+
 //constructor
+
+
 
     public Model_Project() {
     }
@@ -67,6 +70,7 @@ public class Model_Project {           ///-----0
     public void setProjectDescription(String projectDescription) {
         this.projectDescription = projectDescription;
     }
+
     public String getProjectImages() {
         return projectImages;
     }

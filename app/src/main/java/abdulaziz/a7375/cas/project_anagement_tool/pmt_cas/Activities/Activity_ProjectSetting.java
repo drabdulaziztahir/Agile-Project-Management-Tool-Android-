@@ -80,7 +80,7 @@ public class Activity_ProjectSetting extends AppCompatActivity {
                     updatedModel.setProjectName("updatedName");
                     updatedModel.setProjectDescription("updated Des");
                     updatedModel.setProjectEstimatedTime("updated etsTime");
-                    updatedModel.setProjectImages("update img");
+
 
                     Map updateMap = new HashMap();
                     updateMap.put(projectUpdateKey, updatedModel);

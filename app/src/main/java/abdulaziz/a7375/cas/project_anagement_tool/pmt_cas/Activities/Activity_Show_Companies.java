@@ -57,6 +57,8 @@ public class Activity_Show_Companies extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__show__companies);
 
+        getSupportActionBar().setTitle("All companies");
+
         progressDialog = new ProgressDialog(this);
         progressDialog.setTitle("please wait");
         progressDialog.setCanceledOnTouchOutside(false);

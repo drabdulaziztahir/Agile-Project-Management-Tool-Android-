@@ -73,14 +73,13 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/til_email"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
                     android:layout_width="250dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:layout_marginTop="16dp"
                     android:hint="Email"
                     android:textColorHint="@color/colorWhite"
-                    app:boxStrokeColor="@color/colorWhite"
                     app:errorEnabled="true"
                     app:hintTextAppearance="@color/colorWhite"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -89,11 +88,10 @@
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/et_signup_email"
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="250dp"
                         android:layout_height="wrap_content"
+                        android:hint="Email"
                         android:inputType="textEmailAddress"
-                        android:textColor="@color/colorWhite"
                         android:textCursorDrawable="@color/colorWhite"
                         android:textSize="20dp" />
 
@@ -102,7 +100,7 @@
 
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/til_password"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
                     android:layout_width="250dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
@@ -121,12 +119,11 @@
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/et_signup_password"
-                        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                         android:layout_width="250dp"
                         android:layout_height="wrap_content"
                         android:hint="Password"
                         android:inputType="textPassword"
-                        android:textColor="@color/colorWhite"
+                        android:textColorHint="@color/colorWhite"
                         android:textCursorDrawable="@color/colorWhite"
                         android:textSize="20dp" />
 

@@ -20,6 +20,7 @@
             android:id="@+id/project_container"
             android:layout_width="match_parent"
             android:layout_height="150dp"
+            android:padding="5dp"
             >
 
             <de.hdodenhof.circleimageview.CircleImageView

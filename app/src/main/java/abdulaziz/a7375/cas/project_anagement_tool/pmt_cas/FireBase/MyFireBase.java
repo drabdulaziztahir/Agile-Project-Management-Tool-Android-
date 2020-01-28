@@ -16,6 +16,14 @@ public class MyFireBase {
     //PROJECTS REFERENCES..
     public static DatabaseReference PROJECTS_REFERENCE = MyFireBase.DATABASE_INSTANCE.getReference("PMT_CAS").child("Projects");
 
+
+    //PROJECTS REFERENCES..
+    public static DatabaseReference SPRINTS_REFERENCE = MyFireBase.DATABASE_INSTANCE.getReference("PMT_CAS").child("Sprints");
+
+
+    //BackLogs REFERENCE
+    public static DatabaseReference BACKLOGS_REFERENCE = MyFireBase.DATABASE_INSTANCE.getReference("PMT_CAS").child("BackLogs");
+
     //USERS REFERENCES..
     public static DatabaseReference USERS_REFERENCE = MyFireBase.DATABASE_INSTANCE.getReference("PMT_CAS").child("Users");
     public static DatabaseReference ADMINS_REFERENCE = MyFireBase.DATABASE_INSTANCE.getReference("PMT_CAS").child("Users").child("Admins");

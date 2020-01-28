@@ -1,19 +1,26 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.app.Dialog;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Select_BackLogs_For_Sprint;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Show_BackLogs_For_Sprint;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -22,7 +29,7 @@ public class Activity_Create_Sprint_4 extends AppCompatActivity {
     RecyclerView rc_selected_backLogs;
     Adapter_Show_BackLogs_For_Sprint mainAdapter;
     List<Model_BackLog> mainSelectedList;
-    List<Model_BackLog> list_from_dialog;
+    List<Model_BackLog> list_all_backlogs;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,7 +38,8 @@ public class Activity_Create_Sprint_4 extends AppCompatActivity {
 
         btn_show_dialog = findViewById(R.id.btn_dialog_select_backlog);
         mainSelectedList = new ArrayList<>();
-        list_from_dialog = generateBackLogs();
+        list_all_backlogs = new ArrayList<>();
+        list_all_backlogs = generateBackLogs();
 
         rc_selected_backLogs = findViewById(R.id.rc_selected_backlogs);
         rc_selected_backLogs.setHasFixedSize(true);
@@ -52,7 +60,7 @@ public class Activity_Create_Sprint_4 extends AppCompatActivity {
 
                 final RecyclerView rc_select_backlogs = dialog.findViewById(R.id.rv_select_backlogs);
                 rc_select_backlogs.setHasFixedSize(true);
-                final Adapter_Select_BackLogs_For_Sprint dialog_adapter = new Adapter_Select_BackLogs_For_Sprint(generateBackLogs());
+                final Adapter_Select_BackLogs_For_Sprint dialog_adapter = new Adapter_Select_BackLogs_For_Sprint(list_all_backlogs);
                 rc_select_backlogs.setAdapter(dialog_adapter);
                 rc_select_backlogs.setLayoutManager(new LinearLayoutManager(Activity_Create_Sprint_4.this, LinearLayoutManager.VERTICAL, false));
 
@@ -63,7 +71,15 @@ public class Activity_Create_Sprint_4 extends AppCompatActivity {
                 btn_select.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
-                        mainSelectedList.addAll(dialog_adapter.getSelectedBackLogs());
+
+                        for (Model_BackLog backLog :dialog_adapter.getSelectedBackLogs()){
+                            if (!mainSelectedList.contains(backLog)){
+                                mainSelectedList.add(backLog);
+                            }
+                        }
+
+                        Log.d("bbbbbbbbbbb", "Selected list"+dialog_adapter.getSelectedBackLogs());
+                        Log.d("bbbbbbbbbbb","Selected objects"+dialog_adapter.getSelectedBackLogs().get(1).getBackLogId()+dialog_adapter.getSelectedBackLogs().get(1).getBackLogName());
                         if (mainAdapter == null) {
                             mainAdapter = new Adapter_Show_BackLogs_For_Sprint(mainSelectedList);
                             rc_selected_backLogs.setAdapter(mainAdapter);
@@ -80,16 +96,24 @@ public class Activity_Create_Sprint_4 extends AppCompatActivity {
     }
 
     public List<Model_BackLog> generateBackLogs() {
-        List<Model_BackLog> list = new ArrayList<>();
-        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
-        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
-        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
-        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
-        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
-        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
-        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
+        MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                for (DataSnapshot snapshot : dataSnapshot.getChildren()){
 
-        return list;
+                    //reomve object after testing
+                    Model_BackLog backLog = snapshot.child("BackLogProfile").getValue(Model_BackLog.class);
+                    Log.d("vvvvvvvvvvv",backLog.getBackLogName() +backLog.getCurrentStatus()+ backLog.getDescription());
+                    list_all_backlogs.add(snapshot.child("BackLogProfile").getValue(Model_BackLog.class));
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+        return list_all_backlogs;
 
     }
 }

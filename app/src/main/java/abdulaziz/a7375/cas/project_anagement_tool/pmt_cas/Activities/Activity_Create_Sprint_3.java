@@ -24,12 +24,12 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_D
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_Create_Sprint_3 extends AppCompatActivity {
-    //Activity For Selecting Developers for Sprint.........
-
+    //Activity For Selecting Developers for Sprint.........//
     Button btn_finish;
     RecyclerView rv_select_developers;
     List<Model_Developer> list;
     Adapter_All_Developers adapterAllDevelopers;
+    ArrayList<String> listDevelopersKeys= new ArrayList<>();
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -40,6 +40,9 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
         btn_finish.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                if (!listDevelopersKeys.isEmpty()){
+
+                }
                 startActivity(new Intent(Activity_Create_Sprint_3.this, Activity_Create_Sprint_4.class));
             }
         });
@@ -51,9 +54,7 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
             @Override
             public void developerOnClick(int position, String id) {
                 // Go to activity that shows details of developer
-                Intent intent = new Intent(Activity_Create_Sprint_3.this, Activity_Show_Developer_Profile.class);
-                intent.putExtra("DeveloperId",id);
-                startActivity(intent);
+                listDevelopersKeys.add(id);
             }
         });
         rv_select_developers.setAdapter(adapterAllDevelopers);

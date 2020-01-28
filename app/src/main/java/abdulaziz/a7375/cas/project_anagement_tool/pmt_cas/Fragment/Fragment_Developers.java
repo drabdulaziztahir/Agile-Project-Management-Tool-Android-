@@ -74,7 +74,7 @@ public class Fragment_Developers extends Fragment {
 
     private List<Model_Developer> generateDevelopers() {
         if (MainActivity.projectKey!=null){
-            MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).child("Developers").addListenerForSingleValueEvent(new ValueEventListener() {
+            MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).child("Developers").addValueEventListener(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                     for (final DataSnapshot snapshot :dataSnapshot.getChildren()){

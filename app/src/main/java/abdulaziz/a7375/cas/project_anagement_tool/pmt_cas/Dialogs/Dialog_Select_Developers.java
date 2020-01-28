@@ -80,23 +80,25 @@ public class Dialog_Select_Developers extends DialogFragment {
             @Override
             public void onClick(View v) {
                 btnSelectDevelopers.setEnabled(false);
-                adapterDevelopers.getCurrentList();
-                DatabaseReference dbref = MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).child("Developers");
+                if (!adapterDevelopers.getCurrentList().isEmpty()){
+                    DatabaseReference dbref = MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).child("Developers");
 
-                for (final String str : adapterDevelopers.getCurrentList()){
-                    dbref.child(str).child("DeveloperId").setValue(str).addOnSuccessListener(new OnSuccessListener<Void>() {
-                        @Override
-                        public void onSuccess(Void aVoid) {
-                            //Toast.makeText(, str+"Added ", Toast.LENGTH_SHORT).show();
-                            Log.d("aaaaaaaaaaaaaaaa","Value Is Set"+str);
-                        }
-                    });
-                    Log.d("aaaaaaaaaa", "Setting dev id" + str);
+                    Toast.makeText(getContext(), "Selecting Developers for project.", Toast.LENGTH_SHORT).show();
+                    for (final String str : adapterDevelopers.getCurrentList()){
+                        dbref.child(str).child("DeveloperId").setValue(str).addOnSuccessListener(new OnSuccessListener<Void>() {
+                            @Override
+                            public void onSuccess(Void aVoid) {
+                                //Toast.makeText(, str+"Added ", Toast.LENGTH_SHORT).show();
+                                Log.d("aaaaaaaaaaaaaaaa","Value Is Set"+str);
+                            }
+                        });
+                        Log.d("aaaaaaaaaa", "Setting dev id" + str);
+                    }
+
+                    dismiss();
                 }
+            }});
 
-                dismiss();
-            }
-        });
         return view;
     }
 

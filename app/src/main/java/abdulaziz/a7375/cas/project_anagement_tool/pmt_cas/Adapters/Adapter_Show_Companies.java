@@ -8,17 +8,12 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
-
 import java.util.List;
-
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Show_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -44,13 +39,13 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
         holder.tvName.setText(company.getName());
         holder.tvDescription.setText(company.getDescription());
 
-        if (!company.getImageThumb().equals("")) {
-
-            Glide.with(context)
-                    .load(company.getImageThumb())
-                    .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.ic_error_outline_black_24dp))
-                    .into(holder.ivCompanyLogo);
-
+        if (company.getImageThumb() != null){
+            if (!company.getImageThumb().equals("")) {
+                Glide.with(context)
+                        .load(company.getImageThumb())
+                        .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.ic_error_outline_black_24dp))
+                        .into(holder.ivCompanyLogo);
+            }
         }
 
     }

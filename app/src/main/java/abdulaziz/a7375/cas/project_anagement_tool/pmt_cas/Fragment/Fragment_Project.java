@@ -79,7 +79,7 @@ public class Fragment_Project extends Fragment {
         LineDataSet dataSet = new LineDataSet(entries, "Customized values");
         dataSet.setColor(ContextCompat.getColor(v.getContext(), R.color.colorPrimary));
         dataSet.setValueTextColor(ContextCompat.getColor(v.getContext(), R.color.colorPrimaryDark));
-        //****
+
         // Controlling X axis
         XAxis xAxis = lineChart.getXAxis();
         // Set the xAxis position to bottom. Default is top

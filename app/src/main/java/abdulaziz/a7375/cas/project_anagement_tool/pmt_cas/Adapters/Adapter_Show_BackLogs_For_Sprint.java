@@ -33,23 +33,12 @@ public class Adapter_Show_BackLogs_For_Sprint extends RecyclerView.Adapter<Adapt
     }
 
     @Override
-    public void onBindViewHolder(@NonNull final All_BackLogs_ViewHolder holder, final int position) {
-        final Model_BackLog model__backLog = list_backlogs.get(position);
+    public void onBindViewHolder(@NonNull All_BackLogs_ViewHolder holder,  int position) {
+        Model_BackLog model__backLog = list_backlogs.get(position);
         holder.tvName.setText(model__backLog.getBackLogName());
         holder.tvDescription.setText(model__backLog.getDescription());
         holder.tvStatus.setText(model__backLog.getCurrentStatus());
 
-        holder.itemView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                model__backLog.setSelected(!model__backLog.isSelected());
-                if (model__backLog.isSelected()){
-                    holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.color_light));
-                }else{
-                    holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.white));
-                }
-            }
-        });
     }
 
     @Override
@@ -57,15 +46,15 @@ public class Adapter_Show_BackLogs_For_Sprint extends RecyclerView.Adapter<Adapt
         return list_backlogs.size();
     }
 
-    public List<Model_BackLog> getSelectedBackLogs(){
-        List<Model_BackLog> list =new ArrayList<>();
-        for (Model_BackLog model:list_backlogs) {
-            if (model.isSelected()){
-                list.add(model);
-            }
-        }
-        return list;
-    }
+//    public List<Model_BackLog> getSelectedBackLogs(){
+//        List<Model_BackLog> list =new ArrayList<>();
+//        for (Model_BackLog model:list_backlogs) {
+//            if (model.isSelected()){
+//                list.add(model);
+//            }
+//        }
+//        return list;
+//    }
 
     public class All_BackLogs_ViewHolder extends RecyclerView.ViewHolder {
 
@@ -84,6 +73,7 @@ public class Adapter_Show_BackLogs_For_Sprint extends RecyclerView.Adapter<Adapt
                     return true;
                 }
             });
+
         }
     }
 

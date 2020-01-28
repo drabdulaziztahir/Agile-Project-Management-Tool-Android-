@@ -45,9 +45,9 @@ public class Dialog_Select_Developers extends DialogFragment {
     private boolean select_project_developers;
     List<String> selectedDevelopersKeys;
     List<Model_Developer> developersList;
-    String currentCompanyKey;
+    private String currentCompanyKey;
     private String developers_from_where;
-    Button btnSelectDevelopers;
+    private Button btnSelectDevelopers;
 
     //constructor
     public Dialog_Select_Developers(boolean select_project_developers) {

@@ -43,7 +43,7 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
     public void onBindViewHolder(@NonNull final All_Developers_ViewHolder holder, final int position) {
         final Model_Developer developer = list.get(position);
         holder.tvName.setText(developer.getName());
-        holder.tvDescription.setText(developer.getName());
+        holder.tvDescription.setText(developer.getDescription());
         //holder.iv_developer_picture.setImageDrawable(Drawable.createFromPath(context.getResources().getResourceName(R.drawable.ic_android_black_24dp)));
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override

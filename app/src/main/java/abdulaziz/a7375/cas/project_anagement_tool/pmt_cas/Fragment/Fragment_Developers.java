@@ -77,15 +77,15 @@ public class Fragment_Developers extends Fragment {
             MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).child("Developers").addValueEventListener(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                    for (final DataSnapshot snapshot :dataSnapshot.getChildren()){
+                    for (DataSnapshot snapshot :dataSnapshot.getChildren()){
                         Log.d("zzzzzzzzzzzzzz", "Getting project developers....snapshot key"+snapshot.getKey());
                         MyFireBase.DEVELOPERS_REFERENCE.child(snapshot.getKey()).addListenerForSingleValueEvent(new ValueEventListener() {
                             @Override
                             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                                Model_Developer developer = snapshot.getValue(Model_Developer.class);
-                                list.add(developer);
-                                adapterAllDevelopers.notifyDataSetChanged();
-
+                                    Model_Developer developer = dataSnapshot.getValue(Model_Developer.class);
+                                    Log.d("xxxxxxxxx","Developer details"+developer.getName()+developer.getDescription()+developer.getPhoneNumber()+developer.getUid());
+                                    list.add(developer);
+                                    adapterAllDevelopers.notifyDataSetChanged();
                             }
 
                             @Override

@@ -45,21 +45,7 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
         holder.tvName.setText(developer.getName());
         holder.tvDescription.setText(developer.getDescription());
         //holder.iv_developer_picture.setImageDrawable(Drawable.createFromPath(context.getResources().getResourceName(R.drawable.ic_android_black_24dp)));
-        holder.itemView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                developer.setSelected(!developer.isSelected());
-                mDeveloperOnClick.developerOnClick(position, list.get(position).getUid());
-                if (developer.isSelected()) {
-                    holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.color_light));
 
-                } else {
-                    holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.white));
-
-                }
-                list.set(position, developer);
-            }
-        });
     }
 
     @Override
@@ -77,15 +63,14 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
             tvName = itemView.findViewById(R.id.tv_developer_name);
             tvDescription = itemView.findViewById(R.id.tv_developer_description);
             iv_developer_picture = itemView.findViewById(R.id.iv_developer_picture);
-            //lottie findviewbyid
 
-//            itemView.setOnClickListener(new View.OnClickListener() {
-//                @Override
-//                public void onClick(View v) {
-//                    Toast.makeText(context, "Developer.....", Toast.LENGTH_SHORT).show();
-//                    mDeveloperOnClick.developerOnClick(getAdapterPosition(), list.get(getAdapterPosition()).getUid());
-//                }
-//            });
+            itemView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Toast.makeText(context, "Developer.....", Toast.LENGTH_SHORT).show();
+                    mDeveloperOnClick.developerOnClick(getAdapterPosition(), list.get(getAdapterPosition()).getUid());
+                }
+            });
         }
     }
 }

@@ -84,7 +84,7 @@ public class Activity_Create_Sprint_4 extends AppCompatActivity {
                         }
 
                         Log.d("bbbbbbbbbbb", "Selected list"+dialog_adapter.getSelectedBackLogs());
-                        Log.d("bbbbbbbbbbb","Selected objects"+dialog_adapter.getSelectedBackLogs().get(1).getBackLogId()+dialog_adapter.getSelectedBackLogs().get(1).getBackLogName());
+                        //Log.d("bbbbbbbbbbb","Selected objects"+dialog_adapter.getSelectedBackLogs().get(1).getBackLogId()+dialog_adapter.getSelectedBackLogs().get(1).getBackLogName());
                         if (mainAdapter == null) {
                             mainAdapter = new Adapter_Show_BackLogs_For_Sprint(mainSelectedList);
                             rc_selected_backLogs.setAdapter(mainAdapter);

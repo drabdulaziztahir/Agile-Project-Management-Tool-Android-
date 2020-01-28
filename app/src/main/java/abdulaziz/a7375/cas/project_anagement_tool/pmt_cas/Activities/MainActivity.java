@@ -8,6 +8,7 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
@@ -36,6 +37,7 @@ public class MainActivity extends AppCompatActivity {
     FirebaseAuth mAuth;
     public static String projectKey;
     public static boolean isCurrentUserAdmin;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -106,7 +108,7 @@ public class MainActivity extends AppCompatActivity {
                             Fragment_Admin_Profile profile = new Fragment_Admin_Profile();
                             fragmentTransaction.replace(R.id.developer_profile_container, profile, "Profile_Fragment");
                         }else{
-                            Fragment_Developer_Profile profile = new Fragment_Developer_Profile();
+                            Fragment_Developer_Profile profile = new Fragment_Developer_Profile(Activity_All_Companies.currentUserKey);
                             fragmentTransaction.replace(R.id.developer_profile_container, profile, "Profile_Fragment");
                         }
                         fragmentTransaction.commit();

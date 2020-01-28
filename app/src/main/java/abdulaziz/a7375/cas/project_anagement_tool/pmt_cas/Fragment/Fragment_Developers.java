@@ -38,7 +38,7 @@ public class Fragment_Developers extends Fragment {
     List<Model_Developer> list;
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+    public View onCreateView(@NonNull final LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_developers, container, false);
         RecyclerView recyclerView;
         recyclerView = view.findViewById(R.id.rc_developers_container);
@@ -61,8 +61,9 @@ public class Fragment_Developers extends Fragment {
            @Override
            public void developerOnClick(int position, String id) {
                //Model_Developer developer= list.get
-               Toast.makeText(getContext(), "Developer Name", Toast.LENGTH_SHORT).show();
-               startActivity(new Intent(getContext(), Activity_Show_Developer_Detail.class));
+               Intent intent = new Intent(getContext(), Activity_Show_Developer_Detail.class);
+               intent.putExtra("Uid", id);
+               startActivity(intent);
 
            }
        });

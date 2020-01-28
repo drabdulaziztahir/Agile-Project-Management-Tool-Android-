@@ -38,6 +38,7 @@
                     android:src="@drawable/download" />
 
                 <TextView
+                    android:id="@+id/tv_profile_dev_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
@@ -90,6 +91,7 @@
                                 android:textSize="15sp" />
 
                             <TextView
+                                android:id="@+id/tv_all_tasks"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:paddingTop="15sp"
@@ -113,6 +115,7 @@
                                 android:textSize="18sp" />
 
                             <TextView
+                                android:id="@+id/tv_done_tasts"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:paddingTop="10dp"
@@ -136,6 +139,7 @@
                                 android:textSize="15sp" />
 
                             <TextView
+                                android:id="@+id/tv_remaining_tasks"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:paddingTop="10dp"
@@ -168,6 +172,7 @@
                     android:src="@drawable/ic_email" />
 
                 <TextView
+                    android:id="@+id/tv_developer_email"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
@@ -188,6 +193,7 @@
                     android:src="@drawable/ic_phone_android" />
 
                 <TextView
+                    android:id="@+id/tv_developer_phoneNo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"

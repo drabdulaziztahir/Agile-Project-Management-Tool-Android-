@@ -32,7 +32,6 @@ import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
 
 import java.io.ByteArrayOutputStream;
-import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -41,7 +40,6 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets.Bottom_Sh
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
-import id.zelory.compressor.Compressor;
 
 public class Activity_Create_Company extends AppCompatActivity implements Bottom_Sheet_Attachment.ItemAttachmentClickListener {
     Button btnCreateCompany;
@@ -70,7 +68,7 @@ public class Activity_Create_Company extends AppCompatActivity implements Bottom
         //Firebase Instane
         companyReference = MyFireBase.COMPANY_REFERENCE;
 
-        userPrimaryKey = Activity_Show_Companies.currentUserKey;
+        userPrimaryKey = Activity_All_Companies.currentUserKey;
 
         reservedDomains = new ArrayList<>();
 
@@ -157,7 +155,7 @@ public class Activity_Create_Company extends AppCompatActivity implements Bottom
                                 public void onComplete(@NonNull Task<Void> task) {
                                     if (task.isSuccessful()) {
                                         Toast.makeText(Activity_Create_Company.this, "Company Created Successfully", Toast.LENGTH_SHORT).show();
-//                                        Intent intent = new Intent(Activity_Create_Company.this, Activity_Show_Companies.class);
+//                                        Intent intent = new Intent(Activity_Create_Company.this, Activity_All_Companies.class);
 //                                        intent.putExtra("isUserNameInserted", true);
 //                                        intent.putExtra("companyKey",domain);
 //                                        intent.putExtra("isUserNameInserted",true);

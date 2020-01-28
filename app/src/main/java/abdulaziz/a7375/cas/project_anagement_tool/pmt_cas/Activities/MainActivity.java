@@ -45,7 +45,7 @@ public class MainActivity extends AppCompatActivity {
 
         Intent intent = getIntent();
         projectKey = intent.getStringExtra("projectKey");
-        isCurrentUserAdmin =Activity_Show_Companies.isCurrentUserAdmin;
+        isCurrentUserAdmin = Activity_All_Companies.isCurrentUserAdmin;
         Toast.makeText(this, "Project Key"+projectKey, Toast.LENGTH_SHORT).show();
 
         ActionBar actionBar = getSupportActionBar();

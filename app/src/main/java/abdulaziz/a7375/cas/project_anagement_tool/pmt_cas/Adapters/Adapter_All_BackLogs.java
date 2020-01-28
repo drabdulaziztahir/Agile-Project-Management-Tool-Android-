@@ -51,41 +51,42 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
     public void onBindViewHolder(@NonNull final All_BackLogs_ViewHolder holder, final int position) {
         final Model_BackLog model__backLog = list_backlogs.get(position);
 
-          holder.tvName.setText(model__backLog.getBackLogName());
-          holder.tvDescription.setText(model__backLog.getDescription());
-           holder.tvStatus.setText(model__backLog.getCurrentStatus());
+        holder.tvName.setText(model__backLog.getBackLogName());
+        holder.tvDescription.setText(model__backLog.getDescription());
+        holder.tvStatus.setText(model__backLog.getCurrentStatus());
 
         //------------Download thumbnail and set here---------------
         //model__backLog.getAssignee_thumbnail();
         //holder.iv_assignee.setImageResource();
         //holder.tvSerial.setText(String.valueOf(model__backLog.getBackLogId()));
 
-        holder.ivExpand.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
+//        holder.ivExpand.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//
+//                Log.d("aaaaaaaaaaaaa", "Is Selected" + model__backLog.isExpanded());
+//                model__backLog.setExpanded(!model__backLog.isExpanded());
+//                holder.comments_container.setVisibility(model__backLog.isExpanded() ? View.VISIBLE : View.GONE);
+//
+//
+//                if (model__backLog.isExpanded())
+//                    holder.comments_container.setVisibility(View.VISIBLE);
+//                else
+//                    holder.comments_container.setVisibility(View.GONE);
+//
+//                notifyItemChanged(position);
+//            }
+//        });
 
-                Log.d("aaaaaaaaaaaaa", "Is Selected" + model__backLog.isExpanded());
-                model__backLog.setExpanded(!model__backLog.isExpanded());
-                holder.comments_container.setVisibility(model__backLog.isExpanded() ? View.VISIBLE : View.GONE);
-
-                /*
-                if (model__backLog.isExpanded())
-                    holder.comments_container.setVisibility(View.VISIBLE);
-                else
-                    holder.comments_container.setVisibility(View.GONE);
-                 */
-                notifyItemChanged(position);
-            }
-        });
-        holder.iv_assignee.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Bottom_Sheet_Assignee assignee = new Bottom_Sheet_Assignee();
-
-                assignee.show(((MainActivity) context).getSupportFragmentManager(), "Attachment_Bottom_Sheet");
-                mOnBackLogListener.onAssigneeClick(position);
-            }
-        });
+//        holder.iv_assignee.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                Bottom_Sheet_Assignee assignee = new Bottom_Sheet_Assignee();
+//
+//                assignee.show(((MainActivity) context).getSupportFragmentManager(), "Attachment_Bottom_Sheet");
+//                mOnBackLogListener.onAssigneeClick(position);
+//            }
+//        });
     }
 
     @Override
@@ -132,63 +133,89 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
             btnPost = itemView.findViewById(R.id.btnPost);
 
             this.mOnBackLogListener = listener;
+
             itemView.setOnClickListener(new View.OnClickListener() {
                 @Override
-                public void onClick(View v) {
-                    Model_BackLog model_backLog = list_backlogs.get(getAdapterPosition());
-
-//                    Intent intent = new Intent(context, Activity_Show_BackLog_detail.class);
-//                    intent.putExtra("name", model_backLog.getName());
-//                    intent.putExtra("description", model_backLog.getDescription());
-//                    intent.putExtra("status",model_backLog.getCurrentStatus());
-//                    //intent.putExtra("backlog_id", model_backLog.);
-                    //  context.startActivity(intent);
-                }
-            });
-
-            itemView.setOnTouchListener(new View.OnTouchListener() {
-                @Override
-                public boolean onTouch(View v, MotionEvent event) {
-                    gestureDetector.onTouchEvent(event);
-                    return true;
-                }
-            });
-
-            gestureDetector = new GestureDetector(context, new GestureDetector.OnGestureListener() {
-                @Override
-                public boolean onDown(MotionEvent e) {
-                    Toast.makeText(context, "On Down Called", Toast.LENGTH_SHORT).show();
-                    return true;
-                }
-
-                @Override
-                public void onShowPress(MotionEvent e) {
-                    Toast.makeText(context, "On Show Press Called", Toast.LENGTH_SHORT).show();
-                }
-
-                @Override
-                public boolean onSingleTapUp(MotionEvent e) {
+                public void onClick(View view) {
                     mOnBackLogListener.onBackLogClick(getAdapterPosition());
-                    Toast.makeText(context, "On Sinle tapUp Called", Toast.LENGTH_SHORT).show();
-                    return true;
-                }
-
-                @Override
-                public boolean onScroll(MotionEvent e1, MotionEvent e2, float distanceX, float distanceY) {
-                    Toast.makeText(context, "On Scroll called", Toast.LENGTH_SHORT).show();
-                    return true;
-                }
-
-                @Override
-                public void onLongPress(MotionEvent e) {
-                    mTouchHelper.startDrag(All_BackLogs_ViewHolder.this);
-                }
-
-                @Override
-                public boolean onFling(MotionEvent e1, MotionEvent e2, float velocityX, float velocityY) {
-                    return false;
                 }
             });
+
+
+            iv_assignee.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    mOnBackLogListener.onAssigneeClick(getAdapterPosition());
+                }
+            });
+
+
+
+            ivExpand.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    mOnBackLogListener.onBackLogClick(getAdapterPosition());
+                }
+            });
+
+
+            //            itemView.setOnClickListener(new View.OnClickListener() {
+//                @Override
+//                public void onClick(View v) {
+//                    Model_BackLog model_backLog = list_backlogs.get(getAdapterPosition());
+//
+////                    Intent intent = new Intent(context, Activity_Show_BackLog_detail.class);
+////                    intent.putExtra("name", model_backLog.getName());
+////                    intent.putExtra("description", model_backLog.getDescription());
+////                    intent.putExtra("status",model_backLog.getCurrentStatus());
+////                    //intent.putExtra("backlog_id", model_backLog.);
+//                    //  context.startActivity(intent);
+//                }
+//            });
+//
+//            itemView.setOnTouchListener(new View.OnTouchListener() {
+//                @Override
+//                public boolean onTouch(View v, MotionEvent event) {
+//                    gestureDetector.onTouchEvent(event);
+//                    return true;
+//                }
+//            });
+//
+//            gestureDetector = new GestureDetector(context, new GestureDetector.OnGestureListener() {
+//                @Override
+//                public boolean onDown(MotionEvent e) {
+//                    Toast.makeText(context, "On Down Called", Toast.LENGTH_SHORT).show();
+//                    return true;
+//                }
+//
+//                @Override
+//                public void onShowPress(MotionEvent e) {
+//                    Toast.makeText(context, "On Show Press Called", Toast.LENGTH_SHORT).show();
+//                }
+//
+//                @Override
+//                public boolean onSingleTapUp(MotionEvent e) {
+//                    mOnBackLogListener.onBackLogClick(getAdapterPosition());
+//                    Toast.makeText(context, "On Sinle tapUp Called", Toast.LENGTH_SHORT).show();
+//                    return true;
+//                }
+//
+//                @Override
+//                public boolean onScroll(MotionEvent e1, MotionEvent e2, float distanceX, float distanceY) {
+//                    Toast.makeText(context, "On Scroll called", Toast.LENGTH_SHORT).show();
+//                    return true;
+//                }
+//
+//                @Override
+//                public void onLongPress(MotionEvent e) {
+//                    mTouchHelper.startDrag(All_BackLogs_ViewHolder.this);
+//                }
+//
+//                @Override
+//                public boolean onFling(MotionEvent e1, MotionEvent e2, float velocityX, float velocityY) {
+//                    return false;
+//                }
+//            });
         }
     }
 

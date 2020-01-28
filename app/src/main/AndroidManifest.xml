@@ -15,7 +15,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity android:name=".Activities.Activity_Show_Attachment_Details"></activity>
-        <activity android:name=".Activities.Activity_Show_Companies" />
+        <activity android:name=".Activities.Activity_All_Companies" />
 
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"

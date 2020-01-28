@@ -9,11 +9,9 @@
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
         app:cardUseCompatPadding="true"
-        android:layout_marginEnd="8dp"
         app:cardElevation="5dp"
-        app:cardCornerRadius="14dp"
+        app:cardCornerRadius="15dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -21,16 +19,15 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/project_container"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="40dp"
+            android:layout_height="150dp"
             >
 
             <de.hdodenhof.circleimageview.CircleImageView
                 android:id="@+id/ivProjectImageAllProject"
-                android:layout_width="60dp"
-                android:layout_height="60dp"
-                android:layout_marginStart="8dp"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
                 android:layout_marginBottom="8dp"
+                android:layout_marginStart="8dp"
                 android:src="@drawable/download"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -42,42 +39,21 @@
                 android:id="@+id/tvProjectNameAllProject"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
+                android:layout_marginStart="8dp"
                 android:text="Project Name:"
                 android:textStyle="bold"
                 app:layout_constraintStart_toEndOf="@+id/ivProjectImageAllProject"
                 app:layout_constraintTop_toTopOf="@+id/ivProjectImageAllProject" />
 
             <TextView
-                android:id="@+id/txtDes"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:text="Description:"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/tvProjectNameAllProject"
-                app:layout_constraintTop_toBottomOf="@+id/tvProjectNameAllProject" />
-
-            <TextView
-                android:id="@+id/tv_project_descriptionAllProject"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
-                android:hint="Description:"
-                android:padding="2dp"
-                android:textSize="12sp"
-                app:layout_constraintStart_toEndOf="@+id/txtDes"
-                app:layout_constraintTop_toTopOf="@+id/txtDes" />
-
-            <TextView
                 android:id="@+id/txtEstimated"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
-                android:text="Estimate Time:"
+                android:text="Estimated Time:"
                 android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/txtDes"
-                app:layout_constraintTop_toBottomOf="@+id/txtDes" />
+                app:layout_constraintStart_toStartOf="@+id/tvProjectNameAllProject"
+                app:layout_constraintTop_toBottomOf="@+id/tvProjectNameAllProject" />
 
             <TextView
                 android:id="@+id/tv_project_estimated_timeAllProject"
@@ -89,6 +65,31 @@
                 android:layout_marginStart="5dp"
                 app:layout_constraintStart_toEndOf="@+id/txtEstimated"
                 app:layout_constraintTop_toTopOf="@+id/txtEstimated" />
+
+            <TextView
+                android:id="@+id/txtDes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Description:"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="@+id/txtEstimated"
+                app:layout_constraintTop_toBottomOf="@+id/txtEstimated" />
+
+
+            <TextView
+                android:id="@+id/tv_project_descriptionAllProject"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="15dp"
+                android:hint="Description:"
+                android:padding="2dp"
+                android:maxLines="4"
+                android:textSize="12sp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/txtDes"
+                app:layout_constraintTop_toTopOf="@+id/txtDes" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>

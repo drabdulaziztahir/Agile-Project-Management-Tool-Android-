@@ -70,7 +70,7 @@ public class Activity_SignIn extends AppCompatActivity {
                                     editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),true);
                                     editor.apply();
 
-                                    startActivity(new Intent(Activity_SignIn.this, Activity_Show_Companies.class));
+                                    startActivity(new Intent(Activity_SignIn.this, Activity_All_Companies.class));
                                     finish();
 
                                 } else {

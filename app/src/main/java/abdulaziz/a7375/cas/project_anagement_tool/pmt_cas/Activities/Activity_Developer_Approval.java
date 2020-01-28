@@ -11,7 +11,6 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.airbnb.lottie.LottieAnimationView;
 import com.facebook.login.LoginManager;
@@ -69,7 +68,7 @@ public class Activity_Developer_Approval extends AppCompatActivity {
                         editor = sharedPreferences.edit();
                         editor.putString(getString(R.string.Shared_Preferences_Key_Developer_Waiting_CompanyId),null);
                         editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting),true);
-                        Intent intent1 = new Intent(Activity_Developer_Approval.this, Activity_Show_Companies.class);
+                        Intent intent1 = new Intent(Activity_Developer_Approval.this, Activity_All_Companies.class);
                         startActivity(intent1);
                         finish();
                     }

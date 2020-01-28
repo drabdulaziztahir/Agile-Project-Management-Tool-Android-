@@ -87,7 +87,7 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
                                     editor.apply();
 
                                     //Goto Admin page
-                                    Intent intent = new Intent(Activity_SignUp_Step2.this, Activity_Show_Companies.class);
+                                    Intent intent = new Intent(Activity_SignUp_Step2.this, Activity_All_Companies.class);
                                     intent.putExtra("UserPrimaryKey", userPrimaryKey);
                                     startActivity(intent);
                                     finish();
@@ -141,7 +141,7 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
                                     });
                                     //FirebaseDatabase database1 = FirebaseDatabase.getInstance().getReference();
                                     //Goto Admin page
-                                    Intent intent = new Intent(Activity_SignUp_Step2.this, Activity_Show_Companies.class);
+                                    Intent intent = new Intent(Activity_SignUp_Step2.this, Activity_All_Companies.class);
                                     intent.putExtra("UserPrimaryKey", userPrimaryKey);
                                     startActivity(intent);
                                     finish();

@@ -36,7 +36,6 @@ import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FacebookAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
 
 import java.util.Objects;
@@ -209,7 +208,7 @@ public class Activity_SignUp extends AppCompatActivity {
             if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete),false)){
                 if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),false)){
                     //Means user is admin..So show companies..
-                    startActivity( new Intent(Activity_SignUp.this, Activity_Show_Companies.class));
+                    startActivity( new Intent(Activity_SignUp.this, Activity_All_Companies.class));
                     finish();
                 }else{
                     //

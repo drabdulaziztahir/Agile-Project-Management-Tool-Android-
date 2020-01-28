@@ -10,9 +10,14 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.Toast;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
@@ -25,7 +30,8 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_B
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_Create_Sprint_4 extends AppCompatActivity {
-    Button btn_show_dialog;
+    Button btnFinish;
+    FloatingActionButton fabAddBacklogs;
     RecyclerView rc_selected_backLogs;
     Adapter_Show_BackLogs_For_Sprint mainAdapter;
     List<Model_BackLog> mainSelectedList;
@@ -36,7 +42,8 @@ public class Activity_Create_Sprint_4 extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__create__sprint_4);
 
-        btn_show_dialog = findViewById(R.id.btn_dialog_select_backlog);
+        btnFinish = findViewById(R.id.btn_create_sprint);
+        fabAddBacklogs = findViewById(R.id.fab_add_backlogs_to_sprint);
         mainSelectedList = new ArrayList<>();
         list_all_backlogs = new ArrayList<>();
         list_all_backlogs = generateBackLogs();
@@ -50,14 +57,12 @@ public class Activity_Create_Sprint_4 extends AppCompatActivity {
         }
         //rc_selected_backLogs.setAdapter();
 
-
-        btn_show_dialog.setOnClickListener(new View.OnClickListener() {
+        fabAddBacklogs.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
                 final Dialog dialog = new Dialog(Activity_Create_Sprint_4.this);
                 dialog.setContentView(R.layout.dialog_add_backlogs_to_sprint);
-
                 final RecyclerView rc_select_backlogs = dialog.findViewById(R.id.rv_select_backlogs);
                 rc_select_backlogs.setHasFixedSize(true);
                 final Adapter_Select_BackLogs_For_Sprint dialog_adapter = new Adapter_Select_BackLogs_For_Sprint(list_all_backlogs);
@@ -90,10 +95,31 @@ public class Activity_Create_Sprint_4 extends AppCompatActivity {
                     }
                 });
                 dialog.show();
-
             }
         });
-    }
+
+        btnFinish.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (!mainSelectedList.isEmpty()){
+                    final DatabaseReference dbref = MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).push();
+
+                    dbref.child("SprintInfo").setValue(Activity_Create_Sprint1.sprintToCreate).addOnCompleteListener(new OnCompleteListener<Void>() {
+                        @Override
+                        public void onComplete(@NonNull Task<Void> task) {
+                            if (task.isSuccessful()){
+                                Toast.makeText(Activity_Create_Sprint_4.this, "Sprint Created with key.."+dbref.getKey(), Toast.LENGTH_SHORT).show();
+                                //dbref.child("SprintDeveloper").setValue();
+                            }
+                        }
+                    });
+                }else{
+                    Toast.makeText(Activity_Create_Sprint_4.this, "Select your backlogs first.", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+
+    }//on create..
 
     public List<Model_BackLog> generateBackLogs() {
         MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).addValueEventListener(new ValueEventListener() {

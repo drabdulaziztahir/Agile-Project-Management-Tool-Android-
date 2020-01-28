@@ -82,7 +82,6 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
     static String backLogKey;
 
     public static String downloadUrlForImage;
-    boolean isAttachmentUploadingDone = false;
     Bottom_Sheet_Assignee bottomSheetAssignee;
     ProgressDialog progressDialog;
 

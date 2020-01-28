@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Activities.Activity_Show_Companies">
+    tools:context=".Activities.Activity_All_Companies">
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_show_companies"

@@ -138,8 +138,9 @@ public class MainActivity extends AppCompatActivity {
                 break;
 
             case R.id.item_create_sprint:
-                startActivity(new Intent(MainActivity.this, Activity_Create_New_Sprint.class));
+                startActivity(new Intent(MainActivity.this, Activity_Create_Sprint1.class));
                 break;
+
             case R.id.logOut:
                 if (mAuth != null) {
                     mAuth.signOut();

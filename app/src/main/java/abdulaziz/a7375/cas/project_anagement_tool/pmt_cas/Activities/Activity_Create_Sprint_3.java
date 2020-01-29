@@ -2,79 +2,150 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import android.content.Intent;
+import android.app.Dialog;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.Toast;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_Developers;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Select_BackLogs_For_Sprint;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Show_BackLogs_For_Sprint;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_Create_Sprint_3 extends AppCompatActivity {
-    //Activity For Selecting Developers for Sprint.........//
-    Button btn_finish;
-    RecyclerView rv_select_developers;
-    List<Model_Developer> list;
-    Adapter_All_Developers adapterAllDevelopers;
-    ArrayList<String> listDevelopersKeys= new ArrayList<>();
+    Button btnFinish;
+    FloatingActionButton fabAddBacklogs;
+    RecyclerView rc_selected_backLogs;
+    Adapter_Show_BackLogs_For_Sprint mainAdapter;
+    List<Model_BackLog> selectedBackLogs;
+    List<Model_BackLog> list_all_backlogs;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__create__sprint_3);
 
-        btn_finish = findViewById(R.id.btn_next3);
-        list = new ArrayList<>();
-        btn_finish.setOnClickListener(new View.OnClickListener() {
+        btnFinish = findViewById(R.id.btn_create_sprint);
+        fabAddBacklogs = findViewById(R.id.fab_add_backlogs_to_sprint);
+        selectedBackLogs = new ArrayList<>();
+        list_all_backlogs = new ArrayList<>();
+        list_all_backlogs = generateBackLogs();
+
+        rc_selected_backLogs = findViewById(R.id.rc_selected_backlogs);
+        rc_selected_backLogs.setHasFixedSize(true);
+        rc_selected_backLogs.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false));
+        if (!selectedBackLogs.isEmpty()) {
+            mainAdapter = new Adapter_Show_BackLogs_For_Sprint(selectedBackLogs);
+            rc_selected_backLogs.setAdapter(mainAdapter);
+        }
+        //rc_selected_backLogs.setAdapter();
+
+        fabAddBacklogs.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (!listDevelopersKeys.isEmpty()){
 
-                }
-                startActivity(new Intent(Activity_Create_Sprint_3.this, Activity_Create_Sprint_4.class));
+                final Dialog dialog = new Dialog(Activity_Create_Sprint_3.this);
+                dialog.setContentView(R.layout.dialog_add_backlogs_to_sprint);
+                final RecyclerView rc_select_backlogs = dialog.findViewById(R.id.rv_select_backlogs);
+                rc_select_backlogs.setHasFixedSize(true);
+                final Adapter_Select_BackLogs_For_Sprint dialog_adapter = new Adapter_Select_BackLogs_For_Sprint(list_all_backlogs);
+                rc_select_backlogs.setAdapter(dialog_adapter);
+                rc_select_backlogs.setLayoutManager(new LinearLayoutManager(Activity_Create_Sprint_3.this, LinearLayoutManager.VERTICAL, false));
+
+                //dialog.findViewById(R.id.rv_select_developers_for_sprint);
+                dialog.setTitle("Select BackLogs For Sprint");
+
+                Button btn_select = dialog.findViewById(R.id.btn_select);
+                btn_select.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+
+                        for (Model_BackLog backLog :dialog_adapter.getSelectedBackLogs()){
+                            if (!selectedBackLogs.contains(backLog)){
+                                selectedBackLogs.add(backLog);
+                            }
+                        }
+
+                        Log.d("bbbbbbbbbbb", "Selected list"+dialog_adapter.getSelectedBackLogs());
+                        //Log.d("bbbbbbbbbbb","Selected objects"+dialog_adapter.getSelectedBackLogs().get(1).getBackLogId()+dialog_adapter.getSelectedBackLogs().get(1).getBackLogName());
+                        if (mainAdapter == null) {
+                            mainAdapter = new Adapter_Show_BackLogs_For_Sprint(selectedBackLogs);
+                            rc_selected_backLogs.setAdapter(mainAdapter);
+                        } else {
+                            mainAdapter.notifyDataSetChanged();
+                        }
+                        dialog.dismiss();
+                    }
+                });
+                dialog.show();
             }
         });
 
-        rv_select_developers = findViewById(R.id.rv_select_developers_for_sprint);
-        rv_select_developers.setHasFixedSize(true);
-        rv_select_developers.setLayoutManager(new LinearLayoutManager(this));
-        adapterAllDevelopers = new Adapter_All_Developers(generateDevelopers(), new Adapter_All_Developers.DeveloperOnClick() {
+        btnFinish.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void developerOnClick(int position, String id) {
-                // Go to activity that shows details of developer
-                listDevelopersKeys.add(id);
+            public void onClick(View v) {
+                if (!selectedBackLogs.isEmpty()){
+                    final DatabaseReference dbref = MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).push();
+                    final ArrayList<String> selectedBackLogsIds = new ArrayList<>();
+
+                    for (Model_BackLog backLog :selectedBackLogs){
+                        selectedBackLogsIds.add(backLog.getBackLogId());
+                    }
+                    Activity_Create_Sprint1.sprintToCreate.setNoOfBacklogs(selectedBackLogsIds.size());
+                    dbref.child("SprintInfo").setValue(Activity_Create_Sprint1.sprintToCreate).addOnCompleteListener(new OnCompleteListener<Void>() {
+                        @Override
+                        public void onComplete(@NonNull Task<Void> task) {
+                            if (task.isSuccessful()){
+                                Toast.makeText(Activity_Create_Sprint_3.this, "Sprint Created with key.."+dbref.getKey(), Toast.LENGTH_SHORT).show();
+                                dbref.child("SprintBackLogs").setValue(selectedBackLogsIds).addOnCompleteListener(new OnCompleteListener<Void>() {
+                                    @Override
+                                    public void onComplete(@NonNull Task<Void> task) {
+                                        if (task.isSuccessful()){
+                                            Toast.makeText(Activity_Create_Sprint_3.this, "BackLogs added.", Toast.LENGTH_SHORT).show();
+                                            finish();
+                                        }
+                                    }
+                                });
+                                //dbref.child("SprintDeveloper").setValue();
+                            }
+                        }
+                    });
+                }else{
+                    Toast.makeText(Activity_Create_Sprint_3.this, "Select your backlogs first.", Toast.LENGTH_SHORT).show();
+                }
             }
         });
-        rv_select_developers.setAdapter(adapterAllDevelopers);
-        rv_select_developers.addItemDecoration(new DividerItemDecoration(this,DividerItemDecoration.VERTICAL));
-    }
 
+    }//on create..
 
-    private List<Model_Developer> generateDevelopers() {
-
-        MyFireBase.DEVELOPERS_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
+    public List<Model_BackLog> generateBackLogs() {
+        MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()){
-                    Model_Developer developer = snapshot.getValue(Model_Developer.class);
-                    if (!developer.getUid().isEmpty()){
-                        list.add(developer);
-                    }
-                }
-                adapterAllDevelopers.notifyDataSetChanged();
 
+                    //reomve object after testing
+                    Model_BackLog backLog = snapshot.child("BackLogProfile").getValue(Model_BackLog.class);
+                    Log.d("vvvvvvvvvvv",backLog.getBackLogName() +backLog.getCurrentStatus()+ backLog.getDescription());
+                    list_all_backlogs.add(snapshot.child("BackLogProfile").getValue(Model_BackLog.class));
+                }
             }
 
             @Override
@@ -82,16 +153,7 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
 
             }
         });
-        return list;
+        return list_all_backlogs;
 
-        //        List<Model_Developer> list = new ArrayList<>();
-//        list.add(new Model_Developer("Ali", "HardWorking",  false));
-//        list.add(new Model_Developer("Raza", "HardWorking",  false));
-//        list.add(new Model_Developer("Noman", "HardWorking",  false));
-//        list.add(new Model_Developer("Salman", "HardWorking",  false));
-//        list.add(new Model_Developer("Masood",  "HardWorking",  false));
-//        list.add(new Model_Developer("Daniyal", "HardWorking",  false));
-//        list.add(new Model_Developer("Muddassir", "HardWorking",  false));
-//        return list;
     }
 }

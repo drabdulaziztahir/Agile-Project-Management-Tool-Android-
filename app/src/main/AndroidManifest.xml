@@ -38,11 +38,10 @@
             </intent-filter>
         </activity>
         <activity android:name=".Activities.Activity_SignUp_Step2" />
-        <activity android:name=".Activities.Activity_Create_Sprint_4" />
+        <activity android:name=".Activities.Activity_Create_Sprint_3" />
         <activity android:name=".Activities.Activity_Sub_BackLogs" />
         <activity android:name=".Activities.Activity_Show_BackLog_detail" />
         <activity android:name=".Activities.Activity_Show_Developer_Profile" />
-        <activity android:name=".Activities.Activity_Create_Sprint_3" />
         <activity android:name=".Activities.Activity_Create_Sprint2" />
         <activity android:name=".Activities.Activity_Create_Sprint1" />
         <activity android:name=".Activities.Activity_Create_New_Sprint" />

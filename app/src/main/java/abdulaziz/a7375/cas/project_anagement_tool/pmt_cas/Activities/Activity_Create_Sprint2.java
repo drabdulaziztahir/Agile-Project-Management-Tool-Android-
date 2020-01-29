@@ -5,8 +5,10 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -22,28 +24,34 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 public class Activity_Create_Sprint2 extends AppCompatActivity {
     Button btn_next2;
     boolean isStartDateSelected, isEndDateSelected;
+    TextView tvStartDate, tvEndDate;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__create__sprint2);
 
-        Intent intent = getIntent();
         isStartDateSelected = isEndDateSelected = false;
 
+        tvEndDate = findViewById(R.id.textView14);
+        tvStartDate = findViewById(R.id.textView13);
 
         btn_next2 = findViewById(R.id.btn_next2);
         btn_next2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (Activity_Create_Sprint1.sprintToCreate.getStartDate()!=null){
-                    if (Activity_Create_Sprint1.sprintToCreate.getEndDate()!=null){
+                if (Activity_Create_Sprint1.sprintToCreate.getStartDate() != null) {
+                    if (Activity_Create_Sprint1.sprintToCreate.getEndDate() != null) {
 
-                        startActivity(new Intent(Activity_Create_Sprint2.this, Activity_Create_Sprint_3.class));
-                    }else{
+                        Intent intent  = new Intent(Activity_Create_Sprint2.this, Activity_Create_Sprint_3.class);
+                        startActivity(intent);
+                        Log.d("zzzzzzzzzzzz","Finishing second activity");
+                        finish();
+
+                    } else {
                         Toast.makeText(Activity_Create_Sprint2.this, "Select End Date", Toast.LENGTH_SHORT).show();
                     }
-                }else{
+                } else {
                     Toast.makeText(Activity_Create_Sprint2.this, "Select Start Date", Toast.LENGTH_SHORT).show();
                 }
 
@@ -59,7 +67,8 @@ public class Activity_Create_Sprint2 extends AppCompatActivity {
         start_date_picker.setOnDateSelectedListener(new OnDateSelectedListener() {
             @Override
             public void onDateSelected(int year, int month, int day, int dayOfWeek) {
-                Activity_Create_Sprint1.sprintToCreate.setStartDate(day+"/"+month+"/"+year);
+                tvStartDate.setText(day + "/" + month + "/" + year);
+                Activity_Create_Sprint1.sprintToCreate.setStartDate(day + "/" + month + "/" + year);
             }
 
             @Override
@@ -77,7 +86,8 @@ public class Activity_Create_Sprint2 extends AppCompatActivity {
             @Override
             public void onDateSelected(int year, int month, int day, int dayOfWeek) {
                 // Do Something
-                Activity_Create_Sprint1.sprintToCreate.setEndDate(day+"/"+month+"/"+year);
+                tvEndDate.setText(day + "/" + month + "/" + year);
+                Activity_Create_Sprint1.sprintToCreate.setEndDate(day + "/" + month + "/" + year);
             }
 
             @Override

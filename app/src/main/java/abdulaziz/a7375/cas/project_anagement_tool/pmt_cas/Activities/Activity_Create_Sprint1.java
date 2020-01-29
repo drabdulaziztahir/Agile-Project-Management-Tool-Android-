@@ -40,9 +40,8 @@ public class Activity_Create_Sprint1 extends AppCompatActivity {
                             sprintToCreate.setHeading(heading);
                             sprintToCreate.setDescription(description);
                             Intent intent = new Intent(Activity_Create_Sprint1.this, Activity_Create_Sprint2.class);
-                            intent.putExtra("Heading",heading);
-                            intent.putExtra("Description", description);
                             startActivity(intent);
+                            finish();
                         }else{
                             tietHeading.setError("Should greater than 5 characters.");
                         }

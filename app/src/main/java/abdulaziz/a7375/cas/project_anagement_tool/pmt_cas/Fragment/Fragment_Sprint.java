@@ -157,9 +157,9 @@ public class Fragment_Sprint extends Fragment implements Bottom_Sheet_MoveTo.Mov
         @Override
         public CharSequence getPageTitle(int position) {
             if (position == 1){
-                return "Active Sprint";
-            }else{
                 return "All Sprints";
+            }else{
+                return "Active Sprint";
             }
         }
     }

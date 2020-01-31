@@ -1,5 +1,6 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment;
 
+import android.app.ActionBar;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -31,6 +32,7 @@ public class Fragment_Developer_Profile extends Fragment {
     private TextView tvName, tvDoneTasks, tvAllTasks, tvRemainingTasks, tvEmail, tvPhoneNo;
     private Model_Developer developer;
 
+
     public Fragment_Developer_Profile(String id) {
         //this.name = name;
         this.id = id;
@@ -42,6 +44,8 @@ public class Fragment_Developer_Profile extends Fragment {
 
         View v = inflater.inflate(R.layout.developer_profile, null);
         PieChart pieChart = (PieChart) v.findViewById(R.id.pieChart);
+
+
 
         tvName = v.findViewById(R.id.tv_profile_dev_name);
         tvAllTasks = v.findViewById(R.id.tv_all_tasks);
@@ -113,7 +117,7 @@ public class Fragment_Developer_Profile extends Fragment {
         data.addDataSet(dataSet);
         pieChart.setData(data);
         dataSet.setColors(ColorTemplate.COLORFUL_COLORS);
-        pieChart.animateXY(5000, 5000);
+        pieChart.animateXY(1000, 1000);
 
         return v;
     }

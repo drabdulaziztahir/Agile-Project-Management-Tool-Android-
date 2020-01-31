@@ -44,6 +44,7 @@ public class Fragment_Developers extends Fragment {
         recyclerView = view.findViewById(R.id.rc_developers_container);
         fabAddDevelopers = view.findViewById(R.id.fabAddDevelopers);
 
+
         list = new ArrayList<>();
         generateDevelopers();
 
@@ -68,7 +69,7 @@ public class Fragment_Developers extends Fragment {
            }
        });
         recyclerView.setAdapter(adapterAllDevelopers);
-        recyclerView.addItemDecoration(new DividerItemDecoration(view.getContext(),DividerItemDecoration.VERTICAL));
+        //recyclerView.addItemDecoration(new DividerItemDecoration(view.getContext(),DividerItemDecoration.VERTICAL));
         return view;
     }
 

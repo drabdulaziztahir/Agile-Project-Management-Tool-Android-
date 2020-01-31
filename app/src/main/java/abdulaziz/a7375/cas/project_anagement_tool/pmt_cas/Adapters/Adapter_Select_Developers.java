@@ -52,7 +52,7 @@ public class Adapter_Select_Developers extends RecyclerView.Adapter<Adapter_Sele
                 developer.setSelected(!developer.isSelected());
                 if (developer.isSelected()) {
                     Toast.makeText(context, "Added to Project", Toast.LENGTH_SHORT).show();
-                    holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.color_light));
+                    holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.grey));
                    } else {
                     Toast.makeText(context, "Removed from Project", Toast.LENGTH_SHORT).show();
                     holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.white));

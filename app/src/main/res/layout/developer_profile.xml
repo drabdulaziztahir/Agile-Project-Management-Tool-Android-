@@ -3,21 +3,20 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_height="wrap_content"
     android:fillViewport="true">
 
     <LinearLayout
         android:id="@+id/container"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="match_parent"
         android:background="#fff"
         android:orientation="vertical"
-        android:weightSum="10">
+       >
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="6"
+            android:layout_height="350dp"
             android:orientation="vertical"
             android:weightSum="10">
 
@@ -33,8 +32,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="0dp"
                     android:layout_gravity="center"
-                    android:layout_marginTop="30dp"
-                    android:layout_weight="2"
+                    android:layout_marginTop="20dp"
+                    android:layout_weight="1"
                     android:src="@drawable/download" />
 
                 <TextView
@@ -61,7 +60,6 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:weightSum="10"
                     android:orientation="vertical">
                     <TextView
                         android:layout_width="match_parent"
@@ -73,7 +71,6 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-
                         android:orientation="horizontal"
                         android:weightSum="3">
 
@@ -156,9 +153,8 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="0dp"
+            android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_weight="1"
             android:orientation="vertical">
 
             <LinearLayout
@@ -167,9 +163,9 @@
                 android:paddingLeft="35dp">
 
                 <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:src="@drawable/ic_email" />
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:src="@drawable/emaile" />
 
                 <TextView
                     android:id="@+id/tv_developer_email"
@@ -178,7 +174,7 @@
                     android:layout_gravity="center_vertical"
                     android:paddingLeft="20dp"
                     android:text="rehmanwaris535@gmail.com"
-                    android:textStyle="bold" />
+                    android:textSize="12sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -188,9 +184,9 @@
                 android:paddingLeft="35dp">
 
                 <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:src="@drawable/ic_phone_android" />
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:src="@drawable/contacts" />
 
                 <TextView
                     android:id="@+id/tv_developer_phoneNo"
@@ -199,14 +195,61 @@
                     android:layout_gravity="center_vertical"
                     android:paddingLeft="20dp"
                     android:text="0341 3379038"
-                    android:textStyle="bold" />
+                    android:textSize="12sp"
+                    />
             </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:paddingLeft="35dp">
+
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                   android:src="@drawable/skill"
+                    />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="12sp"
+                    android:text="Soft skills"
+                    android:paddingLeft="12dp"
+                    android:layout_gravity="center_vertical"
+                    />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:paddingLeft="35dp">
+
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:src="@drawable/programming"
+                    />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="12sp"
+                    android:text="Developer Experience"
+                    android:paddingLeft="12dp"
+                    android:layout_gravity="center_vertical"
+                    />
+
+            </LinearLayout>
+
         </LinearLayout>
         <com.github.mikephil.charting.charts.PieChart
             android:id="@+id/pieChart"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="3"
+            android:layout_height="400dp"
             />
     </LinearLayout>
 

@@ -21,6 +21,7 @@ public class Activity_Show_Developer_Profile extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.fragment_profile);
 
+
         Intent intent = getIntent();
         developerId = intent.getStringExtra("DeveloperId");
 

@@ -14,12 +14,14 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
@@ -36,14 +38,12 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
     private RecyclerView rv_assign_developers;
     private Adapter_All_Developers adapter_all_developers;
     public  static String TAG="assigneTag";
-//
-//    public Bottom_Sheet_Assignee(List<Model_Developer> developerList) {
-//        this.developerList = developerList;
-//    }
+    private String backLogId;
 
-    public static Bottom_Sheet_Assignee newInstance(){
-        return new Bottom_Sheet_Assignee();
+    public Bottom_Sheet_Assignee(String backLogId){
+        this.backLogId = backLogId;
     }
+
 
     @Override
     public void onClick(View v) {
@@ -131,8 +131,17 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
             });
             adapter_all_developers = new Adapter_All_Developers(developerList, new Adapter_All_Developers.DeveloperOnClick() {
                 @Override
-                public void developerOnClick(int position, String id) {
-                    Model_Developer developer = developerList.get(position);
+                public void developerOnClick(int position, String id, String developerThumbnail) {
+                    final Model_Developer developer = developerList.get(position);
+                    HashMap<String , Object > hashMap = new HashMap<>();
+                    hashMap.put("assignee_id", id);
+                    hashMap.put("assignee_thumbnail", developerThumbnail);
+                    MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).child(backLogId).child("BackLogProfile").updateChildren(hashMap).addOnSuccessListener(new OnSuccessListener<Void>() {
+                        @Override
+                        public void onSuccess(Void aVoid) {
+                            Toast.makeText(getContext(), "Task assigned to "+developer.getName(), Toast.LENGTH_SHORT).show();
+                        }
+                    });
                     Toast.makeText(getContext(), ""+developer.getName(), Toast.LENGTH_SHORT).show();
                 }
             });

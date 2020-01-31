@@ -45,11 +45,10 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import it.xabaras.android.recyclerview.swipedecorator.RecyclerViewSwipeDecorator;
 
 public class Fragment_BackLogs extends Fragment {
-
-    public RecyclerView rv_all_backLogs;
-    public Adapter_All_BackLogs mBackLogAdapter;
-    public List<Model_BackLog> backLogsList = new ArrayList<>();
-    DatabaseReference mRef;
+    private RecyclerView rv_all_backLogs;
+    private Adapter_All_BackLogs mBackLogAdapter;
+    private List<Model_BackLog> backLogsList = new ArrayList<>();
+    private DatabaseReference mRef;
     private String projectKey;
     private ItemTouchHelper itemTouchHelper;
     private Dialog alertDialog;
@@ -73,7 +72,6 @@ public class Fragment_BackLogs extends Fragment {
         mBackLogAdapter = new Adapter_All_BackLogs(backLogsList, new Adapter_All_BackLogs.OnBackLogListener() {
             @Override
             public void onBackLogClick(int position) {
-
                 Intent intent = new Intent(view.getContext(), Activity_Show_BackLog_detail.class);
                 intent.putExtra("backLogKey", backLogsList.get(position).getBackLogId());
                 intent.putExtra("projectKey", projectKey);
@@ -81,8 +79,8 @@ public class Fragment_BackLogs extends Fragment {
             }
 
             @Override
-            public void onAssigneeClick(int position) {
-                Bottom_Sheet_Assignee assignee = new Bottom_Sheet_Assignee();
+            public void onAssigneeClick(String backLogId) {
+                Bottom_Sheet_Assignee assignee = new Bottom_Sheet_Assignee(backLogId);
                 assignee.show(Objects.requireNonNull(getActivity()).getSupportFragmentManager(), "Attachment_Bottom_Sheet");
             }
         });
@@ -99,9 +97,9 @@ public class Fragment_BackLogs extends Fragment {
         add_new_backLog.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(container.getContext(), Activity_Add_New_BackLog.class);
+                Intent intent = new Intent(getContext(), Activity_Add_New_BackLog.class);
                 intent.putExtra("projectKey", projectKey);
-                container.getContext().startActivity(intent);
+                getContext().startActivity(intent);
             }
         });
 

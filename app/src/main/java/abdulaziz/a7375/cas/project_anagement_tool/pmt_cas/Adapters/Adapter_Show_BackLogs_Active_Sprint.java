@@ -1,16 +1,15 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 
 import android.content.Context;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-
 import androidx.annotation.NonNull;
 import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.bumptech.glide.Glide;
 
 import java.util.List;
@@ -41,6 +40,7 @@ public class Adapter_Show_BackLogs_Active_Sprint extends RecyclerView.Adapter<Ad
         holder.tvBackLogDescription.setText(backLog.getDescription());
         holder.tvBackLogStatus.setText(backLog.getCurrentStatus());
         //holder.tvBackLogAssigneeName.setText(backLog.getass);
+        Log.d("aaaaaaaaaaaaaaaaaaa",backLog.getBackLogName()+backLog.getCurrentStatus()+backLog.getAssignee_id()+backLog.getAssignee_thumbnail());
         if (!backLog.getAssignee_thumbnail().isEmpty()){
             Glide.with(context)
                     .load(backLog.getAssignee_thumbnail())

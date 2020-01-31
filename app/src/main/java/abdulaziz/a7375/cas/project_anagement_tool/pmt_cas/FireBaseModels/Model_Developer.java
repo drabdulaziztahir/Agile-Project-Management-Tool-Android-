@@ -6,6 +6,15 @@ public class Model_Developer {
     private String picture;
     private String uid;
     private String phoneNumber;
+    private String developerThumbnail;
+
+    public String getDeveloperThumbnail() {
+        return developerThumbnail;
+    }
+
+    public void setDeveloperThumbnail(String developerThumbnail) {
+        this.developerThumbnail = developerThumbnail;
+    }
 
     public Model_Developer() {
     }

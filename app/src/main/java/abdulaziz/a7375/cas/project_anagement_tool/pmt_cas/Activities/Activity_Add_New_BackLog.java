@@ -241,6 +241,8 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                         backLogProfileMap.put("backLogName", etBackLogName.getText().toString());
                         backLogProfileMap.put("description", etBackLogDescription.getText().toString());
 
+
+
                         Log.d("downloadurlll", Thread.currentThread().getName() + "");
 
                         mRef.child("BackLogs").child(projectKey).child(backLogKey).child("BackLogProfile").updateChildren(backLogProfileMap).addOnCompleteListener(new OnCompleteListener<Void>() {
@@ -279,7 +281,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         adapter_sub_backLogs.notifyDataSetChanged();
         rv_Sub_Bl.setHasFixedSize(true);
 
-        bottomSheetAssignee = new Bottom_Sheet_Assignee();
+        bottomSheetAssignee = new Bottom_Sheet_Assignee(backLogKey);
     }
 
     private void uploadCOmments(String initialComment) {

@@ -104,6 +104,7 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
 
                 } else {
                     Model_Developer developer = new Model_Developer(username, "My Description", false);
+                    developer.setDeveloperThumbnail("No thumbnail added");
                     developer.setUid(userPrimaryKey);
 
                     if (userPrimaryKey != null) {

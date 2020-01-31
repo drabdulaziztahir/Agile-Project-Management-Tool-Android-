@@ -69,17 +69,7 @@ public class Fragment_Sprint extends Fragment implements Bottom_Sheet_MoveTo.Mov
 //        rvDone.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
 
         //Setting adapter
-        Adapter_All_BackLogs adapter_all_backLogs = new Adapter_All_BackLogs(generateBackLogs(), new Adapter_All_BackLogs.OnBackLogListener() {
-            @Override
-            public void onBackLogClick(int position) {
 
-            }
-
-            @Override
-            public void onAssigneeClick(int position) {
-
-            }
-        });
 //        rvTodo.setAdapter(adapter_all_backLogs);
 //        rvInProgress.setAdapter(adapter_all_backLogs);
 //        rvDone.setAdapter(adapter_all_backLogs);

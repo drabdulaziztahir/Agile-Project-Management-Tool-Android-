@@ -16,6 +16,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
+
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets.Bottom_Sheet_Assignee;
@@ -49,12 +51,19 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
 
     @Override
     public void onBindViewHolder(@NonNull final All_BackLogs_ViewHolder holder, final int position) {
-        final Model_BackLog model__backLog = list_backlogs.get(position);
+        final Model_BackLog backLog = list_backlogs.get(position);
 
-        holder.tvName.setText(model__backLog.getBackLogName());
-        holder.tvDescription.setText(model__backLog.getDescription());
-        holder.tvStatus.setText(model__backLog.getCurrentStatus());
+        holder.tvName.setText(backLog.getBackLogName());
+        holder.tvDescription.setText(backLog.getDescription());
+        holder.tvStatus.setText(backLog.getCurrentStatus());
 
+        if (!backLog.getAssignee_thumbnail().isEmpty()){
+            Glide.with(context)
+                    .load(backLog.getAssignee_thumbnail())
+                    .into(holder.iv_assignee);
+        }else{
+            holder.iv_assignee.setImageResource(R.drawable.ic_person);
+        }
         //------------Download thumbnail and set here---------------
         //model__backLog.getAssignee_thumbnail();
         //holder.iv_assignee.setImageResource();
@@ -145,7 +154,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
             iv_assignee.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    mOnBackLogListener.onAssigneeClick(getAdapterPosition());
+                    mOnBackLogListener.onAssigneeClick(list_backlogs.get(getAdapterPosition()).getBackLogId());
                 }
             });
 
@@ -222,7 +231,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
     public interface OnBackLogListener {
         void onBackLogClick(int position);
 
-        void onAssigneeClick(int position);
+        void onAssigneeClick(String backLogId);
     }
 }
 

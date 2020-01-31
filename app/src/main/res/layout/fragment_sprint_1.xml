@@ -27,7 +27,7 @@
                 android:id="@+id/tv_sprint_heading"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="66dp"
+                android:layout_marginTop="58dp"
                 android:text="Sprint Heading"
                 android:textSize="24sp"
                 android:textStyle="bold"
@@ -63,8 +63,16 @@
 
     </androidx.cardview.widget.CardView>
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:text="All Tasks."
+        android:textSize="22sp"
+        android:textStyle="bold"/>
+
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rv_show_backlogs_sprint"
+        android:id="@+id/rv_show_backlogs_active_sprint"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:padding="5dp" />

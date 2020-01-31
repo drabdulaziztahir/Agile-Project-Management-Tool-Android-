@@ -19,6 +19,7 @@ public class Activity_Create_Sprint1 extends AppCompatActivity {
     TextInputEditText tietHeading, tietDescription;
     String heading, description;
     static Model_Sprint sprintToCreate;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -31,29 +32,24 @@ public class Activity_Create_Sprint1 extends AppCompatActivity {
         btn_next1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-        heading = tietHeading.getText().toString();
-        description = tietDescription.getText().toString();
-                if (!heading.isEmpty()){
-                    if (!description.isEmpty()){
-                        if (!(heading.length()<5)){
-                            sprintToCreate = new Model_Sprint();
-                            sprintToCreate.setHeading(heading);
-                            sprintToCreate.setDescription(description);
-                            Intent intent = new Intent(Activity_Create_Sprint1.this, Activity_Create_Sprint2.class);
-                            startActivity(intent);
-                            finish();
-                        }else{
-                            tietHeading.setError("Should greater than 5 characters.");
-                        }
-                    }else{
+
+                heading = tietHeading.getText().toString();
+                description = tietDescription.getText().toString();
+
+                if (!heading.isEmpty()) {
+                    if (!description.isEmpty()) {
+                        sprintToCreate = new Model_Sprint();
+                        sprintToCreate.setHeading(heading);
+                        sprintToCreate.setDescription(description);
+                        Intent intent = new Intent(Activity_Create_Sprint1.this, Activity_Create_Sprint2.class);
+                        startActivity(intent);
+                        finish();
+                    } else {
                         tietDescription.setError("Required");
                     }
-                }else{
+                } else {
                     tietHeading.setError("Required");
                 }
-                //Deleted these two lines after testing..
-                sprintToCreate = new Model_Sprint();
-                startActivity(new Intent(Activity_Create_Sprint1.this, Activity_Create_Sprint2.class));
             }
         });
     }

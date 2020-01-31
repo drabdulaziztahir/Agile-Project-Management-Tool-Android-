@@ -23,7 +23,6 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -41,7 +40,7 @@ public class Fragment_Developer_Profile extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
 
-        View v = inflater.inflate(R.layout.fragment_profile, null);
+        View v = inflater.inflate(R.layout.developer_profile, null);
         PieChart pieChart = (PieChart) v.findViewById(R.id.pieChart);
 
         tvName = v.findViewById(R.id.tv_profile_dev_name);

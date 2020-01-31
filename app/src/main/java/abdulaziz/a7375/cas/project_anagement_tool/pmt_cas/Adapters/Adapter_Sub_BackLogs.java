@@ -62,16 +62,16 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
         switch (model_sub_back_logs.getStatus()) {
             case "todo":
                 holder.spinnerStatus.setSelection(0);
-                holder.cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaYellow));
+                holder.cardView.setCardBackgroundColor(context.getResources().getColor(R.color.todoTask));
                 break;
             case "inprogress":
-                holder.cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaGreen));
+                holder.cardView.setCardBackgroundColor(context.getResources().getColor(R.color.inProgressTask));
 
                 holder.spinnerStatus.setSelection(1);
                 break;
             case "done":
                 holder.spinnerStatus.setSelection(2);
-                holder.cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaRed));
+                holder.cardView.setCardBackgroundColor(context.getResources().getColor(R.color.doneTask));
 
                 break;
 
@@ -128,8 +128,8 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
                                 mRef.child("BackLogs").child(Activity_Sub_BackLogs.projectKey).child(Activity_Sub_BackLogs.backLogKey).child("SubBackLogs").child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("todo");
 
 
-                                cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaYellow));
-                                linearLayout.setBackgroundColor(context.getResources().getColor(R.color.alphaYellow));
+                                cardView.setCardBackgroundColor(context.getResources().getColor(R.color.todoTask));
+                                linearLayout.setBackgroundColor(context.getResources().getColor(R.color.todoTask));
 
 
                                 break;
@@ -142,8 +142,8 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
 
                                 mRef.child("BackLogs").child(Activity_Sub_BackLogs.projectKey).child(Activity_Sub_BackLogs.backLogKey).child("SubBackLogs").child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("inprogress");
 
-                                cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaRed));
-                                linearLayout.setBackgroundColor(context.getResources().getColor(R.color.alphaRed));
+                                cardView.setCardBackgroundColor(context.getResources().getColor(R.color.doneTask));
+                                linearLayout.setBackgroundColor(context.getResources().getColor(R.color.doneTask));
                                 break;
                             case 2:///done
                                 Activity_Sub_BackLogs.adapterPositionToChangeStatus = getAdapterPosition();
@@ -152,8 +152,8 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
 
                                 mRef.child("BackLogs").child(Activity_Sub_BackLogs.projectKey).child(Activity_Sub_BackLogs.backLogKey).child("SubBackLogs").child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("done");
 
-                                cardView.setCardBackgroundColor(context.getResources().getColor(R.color.alphaGreen));
-                                linearLayout.setBackgroundColor(context.getResources().getColor(R.color.alphaGreen));
+                                cardView.setCardBackgroundColor(context.getResources().getColor(R.color.inProgressTask));
+                                linearLayout.setBackgroundColor(context.getResources().getColor(R.color.inProgressTask));
 
                                 break;
                             default:

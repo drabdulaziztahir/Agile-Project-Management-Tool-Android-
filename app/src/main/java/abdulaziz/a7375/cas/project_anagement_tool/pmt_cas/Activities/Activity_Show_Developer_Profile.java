@@ -19,7 +19,7 @@ public class Activity_Show_Developer_Profile extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.fragment_profile);
+        setContentView(R.layout.developer_profile);
 
         Intent intent = getIntent();
         developerId = intent.getStringExtra("DeveloperId");

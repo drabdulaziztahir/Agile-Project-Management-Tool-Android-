@@ -1,8 +1,21 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels;
 
 public class Model_Sprint {
-    private String heading, description, startDate, endDate ;
-    private boolean isActive, isCompleted ;
+    private String heading;
+    private String description;
+    private String startDate;
+    private String endDate;
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    private String status;
+
     private int noOfBacklogs;
 
     public int getNoOfBacklogs() {
@@ -11,22 +24,6 @@ public class Model_Sprint {
 
     public void setNoOfBacklogs(int noOfBacklogs) {
         this.noOfBacklogs = noOfBacklogs;
-    }
-
-    public boolean isActive() {
-        return isActive;
-    }
-
-    public void setActive(boolean active) {
-        isActive = active;
-    }
-
-    public boolean isCompleted() {
-        return isCompleted;
-    }
-
-    public void setCompleted(boolean completed) {
-        isCompleted = completed;
     }
 
     public String getHeading() {

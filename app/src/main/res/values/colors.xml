@@ -6,9 +6,11 @@
     <color name="colorBlack">#ff000000</color>
     <color name="colorWhite">#ffffff</color>
     <color name="colorAccent3">#303f9f</color>
-    <color name="alphaGreen">#4D00FF17</color>
-    <color name="alphaYellow">#4DFFEB3B</color>
-    <color name="alphaRed">#4DFF0000</color>
+
+
+    <color name="todoTask">#4DFFEB3B</color>
+    <color name="inProgressTask">#4D00FF17</color>
+    <color name="doneTask">#4DFF0000</color>
     <color name="lightgray">#ededed</color>
     <!--    <color name="colorPrimary">#8e24aa</color>-->
 

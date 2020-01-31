@@ -36,6 +36,7 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
     Adapter_Show_BackLogs_For_Sprint mainAdapter;
     List<Model_BackLog> selectedBackLogs;
     List<Model_BackLog> list_all_backlogs;
+    int counter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,13 +78,13 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
                     @Override
                     public void onClick(View v) {
 
-                        for (Model_BackLog backLog :dialog_adapter.getSelectedBackLogs()){
-                            if (!selectedBackLogs.contains(backLog)){
+                        for (Model_BackLog backLog : dialog_adapter.getSelectedBackLogs()) {
+                            if (!selectedBackLogs.contains(backLog)) {
                                 selectedBackLogs.add(backLog);
                             }
                         }
 
-                        Log.d("bbbbbbbbbbb", "Selected list"+dialog_adapter.getSelectedBackLogs());
+                        Log.d("bbbbbbbbbbb", "Selected list" + dialog_adapter.getSelectedBackLogs());
                         //Log.d("bbbbbbbbbbb","Selected objects"+dialog_adapter.getSelectedBackLogs().get(1).getBackLogId()+dialog_adapter.getSelectedBackLogs().get(1).getBackLogName());
                         if (mainAdapter == null) {
                             mainAdapter = new Adapter_Show_BackLogs_For_Sprint(selectedBackLogs);
@@ -101,33 +102,45 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
         btnFinish.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (!selectedBackLogs.isEmpty()){
+                counter = 0;
+                if (!selectedBackLogs.isEmpty()) {
                     final DatabaseReference dbref = MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).push();
                     final ArrayList<String> selectedBackLogsIds = new ArrayList<>();
 
-                    for (Model_BackLog backLog :selectedBackLogs){
+                    for (Model_BackLog backLog : selectedBackLogs) {
                         selectedBackLogsIds.add(backLog.getBackLogId());
                     }
                     Activity_Create_Sprint1.sprintToCreate.setNoOfBacklogs(selectedBackLogsIds.size());
+                    Activity_Create_Sprint1.sprintToCreate.setStatus("todo");
                     dbref.child("SprintInfo").setValue(Activity_Create_Sprint1.sprintToCreate).addOnCompleteListener(new OnCompleteListener<Void>() {
                         @Override
                         public void onComplete(@NonNull Task<Void> task) {
-                            if (task.isSuccessful()){
-                                Toast.makeText(Activity_Create_Sprint_3.this, "Sprint Created with key.."+dbref.getKey(), Toast.LENGTH_SHORT).show();
-                                dbref.child("SprintBackLogs").setValue(selectedBackLogsIds).addOnCompleteListener(new OnCompleteListener<Void>() {
-                                    @Override
-                                    public void onComplete(@NonNull Task<Void> task) {
-                                        if (task.isSuccessful()){
-                                            Toast.makeText(Activity_Create_Sprint_3.this, "BackLogs added.", Toast.LENGTH_SHORT).show();
-                                            finish();
+                            if (task.isSuccessful()) {
+                                Toast.makeText(Activity_Create_Sprint_3.this, "Sprint Created with key.." + dbref.getKey(), Toast.LENGTH_SHORT).show();
+
+                                for (String str : selectedBackLogsIds) {
+                                    dbref.child("SprintBackLogs").child(str).setValue(str).addOnCompleteListener(new OnCompleteListener<Void>() {
+                                        @Override
+                                        public void onComplete(@NonNull Task<Void> task) {
+                                            if (task.isSuccessful()) {
+                                                counter++;
+                                                Toast.makeText(Activity_Create_Sprint_3.this, "BackLogs added.", Toast.LENGTH_SHORT).show();
+                                            }
                                         }
-                                    }
-                                });
-                                //dbref.child("SprintDeveloper").setValue();
+                                    });
+                                    //dbref.child("SprintDeveloper").setValue();
+                                }
+                                if (counter>0){
+                                    Toast.makeText(Activity_Create_Sprint_3.this, counter+ "BackLogs added", Toast.LENGTH_SHORT).show();
+                                    finish();
+                                }else{
+                                    Toast.makeText(Activity_Create_Sprint_3.this, "BackLogs not added in sprint.", Toast.LENGTH_SHORT).show();
+                                }
+
                             }
                         }
                     });
-                }else{
+                } else {
                     Toast.makeText(Activity_Create_Sprint_3.this, "Select your backlogs first.", Toast.LENGTH_SHORT).show();
                 }
             }
@@ -139,11 +152,11 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
         MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                for (DataSnapshot snapshot : dataSnapshot.getChildren()){
+                for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
 
                     //reomve object after testing
                     Model_BackLog backLog = snapshot.child("BackLogProfile").getValue(Model_BackLog.class);
-                    Log.d("vvvvvvvvvvv",backLog.getBackLogName() +backLog.getCurrentStatus()+ backLog.getDescription());
+                    Log.d("vvvvvvvvvvv", backLog.getBackLogName() + backLog.getCurrentStatus() + backLog.getDescription());
                     list_all_backlogs.add(snapshot.child("BackLogProfile").getValue(Model_BackLog.class));
                 }
             }

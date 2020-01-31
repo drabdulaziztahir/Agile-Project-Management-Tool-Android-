@@ -58,14 +58,15 @@
             android:theme="@style/Base.Theme.AppCompat" />
 
         <activity android:name=".Activities.Activity_SignUp">
+        </activity>
+        <activity android:name=".OnBoard.FragmentsActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-                <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".Activities.Activity_Create_Company" />
+
     </application>
 
 </manifest>

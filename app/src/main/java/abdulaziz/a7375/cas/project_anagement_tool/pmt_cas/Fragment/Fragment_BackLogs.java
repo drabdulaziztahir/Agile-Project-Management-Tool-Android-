@@ -1,7 +1,6 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment;
 
 import android.animation.Animator;
-import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Canvas;
@@ -22,7 +21,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.airbnb.lottie.LottieAnimationView;
-import com.github.mikephil.charting.jobs.AnimatedMoveViewJob;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -47,14 +45,15 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import it.xabaras.android.recyclerview.swipedecorator.RecyclerViewSwipeDecorator;
 
 public class Fragment_BackLogs extends Fragment {
+
     public RecyclerView rv_all_backLogs;
     public Adapter_All_BackLogs mBackLogAdapter;
     public List<Model_BackLog> backLogsList = new ArrayList<>();
     DatabaseReference mRef;
     private String projectKey;
     private ItemTouchHelper itemTouchHelper;
-    Dialog alertDialog;
-    LottieAnimationView lottieAnimationView;
+    private Dialog alertDialog;
+    private LottieAnimationView lottieAnimationView;
 
     @Nullable
     @Override
@@ -84,10 +83,7 @@ public class Fragment_BackLogs extends Fragment {
             @Override
             public void onAssigneeClick(int position) {
                 Bottom_Sheet_Assignee assignee = new Bottom_Sheet_Assignee();
-
                 assignee.show(Objects.requireNonNull(getActivity()).getSupportFragmentManager(), "Attachment_Bottom_Sheet");
-
-
             }
         });
         rv_all_backLogs.setAdapter(mBackLogAdapter);
@@ -119,18 +115,15 @@ public class Fragment_BackLogs extends Fragment {
     private void createSwipeToDelete() {
 
         itemTouchHelper = new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT | ItemTouchHelper.RIGHT) {
-
             @Override
             public void onChildDraw(@NonNull Canvas c, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, float dX, float dY, int actionState, boolean isCurrentlyActive) {
                 new RecyclerViewSwipeDecorator.Builder(getActivity(), c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive)
                         //.addBackgroundColor(ContextCompat.getColor(MainActivity.this, R.color.colorPrimary))
-
                         .addSwipeLeftLabel("Details")
                         .addSwipeRightLabel("Delete")
                         .addSwipeLeftActionIcon(R.drawable.ic_info_black_24dp)
                         .addSwipeRightActionIcon(R.drawable.ic_delete_sweep_black_24dp)
                         .setIconHorizontalMargin(20)
-
                         .create()
                         .decorate();
 
@@ -160,7 +153,7 @@ public class Fragment_BackLogs extends Fragment {
 
                         alertDialog = new Dialog(getActivity());
                         alertDialog.setContentView(R.layout.confirm_delete_alertdlg);
-                       alertDialog.setCanceledOnTouchOutside(false);
+                        alertDialog.setCanceledOnTouchOutside(false);
                         lottieAnimationView = alertDialog.findViewById(R.id.lottieAnimation);
                         lottieAnimationView.setAnimation(R.raw.confirmdelete);
                         lottieAnimationView.loop(true);

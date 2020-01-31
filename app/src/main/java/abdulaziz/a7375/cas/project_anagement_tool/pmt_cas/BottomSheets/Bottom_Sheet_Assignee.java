@@ -2,6 +2,7 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets;
 
 import android.content.Context;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,11 +15,17 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_Developers;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -54,15 +61,9 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
         rv_assign_developers = view.findViewById(R.id.rv_assign_developers);
         rv_assign_developers.setHasFixedSize(true);
         rv_assign_developers.setLayoutManager(new LinearLayoutManager(getContext()));
-        developerList = generateDevelopers();
-        adapter_all_developers = new Adapter_All_Developers(developerList, new Adapter_All_Developers.DeveloperOnClick() {
-            @Override
-            public void developerOnClick(int position, String id) {
-                Model_Developer developer = developerList.get(position);
-                Toast.makeText(getContext(), ""+developer.getName(), Toast.LENGTH_SHORT).show();
-            }
-        });
-        rv_assign_developers.setAdapter(adapter_all_developers);
+
+        developerList = new ArrayList<>();
+        generateDevelopers();
 
 //        CircleImageView circleImageView = childView.findViewById(R.id.assignee_person);
 //        TextView tvProjectName = childView.findViewById(R.id.tv_assignee_name);
@@ -97,16 +98,51 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
 
 
     private List<Model_Developer> generateDevelopers() {
-        List<Model_Developer> list = new ArrayList<>();
-        list.add(new Model_Developer("Ali", "HardWorking",  false));
-        list.add(new Model_Developer("Raza", "HardWorking",  false));
-        list.add(new Model_Developer("Noman", "HardWorking",  false));
-        list.add(new Model_Developer("Salman", "HardWorking",  false));
-        list.add(new Model_Developer("Masood",  "HardWorking",  false));
-        list.add(new Model_Developer("Daniyal", "HardWorking",  false));
-        list.add(new Model_Developer("Muddassir", "HardWorking",  false));
-        return list;
+        if (MainActivity.projectKey!=null){
+            MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).child("Developers").addValueEventListener(new ValueEventListener() {
+                @Override
+                public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                    for (DataSnapshot snapshot :dataSnapshot.getChildren()){
+                        Log.d("zzzzzzzzzzzzzz", "Getting project developers....snapshot key"+snapshot.getKey());
+                        MyFireBase.DEVELOPERS_REFERENCE.child(snapshot.getKey()).addListenerForSingleValueEvent(new ValueEventListener() {
+                            @Override
+                            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                                Model_Developer developer = dataSnapshot.getValue(Model_Developer.class);
+                                Log.d("xxxxxxxxx","Developer details"+developer.getName()+developer.getDescription()+developer.getPhoneNumber()+developer.getUid());
+                                developerList.add(developer);
+                                adapter_all_developers.notifyDataSetChanged();
+                            }
+
+                            @Override
+                            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                            }
+                        });
+                    }
+                    Toast.makeText(getContext(), ""+dataSnapshot.getKey(), Toast.LENGTH_SHORT).show();
+
+                    Log.d("zzzzzzzzzzzzzz", "Getting project developers"+dataSnapshot.getKey());
+                }
+
+                @Override
+                public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                }
+            });
+            adapter_all_developers = new Adapter_All_Developers(developerList, new Adapter_All_Developers.DeveloperOnClick() {
+                @Override
+                public void developerOnClick(int position, String id) {
+                    Model_Developer developer = developerList.get(position);
+                    Toast.makeText(getContext(), ""+developer.getName(), Toast.LENGTH_SHORT).show();
+                }
+            });
+            rv_assign_developers.setAdapter(adapter_all_developers);
+
+
+        }else{
+            Toast.makeText(getContext(), "Project Key null", Toast.LENGTH_SHORT).show();
+        }
+
+        return developerList;
     }
-
-
 }

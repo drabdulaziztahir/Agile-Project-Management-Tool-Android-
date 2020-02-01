@@ -150,15 +150,12 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                 }
             });
 
-
             iv_assignee.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
                     mOnBackLogListener.onAssigneeClick(list_backlogs.get(getAdapterPosition()).getBackLogId());
                 }
             });
-
-
 
             ivExpand.setOnClickListener(new View.OnClickListener() {
                 @Override

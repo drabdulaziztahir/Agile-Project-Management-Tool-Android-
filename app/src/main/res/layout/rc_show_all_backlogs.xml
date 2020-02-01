@@ -34,7 +34,7 @@
                     android:id="@+id/iv_toogle_expanded"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="16dp"
+                    android:layout_marginEnd="8dp"
                     android:background="@color/cardview_light_background"
                     android:cropToPadding="false"
                     android:minWidth="50dp"
@@ -48,13 +48,16 @@
 
                 <LinearLayout
                     android:id="@+id/linearLayout"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
                     android:orientation="vertical"
                     app:layout_constraintBottom_toBottomOf="@+id/iv_assignee"
+                    app:layout_constraintEnd_toStartOf="@+id/iv_toogle_expanded"
+                    app:layout_constraintHorizontal_bias="0.0"
                     app:layout_constraintStart_toEndOf="@+id/iv_assignee"
-                    app:layout_constraintTop_toBottomOf="parent">
+                    app:layout_constraintTop_toTopOf="@+id/iv_assignee">
 
                     <TextView
                         android:id="@+id/tv_backlog_name"
@@ -62,14 +65,8 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="5dp"
                         android:text="Heading"
-                        android:textSize="20sp" />
-
-                    <TextView
-                        android:id="@+id/tv_backlog_description"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Sub Heading" />
-
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -79,7 +76,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Status"
+                            android:text="Status:"
                             android:textStyle="bold" />
 
 
@@ -89,9 +86,20 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
                             android:layout_marginEnd="8dp"
+                            android:fontFamily="sans-serif-light"
                             android:text="Status" />
 
                     </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_backlog_description"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-light"
+                        android:singleLine="false"
+                        android:text="Description" />
+
+
                 </LinearLayout>
 
                 <de.hdodenhof.circleimageview.CircleImageView
@@ -99,11 +107,10 @@
                     android:layout_width="50dp"
                     android:layout_height="50dp"
                     android:layout_marginStart="16dp"
+                    android:src="@drawable/ic_not_assgined"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    android:src="@drawable/ic_not_assgined"
-                    />
+                    app:layout_constraintTop_toTopOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
 

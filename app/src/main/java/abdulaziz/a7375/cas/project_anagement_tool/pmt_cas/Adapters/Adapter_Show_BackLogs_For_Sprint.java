@@ -69,7 +69,9 @@ public class Adapter_Show_BackLogs_For_Sprint extends RecyclerView.Adapter<Adapt
             itemView.setOnLongClickListener(new View.OnLongClickListener() {
                 @Override
                 public boolean onLongClick(View v) {
-                    context.startActivity(new Intent(context, Activity_Show_BackLog_detail.class));
+                    Intent intent=new Intent(context, Activity_Show_BackLog_detail.class);
+                    intent.putExtra("backLogKey",list_backlogs.get(getAdapterPosition()).getBackLogId());
+                    context.startActivity(intent);
                     return true;
                 }
             });

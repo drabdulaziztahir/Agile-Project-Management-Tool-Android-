@@ -82,11 +82,10 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
         //Getting Intent
 
         Intent intent = getIntent();
-
         backLogKey = intent.getStringExtra("backLogKey");
         projectKey = MainActivity.projectKey;
-        Log.d("mytag", "BackLogKey in showblDetails ::" + backLogKey);
 
+        Log.d("mytag", "BackLogKey in showblDetails ::" + backLogKey);
         getSupportActionBar().setTitle("BackLog Details");
 //        tvName.setText(name);
 //        tvDescription.setText(description);

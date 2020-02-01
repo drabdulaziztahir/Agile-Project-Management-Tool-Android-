@@ -116,7 +116,7 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
                         @Override
                         public void onComplete(@NonNull Task<Void> task) {
                             if (task.isSuccessful()) {
-                                Toast.makeText(Activity_Create_Sprint_3.this, "Sprint Created with key.." + dbref.getKey(), Toast.LENGTH_SHORT).show();
+                                //Toast.makeText(Activity_Create_Sprint_3.this, "Sprint Created with key.." + dbref.getKey(), Toast.LENGTH_SHORT).show();
 
                                 for (String str : selectedBackLogsIds) {
                                     dbref.child("SprintBackLogs").child(str).setValue(str).addOnCompleteListener(new OnCompleteListener<Void>() {
@@ -124,19 +124,15 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
                                         public void onComplete(@NonNull Task<Void> task) {
                                             if (task.isSuccessful()) {
                                                 counter++;
-                                                Toast.makeText(Activity_Create_Sprint_3.this, "BackLogs added.", Toast.LENGTH_SHORT).show();
+                                                Toast.makeText(Activity_Create_Sprint_3.this, "Sprint created & BackLog added.", Toast.LENGTH_SHORT).show();
+                                                Log.d("counteraaaaaaaa", "Counter "+counter);
+                                                if (counter == selectedBackLogsIds.size()){
+                                                    finish();
+                                                }
                                             }
                                         }
                                     });
-                                    //dbref.child("SprintDeveloper").setValue();
                                 }
-                                if (counter>0){
-                                    Toast.makeText(Activity_Create_Sprint_3.this, counter+ "BackLogs added", Toast.LENGTH_SHORT).show();
-                                    finish();
-                                }else{
-                                    Toast.makeText(Activity_Create_Sprint_3.this, "BackLogs not added in sprint.", Toast.LENGTH_SHORT).show();
-                                }
-
                             }
                         }
                     });

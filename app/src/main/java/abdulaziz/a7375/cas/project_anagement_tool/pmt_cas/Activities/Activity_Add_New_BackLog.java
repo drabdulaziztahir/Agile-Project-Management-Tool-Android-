@@ -242,7 +242,6 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                         backLogProfileMap.put("description", etBackLogDescription.getText().toString());
 
 
-
                         Log.d("downloadurlll", Thread.currentThread().getName() + "");
 
                         mRef.child("BackLogs").child(projectKey).child(backLogKey).child("BackLogProfile").updateChildren(backLogProfileMap).addOnCompleteListener(new OnCompleteListener<Void>() {

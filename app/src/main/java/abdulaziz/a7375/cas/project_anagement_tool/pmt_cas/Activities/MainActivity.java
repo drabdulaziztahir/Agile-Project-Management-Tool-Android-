@@ -37,6 +37,7 @@ public class MainActivity extends AppCompatActivity {
     FirebaseAuth mAuth;
     public static String projectKey;
     public static boolean isCurrentUserAdmin;
+    public static String currentUserId;
 
 
     @Override
@@ -48,6 +49,7 @@ public class MainActivity extends AppCompatActivity {
         Intent intent = getIntent();
         projectKey = intent.getStringExtra("projectKey");
         isCurrentUserAdmin = Activity_All_Companies.isCurrentUserAdmin;
+
         Toast.makeText(this, "Project Key"+projectKey, Toast.LENGTH_SHORT).show();
 
         ActionBar actionBar = getSupportActionBar();

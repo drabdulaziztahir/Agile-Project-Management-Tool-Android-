@@ -3,6 +3,8 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
+
 public class MyFireBase {
 
     public static FirebaseDatabase DATABASE_INSTANCE = FirebaseDatabase.getInstance();
@@ -24,6 +26,10 @@ public class MyFireBase {
     //BackLogs REFERENCE
     public static DatabaseReference BACKLOGS_REFERENCE = MyFireBase.DATABASE_INSTANCE.getReference("PMT_CAS").child("BackLogs");
 
+    //COMMENTS REFERENCE
+    public static DatabaseReference getCommentRefOnBackLog(String backLogId){
+        return DATABASE_INSTANCE.getReference("PMT_CAS").child("BackLogs").child(MainActivity.projectKey).child(backLogId).child("Comments");
+    }
 
 
     //USERS REFERENCES..

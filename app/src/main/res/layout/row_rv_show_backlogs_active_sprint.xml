@@ -68,7 +68,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginEnd="16dp"
-                android:inputType="textMultiLine"
                 android:singleLine="false"
                 android:text="BackLog Title"
                 android:textSize="24sp"

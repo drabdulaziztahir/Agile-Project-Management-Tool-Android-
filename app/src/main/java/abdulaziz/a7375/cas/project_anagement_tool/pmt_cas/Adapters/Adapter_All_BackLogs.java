@@ -4,10 +4,10 @@ import android.content.Context;
 import android.util.Log;
 import android.view.GestureDetector;
 import android.view.LayoutInflater;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -17,12 +17,19 @@ import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.database.DatabaseReference;
 
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets.Bottom_Sheet_Assignee;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Comments;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.UtilityClasses.ItemTouchHelperAdapter;
 import de.hdodenhof.circleimageview.CircleImageView;
@@ -57,11 +64,11 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
         holder.tvDescription.setText(backLog.getDescription());
         holder.tvStatus.setText(backLog.getCurrentStatus());
 
-        if (!backLog.getAssignee_thumbnail().isEmpty()){
+        if (!backLog.getAssignee_thumbnail().isEmpty()) {
             Glide.with(context)
                     .load(backLog.getAssignee_thumbnail())
                     .into(holder.iv_assignee);
-        }else{
+        } else {
             holder.iv_assignee.setImageResource(R.drawable.ic_person);
         }
         //------------Download thumbnail and set here---------------
@@ -69,23 +76,23 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
         //holder.iv_assignee.setImageResource();
         //holder.tvSerial.setText(String.valueOf(model__backLog.getBackLogId()));
 
-//        holder.ivExpand.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//
-//                Log.d("aaaaaaaaaaaaa", "Is Selected" + model__backLog.isExpanded());
-//                model__backLog.setExpanded(!model__backLog.isExpanded());
-//                holder.comments_container.setVisibility(model__backLog.isExpanded() ? View.VISIBLE : View.GONE);
-//
-//
-//                if (model__backLog.isExpanded())
-//                    holder.comments_container.setVisibility(View.VISIBLE);
-//                else
-//                    holder.comments_container.setVisibility(View.GONE);
-//
-//                notifyItemChanged(position);
-//            }
-//        });
+        holder.ivExpand.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                Log.d("aaaaaaaaaaaaa", "Is Selected" + backLog.isExpanded());
+                backLog.setExpanded(!backLog.isExpanded());
+                holder.comments_container.setVisibility(backLog.isExpanded() ? View.VISIBLE : View.GONE);
+
+
+                if (backLog.isExpanded())
+                    holder.comments_container.setVisibility(View.VISIBLE);
+                else
+                    holder.comments_container.setVisibility(View.GONE);
+
+            }
+        });
+
 
 //        holder.iv_assignee.setOnClickListener(new View.OnClickListener() {
 //            @Override
@@ -126,6 +133,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
         GestureDetector gestureDetector;
         OnBackLogListener mOnBackLogListener;
         TextView tvName, tvDescription, tvStatus;
+        EditText etcomment;
         ImageView ivExpand;
         Button btnPost;
         View comments_container;
@@ -139,6 +147,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
             ivExpand = itemView.findViewById(R.id.iv_toogle_expanded);
             comments_container = itemView.findViewById(R.id.expanded_comment_container);
             iv_assignee = itemView.findViewById(R.id.iv_assignee);
+            etcomment = itemView.findViewById(R.id.row_rv_et_comment);
             btnPost = itemView.findViewById(R.id.btnPost);
 
             this.mOnBackLogListener = listener;
@@ -161,6 +170,37 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                 @Override
                 public void onClick(View view) {
                     mOnBackLogListener.onBackLogClick(getAdapterPosition());
+                }
+            });
+            btnPost.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    String commentText = etcomment.getText().toString();
+                    if (!commentText.isEmpty()) {
+                        btnPost.setEnabled(false);
+                        Calendar c = Calendar.getInstance();
+                        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                        String date = simpleDateFormat.format(c.getTime());
+
+                        DatabaseReference reference  = MyFireBase.getCommentRefOnBackLog(list_backlogs.get(getAdapterPosition()).getBackLogId()).push();
+                        String commentId = reference.getKey();
+                        Model_Comments comments = new Model_Comments();
+                        comments.setComment(commentText);
+                        comments.setCommentedById(Activity_All_Companies.currentUserKey);
+                        comments.setId(commentId);
+                        comments.setPostedDate(date);
+                        reference.setValue(comments).addOnCompleteListener(new OnCompleteListener<Void>() {
+                            @Override
+                            public void onComplete(@NonNull Task<Void> task) {
+                                if (task.isSuccessful()){
+                                    Toast.makeText(context, "Comment Posted Successfully", Toast.LENGTH_SHORT).show();
+                                    btnPost.setEnabled(true);
+                                    etcomment.setText("");
+                                    comments_container.setVisibility(View.GONE);
+                                }
+                            }
+                        });
+                    }
                 }
             });
 

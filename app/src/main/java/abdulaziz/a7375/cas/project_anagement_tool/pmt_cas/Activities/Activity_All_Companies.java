@@ -39,7 +39,7 @@ public class Activity_All_Companies extends AppCompatActivity {
     RecyclerView rvShowCompanies;
     Adapter_Show_Companies adapterRvCompanies;
     List<Model_Company> companyList;
-    static String currentUserKey;
+    public static String currentUserKey;
     static Boolean isCurrentUserAdmin;
     FloatingActionButton fabCreateNewCompany;
     public static final int CREATE_COMPANY_REQUEST = 1;

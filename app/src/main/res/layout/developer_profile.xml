@@ -91,7 +91,7 @@
                                 android:id="@+id/tv_all_tasks"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:paddingTop="15sp"
+                                android:paddingTop="15dp"
                                 android:text="999"
                                 android:textColor="@color/colorPrimary"
                                 android:textSize="20sp"
@@ -109,13 +109,13 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Done"
-                                android:textSize="18sp" />
+                                android:textSize="15sp" />
 
                             <TextView
                                 android:id="@+id/tv_done_tasts"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:paddingTop="10dp"
+                                android:paddingTop="15dp"
                                 android:text="999"
                                 android:textColor="@color/colorPrimary"
                                 android:textSize="20sp"
@@ -139,7 +139,7 @@
                                 android:id="@+id/tv_remaining_tasks"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:paddingTop="10dp"
+                                android:paddingTop="15dp"
                                 android:text="999"
                                 android:textColor="@color/colorPrimary"
                                 android:textSize="20sp"
@@ -165,15 +165,15 @@
                 <ImageView
                     android:layout_width="30dp"
                     android:layout_height="30dp"
-                    android:src="@drawable/emaile" />
+                    android:src="@drawable/email" />
 
                 <TextView
                     android:id="@+id/tv_developer_email"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
-                    android:paddingLeft="20dp"
                     android:text="rehmanwaris535@gmail.com"
+                    android:layout_marginStart="10dp"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -186,15 +186,15 @@
                 <ImageView
                     android:layout_width="30dp"
                     android:layout_height="30dp"
-                    android:src="@drawable/contacts" />
+                    android:src="@drawable/add"/>
 
                 <TextView
                     android:id="@+id/tv_developer_phoneNo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
-                    android:paddingLeft="20dp"
                     android:text="0341 3379038"
+                    android:layout_marginStart="10dp"
                     android:textSize="12sp"
                     />
             </LinearLayout>
@@ -216,7 +216,7 @@
                     android:layout_height="wrap_content"
                     android:textSize="12sp"
                     android:text="Soft skills"
-                    android:paddingLeft="12dp"
+                    android:layout_marginStart="10dp"
                     android:layout_gravity="center_vertical"
                     />
 
@@ -231,7 +231,7 @@
                 <ImageView
                     android:layout_width="30dp"
                     android:layout_height="30dp"
-                    android:src="@drawable/programming"
+                    android:src="@drawable/experience"
                     />
 
                 <TextView
@@ -239,7 +239,7 @@
                     android:layout_height="wrap_content"
                     android:textSize="12sp"
                     android:text="Developer Experience"
-                    android:paddingLeft="12dp"
+                    android:layout_marginStart="10dp"
                     android:layout_gravity="center_vertical"
                     />
 

@@ -63,7 +63,7 @@ public class Fragment_Developer_Profile extends Fragment {
         tvRemainingTasks = v.findViewById(R.id.tv_remaining_tasks);
         tvEmail = v.findViewById(R.id.tv_developer_email);
         tvPhoneNo = v.findViewById(R.id.tv_developer_phoneNo);
-        tvEditProfile = v.findViewById(R.id.developer_edit_profile);
+        tvEditProfile = v.findViewById(R.id.tv_edit_profile);
         tvExperience = v.findViewById(R.id.tv_experience_developer);
         tvSkills = v.findViewById(R.id.tv_skills_developer);
         ivDeveloperImage = v.findViewById(R.id.iv_developer_image);

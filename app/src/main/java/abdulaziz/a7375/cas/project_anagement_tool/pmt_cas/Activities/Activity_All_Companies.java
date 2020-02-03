@@ -112,7 +112,7 @@ public class Activity_All_Companies extends AppCompatActivity {
                 //update its projects and images too
 
                 break;
-            case 2:
+            case 3:
                 //cancel
 
                 break;

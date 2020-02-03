@@ -26,6 +26,7 @@ import java.util.Calendar;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets.Bottom_Sheet_Assignee;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
@@ -93,16 +94,6 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
             }
         });
 
-
-//        holder.iv_assignee.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//                Bottom_Sheet_Assignee assignee = new Bottom_Sheet_Assignee();
-//
-//                assignee.show(((MainActivity) context).getSupportFragmentManager(), "Attachment_Bottom_Sheet");
-//                mOnBackLogListener.onAssigneeClick(position);
-//            }
-//        });
     }
 
     @Override
@@ -128,7 +119,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
 
     }
 
-    public class All_BackLogs_ViewHolder extends RecyclerView.ViewHolder {
+    class All_BackLogs_ViewHolder extends RecyclerView.ViewHolder {
 
         GestureDetector gestureDetector;
         OnBackLogListener mOnBackLogListener;
@@ -139,7 +130,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
         View comments_container;
         CircleImageView iv_assignee;
 
-        public All_BackLogs_ViewHolder(@NonNull View itemView, OnBackLogListener listener) {
+        All_BackLogs_ViewHolder(@NonNull View itemView, OnBackLogListener listener) {
             super(itemView);
             tvName = itemView.findViewById(R.id.tv_backlog_name);
             tvDescription = itemView.findViewById(R.id.tv_backlog_description);
@@ -159,50 +150,58 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                 }
             });
 
-            iv_assignee.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    mOnBackLogListener.onAssigneeClick(list_backlogs.get(getAdapterPosition()).getBackLogId());
-                }
-            });
-
-            ivExpand.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    mOnBackLogListener.onBackLogClick(getAdapterPosition());
-                }
-            });
-            btnPost.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    String commentText = etcomment.getText().toString();
-                    if (!commentText.isEmpty()) {
-                        btnPost.setEnabled(false);
-                        Calendar c = Calendar.getInstance();
-                        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-                        String date = simpleDateFormat.format(c.getTime());
-
-                        DatabaseReference reference  = MyFireBase.getCommentRefOnBackLog(list_backlogs.get(getAdapterPosition()).getBackLogId()).push();
-                        String commentId = reference.getKey();
-                        Model_Comments comments = new Model_Comments();
-                        comments.setComment(commentText);
-                        comments.setCommentedById(Activity_All_Companies.currentUserKey);
-                        comments.setId(commentId);
-                        comments.setPostedDate(date);
-                        reference.setValue(comments).addOnCompleteListener(new OnCompleteListener<Void>() {
-                            @Override
-                            public void onComplete(@NonNull Task<Void> task) {
-                                if (task.isSuccessful()){
-                                    Toast.makeText(context, "Comment Posted Successfully", Toast.LENGTH_SHORT).show();
-                                    btnPost.setEnabled(true);
-                                    etcomment.setText("");
-                                    comments_container.setVisibility(View.GONE);
-                                }
-                            }
-                        });
+            if (!MainActivity.isCurrentUserAdmin){
+                iv_assignee.setOnClickListener(null);
+                ivExpand.setVisibility(View.GONE);
+            }else{
+                iv_assignee.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        mOnBackLogListener.onAssigneeClick(list_backlogs.get(getAdapterPosition()).getBackLogId());
                     }
-                }
-            });
+                });
+
+                ivExpand.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        mOnBackLogListener.onBackLogClick(getAdapterPosition());
+                    }
+                });
+                btnPost.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        String commentText = etcomment.getText().toString();
+                        if (!commentText.isEmpty()) {
+                            btnPost.setEnabled(false);
+                            Calendar c = Calendar.getInstance();
+                            SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                            String date = simpleDateFormat.format(c.getTime());
+
+                            DatabaseReference reference  = MyFireBase.getCommentRefOnBackLog(list_backlogs.get(getAdapterPosition()).getBackLogId()).push();
+                            String commentId = reference.getKey();
+                            Model_Comments comments = new Model_Comments();
+                            comments.setComment(commentText);
+                            comments.setCommentedById(Activity_All_Companies.currentUserKey);
+                            comments.setId(commentId);
+                            comments.setPostedDate(date);
+                            reference.setValue(comments).addOnCompleteListener(new OnCompleteListener<Void>() {
+                                @Override
+                                public void onComplete(@NonNull Task<Void> task) {
+                                    if (task.isSuccessful()){
+                                        Toast.makeText(context, "Comment Posted Successfully", Toast.LENGTH_SHORT).show();
+                                        btnPost.setEnabled(true);
+                                        etcomment.setText("");
+                                        comments_container.setVisibility(View.GONE);
+                                    }
+                                }
+                            });
+                        }
+                    }
+                });
+
+            }
+
+
 
 
             //            itemView.setOnClickListener(new View.OnClickListener() {

@@ -6,14 +6,24 @@ import android.view.ContextMenu;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.ValueEventListener;
+
 import java.util.List;
+
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Manage_Developer_Requests;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -39,7 +49,7 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
         holder.tvName.setText(company.getName());
         holder.tvDescription.setText(company.getDescription());
 
-        if (company.getImageThumb() != null){
+        if (company.getImageThumb() != null) {
             if (!company.getImageThumb().equals("")) {
                 Glide.with(context)
                         .load(company.getImageThumb())
@@ -58,12 +68,14 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
     public class ViewHolder_Show_Companies extends RecyclerView.ViewHolder implements View.OnCreateContextMenuListener {
         TextView tvName, tvDescription;
         ImageView ivCompanyLogo;
+        Button btnManageRequests;
 
         public ViewHolder_Show_Companies(@NonNull View itemView) {
             super(itemView);
             tvName = itemView.findViewById(R.id.row_company_name);
             tvDescription = itemView.findViewById(R.id.row_company_description);
             ivCompanyLogo = itemView.findViewById(R.id.imageView2);
+            btnManageRequests = itemView.findViewById(R.id.btn_manage_company_requests);
 
             itemView.setOnCreateContextMenuListener(this);
             itemView.setOnClickListener(new View.OnClickListener() {
@@ -75,6 +87,15 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
                     context.startActivity(intent);
                 }
             });
+
+            btnManageRequests.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent intent = new Intent(context, Activity_Manage_Developer_Requests.class);
+                    intent.putExtra("CompanyKey", companyList.get(getAdapterPosition()).getDomainUnique());
+                    context.startActivity(intent);
+                }
+            });
         }
 
         @Override
@@ -83,6 +104,7 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
             menu.add(getAdapterPosition(), 0, getAdapterPosition(), "Delete");
             menu.add(getAdapterPosition(), 1, getAdapterPosition(), "Update");
             menu.add(getAdapterPosition(), 2, getAdapterPosition(), "Cancel");
+            //menu.add(getAdapterPosition(), 3, getAdapterPosition(), "Manage Requests");
         }
     }
 }

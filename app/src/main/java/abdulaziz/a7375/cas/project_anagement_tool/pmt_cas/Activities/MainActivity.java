@@ -1,6 +1,7 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -39,6 +40,14 @@ public class MainActivity extends AppCompatActivity {
     public static boolean isCurrentUserAdmin;
     public static String currentUserId;
 
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == Fragment_Developer_Profile.REQUEST_CODE_PICK_DEVELOPER_IMAGE && resultCode == RESULT_OK) {
+            Fragment_Developer_Profile.setDeveloperImage(data);
+        }
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

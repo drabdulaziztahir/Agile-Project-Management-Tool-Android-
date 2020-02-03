@@ -36,6 +36,7 @@ public class Fragment_Developers extends Fragment {
     FloatingActionButton fabAddDevelopers;
     Adapter_All_Developers adapterAllDevelopers;
     List<Model_Developer> list;
+
     @Nullable
     @Override
     public View onCreateView(@NonNull final LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -47,6 +48,11 @@ public class Fragment_Developers extends Fragment {
 
         list = new ArrayList<>();
         generateDevelopers();
+
+        if (!MainActivity.isCurrentUserAdmin){
+            fabAddDevelopers.hide();
+        }
+
 
         fabAddDevelopers.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -74,7 +80,7 @@ public class Fragment_Developers extends Fragment {
     }
 
 
-    private List<Model_Developer> generateDevelopers() {
+    private void generateDevelopers() {
         if (MainActivity.projectKey!=null){
             MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).child("Developers").addValueEventListener(new ValueEventListener() {
                 @Override
@@ -106,11 +112,10 @@ public class Fragment_Developers extends Fragment {
 
                 }
             });
-        }else{
+        }else
             Toast.makeText(getContext(), "Project Key null", Toast.LENGTH_SHORT).show();
-        }
 
-    return list;
+
     }
 
 }

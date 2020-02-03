@@ -6,7 +6,7 @@ public class Model_Developer {
     private String picture;
     private String uid;
     private String phoneNumber;
-    private String developerThumbnail;
+    private String developerThumbnail, skills, experience;
 
     public String getDeveloperThumbnail() {
         return developerThumbnail;
@@ -17,6 +17,22 @@ public class Model_Developer {
     }
 
     public Model_Developer() {
+    }
+
+    public String getSkills() {
+        return skills;
+    }
+
+    public void setSkills(String skills) {
+        this.skills = skills;
+    }
+
+    public String getExperience() {
+        return experience;
+    }
+
+    public void setExperience(String experience) {
+        this.experience = experience;
     }
 
     public String getPhoneNumber() {

@@ -23,11 +23,10 @@
         android:id="@+id/rv_select_developer"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginTop="10dp"
         app:layout_constraintBottom_toTopOf="@+id/guideline23"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/txtSelect" />
+        app:layout_constraintTop_toBottomOf="@+id/textView4" />
 
     <Button
         android:id="@+id/btn_select_these_devs"
@@ -47,6 +46,18 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         app:layout_constraintGuide_percent="0.9" />
+
+    <TextView
+        android:id="@+id/textView4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-thin"
+        android:padding="8dp"
+        android:text="All Developers of this Company"
+        android:textColor="@color/colorBlack"
+        app:layout_constraintEnd_toEndOf="@+id/txtSelect"
+        app:layout_constraintStart_toStartOf="@+id/txtSelect"
+        app:layout_constraintTop_toBottomOf="@+id/txtSelect" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout><!--<?xml version="1.0" encoding="utf-8"?>-->

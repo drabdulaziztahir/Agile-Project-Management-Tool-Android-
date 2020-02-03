@@ -103,8 +103,12 @@ public class Fragment_BackLogs extends Fragment {
             }
         });
 
+        if (MainActivity.isCurrentUserAdmin){
+            createSwipeToDelete();
+        }else{
+            add_new_backLog.hide();
+        }
 
-        createSwipeToDelete();
 
         return view;
 

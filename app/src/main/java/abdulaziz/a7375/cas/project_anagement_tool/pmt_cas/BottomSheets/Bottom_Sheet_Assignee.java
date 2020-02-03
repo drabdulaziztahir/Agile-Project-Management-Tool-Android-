@@ -140,6 +140,7 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
                         @Override
                         public void onSuccess(Void aVoid) {
                             Toast.makeText(getContext(), "Task assigned to "+developer.getName(), Toast.LENGTH_SHORT).show();
+                            getDialog().dismiss();
                         }
                     });
                     Toast.makeText(getContext(), ""+developer.getName(), Toast.LENGTH_SHORT).show();

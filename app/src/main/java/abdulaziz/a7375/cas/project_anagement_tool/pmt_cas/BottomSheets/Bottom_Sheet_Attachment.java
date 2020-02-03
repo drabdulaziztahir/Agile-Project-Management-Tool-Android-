@@ -51,9 +51,9 @@ public class Bottom_Sheet_Attachment extends BottomSheetDialogFragment implement
         pick_from_gallery.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                Intent intent = new Intent(Intent.ACTION_PICK);
                 intent.setType("image/*");
-                intent.setAction(Intent.ACTION_GET_CONTENT);
+                //intent.setAction(Intent.ACTION_GET_CONTENT);
                 getActivity().startActivityForResult(Intent.createChooser(intent, "Select Picture"), REQUEST_CODE_GALLERY);
                 getDialog().dismiss();
             }
@@ -72,8 +72,10 @@ public class Bottom_Sheet_Attachment extends BottomSheetDialogFragment implement
         pick_file.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(android.content.Intent.ACTION_VIEW);
+                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
                 intent.setType("*/*");
+                intent.setAction(Intent.ACTION_GET_CONTENT);
+
                 startActivityForResult(intent, REQUEST_CODE_PICK_FILE);
             }
         });

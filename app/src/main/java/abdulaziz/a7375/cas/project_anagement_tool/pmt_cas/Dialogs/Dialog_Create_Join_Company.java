@@ -110,7 +110,6 @@ public class Dialog_Create_Join_Company extends DialogFragment {
                     getActivity().finish();
                 }else{
                     Toast.makeText(getContext(), "Select Company First", Toast.LENGTH_SHORT).show();
-
                 }
             }
         });

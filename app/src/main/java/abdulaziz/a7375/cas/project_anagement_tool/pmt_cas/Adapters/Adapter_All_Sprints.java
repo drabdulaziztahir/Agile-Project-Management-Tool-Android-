@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Sprint;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment.Fragment_Sprint1;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
@@ -36,6 +37,7 @@ public class Adapter_All_Sprints extends RecyclerView.Adapter<Adapter_All_Sprint
         holder.tvSprintHeading.setText(sprint.getHeading());
         holder.tvSprintDescription.setText(sprint.getDescription());
         Log.d("ccccccccccccc",sprint.getStatus()+"");
+
         if (sprint.getStatus().equalsIgnoreCase("todo")){
             holder.tvStatus.setText("Not started yet");
         }
@@ -63,9 +65,11 @@ public class Adapter_All_Sprints extends RecyclerView.Adapter<Adapter_All_Sprint
             tvSprintDescription = itemView.findViewById(R.id.row_rv_sprint_description);
             tvStatus = itemView.findViewById(R.id.row_rv_sprint_status);
             btnStart = itemView.findViewById(R.id.row_rv_sprint_btn_start);
-            if (Fragment_Sprint1.isThereActiveSprint){
+            if (Fragment_Sprint1.isThereActiveSprint)
                 btnStart.setVisibility(View.GONE);
-            }
+
+            if (!MainActivity.isCurrentUserAdmin)
+                btnStart.setVisibility(View.GONE);
         }
     }
 }

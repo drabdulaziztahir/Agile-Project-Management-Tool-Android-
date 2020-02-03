@@ -84,6 +84,15 @@
             app:layout_constraintStart_toEndOf="@+id/txtCompanyDes"
             app:layout_constraintTop_toTopOf="@+id/txtCompanyDes" />
 
+        <Button
+            android:id="@+id/btn_manage_company_requests"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Manage Requests"
+            app:layout_constraintEnd_toEndOf="@+id/row_company_description"
+            app:layout_constraintTop_toBottomOf="@+id/row_company_description" />
+
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

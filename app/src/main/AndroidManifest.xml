@@ -14,7 +14,8 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".Activities.Activity_Show_Attachment_Details"></activity>
+        <activity android:name=".Activities.Activity_Manage_Developer_Requests"></activity>
+        <activity android:name=".Activities.Activity_Show_Attachment_Details" />
         <activity android:name=".Activities.Activity_All_Companies" />
 
         <meta-data
@@ -51,14 +52,11 @@
         <activity android:name=".Activities.Activity_SignIn" />
         <activity android:name=".Activities.MainActivity" />
         <activity android:name=".Activities.Activity_Developer_Approval" />
-        <activity android:name=".Activities.Activity_Show_Developer_Detail"/>
-
+        <activity android:name=".Activities.Activity_Show_Developer_Detail" />
         <activity
             android:name="com.theartofdev.edmodo.cropper.CropImageActivity"
             android:theme="@style/Base.Theme.AppCompat" />
-
-        <activity android:name=".Activities.Activity_SignUp">
-        </activity>
+        <activity android:name=".Activities.Activity_SignUp"></activity>
         <activity android:name=".OnBoard.FragmentsActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -66,7 +64,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
     </application>
 
 </manifest>

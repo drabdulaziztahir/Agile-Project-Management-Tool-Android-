@@ -53,6 +53,8 @@
         <activity android:name=".Activities.MainActivity" />
         <activity android:name=".Activities.Activity_Developer_Approval" />
         <activity android:name=".Activities.Activity_Show_Developer_Detail" />
+
+        <activity android:name=".Activities.Activity_Create_Company" />
         <activity
             android:name="com.theartofdev.edmodo.cropper.CropImageActivity"
             android:theme="@style/Base.Theme.AppCompat" />

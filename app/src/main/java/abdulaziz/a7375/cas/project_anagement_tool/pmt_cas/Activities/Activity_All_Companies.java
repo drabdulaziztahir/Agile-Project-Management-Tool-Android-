@@ -194,7 +194,7 @@ public class Activity_All_Companies extends AppCompatActivity {
                             String str = snapshot1.getKey();
                             if (currentUserKey.equals(str)) {
                                 Log.d("pppppppppp", "Snapshot maching with devName" + snapshot1.toString());
-                                if (snapshot1.child("Status").getValue().equals("Ok")) {
+                                if (snapshot1.getValue().equals("Added")) {
 
                                     companyList.add(company);
                                     if (adapterRvCompanies != null) {

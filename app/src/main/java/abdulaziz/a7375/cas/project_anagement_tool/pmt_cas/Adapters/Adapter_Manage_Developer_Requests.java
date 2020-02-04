@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -69,6 +70,8 @@ public class Adapter_Manage_Developer_Requests extends RecyclerView.Adapter<Adap
                     MyFireBase.COMPANY_REFERENCE.child(companyKey).child("Developers").child(list.get(getAdapterPosition()).getUid()).setValue("Added").addOnSuccessListener(new OnSuccessListener<Void>() {
                         @Override
                         public void onSuccess(Void aVoid) {
+                            Toast.makeText(context, "Added to your Company", Toast.LENGTH_SHORT).show();
+                            list.remove(getAdapterPosition());
                             dialog.dismiss();
                         }
                     });
@@ -83,6 +86,8 @@ public class Adapter_Manage_Developer_Requests extends RecyclerView.Adapter<Adap
                     MyFireBase.COMPANY_REFERENCE.child(companyKey).child("Developers").child(list.get(getAdapterPosition()).getUid()).setValue("Rejected").addOnSuccessListener(new OnSuccessListener<Void>() {
                         @Override
                         public void onSuccess(Void aVoid) {
+                            Toast.makeText(context, "Rejected", Toast.LENGTH_SHORT).show();
+                            list.remove(getAdapterPosition());
                             dialog.dismiss();
                         }
                     });

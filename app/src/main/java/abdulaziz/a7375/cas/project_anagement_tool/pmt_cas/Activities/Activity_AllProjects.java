@@ -103,12 +103,10 @@ public class Activity_AllProjects extends AppCompatActivity {
         recyclerView.setHasFixedSize(true);
         adapter_all_projects.notifyDataSetChanged();
 
-
         Intent intent = getIntent();
         companyKey = intent.getStringExtra("companyKey");
         SharedPreferences sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
         sharedPreferences.edit().putString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID),companyKey).apply();
-
 
         getSupportActionBar().hide();
         //add new project

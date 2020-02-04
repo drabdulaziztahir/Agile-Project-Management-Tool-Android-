@@ -20,11 +20,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_BackLogs;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_For_Admin;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Admin_Profile_View;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Comments;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Fragment_Admin_Profile extends Fragment {
@@ -36,30 +35,51 @@ public class Fragment_Admin_Profile extends Fragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View v  = inflater.inflate(R.layout.activity_activaty__admin__profile, null);
+        View v = inflater.inflate(R.layout.activity_activaty__admin__profile, null);
         rv_Profile_View = v.findViewById(R.id.rv_Profile_View);
 
+        generateData();
 
         rv_Profile_View.setHasFixedSize(true);
-        adapter_for_admin = new Adapter_For_Admin(list,getContext());
+        adapter_for_admin = new Adapter_For_Admin(list, getContext());
         rv_Profile_View.setLayoutManager(new LinearLayoutManager(v.getContext(), LinearLayoutManager.VERTICAL, false));
         rv_Profile_View.setAdapter(adapter_for_admin);
-        rv_Profile_View.addItemDecoration(new DividerItemDecoration(v.getContext(),DividerItemDecoration.VERTICAL));
-
+        rv_Profile_View.addItemDecoration(new DividerItemDecoration(v.getContext(), DividerItemDecoration.VERTICAL));
 
         return v;
     }
 
-    public void generateData(){
+    public void generateData() {
         MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                for (DataSnapshot snapshot : dataSnapshot.getChildren()){
-                    String backLogName =snapshot.child("BackLogProfile").child("backLogName").getValue(String.class);
+                //Getting backLog on which comment is placed.
+                for (final DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                    final String backLogName = snapshot.child("BackLogProfile").child("backLogName").getValue(String.class);
                     String backLogStatus = snapshot.child("BackLogProfile").child("currentStatus").getValue(String.class);
+                    String backLogKey = snapshot.child("BackLogProfile").child("backLogId").getValue(String.class);
 
 
-                    admin_profile_view.setComment(snapshot.child("Comment").);
+                    String commentRef = MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).child(backLogKey).child("Comments").getKey();
+                    if (commentRef != null) {
+                        //Means backlog have any comment.
+                        MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).child(backLogKey).child("Comments").limitToFirst(1).addListenerForSingleValueEvent(new ValueEventListener() {
+                            @Override
+                            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                                for (DataSnapshot snapshot1 : dataSnapshot.getChildren()) {
+                                    Model_Comments comments = snapshot1.getValue(Model_Comments.class);
+                                    Admin_Profile_View view = new Admin_Profile_View(0, "", backLogName, comments.getComment(), comments.getPostedDate());
+                                    list.add(view);
+                                    adapter_for_admin.notifyDataSetChanged();
+                                }
+                            }
+
+                            @Override
+                            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                            }
+                        });
+                    }
                 }
             }
 

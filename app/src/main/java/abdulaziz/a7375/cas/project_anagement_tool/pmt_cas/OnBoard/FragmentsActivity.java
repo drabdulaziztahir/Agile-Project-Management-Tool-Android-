@@ -1,8 +1,13 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.OnBoard;
 
+import android.annotation.TargetApi;
+import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.Window;
+import android.view.WindowManager;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
@@ -25,6 +30,9 @@ public class FragmentsActivity extends AppCompatActivity {
         setContentView(R.layout.fragments_activity_layout);
         fragmentManager = getSupportFragmentManager();
 
+        //getActionBar().hide();
+        getSupportActionBar().hide();
+        setStatusBarGradiant(this);
         final PaperOnboardingFragment onBoardingFragment = PaperOnboardingFragment.newInstance(getDataForOnboarding());
 
         FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
@@ -39,9 +47,24 @@ public class FragmentsActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+
     }
 
-    private ArrayList<PaperOnboardingPage> getDataForOnboarding() {
+
+    @TargetApi(Build.VERSION_CODES.LOLLIPOP)
+    public static void setStatusBarGradiant(Activity activity) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            Window window = activity.getWindow();
+            // Drawable background = activity.getResources().getDrawable(R.drawable.all_projects_gradient);
+            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+            window.setStatusBarColor(activity.getResources().getColor(android.R.color.transparent));
+            window.setNavigationBarColor(activity.getResources().getColor(android.R.color.transparent));
+            // window.setBackgroundDrawable(background);
+        }
+    }
+
+        private ArrayList<PaperOnboardingPage> getDataForOnboarding() {
         // prepare data
 
 

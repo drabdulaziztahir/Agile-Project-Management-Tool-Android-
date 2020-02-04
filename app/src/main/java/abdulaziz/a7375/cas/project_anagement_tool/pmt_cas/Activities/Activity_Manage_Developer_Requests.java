@@ -2,6 +2,8 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -46,9 +48,13 @@ public class Activity_Manage_Developer_Requests extends AppCompatActivity {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
-                    String developerKey = snapshot.getKey();
-                    if (developerKey != null) {
-                        developerKeys.add(developerKey);
+
+                    if (snapshot.getKey()!=null) {
+                        Log.d("ffffffffff", snapshot.toString());
+                        if (snapshot.getValue().equals("Request_is_Pending")){
+                            developerKeys.add(snapshot.getKey());
+                        }
+
                     }
                 }
                 MyFireBase.DEVELOPERS_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
@@ -58,7 +64,6 @@ public class Activity_Manage_Developer_Requests extends AppCompatActivity {
                             Model_Developer developer = snapshot.getValue(Model_Developer.class);
                             developerList.add(developer);
                         }
-
                         for (Model_Developer developer : developerList) {
                             if (developerKeys.contains(developer.getUid())) {
                                 if (!adapterList.contains(developer)) {
@@ -66,7 +71,14 @@ public class Activity_Manage_Developer_Requests extends AppCompatActivity {
                                 }
                             }
                         }
-                        adapter.notifyDataSetChanged();
+                        if (adapterList.isEmpty()){
+                            //Show something...
+
+                        }else{
+                            rvManageDeveloper.setVisibility(View.VISIBLE);
+                            adapter.notifyDataSetChanged();
+                        }
+
 
                     }
 

@@ -40,7 +40,8 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Fragment_Developer_Profile extends Fragment {
     private String name, id;
-    private TextView tvName, tvDoneTasks, tvAllTasks, tvRemainingTasks, tvEmail, tvPhoneNo, tvEditProfile, tvExperience, tvSkills;
+    private Button btnEdit;
+    private TextView tvName, tvDoneTasks, tvAllTasks, tvRemainingTasks, tvEmail, tvPhoneNo, tvExperience, tvSkills;
     private Model_Developer developer;
     private static ImageView ivDeveloperImage;
     public static final int REQUEST_CODE_PICK_DEVELOPER_IMAGE = 101;
@@ -63,15 +64,15 @@ public class Fragment_Developer_Profile extends Fragment {
         tvRemainingTasks = v.findViewById(R.id.tv_remaining_tasks);
         tvEmail = v.findViewById(R.id.tv_developer_email);
         tvPhoneNo = v.findViewById(R.id.tv_developer_phoneNo);
-        tvEditProfile = v.findViewById(R.id.tv_edit_profile);
+        btnEdit = v.findViewById(R.id.btnEdit);
         tvExperience = v.findViewById(R.id.tv_experience_developer);
         tvSkills = v.findViewById(R.id.tv_skills_developer);
         ivDeveloperImage = v.findViewById(R.id.iv_developer_image);
 
 
-        if (MainActivity.isCurrentUserAdmin){
-            tvEditProfile.setVisibility(View.GONE);
-        }
+       // if (MainActivity.isCurrentUserAdmin){
+         //   btnEdit.setVisibility(View.GONE);
+       // }
 
         ivDeveloperImage.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -82,7 +83,7 @@ public class Fragment_Developer_Profile extends Fragment {
             }
         });
 
-        tvEditProfile.setOnClickListener(new View.OnClickListener() {
+        btnEdit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 final Dialog dialog = new Dialog(getContext());

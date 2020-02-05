@@ -1,6 +1,7 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,6 +15,7 @@ import com.bumptech.glide.Glide;
 
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Comments;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Admin_Profile_View;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -39,7 +41,7 @@ public class Adapter_For_Admin extends RecyclerView.Adapter<Adapter_For_Admin.Ad
         Admin_Profile_View admin_profile_view = admin_profile_viewList.get(position);
 
         holder.developer_Profile_name.setText(admin_profile_view.getName());
-        holder.admin_Profile_Backlog.setText(admin_profile_view.getBacklog());
+        holder.admin_Profile_Backlog.setText(admin_profile_view.getBacklogName());
         holder.txtDateTime.setText(admin_profile_view.getDateTime());
         holder.txtComment.setText(admin_profile_view.getComment());
         Glide.with(context).load(admin_profile_view.getImageId()).into(holder.admin_Profile_Developer_Image);
@@ -66,6 +68,16 @@ public class Adapter_For_Admin extends RecyclerView.Adapter<Adapter_For_Admin.Ad
             txtDateTime = itemView.findViewById(R.id.txtDateTime);
             txtComment = itemView.findViewById(R.id.txtComment);
             admin_Profile_Backlog = itemView.findViewById(R.id.admin_Profile_Backlog);
+
+            itemView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent intent = new Intent(context, Activity_All_Comments.class);
+                    intent.putExtra("BackLogId",admin_profile_viewList.get(getAdapterPosition()).getBackLogId());
+                    intent.putExtra("BackLogName",admin_profile_viewList.get(getAdapterPosition()).getBacklogName());
+                    context.startActivity(intent);
+                }
+            });
         }
     }
 }

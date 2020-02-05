@@ -1,11 +1,5 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
 import android.annotation.TargetApi;
 import android.app.Activity;
 import android.app.Dialog;
@@ -26,6 +20,12 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
@@ -51,10 +51,9 @@ import java.util.Map;
 import java.util.Objects;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_Projects;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Project;
-
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Project;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import id.zelory.compressor.Compressor;
 
 public class Activity_AllProjects extends AppCompatActivity {
@@ -106,7 +105,7 @@ public class Activity_AllProjects extends AppCompatActivity {
         Intent intent = getIntent();
         companyKey = intent.getStringExtra("companyKey");
         SharedPreferences sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
-        sharedPreferences.edit().putString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID),companyKey).apply();
+        sharedPreferences.edit().putString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID), companyKey).apply();
 
         getSupportActionBar().hide();
         //add new project
@@ -197,10 +196,9 @@ public class Activity_AllProjects extends AppCompatActivity {
             public void onComplete(@NonNull Task<Void> task) {
 
                 if (task.isSuccessful()) {
-
-                    Toast.makeText(Activity_AllProjects.this, "project added success: " + name, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Activity_AllProjects.this, "Project created successfully: " + name, Toast.LENGTH_SHORT).show();
                 } else {
-                    Toast.makeText(Activity_AllProjects.this, "failed" + Objects.requireNonNull(task.getException()).getLocalizedMessage(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Activity_AllProjects.this, "Failed to create Project" + Objects.requireNonNull(task.getException()).getLocalizedMessage(), Toast.LENGTH_SHORT).show();
                 }
             }
         });
@@ -212,10 +210,11 @@ public class Activity_AllProjects extends AppCompatActivity {
         mRef.child("Projects").child(companyKey).addChildEventListener(new ChildEventListener() {
             @Override
             public void onChildAdded(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
-
-                all_projects_modelsList.add(dataSnapshot.getValue(Model_Project.class));
-                adapter_all_projects.notifyDataSetChanged();
-
+                Model_Project project = dataSnapshot.getValue(Model_Project.class);
+                if (!all_projects_modelsList.contains(project)) {
+                    all_projects_modelsList.add(project);
+                    adapter_all_projects.notifyDataSetChanged();
+                }
             }
 
             @Override
@@ -269,16 +268,16 @@ public class Activity_AllProjects extends AppCompatActivity {
 //delete its thumbs
                                     StorageReference imgToDelete = FirebaseStorage.getInstance().getReferenceFromUrl(all_projects_model.getProjectImageThumb());
 
-                                           imgToDelete.delete().addOnCompleteListener(new OnCompleteListener<Void>() {
-                                               @Override
-                                               public void onComplete(@NonNull Task<Void> task) {
+                                    imgToDelete.delete().addOnCompleteListener(new OnCompleteListener<Void>() {
+                                        @Override
+                                        public void onComplete(@NonNull Task<Void> task) {
 
-                                                   if(task.isSuccessful()) {
+                                            if (task.isSuccessful()) {
 
-                                                       Toast.makeText(Activity_AllProjects.this, "deleted images too", Toast.LENGTH_SHORT).show();
-                                                   }
-                                               }
-                                           });
+                                                Toast.makeText(Activity_AllProjects.this, "deleted images too", Toast.LENGTH_SHORT).show();
+                                            }
+                                        }
+                                    });
                                 } else {
                                     Log.d("mytag", "deleted thumbs");
                                 }
@@ -435,11 +434,11 @@ public class Activity_AllProjects extends AppCompatActivity {
     public static void setStatusBarGradiant(Activity activity) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             Window window = activity.getWindow();
-           // Drawable background = activity.getResources().getDrawable(R.drawable.all_projects_gradient);
+            // Drawable background = activity.getResources().getDrawable(R.drawable.all_projects_gradient);
             window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
             window.setStatusBarColor(activity.getResources().getColor(android.R.color.transparent));
             window.setNavigationBarColor(activity.getResources().getColor(android.R.color.transparent));
-           // window.setBackgroundDrawable(background);
+            // window.setBackgroundDrawable(background);
         }
     }
 

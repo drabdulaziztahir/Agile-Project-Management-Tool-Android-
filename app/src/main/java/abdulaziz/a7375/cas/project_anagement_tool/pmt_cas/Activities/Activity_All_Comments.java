@@ -1,0 +1,122 @@
+package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.ValueEventListener;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.List;
+
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_Comments;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Comments;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
+
+public class Activity_All_Comments extends AppCompatActivity {
+    List<Model_Comments> commentslist;
+    RecyclerView rvComments;
+    Adapter_All_Comments adapter_all_comments;
+    TextView tvPost, tvBackLogName;
+    EditText etComment;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity__all__comments);
+
+
+
+        commentslist = new ArrayList<>();
+        rvComments = findViewById(R.id.rv_all_comments);
+        tvPost = findViewById(R.id.all_comments_btn_post);
+        etComment = findViewById(R.id.all_comments_et_comment);
+        tvBackLogName = findViewById(R.id.all_comments_tvBackLogName);
+
+        rvComments.setHasFixedSize(true);
+        rvComments.setLayoutManager(new LinearLayoutManager(this));
+        adapter_all_comments = new Adapter_All_Comments(commentslist);
+        rvComments.setAdapter(adapter_all_comments);
+
+
+        Intent intent = getIntent();
+        final String backlogid = intent.getStringExtra("BackLogId");
+        String backLogName = intent.getStringExtra("BackLogName");
+        tvBackLogName.setText(backLogName);
+
+        Log.d("ooooooooo", "BackLog Id......" + backlogid);
+
+        tvPost.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String commentText = etComment.getText().toString();
+                if (!commentText.isEmpty()) {
+                    //Databse reference
+                    DatabaseReference ref = MyFireBase.getCommentRefOnBackLog(backlogid).push();
+
+                    //Getting current date and time
+                    Calendar c = Calendar.getInstance();
+                    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                    String date = simpleDateFormat.format(c.getTime());
+
+                    //Preparing comment
+                    Model_Comments comment_model = new Model_Comments();
+                    comment_model.setId(ref.getKey());
+                    comment_model.setCommentedById(MainActivity.currentUserId);
+                    comment_model.setComment(commentText);
+                    comment_model.setPostedDate(date);
+
+                    ref.setValue(comment_model).addOnSuccessListener(new OnSuccessListener<Void>() {
+                        @Override
+                        public void onSuccess(Void aVoid) {
+                            Toast.makeText(Activity_All_Comments.this, "Commented successfully", Toast.LENGTH_SHORT).show();
+                        }
+                    });
+
+                }
+            }
+        });
+
+        MyFireBase.getCommentRefOnBackLog(backlogid).addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                Log.d("ooooooooo", "Data snapshot before loop........" + dataSnapshot.toString());
+//                Log.d("ooooooooo","Snapshot......."+snapshot.toString());
+
+                for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                    Log.d("ooooooooo", "Data snapshot........" + dataSnapshot.getChildren().toString());
+                    Log.d("ooooooooo", "Snapshot......." + snapshot.toString());
+                    Model_Comments comment = snapshot.getValue(Model_Comments.class);
+                    if (!commentslist.contains(comment)) {
+                        commentslist.add(comment);
+                    }
+                }
+                if (!commentslist.isEmpty()) {
+                    adapter_all_comments.notifyDataSetChanged();
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+
+    }
+}

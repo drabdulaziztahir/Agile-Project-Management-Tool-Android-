@@ -11,7 +11,6 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -49,7 +48,7 @@ public class Fragment_Developers extends Fragment {
         list = new ArrayList<>();
         generateDevelopers();
 
-        if (!MainActivity.isCurrentUserAdmin){
+        if (!MainActivity.isCurrentUserAdmin) {
             fabAddDevelopers.hide();
         }
 
@@ -65,15 +64,15 @@ public class Fragment_Developers extends Fragment {
         recyclerView.setHasFixedSize(true);
         recyclerView.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
         adapterAllDevelopers = new Adapter_All_Developers(list, new Adapter_All_Developers.DeveloperOnClick() {
-           @Override
-           public void developerOnClick(int position, String id,String developerThumbnail) {
-               //Model_Developer developer= list.get
-               Intent intent = new Intent(getContext(), Activity_Show_Developer_Detail.class);
-               intent.putExtra("Uid", id);
-               startActivity(intent);
+            @Override
+            public void developerOnClick(int position, String id, String developerThumbnail) {
+                //Model_Developer developer= list.get
+                Intent intent = new Intent(getContext(), Activity_Show_Developer_Detail.class);
+                intent.putExtra("Uid", id);
+                startActivity(intent);
 
-           }
-       });
+            }
+        });
         recyclerView.setAdapter(adapterAllDevelopers);
         //recyclerView.addItemDecoration(new DividerItemDecoration(view.getContext(),DividerItemDecoration.VERTICAL));
         return view;
@@ -81,19 +80,21 @@ public class Fragment_Developers extends Fragment {
 
 
     private void generateDevelopers() {
-        if (MainActivity.projectKey!=null){
+        if (MainActivity.projectKey != null) {
             MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).child("Developers").addValueEventListener(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                    for (DataSnapshot snapshot :dataSnapshot.getChildren()){
-                        Log.d("zzzzzzzzzzzzzz", "Getting project developers....snapshot key"+snapshot.getKey());
+                    for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                        Log.d("zzzzzzzzzzzzzz", "Getting project developers....snapshot key" + snapshot.getKey());
                         MyFireBase.DEVELOPERS_REFERENCE.child(snapshot.getKey()).addListenerForSingleValueEvent(new ValueEventListener() {
                             @Override
                             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                                    Model_Developer developer = dataSnapshot.getValue(Model_Developer.class);
-                                    Log.d("xxxxxxxxx","Developer details"+developer.getName()+developer.getDescription()+developer.getPhoneNumber()+developer.getUid());
+                                Model_Developer developer = dataSnapshot.getValue(Model_Developer.class);
+                                Log.d("xxxxxxxxx", "Developer details" + developer.getName() + developer.getDescription() + developer.getPhoneNumber() + developer.getUid());
+                                if (!list.contains(developer)) {
                                     list.add(developer);
                                     adapterAllDevelopers.notifyDataSetChanged();
+                                }
                             }
 
                             @Override
@@ -102,9 +103,9 @@ public class Fragment_Developers extends Fragment {
                             }
                         });
                     }
-                    Toast.makeText(getContext(), ""+dataSnapshot.getKey(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), "" + dataSnapshot.getKey(), Toast.LENGTH_SHORT).show();
 
-                    Log.d("zzzzzzzzzzzzzz", "Getting project developers"+dataSnapshot.getKey());
+                    Log.d("zzzzzzzzzzzzzz", "Getting project developers" + dataSnapshot.getKey());
                 }
 
                 @Override
@@ -112,7 +113,7 @@ public class Fragment_Developers extends Fragment {
 
                 }
             });
-        }else
+        } else
             Toast.makeText(getContext(), "Project Key null", Toast.LENGTH_SHORT).show();
 
 

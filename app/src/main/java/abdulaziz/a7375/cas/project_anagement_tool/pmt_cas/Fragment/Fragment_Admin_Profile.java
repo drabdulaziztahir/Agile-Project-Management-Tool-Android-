@@ -39,7 +39,6 @@ public class Fragment_Admin_Profile extends Fragment {
         rv_Profile_View = v.findViewById(R.id.rv_Profile_View);
 
         generateData();
-
         rv_Profile_View.setHasFixedSize(true);
         adapter_for_admin = new Adapter_For_Admin(list, getContext());
         rv_Profile_View.setLayoutManager(new LinearLayoutManager(v.getContext(), LinearLayoutManager.VERTICAL, false));
@@ -57,8 +56,7 @@ public class Fragment_Admin_Profile extends Fragment {
                 for (final DataSnapshot snapshot : dataSnapshot.getChildren()) {
                     final String backLogName = snapshot.child("BackLogProfile").child("backLogName").getValue(String.class);
                     String backLogStatus = snapshot.child("BackLogProfile").child("currentStatus").getValue(String.class);
-                    String backLogKey = snapshot.child("BackLogProfile").child("backLogId").getValue(String.class);
-
+                    final String backLogKey = snapshot.child("BackLogProfile").child("backLogId").getValue(String.class);
 
                     String commentRef = MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).child(backLogKey).child("Comments").getKey();
                     if (commentRef != null) {
@@ -68,10 +66,13 @@ public class Fragment_Admin_Profile extends Fragment {
                             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                                 for (DataSnapshot snapshot1 : dataSnapshot.getChildren()) {
                                     Model_Comments comments = snapshot1.getValue(Model_Comments.class);
-                                    Admin_Profile_View view = new Admin_Profile_View(0, "", backLogName, comments.getComment(), comments.getPostedDate());
-                                    list.add(view);
-                                    adapter_for_admin.notifyDataSetChanged();
+                                    Admin_Profile_View view = new Admin_Profile_View(0, "", backLogName, backLogKey, comments.getComment(), comments.getPostedDate());
+
+                                    if (!list.contains(view)) {
+                                        list.add(view);
+                                    }
                                 }
+                                adapter_for_admin.notifyDataSetChanged();
                             }
 
                             @Override

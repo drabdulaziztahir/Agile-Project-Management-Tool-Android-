@@ -122,7 +122,7 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
                                     MyFireBase.COMPANY_REFERENCE.child(devSelectedCompanyId)
                                             .child("Developers")
                                             .child(userPrimaryKey)
-                                            .child("Status")
+                                            //.child("Status")
                                             .setValue("Request_Is_Pending")
                                             .addOnCompleteListener(new OnCompleteListener<Void>() {
                                         @Override

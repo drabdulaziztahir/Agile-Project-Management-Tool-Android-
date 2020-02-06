@@ -140,26 +140,13 @@
                 android:text="By starting as a worker you will work under your head. You will not have some features as an admin."
                 android:textStyle="normal" />
 
-            <LinearLayout
+            <TextView
+                android:id="@+id/textView40"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:weightSum="10"
-                android:layout_margin="5dp">
-
-                <TextView
-                    android:id="@+id/textView40"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:text="Select Company"
-                    android:layout_weight="3"/>
-
-                <Spinner
-                    android:id="@+id/spinner_companies"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="7" />
-            </LinearLayout>
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Tap to Select Company"
+                android:textStyle="bold" />
 
             <Button
                 android:id="@+id/btn_continue_as_developer"

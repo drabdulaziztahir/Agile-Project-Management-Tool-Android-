@@ -18,9 +18,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
-import java.util.ArrayList;
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_SignUp_Step2;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets.Bottom_Sheet_Select_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Company;
@@ -35,16 +35,17 @@ public class Dialog_Create_Join_Company extends DialogFragment {
     private SharedPreferences.Editor editor;
     TextView tvSelectDevelopers;
     String selectedCompanyName, selectedCompanyId;
+    boolean isSignUp;
 
-
-    public Dialog_Create_Join_Company(String userPrimaryKey){
+    public Dialog_Create_Join_Company(String userPrimaryKey, boolean isSignUp) {
         this.userPrimaryKey = userPrimaryKey;
+        this.isSignUp = isSignUp;
     }
 
     @Nullable
     @Override
     public View onCreateView(@NonNull final LayoutInflater inflater, @Nullable final ViewGroup container, @Nullable Bundle savedInstanceState) {
-        setStyle(DialogFragment.STYLE_NO_TITLE,R.style.FullScreenDialogStyle);
+        setStyle(DialogFragment.STYLE_NO_TITLE, R.style.FullScreenDialogStyle);
         View v = inflater.inflate(R.layout.dialog_create_join_company, container);
 
         Button continue_as_admin, continue_as_developer;
@@ -55,44 +56,49 @@ public class Dialog_Create_Join_Company extends DialogFragment {
 
         sharedPreferences = v.getContext().getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
 
-        final Bottom_Sheet_Select_Company selectCompany = new Bottom_Sheet_Select_Company(new Bottom_Sheet_Select_Company.ItemClickListener() {
-            @Override
-            public void onItemClick(String itemId, String itemName) {
-                Toast.makeText(getContext(), itemName+" Selected.", Toast.LENGTH_SHORT).show();
-                tvSelectDevelopers.setText(itemName);
-                Log.d("bbbbbb", "Selected company name"+itemName);
-                selectedCompanyId = itemId;
-                selectedCompanyName = itemName;
-            }
-        });
+        if (isSignUp) {
+            final Bottom_Sheet_Select_Company selectCompany = new Bottom_Sheet_Select_Company(new Bottom_Sheet_Select_Company.ItemClickListener() {
+                @Override
+                public void onItemClick(String itemId, String itemName) {
+                    Toast.makeText(getContext(), itemName + " Selected.", Toast.LENGTH_SHORT).show();
+                    tvSelectDevelopers.setText(itemName);
+                    Log.d("bbbbbb", "Selected company name" + itemName);
+                    selectedCompanyId = itemId;
+                    selectedCompanyName = itemName;
+                }
+            });
 
+            tvSelectDevelopers.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    selectCompany.show(getFragmentManager(), "Bottom_Sheet_Select_Company");
 
-        spinner_companies = v.findViewById(R.id.spinner_companies);
+                }
+            });
+        } else {
+            tvSelectDevelopers.setVisibility(View.GONE);
+        }
 
-//        spinner_companies.setAdapter();
-//        ArrayAdapter<Model_Company> adapter = new ArrayAdapter<>();
-        companies = new ArrayList<>();
 
         continue_as_admin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getContext(), Activity_SignUp_Step2.class);
-                editor = sharedPreferences.edit();
-                editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),true);
-                editor.apply();
-                intent.putExtra("UserPrimaryKey", userPrimaryKey);
-                intent.putExtra("IsAdmin",true);
+                if (isSignUp) {
+                    Intent intent = new Intent(getContext(), Activity_SignUp_Step2.class);
+                    editor = sharedPreferences.edit();
+                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), true);
+                    editor.apply();
+                    intent.putExtra("UserPrimaryKey", userPrimaryKey);
+                    intent.putExtra("IsAdmin", true);
 
-                startActivity(intent);
-                getActivity().finish();
-            }
-        });
-
-
-        tvSelectDevelopers.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                selectCompany.show(getFragmentManager(), "Bottom_Sheet_Select_Company");
+                    startActivity(intent);
+                    getActivity().finish();
+                } else {
+                    // IF USER IS SIGNING IN..
+                    Intent intent = new Intent(getContext(), Activity_All_Companies.class);
+                    startActivity(intent);
+                    getActivity().finish();
+                }
 
             }
         });
@@ -100,16 +106,23 @@ public class Dialog_Create_Join_Company extends DialogFragment {
         continue_as_developer.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (selectedCompanyId !=null){
-                    Intent intent = new Intent(getContext(), Activity_SignUp_Step2.class);
-                    intent.putExtra("UserPrimaryKey", userPrimaryKey);
-                    intent.putExtra("IsAdmin",false);
-                    intent.putExtra("SelectedCompanyName", selectedCompanyName);
-                    intent.putExtra("SelectedCompanyId",selectedCompanyId);
+                if (isSignUp) {
+                    if (selectedCompanyId != null) {
+                        Intent intent = new Intent(getContext(), Activity_SignUp_Step2.class);
+                        intent.putExtra("UserPrimaryKey", userPrimaryKey);
+                        intent.putExtra("IsAdmin", false);
+                        intent.putExtra("SelectedCompanyName", selectedCompanyName);
+                        intent.putExtra("SelectedCompanyId", selectedCompanyId);
+                        startActivity(intent);
+                        getActivity().finish();
+                    } else {
+                        Toast.makeText(getContext(), "Select Company First", Toast.LENGTH_SHORT).show();
+                    }
+                } else {
+                    // IF USER IS SIGNING IN..
+                    Intent intent = new Intent(getContext(), Activity_All_Companies.class);
                     startActivity(intent);
                     getActivity().finish();
-                }else{
-                    Toast.makeText(getContext(), "Select Company First", Toast.LENGTH_SHORT).show();
                 }
             }
         });
@@ -126,5 +139,4 @@ public class Dialog_Create_Join_Company extends DialogFragment {
             dialog.getWindow().setLayout(width, height);
         }
     }
-
 }

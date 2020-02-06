@@ -1,15 +1,5 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
-
-import com.facebook.AccessToken;
-import com.facebook.CallbackManager;
-import com.facebook.FacebookCallback;
-import com.facebook.FacebookException;
-import com.facebook.FacebookSdk;
-
 import android.app.AlertDialog;
 import android.app.ProgressDialog;
 import android.content.Context;
@@ -23,6 +13,15 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.facebook.AccessToken;
+import com.facebook.CallbackManager;
+import com.facebook.FacebookCallback;
+import com.facebook.FacebookException;
+import com.facebook.FacebookSdk;
 import com.facebook.login.LoginResult;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
@@ -40,7 +39,6 @@ import com.google.firebase.auth.GoogleAuthProvider;
 
 import java.util.Objects;
 import java.util.Set;
-
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Dialogs.Dialog_Create_Join_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
@@ -154,7 +152,7 @@ public class Activity_SignUp extends AppCompatActivity {
                                     progressDialog.dismiss();
                                     //goTO next Process of signUp
                                     Log.d("loginException", email + " \n  " + password);
-                                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid());
+                                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid(),true);
                                     dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
 
                                 }
@@ -179,14 +177,14 @@ public class Activity_SignUp extends AppCompatActivity {
                                 }
                             }
                         });
-                    }else{
+                    } else {
                         et_signup_password.setError("Empty Password");
-                        Toast.makeText(Activity_SignUp.this,"Empty Password" , Toast.LENGTH_SHORT).show();
+                        Toast.makeText(Activity_SignUp.this, "Empty Password", Toast.LENGTH_SHORT).show();
                     }
 
-                }else{
+                } else {
                     et_signup_email.setError("Empty Email");
-                    Toast.makeText(Activity_SignUp.this,"Email Password" , Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Activity_SignUp.this, "Email Password", Toast.LENGTH_SHORT).show();
                 }
             }
         });
@@ -204,14 +202,14 @@ public class Activity_SignUp extends AppCompatActivity {
         super.onStart();
         if (mAuth.getCurrentUser() != null) {
             SharedPreferences sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
-            if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete),false)){
-                if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),false)){
+            if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), false)) {
+                if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false)) {
                     //Means user is admin..So show companies..
-                    startActivity( new Intent(Activity_SignUp.this, Activity_All_Companies.class));
+                    startActivity(new Intent(Activity_SignUp.this, Activity_All_Companies.class));
                     finish();
-                }else{
+                } else {
                     //
-                    if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting),true)){
+                    if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting), true)) {
                         startActivity(new Intent(Activity_SignUp.this, Activity_Developer_Approval.class));
                     }
                 }
@@ -235,7 +233,7 @@ public class Activity_SignUp extends AppCompatActivity {
 
             } catch (ApiException e) {
                 // Google Sign In failed, update UI appropriately
-                Log.w("mytag", "Google sign in failed", e);
+                Log.w("mytag", "Google Sign In Failed", e);
             }
         }
     }
@@ -255,11 +253,9 @@ public class Activity_SignUp extends AppCompatActivity {
                     Log.d("mytag", "fbUser= " + mAuth.getCurrentUser().getEmail());
                     Toast.makeText(Activity_SignUp.this, "logged in", Toast.LENGTH_SHORT).show();
 
-
                     /////////////////----------------------------Pass actual Email here--------------------------------
-                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid());
+                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid(),true);
                     dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
-
                 } else {
                     Log.d("myfbtag", "error:::: in else login");
                     progressDialog.dismiss();
@@ -310,8 +306,9 @@ public class Activity_SignUp extends AppCompatActivity {
                     /////////////////----------------------------Pass actual Email here--------------------------------
                     Set<String> permissions = accessToken.getPermissions();
 
-                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid());
+                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid(),true);
                     dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
+
                 } else {
                     Log.d("myfbtag", "error:::: in else login");
                     progressDialog.dismiss();

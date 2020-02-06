@@ -337,19 +337,5 @@ public class Activity_SignIn extends AppCompatActivity {
 
     }
 
-    public void gotoNextActivity() {
-        SharedPreferences sharedPreferences = getSharedPreferences(getResources().getResourceName(R.string.Shared_Preferences), MODE_PRIVATE);
-        SharedPreferences.Editor editor;
-        editor = sharedPreferences.edit();
-        editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), true);
-        editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User), mAuth.getUid());
-        editor.apply();
-        //Goto Admin page
-        Intent intent = new Intent(Activity_SignIn.this, Activity_All_Companies.class);
-        intent.putExtra("UserPrimaryKey", mAuth.getUid());
-        startActivity(intent);
-        finish();
-
-    }
 
 }

@@ -21,6 +21,7 @@ import androidx.fragment.app.DialogFragment;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_SignIn;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_SignUp_Step2;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets.Bottom_Sheet_Select_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Company;
@@ -95,9 +96,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
                     getActivity().finish();
                 } else {
                     // IF USER IS SIGNING IN..
-                    Intent intent = new Intent(getContext(), Activity_All_Companies.class);
-                    startActivity(intent);
-                    getActivity().finish();
+                   gotoNextActivity();
                 }
 
             }
@@ -120,9 +119,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
                     }
                 } else {
                     // IF USER IS SIGNING IN..
-                    Intent intent = new Intent(getContext(), Activity_All_Companies.class);
-                    startActivity(intent);
-                    getActivity().finish();
+                  gotoNextActivity();
                 }
             }
         });
@@ -138,5 +135,20 @@ public class Dialog_Create_Join_Company extends DialogFragment {
             int height = ViewGroup.LayoutParams.MATCH_PARENT;
             dialog.getWindow().setLayout(width, height);
         }
+    }
+
+    public void gotoNextActivity() {
+        SharedPreferences sharedPreferences = getContext().getSharedPreferences(getResources().getResourceName(R.string.Shared_Preferences), Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor;
+        editor = sharedPreferences.edit();
+        editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), true);
+        editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User), userPrimaryKey);
+        editor.apply();
+        //Goto Admin page
+        Intent intent = new Intent(getContext(), Activity_All_Companies.class);
+        intent.putExtra("UserPrimaryKey", userPrimaryKey);
+        startActivity(intent);
+        getActivity().finish();
+
     }
 }

@@ -76,7 +76,6 @@ public class Activity_SignUp extends AppCompatActivity {
         FacebookSdk.sdkInitialize(this.getBaseContext());
 //        AppEventsLogger.activateApp(this.getBaseContext());
 
-
         //googleLogin
         gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestIdToken(getString(R.string.default_web_client_id))

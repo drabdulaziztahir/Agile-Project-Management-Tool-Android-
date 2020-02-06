@@ -3,6 +3,7 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -35,6 +36,20 @@ public class Activity_All_Comments extends AppCompatActivity {
     Adapter_All_Comments adapter_all_comments;
     TextView tvPost, tvBackLogName;
     EditText etComment;
+
+    @Override
+    public boolean onContextItemSelected(@NonNull MenuItem item) {
+        super.onContextItemSelected(item);
+        if(item.getItemId() == adapter_all_comments.ID_DELETE_COMMENT){
+            Model_Comments comment = commentslist.get(item.getOrder());
+            Log.d("bbbbbbbbbbbbb","Comment clicked"+comment.getComment());
+            Toast.makeText(this, "Comment clicked"+comment.getComment(), Toast.LENGTH_SHORT).show();
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

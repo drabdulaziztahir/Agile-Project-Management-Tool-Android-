@@ -1,6 +1,7 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 
 import android.content.Context;
+import android.view.ContextMenu;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,6 +18,7 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 public class Adapter_All_Comments extends RecyclerView.Adapter<Adapter_All_Comments.ViewHolder_All_Comments> {
     List<Model_Comments> list;
     Context context;
+    public final int ID_DELETE_COMMENT=0;
     public Adapter_All_Comments(List<Model_Comments> list) {
         this.list = list;
     }
@@ -40,12 +42,26 @@ public class Adapter_All_Comments extends RecyclerView.Adapter<Adapter_All_Comme
         return list.size();
     }
 
-    public class ViewHolder_All_Comments extends RecyclerView.ViewHolder {
+    public class ViewHolder_All_Comments extends RecyclerView.ViewHolder implements View.OnCreateContextMenuListener {
         TextView tvTime, tvComment;
         public ViewHolder_All_Comments(@NonNull View itemView) {
             super(itemView);
             tvTime = itemView.findViewById(R.id.row_rv_comment_tv_time);
             tvComment = itemView.findViewById(R.id.row_rv_comment_tvcomment);
+
+            itemView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+
+                }
+            });
+
+            itemView.setOnCreateContextMenuListener(this);
+        }
+
+        @Override
+        public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
+            menu.add(0,ID_DELETE_COMMENT,getAdapterPosition(),"Delete");
         }
     }
 }

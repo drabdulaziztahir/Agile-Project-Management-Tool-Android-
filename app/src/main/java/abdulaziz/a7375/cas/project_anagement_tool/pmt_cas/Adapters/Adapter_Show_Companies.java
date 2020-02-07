@@ -68,14 +68,14 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
     public class ViewHolder_Show_Companies extends RecyclerView.ViewHolder implements View.OnCreateContextMenuListener {
         TextView tvName, tvDescription;
         ImageView ivCompanyLogo;
-        Button btnManageRequests;
+        Button tv_manage_company_requests;
 
         public ViewHolder_Show_Companies(@NonNull View itemView) {
             super(itemView);
             tvName = itemView.findViewById(R.id.row_company_name);
             tvDescription = itemView.findViewById(R.id.row_company_description);
             ivCompanyLogo = itemView.findViewById(R.id.imageView2);
-            btnManageRequests = itemView.findViewById(R.id.btn_manage_company_requests);
+            tv_manage_company_requests = itemView.findViewById(R.id.tv_manage_company_requests);
 
             itemView.setOnCreateContextMenuListener(this);
             itemView.setOnClickListener(new View.OnClickListener() {
@@ -88,7 +88,7 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
                 }
             });
 
-            btnManageRequests.setOnClickListener(new View.OnClickListener() {
+            tv_manage_company_requests.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     Intent intent = new Intent(context, Activity_Manage_Developer_Requests.class);

@@ -62,7 +62,6 @@ public class Activity_SignIn extends AppCompatActivity {
     private static final int RC_SIGN_IN = 13;
     private GoogleSignInOptions gso;
     private GoogleSignInClient mGoogleSignInClient;
-    boolean userAlreadyExists = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -144,6 +143,7 @@ public class Activity_SignIn extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(Activity_SignIn.this, Activity_SignUp.class));
+                finish();
             }
         });
 

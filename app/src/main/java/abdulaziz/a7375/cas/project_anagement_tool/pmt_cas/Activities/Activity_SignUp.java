@@ -193,6 +193,7 @@ public class Activity_SignUp extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 startActivity(new Intent(Activity_SignUp.this, Activity_SignIn.class));
+                finish();
             }
         });
     }

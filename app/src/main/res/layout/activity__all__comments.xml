@@ -7,30 +7,18 @@
     android:layout_height="match_parent">
 
     <!-- A horizontal line between the chatbox and RecyclerView -->
-    <View
-        android:id="@+id/view2"
-        android:layout_width="0dp"
-        android:layout_height="2dp"
-        android:background="#dfdfdf"
-        app:layout_constraintBottom_toTopOf="@+id/guideline24"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent" />
-
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline24"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.92" />
+        app:layout_constraintGuide_percent="0.90" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
 
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginStart="8dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginBottom="4dp"
         android:background="@color/color_light"
         android:padding="4dp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -41,19 +29,19 @@
         <EditText
             android:id="@+id/all_comments_et_comment"
             android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_marginEnd="8dp"
-            android:ems="10"
+            android:layout_height="wrap_content"
             android:hint="Write a Comment..."
-            android:inputType="textPersonName"
+            android:inputType="text"
+            android:padding="15dp"
             android:outlineProvider="none"
+            android:background="@null"
             android:singleLine="true"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/all_comments_btn_post"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <TextView
+        <ImageView
             android:id="@+id/all_comments_btn_post"
             android:layout_width="30dp"
             android:layout_height="30dp"
@@ -62,7 +50,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.41" />
+             />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

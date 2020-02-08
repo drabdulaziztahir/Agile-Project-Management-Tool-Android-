@@ -5,7 +5,9 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -34,8 +36,9 @@ public class Activity_All_Comments extends AppCompatActivity {
     List<Model_Comments> commentslist;
     RecyclerView rvComments;
     Adapter_All_Comments adapter_all_comments;
-    TextView tvPost, tvBackLogName;
-    EditText etComment;
+    TextView tvBackLogName; EditText etComment;
+    ImageView ivPost;
+
 
     @Override
     public boolean onContextItemSelected(@NonNull MenuItem item) {
@@ -60,7 +63,7 @@ public class Activity_All_Comments extends AppCompatActivity {
 
         commentslist = new ArrayList<>();
         rvComments = findViewById(R.id.rv_all_comments);
-        tvPost = findViewById(R.id.all_comments_btn_post);
+        ivPost = findViewById(R.id.all_comments_btn_post);
         etComment = findViewById(R.id.all_comments_et_comment);
         tvBackLogName = findViewById(R.id.all_comments_tvBackLogName);
 
@@ -77,7 +80,7 @@ public class Activity_All_Comments extends AppCompatActivity {
 
         Log.d("ooooooooo", "BackLog Id......" + backlogid);
 
-        tvPost.setOnClickListener(new View.OnClickListener() {
+        ivPost.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 String commentText = etComment.getText().toString();
@@ -87,7 +90,7 @@ public class Activity_All_Comments extends AppCompatActivity {
 
                     //Getting current date and time
                     Calendar c = Calendar.getInstance();
-                    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("HH:mm");
                     String date = simpleDateFormat.format(c.getTime());
 
                     //Preparing comment
@@ -103,9 +106,12 @@ public class Activity_All_Comments extends AppCompatActivity {
                             Toast.makeText(Activity_All_Comments.this, "Commented successfully", Toast.LENGTH_SHORT).show();
                         }
                     });
+                    etComment.setText("");
 
                 }
             }
+
+
         });
 
         MyFireBase.getCommentRefOnBackLog(backlogid).addValueEventListener(new ValueEventListener() {

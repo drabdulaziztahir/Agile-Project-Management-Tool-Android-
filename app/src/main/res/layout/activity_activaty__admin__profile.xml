@@ -10,11 +10,11 @@
         android:id="@+id/cover"
         android:layout_width="0dp"
         android:layout_height="96dp"
+        android:background="@drawable/all_projects_gradient"
         android:scaleType="centerCrop"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:background="@drawable/all_projects_gradient" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <de.hdodenhof.circleimageview.CircleImageView
         android:id="@+id/photo"
@@ -83,5 +83,15 @@
         app:layout_constraintTop_toBottomOf="@+id/textView49">
 
     </androidx.recyclerview.widget.RecyclerView>
+
+    <TextView
+        android:id="@+id/tv_edit_admin_profile"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="16dp"
+        android:text="Edit"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cover" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

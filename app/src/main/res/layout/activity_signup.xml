@@ -91,6 +91,8 @@
                         android:layout_width="250dp"
                         android:layout_height="wrap_content"
                         android:hint="Email"
+                        android:textColor="@color/colorWhite"
+                        android:textColorHint="@color/colorWhite"
                         android:inputType="textEmailAddress"
                         android:textCursorDrawable="@color/colorWhite"
                         android:textSize="20dp" />
@@ -122,6 +124,7 @@
                         android:layout_width="250dp"
                         android:layout_height="wrap_content"
                         android:hint="Password"
+                        android:textColor="@color/colorWhite"
                         android:inputType="textPassword"
                         android:textColorHint="@color/colorWhite"
                         android:textCursorDrawable="@color/colorWhite"

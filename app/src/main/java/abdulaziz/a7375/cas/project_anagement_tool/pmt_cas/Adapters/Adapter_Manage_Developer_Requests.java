@@ -72,6 +72,7 @@ public class Adapter_Manage_Developer_Requests extends RecyclerView.Adapter<Adap
                         public void onSuccess(Void aVoid) {
                             Toast.makeText(context, "Added to your Company", Toast.LENGTH_SHORT).show();
                             list.remove(getAdapterPosition());
+                            notifyItemRemoved(getAdapterPosition());
                             dialog.dismiss();
                         }
                     });
@@ -88,6 +89,7 @@ public class Adapter_Manage_Developer_Requests extends RecyclerView.Adapter<Adap
                         public void onSuccess(Void aVoid) {
                             Toast.makeText(context, "Rejected", Toast.LENGTH_SHORT).show();
                             list.remove(getAdapterPosition());
+                            notifyItemRemoved(getAdapterPosition());
                             dialog.dismiss();
                         }
                     });

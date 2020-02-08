@@ -23,7 +23,9 @@ import com.google.firebase.database.DatabaseReference;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
@@ -40,6 +42,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
     private Context context;
     OnBackLogListener mOnBackLogListener;
     private ItemTouchHelper mTouchHelper;
+    public static HashMap<String, String> mapDeveloperImageUrls = new HashMap<>();
 
     public void setTouchHelper(ItemTouchHelper touchHelper) {
         this.mTouchHelper = touchHelper;
@@ -48,6 +51,9 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
     public Adapter_All_BackLogs(List<Model_BackLog> list_backlogs, OnBackLogListener OnBackLogListener) {
         this.list_backlogs = list_backlogs;
         this.mOnBackLogListener = OnBackLogListener;
+    }
+    public static void setDeveloperImages(HashMap<String,String> map){
+        mapDeveloperImageUrls = map;
     }
 
     @NonNull
@@ -67,11 +73,12 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
 
         if (!backLog.getAssignee_thumbnail().isEmpty()) {
             Glide.with(context)
-                    .load(backLog.getAssignee_thumbnail())
+                    .load(getImage(backLog.getAssignee_id()))
                     .into(holder.iv_assignee);
         } else {
             holder.iv_assignee.setImageResource(R.drawable.ic_person);
         }
+
         //------------Download thumbnail and set here---------------
         //model__backLog.getAssignee_thumbnail();
         //holder.iv_assignee.setImageResource();
@@ -85,7 +92,6 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                 backLog.setExpanded(!backLog.isExpanded());
                 holder.comments_container.setVisibility(backLog.isExpanded() ? View.VISIBLE : View.GONE);
 
-
                 if (backLog.isExpanded())
                     holder.comments_container.setVisibility(View.VISIBLE);
                 else
@@ -94,6 +100,9 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
             }
         });
 
+    }
+    public String getImage(String developerKey){
+        return mapDeveloperImageUrls.get(developerKey);
     }
 
     @Override

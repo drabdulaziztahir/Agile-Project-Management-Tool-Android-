@@ -12,7 +12,10 @@ import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
@@ -20,11 +23,18 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 public class Adapter_Show_BackLogs_Active_Sprint extends RecyclerView.Adapter<Adapter_Show_BackLogs_Active_Sprint.ViewHolder_Show_BackLog> {
     private List<Model_BackLog> backLogList;
     private Context context;
+    public static Map<String, String> mapDeveloperImageUrl;
 
     public Adapter_Show_BackLogs_Active_Sprint(List<Model_BackLog> backLogList, Context context) {
         this.backLogList = backLogList;
+        Log.d("xxxxxxxxxxxx","Adapter called"+backLogList.size());
         this.context = context;
     }
+
+    public static void setDeveloperImages(HashMap<String,String> map){
+        mapDeveloperImageUrl = map;
+    }
+
 
     @NonNull
     @Override
@@ -43,10 +53,10 @@ public class Adapter_Show_BackLogs_Active_Sprint extends RecyclerView.Adapter<Ad
         Log.d("aaaaaaaaaaaaaaaaaaa",backLog.getBackLogName()+backLog.getCurrentStatus()+backLog.getAssignee_id()+backLog.getAssignee_thumbnail());
         if (!backLog.getAssignee_thumbnail().isEmpty()){
             Glide.with(context)
-                    .load(backLog.getAssignee_thumbnail())
+                    .load(getImage(backLog.getAssignee_id()))
                     .into(holder.ivAssignee);
         }else{
-            holder.ivAssignee.setImageResource(R.drawable.ic_person);
+            holder.ivAssignee.setImageDrawable(context.getDrawable(R.drawable.ic_person));
         }
         if (backLog.getCurrentStatus().equalsIgnoreCase("ToDo")){
             holder.cardStatus.setCardBackgroundColor(context.getResources().getColor(R.color.todoTask));
@@ -57,6 +67,9 @@ public class Adapter_Show_BackLogs_Active_Sprint extends RecyclerView.Adapter<Ad
             holder.cardStatus.setCardBackgroundColor(context.getResources().getColor(R.color.doneTask));
         }
 
+    }
+    public String getImage(String developerKey){
+        return mapDeveloperImageUrl.get(developerKey);
     }
 
     @Override
@@ -77,7 +90,6 @@ public class Adapter_Show_BackLogs_Active_Sprint extends RecyclerView.Adapter<Ad
             tvBackLogStatus = itemView.findViewById(R.id.tvBackLogStatus);
             ivAssignee = itemView.findViewById(R.id.ivAssignee);
             cardStatus = itemView.findViewById(R.id.card_status);
-            //itemView.findViewById(R.id.);
         }
     }
 }

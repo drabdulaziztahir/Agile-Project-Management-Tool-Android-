@@ -44,45 +44,43 @@ public class Activity_Manage_Developer_Requests extends AppCompatActivity {
         adapter = new Adapter_Manage_Developer_Requests(adapterList, companyKey);
         rvManageDeveloper.setAdapter(adapter);
 
-        MyFireBase.COMPANY_REFERENCE.child(companyKey).child("Developers").addListenerForSingleValueEvent(new ValueEventListener() {
+        MyFireBase.COMPANY_REFERENCE.child(companyKey).child("Developers").addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
 
-                    if (snapshot.getKey()!=null) {
+                    if (snapshot.getKey() != null) {
                         Log.d("ffffffffff", snapshot.toString());
-                        if (snapshot.getValue().equals("Request_Is_Pending")){
+                        if (snapshot.getValue().equals("Request_Is_Pending")) {
                             developerKeys.add(snapshot.getKey());
                         }
-
                     }
                 }
-                MyFireBase.DEVELOPERS_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
+                MyFireBase.DEVELOPERS_REFERENCE.addValueEventListener(new ValueEventListener() {
                     @Override
                     public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                         for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                             Model_Developer developer = snapshot.getValue(Model_Developer.class);
                             developerList.add(developer);
-                            Log.d("ffffffffff", "Gettitng developer"+developer.getName());
+                            Log.d("ffffffffff", "Gettitng developer" + developer.getName());
                         }
                         for (Model_Developer developer : developerList) {
-                            Log.d("fffffffffffff", "Loop is running" +developerList.size()+"Developer keys "+developerKeys.size());
+                            Log.d("fffffffffffff", "Loop is running" + developerList.size() + "Developer keys " + developerKeys.size());
                             if (developerKeys.contains(developer.getUid())) {
-                                Log.d("fffffffffffff", "Developer contains developer id..."+developer.getUid());
+                                Log.d("fffffffffffff", "Developer contains developer id..." + developer.getUid());
                                 if (!adapterList.contains(developer)) {
                                     adapterList.add(developer);
-                                    Log.d("fffffffffffff", "Developer"+developer.getUid());
+                                    Log.d("fffffffffffff", "Developer" + developer.getUid());
                                 }
                             }
                         }
-                        if (adapterList.isEmpty()){
+                        if (adapterList.isEmpty()) {
                             //Show something...
 
-                        }else{
+                        } else {
                             rvManageDeveloper.setVisibility(View.VISIBLE);
                             adapter.notifyDataSetChanged();
                         }
-
 
                     }
 
@@ -95,7 +93,6 @@ public class Activity_Manage_Developer_Requests extends AppCompatActivity {
 
             @Override
             public void onCancelled(@NonNull DatabaseError databaseError) {
-
             }
         });
     }

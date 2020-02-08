@@ -1,8 +1,5 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
-import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -11,6 +8,9 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
@@ -41,7 +41,6 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
             devSelectedCompanyId = intent.getStringExtra("SelectedCompanyId");
             devSelectedCompanyName = intent.getStringExtra("SelectedCompanyName");
         }
-
 
         sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
 
@@ -104,7 +103,7 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
 
                 } else {
                     Model_Developer developer = new Model_Developer(username, "My Description", false);
-                    developer.setDeveloperThumbnail("No thumbnail added");
+                    developer.setDeveloperThumbnail("");
                     developer.setUid(userPrimaryKey);
 
                     if (userPrimaryKey != null) {
@@ -125,21 +124,21 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
                                             //.child("Status")
                                             .setValue("Request_Is_Pending")
                                             .addOnCompleteListener(new OnCompleteListener<Void>() {
-                                        @Override
-                                        public void onComplete(@NonNull Task<Void> task) {
-                                            if (task.isSuccessful()){
-                                                editor = sharedPreferences.edit();
-                                                editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting),true);
-                                                editor.putString(getString(R.string.Shared_Preferences_Key_Developer_Waiting_CompanyId),devSelectedCompanyId);
-                                                editor.apply();
-                                                Intent intent1 = new Intent(Activity_SignUp_Step2.this, Activity_Developer_Approval.class);
-                                                intent1.putExtra("CompanyName", devSelectedCompanyName);
-                                                intent1.putExtra("CompanyId", devSelectedCompanyId);
-                                                intent1.putExtra("RequestedDeveloperId", userPrimaryKey);
-                                                startActivity(intent1);
-                                            }
-                                        }
-                                    });
+                                                @Override
+                                                public void onComplete(@NonNull Task<Void> task) {
+                                                    if (task.isSuccessful()) {
+                                                        editor = sharedPreferences.edit();
+                                                        editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting), true);
+                                                        editor.putString(getString(R.string.Shared_Preferences_Key_Developer_Waiting_CompanyId), devSelectedCompanyId);
+                                                        editor.apply();
+                                                        Intent intent1 = new Intent(Activity_SignUp_Step2.this, Activity_Developer_Approval.class);
+                                                        intent1.putExtra("CompanyName", devSelectedCompanyName);
+                                                        intent1.putExtra("CompanyId", devSelectedCompanyId);
+                                                        intent1.putExtra("RequestedDeveloperId", userPrimaryKey);
+                                                        startActivity(intent1);
+                                                    }
+                                                }
+                                            });
                                     //FirebaseDatabase database1 = FirebaseDatabase.getInstance().getReference();
                                     //Goto Admin page
                                     Intent intent = new Intent(Activity_SignUp_Step2.this, Activity_All_Companies.class);
@@ -166,5 +165,4 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
 
     public void gotoNext(Object obj) {
     }
-
 }

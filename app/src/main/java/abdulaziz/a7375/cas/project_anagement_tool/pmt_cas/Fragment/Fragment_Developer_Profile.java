@@ -41,6 +41,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Map;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
@@ -85,7 +86,6 @@ public class Fragment_Developer_Profile extends Fragment {
                 Uri resultUri = result.getUri();
                 //file path for saving image cropped //it will be projectKey to identity it
                 final File actualImageFile = new File(resultUri.getPath());
-
                 Bitmap bitmap = new Compressor(getContext())
                         .setMaxHeight(200)
                         .setMaxWidth(200)
@@ -100,15 +100,12 @@ public class Fragment_Developer_Profile extends Fragment {
                 //reference in storage
                 final StorageReference filePath = firebaseStorage.child("Users").child("Developers").child(developer.getUid() + ".jpg");
                 final StorageReference filePathforthumbs = firebaseStorage.child("Users").child("Developers").child(developer.getUid() + ".jpg");
-
                 Log.d("sssssssssssssss", "File path . ." + filePath.toString() + "File path for thumbs . . " + filePathforthumbs + "Uri result" + resultUri.toString());
                 filePath.putFile(resultUri).addOnCompleteListener(new OnCompleteListener<UploadTask.TaskSnapshot>() {
                     @Override
                     public void onComplete(@NonNull final Task<UploadTask.TaskSnapshot> task) {
-
                         Log.d("sssssssssssssss", task.isSuccessful() + "Is task successful");
                         //    firebaseStorage
-
                         if (task.isSuccessful()) {
                             //getting download link for image
 
@@ -117,10 +114,11 @@ public class Fragment_Developer_Profile extends Fragment {
                                 public void onSuccess(Uri uri) {
                                     Log.d("sssssssssssssss", task.isSuccessful() + "Is task successful");
                                     imageUrl = uri.toString();
-                                    Log.d("ssssssssssssss",imageUrl.toString());
-//                                    Map<String, Object> updateurlmapforimage = new HashMap<String, Object>();
-//                                    updateurlmapforimage.put("projectImages", dowloadlinkforimage);
-//                                    mRef.child("Projects").child(companyKey).child(projectPushKey).updateChildren(updateurlmapforimage);
+
+                                    Log.d("ssssssssssssss", imageUrl.toString());
+                                    Map<String, Object> updateurlmapforimage = new HashMap<String, Object>();
+                                    updateurlmapforimage.put("developerThumbnail", imageUrl);
+                                    MyFireBase.DEVELOPERS_REFERENCE.child(developer.getUid()).updateChildren(updateurlmapforimage);
 
                                 }
                             });
@@ -134,9 +132,7 @@ public class Fragment_Developer_Profile extends Fragment {
                                                                                                 @Override
                                                                                                 public void onSuccess(Uri uri) {
                                                                                                     thumbImg = uri.toString();
-//                                                                                                    Map<String, Object> updateurlmapforthumb = new HashMap<>();
-//                                                                                                    updateurlmapforthumb.put("projectImageThumb", downloadurlforThumbnail);
-//
+
                                                                                                     Glide.with(getContext())
                                                                                                             .load(thumbImg)
                                                                                                             .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
@@ -242,6 +238,7 @@ public class Fragment_Developer_Profile extends Fragment {
                 developer = dataSnapshot.getValue(Model_Developer.class);
                 Log.d("zxzxzxzxzx", "Developer...." + developer.getUid());
                 tvName.setText(developer.getName());
+
                 //tvAllTasks.setText();
                 if (developer.getEmail() != null) {
                     tvEmail.setText(developer.getEmail());
@@ -262,8 +259,9 @@ public class Fragment_Developer_Profile extends Fragment {
                     tvSkills.setText(developer.getSkills());
                 } else {
                     tvExperience.setText("No Skills added.");
+                }if (!developer.getDeveloperThumbnail().isEmpty()){
+                    Glide.with(getContext()).load(developer.getDeveloperThumbnail()).into(ivDeveloperImage);
                 }
-
 
                 int doneTasks = (developer.getDoneTasks());
                 int allTasks = developer.getAssignedTasks();

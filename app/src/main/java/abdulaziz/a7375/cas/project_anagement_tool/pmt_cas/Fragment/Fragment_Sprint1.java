@@ -1,7 +1,6 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment;
 
 import android.app.AlertDialog;
-import android.app.Dialog;
 import android.content.DialogInterface;
 import android.os.Bundle;
 import android.util.Log;
@@ -26,12 +25,13 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_BackLogs;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Show_BackLogs_Active_Sprint;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Sprint;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -45,6 +45,7 @@ public class Fragment_Sprint1 extends Fragment {
     private RecyclerView rvBackLogs;
     Adapter_Show_BackLogs_Active_Sprint adapterBackLogs;
     public static boolean isThereActiveSprint;
+    HashMap<String, String> mapDevelopersImageUrl;
     View view;
 
     @Nullable
@@ -53,6 +54,7 @@ public class Fragment_Sprint1 extends Fragment {
         view = inflater.inflate(R.layout.fragment_sprint_1, null);
 
         backLogsKeys = new ArrayList<>();
+        mapDevelopersImageUrl = new HashMap<>();
         tvSprintHeading = view.findViewById(R.id.tv_sprint_heading);
         tvSprintDescription = view.findViewById(R.id.tv_sprint_description);
         tvSprintDaysLeft = view.findViewById(R.id.tv_sprint_days_left);
@@ -63,6 +65,7 @@ public class Fragment_Sprint1 extends Fragment {
         rvBackLogs = view.findViewById(R.id.rv_show_backlogs_active_sprint);
         rvBackLogs.setHasFixedSize(true);
         rvBackLogs.setLayoutManager(new LinearLayoutManager(view.getContext()));
+
 
         tvEndSprintNow.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -138,30 +141,40 @@ public class Fragment_Sprint1 extends Fragment {
                     if (backLogsKeys.contains(snapshot.getKey())) {
                         Model_BackLog model_backLog = snapshot.child("BackLogProfile").getValue(Model_BackLog.class);
                         backLogsInActiveSprint.add(model_backLog);
+                        mapDevelopersImageUrl.put(model_backLog.getAssignee_id(),"");
                     }
                 }
 
-                adapterBackLogs = new Adapter_Show_BackLogs_Active_Sprint(backLogsInActiveSprint, getContext());
-                rvBackLogs.setAdapter(adapterBackLogs);
-//                    for (DataSnapshot snapshot1 : dataSnapshot.getChildren()) {
-//                        Model_BackLog model_backLog = snapshot1.child("BackLogProfile").getValue(Model_BackLog.class);
-//                        if (!backLogsInActiveSprint.contains(model_backLog)) {
-//                            backLogsInActiveSprint.add(model_backLog);
-//                            Log.d("fffffffffff", backLogsInActiveSprint.get(0).getBackLogName()+backLogsInActiveSprint.get(0).getBackLogId());
-//                        }
-//                    }
-//
-                //adapterBackLogs.notifyDataSetChanged();
-            }
+                MyFireBase.DEVELOPERS_REFERENCE.addValueEventListener(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                        for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                            Model_Developer developer = snapshot.getValue(Model_Developer.class);
+                            if (mapDevelopersImageUrl.containsKey(developer.getUid())) {
+                                mapDevelopersImageUrl.put(developer.getUid(), developer.getDeveloperThumbnail());
+                            }
+                        }
+                        adapterBackLogs = new Adapter_Show_BackLogs_Active_Sprint(backLogsInActiveSprint,getContext());
+                        Adapter_Show_BackLogs_Active_Sprint.setDeveloperImages(mapDevelopersImageUrl);
+                        rvBackLogs.setAdapter(adapterBackLogs);
 
-            @Override
-            public void onCancelled(@NonNull DatabaseError databaseError) {
+                    }
 
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                    }
+                });
             }
-        });
+                @Override
+                public void onCancelled (@NonNull DatabaseError databaseError){
+
+                }
+            });
 
     }
-    private void changeUi(){
+
+    private void changeUi() {
         Toast.makeText(getContext(), "There is no active sprint", Toast.LENGTH_SHORT).show();
         LinearLayout activeSprint = view.findViewById(R.id.active_sprint_container);
         activeSprint.setVisibility(View.GONE);

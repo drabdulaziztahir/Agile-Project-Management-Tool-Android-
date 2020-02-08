@@ -31,6 +31,7 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
@@ -40,7 +41,9 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivit
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_BackLogs;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets.Bottom_Sheet_Assignee;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Dialogs.Common_Alerts;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import it.xabaras.android.recyclerview.swipedecorator.RecyclerViewSwipeDecorator;
 
@@ -53,12 +56,13 @@ public class Fragment_BackLogs extends Fragment {
     private ItemTouchHelper itemTouchHelper;
     private Dialog alertDialog;
     private LottieAnimationView lottieAnimationView;
+    private HashMap<String, String> mapDevelopersImageUrl;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull final LayoutInflater inflater, @Nullable final ViewGroup container, @Nullable Bundle savedInstanceState) {
         mRef = FirebaseDatabase.getInstance().getReference("PMT_CAS");
-
+        mapDevelopersImageUrl = new HashMap<>();
         //downloads and saves its data upto 10mb
         mRef.keepSynced(true);
         projectKey = MainActivity.projectKey;
@@ -103,9 +107,9 @@ public class Fragment_BackLogs extends Fragment {
             }
         });
 
-        if (MainActivity.isCurrentUserAdmin){
+        if (MainActivity.isCurrentUserAdmin) {
             createSwipeToDelete();
-        }else{
+        } else {
             add_new_backLog.hide();
         }
 
@@ -246,20 +250,39 @@ public class Fragment_BackLogs extends Fragment {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
-
-
-                    backLogsList.add(snapshot.child("BackLogProfile").getValue(Model_BackLog.class));
+                    Model_BackLog backLog = snapshot.child("BackLogProfile").getValue(Model_BackLog.class);
+                    backLogsList.add(backLog);
                     mBackLogAdapter.notifyDataSetChanged();
+                    mapDevelopersImageUrl.put(backLog.getAssignee_id(), "");
 
                 }
+                MyFireBase.DEVELOPERS_REFERENCE.addValueEventListener(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                        for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                            Model_Developer developer = snapshot.getValue(Model_Developer.class);
+                            if (mapDevelopersImageUrl.containsKey(developer.getUid())) {
+                                mapDevelopersImageUrl.put(developer.getUid(), developer.getDeveloperThumbnail());
+                            }
+                        }
+                        Adapter_All_BackLogs.setDeveloperImages(mapDevelopersImageUrl);
+                        mBackLogAdapter.notifyDataSetChanged();
+
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                    }
+                });
             }
+
 
             @Override
             public void onCancelled(@NonNull DatabaseError databaseError) {
 
             }
         });
-
     }
 
     @Override

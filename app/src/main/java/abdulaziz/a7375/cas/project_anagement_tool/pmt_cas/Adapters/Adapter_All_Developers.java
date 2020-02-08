@@ -50,7 +50,7 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
 
         if (!developer.getDeveloperThumbnail().isEmpty()) {
             Glide.with(context)
-                    .load(developer.getPicture())
+                    .load(developer.getDeveloperThumbnail())
                     .into(holder.iv_developer_picture);
         } else {
             holder.iv_developer_picture.setImageResource(R.drawable.ic_person);

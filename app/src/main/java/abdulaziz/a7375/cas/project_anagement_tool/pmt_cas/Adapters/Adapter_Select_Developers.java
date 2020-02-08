@@ -8,9 +8,11 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import com.airbnb.lottie.LottieAnimationView;
+
+import com.bumptech.glide.Glide;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,15 +31,15 @@ public class Adapter_Select_Developers extends RecyclerView.Adapter<Adapter_Sele
         this.mDeveloperOnClick = mDeveloperOnClick;
     }
 
-    public interface DeveloperOnClick{
-        void developerOnClick(int position,String id);
+    public interface DeveloperOnClick {
+        void developerOnClick(int position, String id);
     }
 
     @NonNull
     @Override
     public Select_Developers_ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         context = parent.getContext();
-        return new Select_Developers_ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.rc_select_developers, parent,false));
+        return new Select_Developers_ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.rc_select_developers, parent, false));
     }
 
     @Override
@@ -45,7 +47,13 @@ public class Adapter_Select_Developers extends RecyclerView.Adapter<Adapter_Sele
         final Model_Developer developer = list.get(position);
         holder.tvName.setText(developer.getName());
         holder.tvDescription.setText(developer.getName());
-        //holder.iv_developer_picture.setImageDrawable(Drawable.createFromPath(context.getResources().getResourceName(R.drawable.ic_android_black_24dp)));
+
+        if (!developer.getDeveloperThumbnail().isEmpty()) {
+            Glide.with(context).load(developer.getDeveloperThumbnail()).into(holder.iv_developer_picture);
+        } else {
+            holder.iv_developer_picture.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_person, null));
+        }
+
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -53,12 +61,12 @@ public class Adapter_Select_Developers extends RecyclerView.Adapter<Adapter_Sele
                 if (developer.isSelected()) {
                     Toast.makeText(context, "Added to Project", Toast.LENGTH_SHORT).show();
                     holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.grey));
-                   } else {
+                } else {
                     Toast.makeText(context, "Removed from Project", Toast.LENGTH_SHORT).show();
                     holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.white));
                     //holder.lottieDone.playAnimation();
                 }
-                list.set(position,developer);
+                list.set(position, developer);
 
             }
         });
@@ -69,12 +77,12 @@ public class Adapter_Select_Developers extends RecyclerView.Adapter<Adapter_Sele
         return list.size();
     }
 
-    public List<String> getCurrentList(){
+    public List<String> getCurrentList() {
         List<String> returnList = new ArrayList<>();
-        for (Model_Developer developer : list){
-            Log.d("zzzzzzzzz","step1");
-            if (developer.isSelected()){
-                Log.d("zzzzzzzzz","step2"+developer.isSelected()+developer.getUid());
+        for (Model_Developer developer : list) {
+            Log.d("zzzzzzzzz", "step1");
+            if (developer.isSelected()) {
+                Log.d("zzzzzzzzz", "step2" + developer.isSelected() + developer.getUid());
                 returnList.add(developer.getUid());
             }
         }
@@ -91,12 +99,11 @@ public class Adapter_Select_Developers extends RecyclerView.Adapter<Adapter_Sele
             tvDescription = itemView.findViewById(R.id.tv_developer_description);
             iv_developer_picture = itemView.findViewById(R.id.iv_developer_picture);
 
-
             itemView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     Toast.makeText(context, "Developer.....", Toast.LENGTH_SHORT).show();
-                    mDeveloperOnClick.developerOnClick(getAdapterPosition(),list.get(getAdapterPosition()).getUid());
+                    mDeveloperOnClick.developerOnClick(getAdapterPosition(), list.get(getAdapterPosition()).getUid());
                 }
             });
         }

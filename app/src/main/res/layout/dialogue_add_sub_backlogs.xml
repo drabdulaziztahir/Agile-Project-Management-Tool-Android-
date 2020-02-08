@@ -53,25 +53,28 @@
 
 
             <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginTop="30dp"
+                android:layout_marginTop="20dp"
                 android:orientation="horizontal"
-                android:padding="10dp">
+                android:padding="15dp"
+                android:layout_weight="10">
 
                 <Button
                     android:id="@+id/btnAdd_dialogue_add_new_sub_Bl"
 
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
+                    android:layout_weight="5"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="50dp"
-                    android:text="Add" />
+                    android:text="Add"
+                    android:layout_marginEnd="10dp"/>
 
                 <Button
                     android:id="@+id/btnCancel_dialogue_add_new_sub_Bl"
-
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
+                    android:layout_weight="5"
+                    android:layout_marginStart="10dp"
                     android:layout_height="wrap_content"
                     android:text="Cancel" />
 

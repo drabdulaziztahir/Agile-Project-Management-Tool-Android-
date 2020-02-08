@@ -7,287 +7,272 @@
     android:background="@color/color_light"
     tools:context=".Activities.Activity_Add_New_BackLog">
 
-    <androidx.cardview.widget.CardView
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:layout_marginBottom="8dp"
-        app:cardCornerRadius="15dp"
-        app:cardElevation="8dp"
-        app:layout_constraintBottom_toTopOf="@+id/guideline17"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.52"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/guideline16">
+        android:scrollbars="none">
 
-        <ScrollView
+
+        <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_marginBottom="8dp"
-            android:scrollbars="none">
+            android:layout_height="match_parent">
 
-
-            <androidx.cardview.widget.CardView
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
 
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <LinearLayout
+                    android:id="@+id/linearLayout4"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/outer_border"
+                    android:orientation="vertical"
+                    android:padding="10dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
 
                     <LinearLayout
-                        android:id="@+id/linearLayout4"
+
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_marginTop="16dp"
-                        android:layout_marginEnd="8dp"
-                        android:background="@drawable/outer_border"
-                        android:orientation="vertical"
-                        android:padding="10dp"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent">
+                        android:orientation="horizontal">
 
                         <LinearLayout
 
-                            android:layout_width="match_parent"
+
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:orientation="horizontal">
+                            android:orientation="vertical">
 
-                            <LinearLayout
-
-
+                            <EditText
+                                android:id="@+id/backlog_name_add_new_bl"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:orientation="vertical">
-
-                                <EditText
-                                    android:id="@+id/backlog_name_add_new_bl"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:hint="title of backLog"
-                                    android:textSize="16sp"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:padding="5dp"
-                                    android:text="status"
-                                    android:textSize="16sp"
-                                    android:textStyle="bold" />
-
-                                <TextView
-                                    android:id="@+id/tv_bl_status_add_new_bl"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                   android:text="Todo"
-                                    android:paddingLeft="20dp" />
-                            </LinearLayout>
-
-                            <LinearLayout
-
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:orientation="vertical">
-
-                                <ImageView
-                                    android:id="@+id/iv_act_add_new_Bl"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:src="@drawable/person" />
-
-                            </LinearLayout>
-
-                        </LinearLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:padding="5dp"
-                            android:text="Descripton:"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-
-                        <EditText
-                            android:id="@+id/backlog_description_add_new_bl"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:hint="this is the desccription"
-                            android:paddingLeft="20dp" />
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/linearLayout5"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_marginTop="8dp"
-                        android:layout_marginEnd="8dp"
-                        android:background="@drawable/outer_border"
-                        android:orientation="vertical"
-                        android:padding="10dp"
-                        app:layout_constraintEnd_toEndOf="@+id/linearLayout4"
-                        app:layout_constraintStart_toStartOf="@+id/linearLayout4"
-                        app:layout_constraintTop_toBottomOf="@+id/linearLayout4">
-
-                        <TextView
-                            android:id="@+id/tvCommentsAddnewBackLog"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Comments"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-
-                        <EditText
-                            android:id="@+id/etComment_add_new_bl"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:hint="add comments here" />
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="right"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:gravity="right"
-                                android:text="Posted by:"
+                                android:hint="title of backLog"
+                                android:textSize="16sp"
                                 android:textStyle="bold" />
 
                             <TextView
-                                android:id="@+id/tvCommentBy_act_add_newBl"
-                                android:layout_width="match_parent"
+                                android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:gravity="right"
-                                android:text="You" />
+                                android:padding="5dp"
+                                android:text="status"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tv_bl_status_add_new_bl"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Todo"
+                                android:paddingLeft="20dp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/iv_act_add_new_Bl"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:src="@drawable/person" />
 
                         </LinearLayout>
 
                     </LinearLayout>
 
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="5dp"
+                        android:text="Descripton:"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
 
-                    <LinearLayout
-                        android:id="@+id/linearLayout7"
+                    <EditText
+                        android:id="@+id/backlog_description_add_new_bl"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:hint="this is the desccription"
+                        android:paddingLeft="20dp" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/linearLayout5"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/outer_border"
+                    android:orientation="vertical"
+                    android:padding="10dp"
+                    app:layout_constraintEnd_toEndOf="@+id/linearLayout4"
+                    app:layout_constraintStart_toStartOf="@+id/linearLayout4"
+                    app:layout_constraintTop_toBottomOf="@+id/linearLayout4">
+
+                    <TextView
+                        android:id="@+id/tvCommentsAddnewBackLog"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_marginTop="8dp"
-                        android:layout_marginEnd="8dp"
-                        android:background="@drawable/outer_border"
-                        android:orientation="vertical"
-                        android:padding="10dp"
-                        app:layout_constraintEnd_toEndOf="@+id/linearLayout4"
-                        app:layout_constraintStart_toStartOf="@+id/linearLayout4"
-                        app:layout_constraintTop_toBottomOf="@+id/linearLayout5">
+                        android:text="Comments"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etComment_add_new_bl"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="add comments here" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="right"
+                        android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/textView38"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Attachments"
-                            android:textSize="16sp"
+                            android:gravity="right"
+                            android:text="Posted by:"
                             android:textStyle="bold" />
 
-                        <androidx.recyclerview.widget.RecyclerView
-                            android:id="@+id/rv_attachments_list__add_new_bl"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="7dp"
-                            android:layout_marginTop="8dp"
-                            android:layout_marginEnd="8dp"
-                            android:visibility="gone" />
-
-                        <com.airbnb.lottie.LottieAnimationView
-                            android:id="@+id/lottie_nothing_to_show_act_add_newBl"
-                            android:layout_width="match_parent"
-                            android:layout_height="200dp"
-                            android:layout_marginEnd="16dp"
-                            android:background="@color/cardview_light_background"
-                            android:cropToPadding="false"
-                            android:minWidth="25dp"
-                            android:minHeight="25dp"
-                            android:scaleType="centerCrop"
-                            app:layout_constraintBottom_toBottomOf="@+id/linearLayout"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintTop_toTopOf="@+id/linearLayout"
-
-                            />
-
                         <TextView
-                            android:id="@+id/tvAddNewAttachMntBl_add_new_bl"
+                            android:id="@+id/tvCommentBy_act_add_newBl"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:gravity="center"
-                            android:padding="3dp"
-                            android:text="No attachments were added. Click here to Add new"
-                            android:textColor="#0625F1"
-                            android:textStyle="italic" />
+                            android:gravity="right"
+                            android:text="You" />
+
                     </LinearLayout>
 
-                    <LinearLayout
-                        android:id="@+id/linearLayout6"
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:id="@+id/linearLayout7"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/outer_border"
+                    android:orientation="vertical"
+                    android:padding="10dp"
+                    app:layout_constraintEnd_toEndOf="@+id/linearLayout4"
+                    app:layout_constraintStart_toStartOf="@+id/linearLayout4"
+                    app:layout_constraintTop_toBottomOf="@+id/linearLayout5">
+
+                    <TextView
+                        android:id="@+id/textView38"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
+                        android:text="Attachments"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rv_attachments_list__add_new_bl"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="7dp"
                         android:layout_marginTop="8dp"
                         android:layout_marginEnd="8dp"
-                        android:background="@drawable/outer_border"
-                        android:orientation="vertical"
-                        android:padding="10dp"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="@+id/linearLayout4"
-                        app:layout_constraintStart_toStartOf="@+id/linearLayout4"
-                        app:layout_constraintTop_toBottomOf="@+id/linearLayout7">
+                        android:visibility="gone" />
 
-                        <TextView
-                            android:id="@+id/tv_sub_bl_title_detail_act"
-                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                            android:layout_width="147dp"
-                            android:layout_height="26dp"
-                            android:text="SubTasks"
-                            android:textColor="#000000"
-                            android:textSize="12sp"
-                            android:textStyle="bold|italic" />
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:id="@+id/lottie_nothing_to_show_act_add_newBl"
+                        android:layout_width="match_parent"
+                        android:layout_height="200dp"
+                        android:layout_marginEnd="16dp"
+                        android:background="@color/cardview_light_background"
+                        android:cropToPadding="false"
+                        android:minWidth="25dp"
+                        android:minHeight="25dp"
+                        android:scaleType="centerCrop"
+                        app:layout_constraintBottom_toBottomOf="@+id/linearLayout"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@+id/linearLayout"
 
-                        <androidx.recyclerview.widget.RecyclerView
-                            android:id="@+id/rv_subtasks__add_new_bl"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content" />
+                        />
 
-                        <androidx.appcompat.widget.AppCompatButton
-                            android:id="@+id/btnSubAct__add_new_bl"
-                            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_gravity="end"
-                            android:background="#0D37B4"
-                            android:text="@string/click_here_to_add_subtasks"
-                            android:textAllCaps="true"
-                            android:textColor="#0C0CEE"
-                            android:textSize="12sp"
-                            android:textStyle="italic" />
+                    <TextView
+                        android:id="@+id/tvAddNewAttachMntBl_add_new_bl"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:padding="3dp"
+                        android:text="No attachments were added. Click here to Add new"
+                        android:textColor="#0625F1"
+                        android:textStyle="italic" />
+                </LinearLayout>
 
-                        <Button
+                <LinearLayout
+                    android:id="@+id/linearLayout6"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/outer_border"
+                    android:orientation="vertical"
+                    android:padding="10dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="@+id/linearLayout4"
+                    app:layout_constraintStart_toStartOf="@+id/linearLayout4"
+                    app:layout_constraintTop_toBottomOf="@+id/linearLayout7">
 
-                            android:id="@+id/btnCreateNewBLFinal"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="CREATE NEW BACKLOG" />
+                    <TextView
+                        android:id="@+id/tv_sub_bl_title_detail_act"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="147dp"
+                        android:layout_height="26dp"
+                        android:text="SubTasks"
+                        android:textColor="#000000"
+                        android:textSize="12sp"
+                        android:textStyle="bold|italic" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rv_subtasks__add_new_bl"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/btnSubAct__add_new_bl"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end"
+                        android:background="#0D37B4"
+                        android:text="@string/click_here_to_add_subtasks"
+                        android:textAllCaps="true"
+                        android:textColor="#0C0CEE"
+                        android:textSize="12sp"
+                        android:textStyle="italic" />
+
+                    <Button
+
+                        android:id="@+id/btnCreateNewBLFinal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="CREATE NEW BACKLOG" />
 
 
-                    </LinearLayout>
+                </LinearLayout>
 
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </androidx.cardview.widget.CardView>
-        </ScrollView>
-    </androidx.cardview.widget.CardView>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.cardview.widget.CardView>
+    </ScrollView>
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline16"

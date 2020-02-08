@@ -5,7 +5,6 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -95,6 +94,7 @@ public class Adapter_All_Sprints extends RecyclerView.Adapter<Adapter_All_Sprint
         map.put("active", true);
         map.put("status", "InProgress");
 
+        Log.d("sssssssssss",sprintId+MainActivity.projectKey);
         MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).child(sprintId).child("SprintInfo").updateChildren(map).addOnSuccessListener(new OnSuccessListener() {
             @Override
             public void onSuccess(Object o) {

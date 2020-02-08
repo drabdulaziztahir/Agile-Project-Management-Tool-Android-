@@ -52,7 +52,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="8dp"
-                android:text="Heading"
+                android:text="Finish startup."
                 android:textStyle="bold" />
 
             <TextView
@@ -67,15 +67,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/textView21"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Select Company" />
-            </LinearLayout>
+                android:orientation="horizontal"/>
 
             <EditText
                 android:id="@+id/et_username_signup"
@@ -83,9 +75,9 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:ems="10"
+                android:hint="UserName"
                 android:inputType="textPersonName"
-                android:padding="8dp"
-                android:text="UserName" />
+                android:padding="8dp" />
 
             <Button
                 android:id="@+id/btn_set_username"

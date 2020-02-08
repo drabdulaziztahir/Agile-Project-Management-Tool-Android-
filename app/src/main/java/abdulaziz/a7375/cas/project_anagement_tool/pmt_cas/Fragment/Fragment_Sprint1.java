@@ -37,7 +37,6 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Fragment_Sprint1 extends Fragment {
     //Active sprint..
-
     private TextView tvSprintHeading, tvSprintDescription, tvSprintDaysLeft, tvEndSprintNow;
     private Model_Sprint modelSprint;
     private ArrayList<String> backLogsKeys;

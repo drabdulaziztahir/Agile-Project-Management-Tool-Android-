@@ -122,7 +122,7 @@ public class Dialog_Select_Developers extends DialogFragment {
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                     for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                         //String approval = snapshot.child("Status").getValue(String.class);
-                        if (snapshot.getValue(String.class).equals("Added")) {
+                        if (snapshot.getValue().equals("Added")) {
                             selectedDevelopersKeys.add(snapshot.getKey());
                         }
                     }

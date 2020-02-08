@@ -20,9 +20,10 @@
 
     <TextView
         android:id="@+id/textView39"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
         android:text="We have sent your request to Administrator of this Company.\n As soon as they Accept your request we'll redirect you to Select Project."
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -30,8 +31,8 @@
 
     <com.airbnb.lottie.LottieAnimationView
         android:id="@+id/lottie_waiting"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_marginStart="72dp"
         android:layout_marginTop="72dp"
         android:layout_marginEnd="72dp"
@@ -47,12 +48,13 @@
 
     <TextView
         android:id="@+id/textView41"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="8dp"
-        android:fontFamily="casual"
-        android:text="Kindly check Your status after sometime."
+        android:fontFamily="sans-serif-light"
+        android:gravity="center"
+        android:text="We will Redirect You as Admin accepts your request."
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

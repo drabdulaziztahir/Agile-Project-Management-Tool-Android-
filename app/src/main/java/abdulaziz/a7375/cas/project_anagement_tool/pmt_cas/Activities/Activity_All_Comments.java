@@ -38,15 +38,22 @@ public class Activity_All_Comments extends AppCompatActivity {
     Adapter_All_Comments adapter_all_comments;
     TextView tvBackLogName; EditText etComment;
     ImageView ivPost;
+    String backlogid;
 
 
     @Override
-    public boolean onContextItemSelected(@NonNull MenuItem item) {
+    public boolean onContextItemSelected(@NonNull final MenuItem item) {
         super.onContextItemSelected(item);
         if(item.getItemId() == adapter_all_comments.ID_DELETE_COMMENT){
             Model_Comments comment = commentslist.get(item.getOrder());
             Log.d("bbbbbbbbbbbbb","Comment clicked"+comment.getComment());
             Toast.makeText(this, "Comment clicked"+comment.getComment(), Toast.LENGTH_SHORT).show();
+            MyFireBase.getCommentRefOnBackLog(backlogid).child(commentslist.get(item.getOrder()).getId()).removeValue().addOnSuccessListener(new OnSuccessListener<Void>() {
+                @Override
+                public void onSuccess(Void aVoid) {
+                    Toast.makeText(Activity_All_Comments.this, "Deleted.", Toast.LENGTH_SHORT).show();
+                }
+            });
             return true;
         }
         else{
@@ -74,7 +81,7 @@ public class Activity_All_Comments extends AppCompatActivity {
 
 
         Intent intent = getIntent();
-        final String backlogid = intent.getStringExtra("BackLogId");
+        backlogid = intent.getStringExtra("BackLogId");
         String backLogName = intent.getStringExtra("BackLogName");
         tvBackLogName.setText(backLogName);
 
@@ -117,6 +124,7 @@ public class Activity_All_Comments extends AppCompatActivity {
         MyFireBase.getCommentRefOnBackLog(backlogid).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                commentslist.clear();
                 Log.d("ooooooooo", "Data snapshot before loop........" + dataSnapshot.toString());
 //                Log.d("ooooooooo","Snapshot......."+snapshot.toString());
 
@@ -124,13 +132,10 @@ public class Activity_All_Comments extends AppCompatActivity {
                     Log.d("ooooooooo", "Data snapshot........" + dataSnapshot.getChildren().toString());
                     Log.d("ooooooooo", "Snapshot......." + snapshot.toString());
                     Model_Comments comment = snapshot.getValue(Model_Comments.class);
-                    if (!commentslist.contains(comment)) {
-                        commentslist.add(comment);
-                    }
+                    commentslist.add(comment);
                 }
-                if (!commentslist.isEmpty()) {
-                    adapter_all_comments.notifyDataSetChanged();
-                }
+                adapter_all_comments.notifyDataSetChanged();
+
             }
 
             @Override

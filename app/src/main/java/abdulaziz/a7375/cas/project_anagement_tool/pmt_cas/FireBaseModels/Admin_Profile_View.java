@@ -6,6 +6,7 @@ public class Admin_Profile_View {
     String name;
     String backlogName;
     String backLogId;
+    String backLogAssignedToId;
 
     public String getBackLogId() {
         return backLogId;
@@ -18,13 +19,22 @@ public class Admin_Profile_View {
     String comment;
     String dateTime;
 
-    public Admin_Profile_View(int imageId, String name, String backlogName,String backLogId,  String comment, String dateTime) {
+    public String getBackLogAssignedToId() {
+        return backLogAssignedToId;
+    }
+
+    public void setBackLogAssignedToId(String backLogAssignedToId) {
+        this.backLogAssignedToId = backLogAssignedToId;
+    }
+
+    public Admin_Profile_View(int imageId, String name, String backlogName, String backLogId, String comment, String dateTime, String assignedToId) {
         this.imageId = imageId;
         this.name = name;
         this.backlogName = backlogName;
         this.backLogId = backLogId;
         this.comment = comment;
         this.dateTime = dateTime;
+        this.backLogAssignedToId = assignedToId;
     }
 
     public int getImageId() {

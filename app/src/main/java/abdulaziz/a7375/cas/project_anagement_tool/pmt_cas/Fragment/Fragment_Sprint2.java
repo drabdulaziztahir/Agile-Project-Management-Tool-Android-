@@ -42,6 +42,7 @@ public class Fragment_Sprint2 extends Fragment {
         MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                sprintList.clear();
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()){
                     Model_Sprint sprint = snapshot.child("SprintInfo").getValue(Model_Sprint.class);
                     if (!sprintList.contains(sprint)){

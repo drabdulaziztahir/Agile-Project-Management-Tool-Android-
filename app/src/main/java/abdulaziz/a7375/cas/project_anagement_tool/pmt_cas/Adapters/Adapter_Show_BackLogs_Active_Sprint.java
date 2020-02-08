@@ -1,6 +1,7 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 
 import android.content.Context;
+import android.content.Intent;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -12,27 +13,34 @@ import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Show_BackLog_detail;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Adapter_Show_BackLogs_Active_Sprint extends RecyclerView.Adapter<Adapter_Show_BackLogs_Active_Sprint.ViewHolder_Show_BackLog> {
     private List<Model_BackLog> backLogList;
     private Context context;
-    public static Map<String, String> mapDeveloperImageUrl;
+    public static Map<String, Model_Developer> mapDevelopers;
+    private IStatusChangeListener mListener;
 
-    public Adapter_Show_BackLogs_Active_Sprint(List<Model_BackLog> backLogList, Context context) {
+    public Adapter_Show_BackLogs_Active_Sprint(List<Model_BackLog> backLogList, Context context, IStatusChangeListener mListener) {
         this.backLogList = backLogList;
         Log.d("xxxxxxxxxxxx","Adapter called"+backLogList.size());
         this.context = context;
+        this.mListener = mListener;
     }
 
-    public static void setDeveloperImages(HashMap<String,String> map){
-        mapDeveloperImageUrl = map;
+    public static void setDeveloperImages(HashMap<String,Model_Developer> map){
+        mapDevelopers = map;
+    }
+    public interface IStatusChangeListener{
+        void onStatusCardClick(int position);
     }
 
 
@@ -49,6 +57,7 @@ public class Adapter_Show_BackLogs_Active_Sprint extends RecyclerView.Adapter<Ad
         holder.tvBackLogHeading.setText(backLog.getBackLogName());
         holder.tvBackLogDescription.setText(backLog.getDescription());
         holder.tvBackLogStatus.setText(backLog.getCurrentStatus());
+        holder.tvBackLogAssigneeName.setText(mapDevelopers.get(backLog.getAssignee_id()).getName());
         //holder.tvBackLogAssigneeName.setText(backLog.getass);
         Log.d("aaaaaaaaaaaaaaaaaaa",backLog.getBackLogName()+backLog.getCurrentStatus()+backLog.getAssignee_id()+backLog.getAssignee_thumbnail());
         if (!backLog.getAssignee_thumbnail().isEmpty()){
@@ -69,7 +78,7 @@ public class Adapter_Show_BackLogs_Active_Sprint extends RecyclerView.Adapter<Ad
 
     }
     public String getImage(String developerKey){
-        return mapDeveloperImageUrl.get(developerKey);
+        return mapDevelopers.get(developerKey).getDeveloperThumbnail();
     }
 
     @Override
@@ -90,6 +99,21 @@ public class Adapter_Show_BackLogs_Active_Sprint extends RecyclerView.Adapter<Ad
             tvBackLogStatus = itemView.findViewById(R.id.tvBackLogStatus);
             ivAssignee = itemView.findViewById(R.id.ivAssignee);
             cardStatus = itemView.findViewById(R.id.card_status);
+            cardStatus.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    mListener.onStatusCardClick(getAdapterPosition());
+                }
+            });
+            itemView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent intent = new Intent(context, Activity_Show_BackLog_detail.class);
+                    intent.putExtra("backLogKey", backLogList.get(getAdapterPosition()).getBackLogId());
+                    intent.putExtra("projectKey", MainActivity.projectKey);
+                    context.startActivity(intent);
+                }
+            });
         }
     }
 }

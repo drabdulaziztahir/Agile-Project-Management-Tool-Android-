@@ -86,8 +86,8 @@ public class Fragment_Sprint extends Fragment implements Bottom_Sheet_MoveTo.Mov
             public void onSwiped(RecyclerView.ViewHolder viewHolder, int direction) {
                 // Row is swiped from recycler view
                 // remove it from adapter
-                Bottom_Sheet_MoveTo moveTo = new Bottom_Sheet_MoveTo();
-                moveTo.show(getFragmentManager(),"Bottom_Sheet_Move_To");
+                //Bottom_Sheet_MoveTo moveTo = new Bottom_Sheet_MoveTo();
+                //moveTo.show(getFragmentManager(),"Bottom_Sheet_Move_To");
 
                 Log.d("aaaaaaaa","Direction"+direction);
             }
@@ -106,8 +106,8 @@ public class Fragment_Sprint extends Fragment implements Bottom_Sheet_MoveTo.Mov
 
             @Override
             public void onItemSwiped(int position, int direciton) {
-                Bottom_Sheet_MoveTo moveTo = new Bottom_Sheet_MoveTo();
-                moveTo.show(getFragmentManager(),"Bottom_Sheet_Move_To");
+                //Bottom_Sheet_MoveTo moveTo = new Bottom_Sheet_MoveTo();
+                //moveTo.show(getFragmentManager(),"Bottom_Sheet_Move_To");
 
             }
         },getContext());

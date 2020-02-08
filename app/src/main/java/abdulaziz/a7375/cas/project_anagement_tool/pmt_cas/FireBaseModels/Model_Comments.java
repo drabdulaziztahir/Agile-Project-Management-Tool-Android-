@@ -1,7 +1,20 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels;
 
 public class Model_Comments {
-    private String comment, commentedById, id, postedDate;
+    private String comment;
+    private String commentedById;
+    private String id;
+    private String postedDate;
+
+    public String getTaskAssignedToId() {
+        return taskAssignedToId;
+    }
+
+    public void setTaskAssignedToId(String taskAssignedToId) {
+        this.taskAssignedToId = taskAssignedToId;
+    }
+
+    private String taskAssignedToId;
 
     public String getComment() {
         return comment;

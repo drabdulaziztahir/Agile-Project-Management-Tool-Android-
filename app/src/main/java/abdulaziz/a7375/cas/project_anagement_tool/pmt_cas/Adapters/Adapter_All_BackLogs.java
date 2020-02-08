@@ -25,7 +25,6 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
@@ -52,7 +51,8 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
         this.list_backlogs = list_backlogs;
         this.mOnBackLogListener = OnBackLogListener;
     }
-    public static void setDeveloperImages(HashMap<String,String> map){
+
+    public static void setDeveloperImages(HashMap<String, String> map) {
         mapDeveloperImageUrls = map;
     }
 
@@ -101,7 +101,8 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
         });
 
     }
-    public String getImage(String developerKey){
+
+    public String getImage(String developerKey) {
         return mapDeveloperImageUrls.get(developerKey);
     }
 
@@ -159,17 +160,16 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                 }
             });
 
-            if (!MainActivity.isCurrentUserAdmin){
+            if (!MainActivity.isCurrentUserAdmin) {
                 iv_assignee.setOnClickListener(null);
                 ivExpand.setVisibility(View.GONE);
-            }else{
+            } else {
                 iv_assignee.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
                         mOnBackLogListener.onAssigneeClick(list_backlogs.get(getAdapterPosition()).getBackLogId());
                     }
                 });
-
                 ivExpand.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
@@ -179,38 +179,44 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                 btnPost.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
-                        String commentText = etcomment.getText().toString();
-                        if (!commentText.isEmpty()) {
-                            btnPost.setEnabled(false);
-                            Calendar c = Calendar.getInstance();
-                            SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
-                            String date = simpleDateFormat.format(c.getTime());
+                        if (list_backlogs.get(getAdapterPosition()).getAssignee_id() != null) {
+                            if (!list_backlogs.get(getAdapterPosition()).getAssignee_id().isEmpty()) {
+                                String commentText = etcomment.getText().toString();
+                                if (!commentText.isEmpty()) {
+                                    btnPost.setEnabled(false);
+                                    Calendar c = Calendar.getInstance();
+                                    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                                    String date = simpleDateFormat.format(c.getTime());
 
-                            DatabaseReference reference  = MyFireBase.getCommentRefOnBackLog(list_backlogs.get(getAdapterPosition()).getBackLogId()).push();
-                            String commentId = reference.getKey();
-                            Model_Comments comments = new Model_Comments();
-                            comments.setComment(commentText);
-                            comments.setCommentedById(Activity_All_Companies.currentUserKey);
-                            comments.setId(commentId);
-                            comments.setPostedDate(date);
-                            reference.setValue(comments).addOnCompleteListener(new OnCompleteListener<Void>() {
-                                @Override
-                                public void onComplete(@NonNull Task<Void> task) {
-                                    if (task.isSuccessful()){
-                                        Toast.makeText(context, "Comment Posted Successfully", Toast.LENGTH_SHORT).show();
-                                        btnPost.setEnabled(true);
-                                        etcomment.setText("");
-                                        comments_container.setVisibility(View.GONE);
-                                    }
+                                    DatabaseReference reference = MyFireBase.getCommentRefOnBackLog(list_backlogs.get(getAdapterPosition()).getBackLogId()).push();
+                                    String commentId = reference.getKey();
+                                    Model_Comments comments = new Model_Comments();
+                                    comments.setComment(commentText);
+                                    comments.setCommentedById(Activity_All_Companies.currentUserKey);
+                                    comments.setId(commentId);
+                                    comments.setPostedDate(date);
+                                    comments.setTaskAssignedToId(list_backlogs.get(getAdapterPosition()).getAssignee_id());
+                                    reference.setValue(comments).addOnCompleteListener(new OnCompleteListener<Void>() {
+                                        @Override
+                                        public void onComplete(@NonNull Task<Void> task) {
+                                            if (task.isSuccessful()) {
+                                                Toast.makeText(context, "Comment Posted Successfully", Toast.LENGTH_SHORT).show();
+                                                btnPost.setEnabled(true);
+                                                etcomment.setText("");
+                                                comments_container.setVisibility(View.GONE);
+                                            }
+                                        }
+                                    });
                                 }
-                            });
+                            }else{
+                                Toast.makeText(context, "First assign task to someone.", Toast.LENGTH_SHORT).show();
+                            }
                         }
+
                     }
                 });
 
             }
-
-
 
 
             //            itemView.setOnClickListener(new View.OnClickListener() {

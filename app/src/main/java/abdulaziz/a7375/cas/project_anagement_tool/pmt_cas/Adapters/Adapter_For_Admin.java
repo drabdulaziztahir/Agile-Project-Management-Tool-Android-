@@ -13,17 +13,19 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 
+import java.util.HashMap;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Comments;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Admin_Profile_View;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Adapter_For_Admin extends RecyclerView.Adapter<Adapter_For_Admin.Admin_ViewHolder> {
 
     List<Admin_Profile_View> admin_profile_viewList;
     Context context;
-
+    public static HashMap<String, Model_Developer> mapDeveloper;
     public Adapter_For_Admin(List<Admin_Profile_View> admin_profile_viewList, Context context) {
         this.admin_profile_viewList = admin_profile_viewList;
         this.context = context;
@@ -35,7 +37,12 @@ public class Adapter_For_Admin extends RecyclerView.Adapter<Adapter_For_Admin.Ad
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.rc_comment_admin_profile,parent , false);
         return new Admin_ViewHolder(view);
     }
-
+    public static void setMapDeveloper(HashMap<String,Model_Developer> map){
+        mapDeveloper = map;
+    }
+    private String getImage(String developerKey){
+        return mapDeveloper.get(developerKey).getDeveloperThumbnail();
+    }
     @Override
     public void onBindViewHolder(@NonNull Admin_ViewHolder holder, int position) {
         Admin_Profile_View admin_profile_view = admin_profile_viewList.get(position);
@@ -44,7 +51,13 @@ public class Adapter_For_Admin extends RecyclerView.Adapter<Adapter_For_Admin.Ad
         holder.admin_Profile_Backlog.setText(admin_profile_view.getBacklogName());
         holder.txtDateTime.setText(admin_profile_view.getDateTime());
         holder.txtComment.setText(admin_profile_view.getComment());
-        Glide.with(context).load(admin_profile_view.getImageId()).into(holder.admin_Profile_Developer_Image);
+
+        holder.developer_Profile_name.setText(mapDeveloper.get(admin_profile_view.getBackLogAssignedToId()).getName());
+        if (!getImage(admin_profile_view.getBackLogAssignedToId()).isEmpty()){
+            Glide.with(context).load(getImage(admin_profile_view.getBackLogAssignedToId())).into(holder.admin_Profile_Developer_Image);
+        }else{
+            holder.admin_Profile_Developer_Image.setImageDrawable(context.getDrawable(R.drawable.ic_person));
+        }
 
 
     }
@@ -64,7 +77,7 @@ public class Adapter_For_Admin extends RecyclerView.Adapter<Adapter_For_Admin.Ad
             super(itemView);
 
             admin_Profile_Developer_Image = itemView.findViewById(R.id.admin_Profile_Developer_Image);
-            developer_Profile_name = itemView.findViewById(R.id.developer_Profile_name);
+            developer_Profile_name = itemView.findViewById(R.id.developer_name_adminView);
             txtDateTime = itemView.findViewById(R.id.txtDateTime);
             txtComment = itemView.findViewById(R.id.txtComment);
             admin_Profile_Backlog = itemView.findViewById(R.id.admin_Profile_Backlog);

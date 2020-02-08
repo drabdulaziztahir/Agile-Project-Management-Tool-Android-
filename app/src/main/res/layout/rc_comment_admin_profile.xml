@@ -11,6 +11,8 @@
         android:layout_width="70dp"
         android:layout_height="70dp"
         android:layout_margin="15dp"
+        app:civ_border_color="@color/black"
+        app:civ_border_width="2dp"
         android:src="@drawable/person"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -19,13 +21,13 @@
     </de.hdodenhof.circleimageview.CircleImageView>
 
     <TextView
-        android:id="@+id/admin_Profile_Backlog"
+        android:id="@+id/developer_name_adminView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:text="Name of developer"
-        app:layout_constraintStart_toStartOf="@+id/developer_Profile_name"
-        app:layout_constraintTop_toBottomOf="@id/developer_Profile_name" />
+        app:layout_constraintStart_toStartOf="@+id/admin_Profile_Backlog"
+        app:layout_constraintTop_toBottomOf="@id/admin_Profile_Backlog" />
 
 
     <TextView
@@ -38,36 +40,36 @@
         android:textSize="12sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="1.0"
-        app:layout_constraintStart_toEndOf="@+id/developer_Profile_name"
+        app:layout_constraintStart_toEndOf="@+id/admin_Profile_Backlog"
         app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
 
+        android:id="@+id/admin_Profile_Backlog"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Backlog of developer"
+        android:layout_marginStart="8dp"
         android:layout_marginTop="5dp"
-        android:layout_marginStart="5dp"
-        android:id="@+id/developer_Profile_name"
+        android:text="Backlog of developer"
+        android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintStart_toEndOf="@+id/admin_Profile_Developer_Image"
-        app:layout_constraintTop_toTopOf="@+id/admin_Profile_Developer_Image"
- />
+        app:layout_constraintTop_toTopOf="@+id/admin_Profile_Developer_Image" />
 
     <TextView
         android:id="@+id/txtComment"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
         android:layout_marginEnd="15dp"
+        android:layout_marginBottom="8dp"
         android:padding="2dp"
         android:text="Comment of developer"
         android:textSize="12sp"
-        app:layout_constraintBottom_toBottomOf="@+id/admin_Profile_Developer_Image"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="@+id/admin_Profile_Backlog"
-        app:layout_constraintTop_toBottomOf="@+id/admin_Profile_Backlog"
-        app:layout_constraintVertical_bias="0.0" />
+        app:layout_constraintTop_toBottomOf="@+id/developer_name_adminView" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

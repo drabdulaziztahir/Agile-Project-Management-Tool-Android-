@@ -10,19 +10,23 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_margin="10dp"
         android:elevation="10dp"
         app:cardCornerRadius="10dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:weightSum="11">
 
             <TextView
-
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="24dp"
+                android:layout_marginBottom="8dp"
+                android:layout_weight="3"
                 android:text="Add new Sub BackLog"
                 android:textAlignment="center"
                 android:textSize="24sp" />
@@ -31,23 +35,31 @@
                 android:id="@+id/etTitle_dialogue_add_new_sub_Bl"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="title"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_weight="2"
+
+                android:hint="Title"
                 android:paddingLeft="15dp" />
 
 
             <EditText
                 android:id="@+id/etDescription_dialogue_add_new_sub_Bl"
-
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="description"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_weight="2"
+                android:hint="Description"
                 android:paddingLeft="15dp" />
 
             <EditText
                 android:id="@+id/et_Status_dialogue_add_new_sub_Bl"
-
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="24dp"
+                android:layout_weight="2"
                 android:hint="Status spinner"
                 android:paddingLeft="15dp" />
 
@@ -56,26 +68,29 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:layout_marginStart="24dp"
                 android:layout_marginTop="20dp"
+                android:layout_marginEnd="24dp"
+                android:layout_weight="2"
                 android:orientation="horizontal"
                 android:padding="15dp"
-                android:layout_weight="10">
+                android:weightSum="10">
 
                 <Button
                     android:id="@+id/btnAdd_dialogue_add_new_sub_Bl"
 
                     android:layout_width="0dp"
-                    android:layout_weight="5"
                     android:layout_height="wrap_content"
-                    android:text="Add"
-                    android:layout_marginEnd="10dp"/>
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="5"
+                    android:text="Add" />
 
                 <Button
                     android:id="@+id/btnCancel_dialogue_add_new_sub_Bl"
                     android:layout_width="0dp"
-                    android:layout_weight="5"
-                    android:layout_marginStart="10dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="5"
                     android:text="Cancel" />
 
             </LinearLayout>

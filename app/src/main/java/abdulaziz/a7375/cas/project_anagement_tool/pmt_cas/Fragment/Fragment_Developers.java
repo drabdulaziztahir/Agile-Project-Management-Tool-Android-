@@ -70,7 +70,6 @@ public class Fragment_Developers extends Fragment {
                 Intent intent = new Intent(getContext(), Activity_Show_Developer_Detail.class);
                 intent.putExtra("Uid", id);
                 startActivity(intent);
-
             }
         });
         recyclerView.setAdapter(adapterAllDevelopers);

@@ -84,7 +84,12 @@ public class Fragment_BackLogs extends Fragment {
 
             @Override
             public void onAssigneeClick(String backLogId) {
-                Bottom_Sheet_Assignee assignee = new Bottom_Sheet_Assignee(backLogId);
+                Bottom_Sheet_Assignee assignee = new Bottom_Sheet_Assignee(backLogId, new Bottom_Sheet_Assignee.TaskAssignedListener() {
+                    @Override
+                    public void onTaskAssigned(String backLogId, String assigneeId, String developerThumbnail) {
+
+                    }
+                });
                 assignee.show(Objects.requireNonNull(getActivity()).getSupportFragmentManager(), "Attachment_Bottom_Sheet");
             }
         });
@@ -197,6 +202,7 @@ public class Fragment_BackLogs extends Fragment {
                         btnCancel.setOnClickListener(new View.OnClickListener() {
                             @Override
                             public void onClick(View view) {
+                                mBackLogAdapter.notifyDataSetChanged();
                                 alertDialog.dismiss();
                             }
                         });
@@ -221,20 +227,18 @@ public class Fragment_BackLogs extends Fragment {
         mRef.child("BackLogs").child(projectKey).child(backLogId).removeValue().addOnSuccessListener(new OnSuccessListener<Void>() {
             @Override
             public void onSuccess(Void aVoid) {
-
                 ///remove its attachments too
                 backLogsList.remove(adapterPos);
                 mBackLogAdapter.notifyDataSetChanged();
                 alertDialog.dismiss();
                 Toast.makeText(getActivity(), "deleted", Toast.LENGTH_SHORT).show();
-
-
             }
 
 
         }).addOnFailureListener(new OnFailureListener() {
             @Override
             public void onFailure(@NonNull Exception e) {
+                mBackLogAdapter.notifyDataSetChanged();
                 alertDialog.dismiss();
                 Common_Alerts.ShowAlertDialog(getActivity(), "Error Cause ", e.getLocalizedMessage());
             }
@@ -246,15 +250,14 @@ public class Fragment_BackLogs extends Fragment {
     private void attachListerner() {
         backLogsList.clear();
         mBackLogAdapter.notifyDataSetChanged();
-        mRef.child("BackLogs").child(projectKey).addListenerForSingleValueEvent(new ValueEventListener() {
+        mRef.child("BackLogs").child(projectKey).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                backLogsList.clear();
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                     Model_BackLog backLog = snapshot.child("BackLogProfile").getValue(Model_BackLog.class);
                     backLogsList.add(backLog);
-                    mBackLogAdapter.notifyDataSetChanged();
                     mapDevelopersImageUrl.put(backLog.getAssignee_id(), "");
-
                 }
                 MyFireBase.DEVELOPERS_REFERENCE.addValueEventListener(new ValueEventListener() {
                     @Override

@@ -60,7 +60,9 @@ public class Adapter_All_Sprints extends RecyclerView.Adapter<Adapter_All_Sprint
             holder.btnStart.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    startSprint(sprint.getId());
+                    String id = sprint.getId();
+                    startSprint(id);
+
                 }
             });
         }

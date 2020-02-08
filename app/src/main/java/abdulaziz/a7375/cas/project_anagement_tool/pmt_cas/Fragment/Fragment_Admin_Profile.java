@@ -17,6 +17,7 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
@@ -24,6 +25,7 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_For_A
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Admin_Profile_View;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Comments;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Fragment_Admin_Profile extends Fragment {
@@ -31,13 +33,14 @@ public class Fragment_Admin_Profile extends Fragment {
     private RecyclerView rv_Profile_View;
     private Adapter_For_Admin adapter_for_admin;
     private List<Admin_Profile_View> list = new ArrayList<>();
+    HashMap<String, Model_Developer> map;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View v = inflater.inflate(R.layout.activity_activaty__admin__profile, null);
         rv_Profile_View = v.findViewById(R.id.rv_Profile_View);
-
+        map = new HashMap<>();
         generateData();
         rv_Profile_View.setHasFixedSize(true);
         adapter_for_admin = new Adapter_For_Admin(list, getContext());
@@ -55,7 +58,7 @@ public class Fragment_Admin_Profile extends Fragment {
                 //Getting backLog on which comment is placed.
                 for (final DataSnapshot snapshot : dataSnapshot.getChildren()) {
                     final String backLogName = snapshot.child("BackLogProfile").child("backLogName").getValue(String.class);
-                    String backLogStatus = snapshot.child("BackLogProfile").child("currentStatus").getValue(String.class);
+                    final String backLogAssigneeId = snapshot.child("BackLogProfile").child("assignee_id").getValue(String.class);
                     final String backLogKey = snapshot.child("BackLogProfile").child("backLogId").getValue(String.class);
 
                     String commentRef = MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).child(backLogKey).child("Comments").getKey();
@@ -64,15 +67,32 @@ public class Fragment_Admin_Profile extends Fragment {
                         MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).child(backLogKey).child("Comments").limitToFirst(1).addListenerForSingleValueEvent(new ValueEventListener() {
                             @Override
                             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                                list.clear();
                                 for (DataSnapshot snapshot1 : dataSnapshot.getChildren()) {
                                     Model_Comments comments = snapshot1.getValue(Model_Comments.class);
-                                    Admin_Profile_View view = new Admin_Profile_View(0, "", backLogName, backLogKey, comments.getComment(), comments.getPostedDate());
-
-                                    if (!list.contains(view)) {
+                                    Admin_Profile_View view = new Admin_Profile_View(0, "", backLogName, backLogKey, comments.getComment(), comments.getPostedDate(),backLogAssigneeId);
+                                    map.put(view.getBackLogAssignedToId(), new Model_Developer());
                                         list.add(view);
-                                    }
+
                                 }
-                                adapter_for_admin.notifyDataSetChanged();
+                                MyFireBase.DEVELOPERS_REFERENCE.addValueEventListener(new ValueEventListener() {
+                                    @Override
+                                    public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                                        for (DataSnapshot snapshot1 : dataSnapshot.getChildren()){
+                                            if (map.containsKey(snapshot1.getValue(Model_Developer.class).getUid())){
+                                                map.put(snapshot1.getValue(Model_Developer.class).getUid(), snapshot1.getValue(Model_Developer.class));
+                                            }
+                                        }
+                                        Adapter_For_Admin.setMapDeveloper(map);
+                                        adapter_for_admin.notifyDataSetChanged();
+                                    }
+
+                                    @Override
+                                    public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                                    }
+                                });
+
                             }
 
                             @Override

@@ -278,7 +278,12 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         adapter_sub_backLogs.notifyDataSetChanged();
         rv_Sub_Bl.setHasFixedSize(true);
 
-        bottomSheetAssignee = new Bottom_Sheet_Assignee(backLogKey);
+        bottomSheetAssignee = new Bottom_Sheet_Assignee(backLogKey, new Bottom_Sheet_Assignee.TaskAssignedListener() {
+            @Override
+            public void onTaskAssigned(String backLogKey,String assigneeId,String developerThumbnail) {
+
+            }
+        });
     }
 
     private void uploadCOmments(String initialComment) {
@@ -365,16 +370,13 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
 
         etBackLogName = findViewById(R.id.backlog_name_add_new_bl);
         etBackLogDescription = findViewById(R.id.backlog_description_add_new_bl);
-        etCommentEditAble = findViewById(R.id.etComment_add_new_bl);
 
         btnCreateNewBLFinal = findViewById(R.id.btnCreateNewBLFinal);
         btnSubBackLogs = findViewById(R.id.btnSubAct__add_new_bl);
-        tvAddNewComment = findViewById(R.id.tvCommentsAddnewBackLog);
         tvAddNewAttchMent = findViewById(R.id.tvAddNewAttachMntBl_add_new_bl);
         tvAddNewAttchMent.setPaintFlags(tvAddNewAttchMent.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
         tvAddNewAttchMent.setTextColor(Color.BLUE);
 
-        tvCommentBy = findViewById(R.id.tvCommentBy_act_add_newBl);
         tvStatus = findViewById(R.id.tv_bl_status_add_new_bl);
         ivAssigne = findViewById(R.id.iv_act_add_new_Bl);
         nothing_to_show = findViewById(R.id.lottie_nothing_to_show_act_add_newBl);

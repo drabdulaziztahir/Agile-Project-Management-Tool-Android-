@@ -10,8 +10,11 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginBottom="8dp"
-        android:scrollbars="none">
+        android:scrollbars="none"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
 
         <androidx.cardview.widget.CardView
@@ -69,8 +72,8 @@
                                 android:id="@+id/tv_bl_status_add_new_bl"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Todo"
-                                android:paddingLeft="20dp" />
+                                android:paddingLeft="20dp"
+                                android:text="Todo" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -106,58 +109,6 @@
 
                 </LinearLayout>
 
-                <LinearLayout
-                    android:id="@+id/linearLayout5"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginEnd="8dp"
-                    android:background="@drawable/outer_border"
-                    android:orientation="vertical"
-                    android:padding="10dp"
-                    app:layout_constraintEnd_toEndOf="@+id/linearLayout4"
-                    app:layout_constraintStart_toStartOf="@+id/linearLayout4"
-                    app:layout_constraintTop_toBottomOf="@+id/linearLayout4">
-
-                    <TextView
-                        android:id="@+id/tvCommentsAddnewBackLog"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Comments"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
-
-                    <EditText
-                        android:id="@+id/etComment_add_new_bl"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:hint="add comments here" />
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="right"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="right"
-                            android:text="Posted by:"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvCommentBy_act_add_newBl"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="right"
-                            android:text="You" />
-
-                    </LinearLayout>
-
-                </LinearLayout>
-
 
                 <LinearLayout
                     android:id="@+id/linearLayout7"
@@ -171,7 +122,7 @@
                     android:padding="10dp"
                     app:layout_constraintEnd_toEndOf="@+id/linearLayout4"
                     app:layout_constraintStart_toStartOf="@+id/linearLayout4"
-                    app:layout_constraintTop_toBottomOf="@+id/linearLayout5">
+                    app:layout_constraintTop_toBottomOf="@+id/linearLayout4">
 
                     <TextView
                         android:id="@+id/textView38"
@@ -224,6 +175,7 @@
                     android:layout_marginStart="8dp"
                     android:layout_marginTop="8dp"
                     android:layout_marginEnd="8dp"
+                    android:layout_marginBottom="8dp"
                     android:background="@drawable/outer_border"
                     android:orientation="vertical"
                     android:padding="10dp"

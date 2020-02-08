@@ -260,7 +260,11 @@ public class Fragment_Developer_Profile extends Fragment {
                 } else {
                     tvExperience.setText("No Skills added.");
                 }if (!developer.getDeveloperThumbnail().isEmpty()){
-                    Glide.with(getContext()).load(developer.getDeveloperThumbnail()).into(ivDeveloperImage);
+                    try {
+                        Glide.with(getContext()).load(developer.getDeveloperThumbnail()).into(ivDeveloperImage);
+                    }catch (Exception e){
+                        Toast.makeText(getContext(), e.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
                 }
 
                 int doneTasks = (developer.getDoneTasks());

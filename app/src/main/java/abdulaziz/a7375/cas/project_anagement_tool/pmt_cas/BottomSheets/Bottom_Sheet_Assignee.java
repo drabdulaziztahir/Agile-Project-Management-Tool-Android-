@@ -39,9 +39,13 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
     private Adapter_All_Developers adapter_all_developers;
     public  static String TAG="assigneTag";
     private String backLogId;
-
-    public Bottom_Sheet_Assignee(String backLogId){
+private TaskAssignedListener mTaskListener;
+    public interface TaskAssignedListener{
+        void onTaskAssigned(String backLogId, String assigneeId, String developerThumbnail);
+    }
+    public Bottom_Sheet_Assignee(String backLogId, TaskAssignedListener listener){
         this.backLogId = backLogId;
+        this.mTaskListener = listener;
     }
 
 
@@ -131,7 +135,7 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
             });
             adapter_all_developers = new Adapter_All_Developers(developerList, new Adapter_All_Developers.DeveloperOnClick() {
                 @Override
-                public void developerOnClick(int position, String id, String developerThumbnail) {
+                public void developerOnClick(int position, final String id, final String developerThumbnail) {
                     final Model_Developer developer = developerList.get(position);
                     HashMap<String , Object > hashMap = new HashMap<>();
                     hashMap.put("assignee_id", id);
@@ -140,6 +144,7 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
                         @Override
                         public void onSuccess(Void aVoid) {
                             Toast.makeText(getContext(), "Task assigned to "+developer.getName(), Toast.LENGTH_SHORT).show();
+                            mTaskListener.onTaskAssigned(backLogId,id,developerThumbnail);
                             getDialog().dismiss();
                         }
                     });

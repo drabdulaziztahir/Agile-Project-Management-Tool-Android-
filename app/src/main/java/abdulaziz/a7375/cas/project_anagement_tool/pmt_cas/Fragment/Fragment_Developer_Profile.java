@@ -1,6 +1,5 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment;
 
-import android.app.ActionBar;
 import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -43,10 +42,6 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import javax.xml.transform.Result;
-
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
@@ -74,19 +69,17 @@ public class Fragment_Developer_Profile extends Fragment {
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (resultCode == RESULT_OK){
-            if (requestCode == REQUEST_CODE_PICK_DEVELOPER_IMAGE){
+        if (resultCode == RESULT_OK) {
+            if (requestCode == REQUEST_CODE_PICK_DEVELOPER_IMAGE) {
                 ivDeveloperImage.setImageURI(data.getData());
                 Uri imageUri = data.getData();
                 //start crop image activity
-                CropImage.activity(imageUri).setAspectRatio(1, 1).start(getActivity());
+                CropImage.activity(imageUri).setAspectRatio(1, 1).start(getContext(), this);
 
             }
         }
-        //>........................................
         if (requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE) {
-
-            Log.d("sssssssssssssss","File path . ."+ "File path for thumbs . . ");
+            Log.d("sssssssssssssss", "result code crop image");
             CropImage.ActivityResult result = CropImage.getActivityResult(data);
             if (resultCode == RESULT_OK) {
                 Uri resultUri = result.getUri();
@@ -105,87 +98,15 @@ public class Fragment_Developer_Profile extends Fragment {
                 //output stream into byte array
                 final byte[] thumbsbytesarray = outputStream.toByteArray();
                 //reference in storage
-                final StorageReference filePath = firebaseStorage.child("Projects_images").child(MainActivity.projectKey + ".jpg");
-                final StorageReference filePathforthumbs = firebaseStorage.child("Projects_images").child("thumbs").child(MainActivity.projectKey + ".jpg");
+                final StorageReference filePath = firebaseStorage.child("Users").child("Developers").child(developer.getUid() + ".jpg");
+                final StorageReference filePathforthumbs = firebaseStorage.child("Users").child("Developers").child(developer.getUid() + ".jpg");
 
-                filePath.putFile(resultUri).addOnCompleteListener(new OnCompleteListener<UploadTask.TaskSnapshot>() {
-                    @Override
-                    public void onComplete(@NonNull Task<UploadTask.TaskSnapshot> task) {
-
-                        if (task.isSuccessful()) {
-                            //getting download link for image
-                            filePath.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
-                                @Override
-                                public void onSuccess(Uri uri) {
-                                    imageUrl = uri.toString();
-//                                    Map<String, Object> updateurlmapforimage = new HashMap<String, Object>();
-//                                    updateurlmapforimage.put("projectImages", dowloadlinkforimage);
-//                                    mRef.child("Projects").child(companyKey).child(projectPushKey).updateChildren(updateurlmapforimage);
-
-                                }
-                            });
-                            //putting thumbail
-                            UploadTask uploadTask = filePathforthumbs.putBytes(thumbsbytesarray);
-                            uploadTask.addOnCompleteListener(new OnCompleteListener<UploadTask.TaskSnapshot>() {
-                                @Override
-                                public void onComplete(@NonNull Task<UploadTask.TaskSnapshot> task) {
-                                    //thumbnail download url
-                                    filePathforthumbs.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
-                                                                                                @Override
-                                                                                                public void onSuccess(Uri uri) {
-                                                                                                    thumbImg = uri.toString();
-//                                                                                                    Map<String, Object> updateurlmapforthumb = new HashMap<>();
-//                                                                                                    updateurlmapforthumb.put("projectImageThumb", downloadurlforThumbnail);
-
-                                                                                                    Glide.with(getContext())
-                                                                                                            .load(thumbImg)
-                                                                                                            .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
-                                                                                                            .into(ivDeveloperImage);
-
-
-                                                                                                }
-                                                                                            }
-                                    );
-                                }
-                            });
-                        }
-                    }
-                });
-            }
-        } else if (resultCode == CropImage.CROP_IMAGE_ACTIVITY_RESULT_ERROR_CODE) {
-            Toast.makeText(getContext(), "error crop image activity", Toast.LENGTH_LONG).show();
-        }//..................................
-        if (requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE) {
-            Log.d("sssssssssssssss","result code crop image");
-
-
-            CropImage.ActivityResult result = CropImage.getActivityResult(data);
-            if (resultCode == RESULT_OK) {
-                Uri resultUri = result.getUri();
-                //file path for saving image cropped //it will be projectKey to identity it
-                final File actualImageFile = new File(resultUri.getPath());
-
-                Bitmap bitmap = new Compressor(getContext())
-                        .setMaxHeight(200)
-                        .setMaxWidth(200)
-                        .setQuality(50)
-                        .compressToBitmap(actualImageFile);
-                //converting to thumb bit map
-                ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-                //commpressing bitmap into output stream
-                bitmap.compress(Bitmap.CompressFormat.JPEG, 80, outputStream);
-                //output stream into byte array
-                final byte[] thumbsbytesarray = outputStream.toByteArray();
-                //reference in storage
-                final StorageReference filePath = firebaseStorage.child("Users").child("Developers").child(developer.getUid()+".jpg");
-                final StorageReference filePathforthumbs = firebaseStorage.child("Users").child("Developers").child(developer.getUid()+".jpg");
-
-                Log.d("sssssssssssssss","File path . ."+filePath.toString()  + "File path for thumbs . . "+filePathforthumbs +"Uri result"+ resultUri.toString());
+                Log.d("sssssssssssssss", "File path . ." + filePath.toString() + "File path for thumbs . . " + filePathforthumbs + "Uri result" + resultUri.toString());
                 filePath.putFile(resultUri).addOnCompleteListener(new OnCompleteListener<UploadTask.TaskSnapshot>() {
                     @Override
                     public void onComplete(@NonNull final Task<UploadTask.TaskSnapshot> task) {
 
-                        Log.d("sssssssssssssss",task.isSuccessful()+"Is task successful");
+                        Log.d("sssssssssssssss", task.isSuccessful() + "Is task successful");
                         //    firebaseStorage
 
                         if (task.isSuccessful()) {
@@ -194,8 +115,9 @@ public class Fragment_Developer_Profile extends Fragment {
                             filePath.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
                                 @Override
                                 public void onSuccess(Uri uri) {
-                                    Log.d("sssssssssssssss",task.isSuccessful()+"Is task successful");
+                                    Log.d("sssssssssssssss", task.isSuccessful() + "Is task successful");
                                     imageUrl = uri.toString();
+                                    Log.d("ssssssssssssss",imageUrl.toString());
 //                                    Map<String, Object> updateurlmapforimage = new HashMap<String, Object>();
 //                                    updateurlmapforimage.put("projectImages", dowloadlinkforimage);
 //                                    mRef.child("Projects").child(companyKey).child(projectPushKey).updateChildren(updateurlmapforimage);
@@ -254,9 +176,9 @@ public class Fragment_Developer_Profile extends Fragment {
         firebaseStorage = FirebaseStorage.getInstance().getReference("PMT_CAS");
 
 
-       // if (MainActivity.isCurrentUserAdmin){
-         //   btnEdit.setVisibility(View.GONE);
-       // }
+        // if (MainActivity.isCurrentUserAdmin){
+        //   btnEdit.setVisibility(View.GONE);
+        // }
 
         ivDeveloperImage.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -282,7 +204,7 @@ public class Fragment_Developer_Profile extends Fragment {
                 btnUpdate.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
-                        String username, phonenumber, email, skills , experience;
+                        String username, phonenumber, email, skills, experience;
                         username = etusername.getText().toString();
                         phonenumber = etPhoneNumber.getText().toString();
                         email = etEmail.getText().toString();
@@ -290,7 +212,7 @@ public class Fragment_Developer_Profile extends Fragment {
                         experience = etExperience.getText().toString();
 
                         HashMap map = new HashMap<String, Object>();
-                        map.put("name",username );
+                        map.put("name", username);
                         map.put("phoneNumber", phonenumber);
                         map.put("email", email);
                         map.put("skills", skills);
@@ -299,10 +221,10 @@ public class Fragment_Developer_Profile extends Fragment {
                         MyFireBase.DEVELOPERS_REFERENCE.child(id).updateChildren(map).addOnCompleteListener(new OnCompleteListener() {
                             @Override
                             public void onComplete(@NonNull Task task) {
-                                if (task.isSuccessful()){
+                                if (task.isSuccessful()) {
                                     Toast.makeText(getContext(), "Updation Successful.", Toast.LENGTH_SHORT).show();
                                     dialog.dismiss();
-                                }else{
+                                } else {
                                     Toast.makeText(getContext(), "Updation UnSuccessful.", Toast.LENGTH_SHORT).show();
                                 }
                             }
@@ -316,27 +238,27 @@ public class Fragment_Developer_Profile extends Fragment {
         MyFireBase.DEVELOPERS_REFERENCE.child(id).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                Log.d("zxzxzxzxzx","Datasnapshot"+dataSnapshot.toString());
+                Log.d("zxzxzxzxzx", "Datasnapshot" + dataSnapshot.toString());
                 developer = dataSnapshot.getValue(Model_Developer.class);
-                Log.d("zxzxzxzxzx","Developer...."+developer.getUid());
+                Log.d("zxzxzxzxzx", "Developer...." + developer.getUid());
                 tvName.setText(developer.getName());
                 //tvAllTasks.setText();
-                if (developer.getEmail() !=null) {
+                if (developer.getEmail() != null) {
                     tvEmail.setText(developer.getEmail());
                 } else {
                     tvEmail.setText("No email added.");
                 }
-                if (developer.getPhoneNumber()!= null) {
+                if (developer.getPhoneNumber() != null) {
                     tvPhoneNo.setText(developer.getPhoneNumber());
                 } else {
                     tvPhoneNo.setText("No Phone Number added.");
                 }
-                if (developer.getExperience()!= null) {
+                if (developer.getExperience() != null) {
                     tvExperience.setText(developer.getExperience());
                 } else {
                     tvExperience.setText("No Experience added.");
                 }
-                if (developer.getSkills()!= null) {
+                if (developer.getSkills() != null) {
                     tvSkills.setText(developer.getSkills());
                 } else {
                     tvExperience.setText("No Skills added.");
@@ -345,7 +267,7 @@ public class Fragment_Developer_Profile extends Fragment {
 
                 int doneTasks = (developer.getDoneTasks());
                 int allTasks = developer.getAssignedTasks();
-                int remainingTasks = allTasks-doneTasks;
+                int remainingTasks = allTasks - doneTasks;
                 tvDoneTasks.setText(String.valueOf(doneTasks));
                 tvAllTasks.setText(String.valueOf(allTasks));
                 tvRemainingTasks.setText(String.valueOf(remainingTasks));
@@ -391,7 +313,8 @@ public class Fragment_Developer_Profile extends Fragment {
 
         return v;
     }
-    public static void setDeveloperImage(Intent data){
+
+    public static void setDeveloperImage(Intent data) {
         Uri uri = data.getData();
         ivDeveloperImage.setImageURI(uri);
 

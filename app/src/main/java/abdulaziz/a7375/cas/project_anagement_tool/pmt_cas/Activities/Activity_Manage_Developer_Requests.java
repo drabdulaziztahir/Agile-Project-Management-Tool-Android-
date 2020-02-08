@@ -51,7 +51,7 @@ public class Activity_Manage_Developer_Requests extends AppCompatActivity {
 
                     if (snapshot.getKey()!=null) {
                         Log.d("ffffffffff", snapshot.toString());
-                        if (snapshot.getValue().equals("Request_is_Pending")){
+                        if (snapshot.getValue().equals("Request_Is_Pending")){
                             developerKeys.add(snapshot.getKey());
                         }
 
@@ -63,11 +63,15 @@ public class Activity_Manage_Developer_Requests extends AppCompatActivity {
                         for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                             Model_Developer developer = snapshot.getValue(Model_Developer.class);
                             developerList.add(developer);
+                            Log.d("ffffffffff", "Gettitng developer"+developer.getName());
                         }
                         for (Model_Developer developer : developerList) {
+                            Log.d("fffffffffffff", "Loop is running" +developerList.size()+"Developer keys "+developerKeys.size());
                             if (developerKeys.contains(developer.getUid())) {
+                                Log.d("fffffffffffff", "Developer contains developer id..."+developer.getUid());
                                 if (!adapterList.contains(developer)) {
                                     adapterList.add(developer);
+                                    Log.d("fffffffffffff", "Developer"+developer.getUid());
                                 }
                             }
                         }

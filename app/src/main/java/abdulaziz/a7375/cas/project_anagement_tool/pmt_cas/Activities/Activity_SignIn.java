@@ -98,6 +98,7 @@ public class Activity_SignIn extends AppCompatActivity {
                                     SharedPreferences.Editor editor = sharedPreferences.edit();
                                     editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User), mAuth.getUid());
                                     editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), true);
+                                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), true);
                                     //-------------------------------LOGICAL MISSTAKE-------------------------------//
                                     editor.apply();
 

@@ -111,7 +111,8 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
                         selectedBackLogsIds.add(backLog.getBackLogId());
                     }
                     Activity_Create_Sprint1.sprintToCreate.setNoOfBacklogs(selectedBackLogsIds.size());
-                    Activity_Create_Sprint1.sprintToCreate.setStatus("todo");
+                    Activity_Create_Sprint1.sprintToCreate.setStatus("ToDo");
+                    Activity_Create_Sprint1.sprintToCreate.setId(dbref.getKey());
                     dbref.child("SprintInfo").setValue(Activity_Create_Sprint1.sprintToCreate).addOnCompleteListener(new OnCompleteListener<Void>() {
                         @Override
                         public void onComplete(@NonNull Task<Void> task) {
@@ -124,9 +125,9 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
                                         public void onComplete(@NonNull Task<Void> task) {
                                             if (task.isSuccessful()) {
                                                 counter++;
-                                                Toast.makeText(Activity_Create_Sprint_3.this, "Sprint created & BackLog added.", Toast.LENGTH_SHORT).show();
                                                 Log.d("counteraaaaaaaa", "Counter "+counter);
                                                 if (counter == selectedBackLogsIds.size()){
+                                                    Toast.makeText(Activity_Create_Sprint_3.this, "Sprint created & BackLog added.", Toast.LENGTH_SHORT).show();
                                                     finish();
                                                 }
                                             }
@@ -149,7 +150,6 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
-
                     //reomve object after testing
                     Model_BackLog backLog = snapshot.child("BackLogProfile").getValue(Model_BackLog.class);
                     Log.d("vvvvvvvvvvv", backLog.getBackLogName() + backLog.getCurrentStatus() + backLog.getDescription());

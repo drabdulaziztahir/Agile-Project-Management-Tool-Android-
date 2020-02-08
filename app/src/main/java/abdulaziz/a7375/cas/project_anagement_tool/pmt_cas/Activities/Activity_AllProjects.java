@@ -110,54 +110,57 @@ public class Activity_AllProjects extends AppCompatActivity {
         getSupportActionBar().hide();
         //add new project
         fabAddProject = findViewById(R.id.fab_add_project);
-        fabAddProject.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
+        if (Activity_All_Companies.isCurrentUserAdmin) {
+            fabAddProject.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    projectPushKey = mRef.child("Projects").child(companyKey).push().getKey();
 
-                projectPushKey = mRef.child("Projects").child(companyKey).push().getKey();
+                    final Dialog dialog = new Dialog(Activity_AllProjects.this);
+                    dialog.setContentView(R.layout.dialog_add_project);
+                    circleImageView = dialog.findViewById(R.id.projecIvDilgAddProject);
+                    final EditText etProjectName = dialog.findViewById(R.id.et_project_name);
+                    final EditText etProjectDescription = dialog.findViewById(R.id.et_project_description);
+                    final EditText etEstimatedTime = dialog.findViewById(R.id.et_estimated_time);
+                    ///upload image to firebase and get its download url
+                    TextView tvAddPic = dialog.findViewById(R.id.tvAddProjectImgDilgAddProject);
+                    tvAddPic.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+                            Intent gallaryIntent = new Intent();
+                            gallaryIntent.setType("image/*");
+                            gallaryIntent.setAction(Intent.ACTION_GET_CONTENT);
+                            startActivityForResult(Intent.createChooser(gallaryIntent, "Select Image"), REQUEST_CODE);
+                        }
+                    });
 
 
-                final Dialog dialog = new Dialog(Activity_AllProjects.this);
-                dialog.setContentView(R.layout.dialog_add_project);
-                circleImageView = dialog.findViewById(R.id.projecIvDilgAddProject);
-                final EditText etProjectName = dialog.findViewById(R.id.et_project_name);
-                final EditText etProjectDescription = dialog.findViewById(R.id.et_project_description);
-                final EditText etEstimatedTime = dialog.findViewById(R.id.et_estimated_time);
-                ///upload image to firebase and get its download url
-                TextView tvAddPic = dialog.findViewById(R.id.tvAddProjectImgDilgAddProject);
-                tvAddPic.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-                        Intent gallaryIntent = new Intent();
-                        gallaryIntent.setType("image/*");
-                        gallaryIntent.setAction(Intent.ACTION_GET_CONTENT);
-                        startActivityForResult(Intent.createChooser(gallaryIntent, "Select Image"), REQUEST_CODE);
-                    }
-                });
+                    Button btnCreateProject = dialog.findViewById(R.id.btn_create_project);
+                    btnCreateProject.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
 
+                            String name = etProjectName.getText().toString();
+                            String description = etProjectDescription.getText().toString();
+                            String estimatedTIme = etEstimatedTime.getText().toString();
 
-                Button btnCreateProject = dialog.findViewById(R.id.btn_create_project);
-                btnCreateProject.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-
-                        String name = etProjectName.getText().toString();
-                        String description = etProjectDescription.getText().toString();
-                        String estimatedTIme = etEstimatedTime.getText().toString();
-
-                        if (!name.isEmpty()) {
-                            if (!description.isEmpty()) {
-                                createProject(projectPushKey, name, description, estimatedTIme);
-                                dialog.dismiss();
+                            if (!name.isEmpty()) {
+                                if (!description.isEmpty()) {
+                                    createProject(projectPushKey, name, description, estimatedTIme);
+                                    dialog.dismiss();
+                                }
                             }
                         }
-                    }
-                });
-                dialog.create();
-                dialog.show();
-            }
+                    });
+                    dialog.create();
+                    dialog.show();
+                }
 
-        });
+            });
+
+        } else {
+            fabAddProject.hide();
+        }
 
         getWindow().setFlags(
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
@@ -505,7 +508,7 @@ public class Activity_AllProjects extends AppCompatActivity {
                                                                                                     thumbImg = uri.toString();
 //                                                                                                    Map<String, Object> updateurlmapforthumb = new HashMap<>();
 //                                                                                                    updateurlmapforthumb.put("projectImageThumb", downloadurlforThumbnail);
-//
+
                                                                                                     Glide.with(Activity_AllProjects.this)
                                                                                                             .load(thumbImg)
                                                                                                             .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))

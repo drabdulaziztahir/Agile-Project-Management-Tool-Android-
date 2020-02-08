@@ -1,10 +1,14 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment;
 
+import android.app.AlertDialog;
+import android.app.Dialog;
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -14,12 +18,15 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Show_BackLogs_Active_Sprint;
@@ -31,31 +38,60 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 public class Fragment_Sprint1 extends Fragment {
     //Active sprint..
 
-    private TextView tvSprintHeading, tvSprintDescription, tvSprintDaysLeft;
+    private TextView tvSprintHeading, tvSprintDescription, tvSprintDaysLeft, tvEndSprintNow;
     private Model_Sprint modelSprint;
     private ArrayList<String> backLogsKeys;
     private List<Model_BackLog> backLogsInActiveSprint;
     private RecyclerView rvBackLogs;
     Adapter_Show_BackLogs_Active_Sprint adapterBackLogs;
     public static boolean isThereActiveSprint;
+    View view;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable final ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_sprint_1, null);
+        view = inflater.inflate(R.layout.fragment_sprint_1, null);
 
         backLogsKeys = new ArrayList<>();
         tvSprintHeading = view.findViewById(R.id.tv_sprint_heading);
         tvSprintDescription = view.findViewById(R.id.tv_sprint_description);
         tvSprintDaysLeft = view.findViewById(R.id.tv_sprint_days_left);
-        //tvSprintHeading.setText("abc");
+        tvEndSprintNow = view.findViewById(R.id.tvEndSprintNow);
+
         backLogsInActiveSprint = new ArrayList<>();
 
         rvBackLogs = view.findViewById(R.id.rv_show_backlogs_active_sprint);
         rvBackLogs.setHasFixedSize(true);
         rvBackLogs.setLayoutManager(new LinearLayoutManager(view.getContext()));
 
-        //rvBackLogs.setAdapter(adapterBacklogs);
+        tvEndSprintNow.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                AlertDialog.Builder builder = new AlertDialog.Builder(getContext(), 0);
+                builder.setMessage(R.string.AlertDialog_End_Sprint_Now)
+                        .setPositiveButton(R.string.End, new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface dialog, int id) {
+                                HashMap map = new HashMap();
+                                map.put("active", false);
+                                map.put("status", "Completed");
+                                MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).child(modelSprint.getId()).child("SprintInfo").updateChildren(map).addOnSuccessListener(new OnSuccessListener() {
+                                    @Override
+                                    public void onSuccess(Object o) {
+                                        Toast.makeText(getContext(), "Sprint Completed.", Toast.LENGTH_SHORT).show();
+                                        isThereActiveSprint = false;
+                                        changeUi();
+                                    }
+                                });
+                            }
+                        })
+                        .setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface dialog, int id) {
+
+                            }
+                        });
+                builder.show();
+            }
+        });
         MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
@@ -63,7 +99,7 @@ public class Fragment_Sprint1 extends Fragment {
                     modelSprint = snapshot.child("SprintInfo").getValue(Model_Sprint.class);
                     Log.d("xxxxxxxxx", modelSprint.getHeading() + modelSprint.getDescription() + modelSprint.getNoOfBacklogs());
                     //Log.d("xzxzxzxzxzxzzx", modelSprint.isActive() + "");
-                    if (modelSprint.getStatus().equalsIgnoreCase("active")) {
+                    if (modelSprint.getStatus().equalsIgnoreCase("InProgress")) {
                         isThereActiveSprint = true;
                         for (DataSnapshot data : snapshot.child("SprintBackLogs").getChildren()) {
                             final String backLogkey = data.getKey();
@@ -73,11 +109,12 @@ public class Fragment_Sprint1 extends Fragment {
                         //Setting display views.
                         tvSprintHeading.setText(modelSprint.getHeading());
                         tvSprintDescription.setText(modelSprint.getDescription());
+
                     }//if sprint is active sprint..
 
                 }//Finiding active sprint.
                 if (!isThereActiveSprint) {
-                    Toast.makeText(getContext(), "There is no active sprint", Toast.LENGTH_SHORT).show();
+                    changeUi();
                 } else {
                     getBackLogs();
                 }
@@ -101,7 +138,6 @@ public class Fragment_Sprint1 extends Fragment {
                     if (backLogsKeys.contains(snapshot.getKey())) {
                         Model_BackLog model_backLog = snapshot.child("BackLogProfile").getValue(Model_BackLog.class);
                         backLogsInActiveSprint.add(model_backLog);
-
                     }
                 }
 
@@ -124,5 +160,12 @@ public class Fragment_Sprint1 extends Fragment {
             }
         });
 
+    }
+    private void changeUi(){
+        Toast.makeText(getContext(), "There is no active sprint", Toast.LENGTH_SHORT).show();
+        LinearLayout activeSprint = view.findViewById(R.id.active_sprint_container);
+        activeSprint.setVisibility(View.GONE);
+        LinearLayout noActiveSprint = view.findViewById(R.id.no_active_sprint_container);
+        noActiveSprint.setVisibility(View.VISIBLE);
     }
 }

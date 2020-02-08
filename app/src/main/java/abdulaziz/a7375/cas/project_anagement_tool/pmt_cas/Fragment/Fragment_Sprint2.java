@@ -36,6 +36,8 @@ public class Fragment_Sprint2 extends Fragment {
         rvSprints.setHasFixedSize(true);
         rvSprints.setLayoutManager(new LinearLayoutManager(getContext()));
         sprintList = new ArrayList<>();
+        final Adapter_All_Sprints adapter = new Adapter_All_Sprints(sprintList);
+        rvSprints.setAdapter(adapter);
 
         MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).addValueEventListener(new ValueEventListener() {
             @Override
@@ -43,12 +45,10 @@ public class Fragment_Sprint2 extends Fragment {
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()){
                     Model_Sprint sprint = snapshot.child("SprintInfo").getValue(Model_Sprint.class);
                     if (!sprintList.contains(sprint)){
-                        //sprint.setStatus("todo");
                         sprintList.add(sprint);
                     }
                 }
-                Adapter_All_Sprints adapter = new Adapter_All_Sprints(sprintList);
-                rvSprints.setAdapter(adapter);
+                adapter.notifyDataSetChanged();
             }
 
             @Override

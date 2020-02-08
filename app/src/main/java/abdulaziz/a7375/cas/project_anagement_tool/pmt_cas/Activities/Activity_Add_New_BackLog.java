@@ -95,13 +95,11 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         mRef = database.getReference("PMT_CAS");
         initViews();
 
-
         //progress dialog for uploading attachments and images
         progressDialog = new ProgressDialog(this);
         progressDialog.setTitle("uploading image");
         progressDialog.setMessage("uploading image please wait");
         progressDialog.setCanceledOnTouchOutside(false);
-
 
         //attachment recycler view
         attachMentList = new ArrayList<>();

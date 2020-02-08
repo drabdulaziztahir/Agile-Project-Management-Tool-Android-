@@ -66,8 +66,8 @@
                     android:id="@+id/tvEstimatedTimeProjects"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Estimated Time"
                     android:layout_marginStart="5dp"
+                    android:text="No time estimaed yet."
                     app:layout_constraintStart_toEndOf="@+id/txtProjectEstimatedTime"
                     app:layout_constraintTop_toTopOf="@+id/txtProjectEstimatedTime" />
 
@@ -296,26 +296,14 @@
                 />
 
 
-            <Button
-                android:id="@+id/btn_selected_developers"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:text="Show Selected Developers"
-                app:layout_constraintEnd_toEndOf="@+id/viewThree"
-                app:layout_constraintStart_toStartOf="@+id/viewThree"
-                app:layout_constraintTop_toBottomOf="@+id/viewThree" />
-
-
             <com.github.mikephil.charting.charts.LineChart
                 android:id="@+id/line_chart_project"
                 android:layout_width="match_parent"
                 android:layout_height="500dp"
-                android:layout_marginTop="5dp"
+                android:layout_marginTop="8dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/btn_selected_developers" />
+                app:layout_constraintTop_toBottomOf="@+id/viewThree" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>

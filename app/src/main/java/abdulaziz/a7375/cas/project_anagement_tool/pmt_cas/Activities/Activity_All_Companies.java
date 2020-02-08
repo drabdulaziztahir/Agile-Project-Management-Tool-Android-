@@ -1,7 +1,9 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
+import android.app.AlertDialog;
 import android.app.ProgressDialog;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -73,18 +75,19 @@ public class Activity_All_Companies extends AppCompatActivity {
         isCurrentUserAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
         currentUserKey = mAuth.getUid();
 
+        if (isCurrentUserAdmin) {
+            fabCreateNewCompany.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    startActivityForResult(new Intent(Activity_All_Companies.this, Activity_Create_Company.class), CREATE_COMPANY_REQUEST);
+                }
+            });
 
-        if (!isCurrentUserAdmin) {
-            fabCreateNewCompany.setEnabled(false);
+        } else {
+            fabCreateNewCompany.hide();
         }
         //Setting adapter
 
-        fabCreateNewCompany.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                startActivityForResult(new Intent(Activity_All_Companies.this, Activity_Create_Company.class), CREATE_COMPANY_REQUEST);
-            }
-        });
 
     }
 
@@ -127,13 +130,26 @@ public class Activity_All_Companies extends AppCompatActivity {
 
     private void deleteCompany(final int adapterPositionItem) {
 
+        AlertDialog.Builder builder = new AlertDialog.Builder(this, 0);
+        builder.setMessage(R.string.AlertDialog_Detete_Company_Title)
+                .setPositiveButton(R.string.Delete, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+
+                    }
+                })
+                .setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+
+                    }
+                });
+        builder.show();
+
         final String companyKey = companyList.get(adapterPositionItem).getDomainUnique();
+
         if (!companyKey.equals("")) {
             progressDialog.show();
             //delete its projects then company then its images...while deleting projects projects images and projects will be deleted along
             //deleting projects
-
-
             MyFireBase.COMPANY_REFERENCE.child(companyKey).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
                 @Override
                 public void onComplete(@NonNull Task<Void> task) {
@@ -157,7 +173,6 @@ public class Activity_All_Companies extends AppCompatActivity {
         }
 
     }
-
 
     public List<Model_Company> getFilteredCompanies() {
         companyList.clear();

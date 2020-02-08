@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.airbnb.lottie.LottieAnimationView;
+import com.bumptech.glide.Glide;
 
 import java.util.List;
 
@@ -45,6 +46,15 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
         holder.tvName.setText(developer.getName());
         holder.tvDescription.setText(developer.getDescription());
         //holder.iv_developer_picture.setImageDrawable(Drawable.createFromPath(context.getResources().getResourceName(R.drawable.ic_android_black_24dp)));
+        //holder.iv_developer_picture;
+
+        if (!developer.getDeveloperThumbnail().isEmpty()) {
+            Glide.with(context)
+                    .load(developer.getPicture())
+                    .into(holder.iv_developer_picture);
+        } else {
+            holder.iv_developer_picture.setImageResource(R.drawable.ic_person);
+        }
 
     }
 

@@ -149,7 +149,12 @@ public class MainActivity extends AppCompatActivity {
                 break;
 
             case R.id.item_create_sprint:
-                startActivity(new Intent(MainActivity.this, Activity_Create_Sprint1.class));
+                if (isCurrentUserAdmin){
+                    startActivity(new Intent(MainActivity.this, Activity_Create_Sprint1.class));
+                }else{
+                    Toast.makeText(this, "Developers are not allowed to create Sprint", Toast.LENGTH_SHORT).show();
+                }
+
                 break;
 
             case R.id.logOut:

@@ -252,13 +252,12 @@
 
             <Button
                 android:id="@+id/btnEdit"
-                android:layout_width="250dp"
+                android:layout_width="wrap_content"
                 android:layout_height="50dp"
-                android:text="Edit profile information"
-                android:textAllCaps="false"
                 android:layout_gravity="center"
                 android:layout_marginTop="10dp"
-                />
+                android:text="Edit profile information"
+                android:textAllCaps="false" />
 
         </LinearLayout>
         <com.github.mikephil.charting.charts.PieChart

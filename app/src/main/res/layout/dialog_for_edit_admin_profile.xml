@@ -3,22 +3,22 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:layout_gravity="center">
 
     <TextView
         android:id="@+id/tvEdit"
         android:layout_width="250dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="40dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="40dp"
+        android:gravity="center"
         android:text="Dialog for admin profile"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:layout_marginStart="40dp"
-        android:layout_marginEnd="40dp"
-        android:layout_marginTop="10dp"
-        />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <de.hdodenhof.circleimageview.CircleImageView
         android:id="@+id/ivEditAdminProfile"
@@ -34,10 +34,10 @@
         android:id="@+id/etEditNameOfAdmin"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:hint="Edit name of admin"
+        android:layout_marginStart="40dp"
         android:layout_marginTop="20dp"
         android:layout_marginEnd="40dp"
-        android:layout_marginStart="40dp"
+        android:hint="Edit name of admin"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/ivEditAdminProfile" />
@@ -46,10 +46,10 @@
         android:id="@+id/etEditEmailOfAdmin"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:hint="Edit email of admin"
-        android:layout_marginEnd="40dp"
-        android:layout_marginTop="10dp"
         android:layout_marginStart="40dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="40dp"
+        android:hint="Edit email of admin"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/etEditNameOfAdmin" />
@@ -59,10 +59,10 @@
         android:id="@+id/btnUpdateAdminProfile"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:text="Update Admin Profile"
-        android:layout_marginEnd="40dp"
-        android:layout_marginTop="20dp"
         android:layout_marginStart="40dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="40dp"
+        android:text="Update Admin Profile"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/etEditEmailOfAdmin" />

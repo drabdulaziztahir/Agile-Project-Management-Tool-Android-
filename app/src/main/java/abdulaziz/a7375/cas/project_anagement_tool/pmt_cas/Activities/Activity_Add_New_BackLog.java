@@ -72,7 +72,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
 
     Button btnSubBackLogs, btnCreateNewBLFinal;
 
-    EditText etBackLogName, etBackLogDescription, etCommentEditAble;
+    EditText etBackLogName, etBackLogDescription;
 
     TextView tvStatus, tvCommentBy, tvAddNewAttchMent, tvAddNewComment;
 
@@ -224,7 +224,6 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
 
                         //create comments node and add initial comment
                         progressDialog.setMessage("uploading Comments");
-                        uploadCOmments(etCommentEditAble.getText().toString());
 
 
                         //updating node for backLog Profile
@@ -233,9 +232,8 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                         Map<String, Object> backLogProfileMap = new HashMap<>();
                         backLogProfileMap.put("backLogId", backLogKey);
                         backLogProfileMap.put("isSelected", false);
-                        backLogProfileMap.put("assignee_thumbnail", "asssginedToId");
-                        backLogProfileMap.put("assignee_id", "assignedToId");
-                        backLogProfileMap.put("currentStatus", "todo");
+                        backLogProfileMap.put("assignee_id", "");
+                        backLogProfileMap.put("currentStatus", "Todo");
                         backLogProfileMap.put("backLogName", etBackLogName.getText().toString());
                         backLogProfileMap.put("description", etBackLogDescription.getText().toString());
 
@@ -286,20 +284,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         });
     }
 
-    private void uploadCOmments(String initialComment) {
 
-
-        String initialCommentPushId = mRef.child("BackLogs").child(projectKey).child(backLogKey).child("Comments").push().getKey();
-
-        if (!initialComment.equals("")) {
-            Map<String, Object> initialCommentMap = new HashMap<>();
-            initialCommentMap.put("commentKey", initialCommentPushId);
-            initialCommentMap.put("comment",initialComment);
-            mRef.child("BackLogs").child(projectKey).child(backLogKey).child("Comments").child(initialCommentPushId).updateChildren(initialCommentMap);
-        }
-
-
-    }
 
     private void uploadSubTasks(List<Model_sub_back_logs> model_sub_back_logsList) {
 

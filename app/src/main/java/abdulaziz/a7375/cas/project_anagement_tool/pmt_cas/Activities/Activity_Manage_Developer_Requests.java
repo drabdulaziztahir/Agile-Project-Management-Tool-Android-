@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.Button;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -28,21 +29,30 @@ public class Activity_Manage_Developer_Requests extends AppCompatActivity {
     List<Model_Developer> adapterList = new ArrayList<>();
     RecyclerView rvManageDeveloper;
     Adapter_Manage_Developer_Requests adapter;
+    Button btnDone;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__manage__developer__requests);
 
-
         Intent intent = getIntent();
         String companyKey = intent.getStringExtra("CompanyKey");
 
         rvManageDeveloper = findViewById(R.id.rv_manage_developers);
+        btnDone = findViewById(R.id.btn_done);
+
         rvManageDeveloper.setHasFixedSize(true);
         rvManageDeveloper.setLayoutManager(new LinearLayoutManager(this));
         adapter = new Adapter_Manage_Developer_Requests(adapterList, companyKey);
         rvManageDeveloper.setAdapter(adapter);
+
+        btnDone.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
 
         MyFireBase.COMPANY_REFERENCE.child(companyKey).child("Developers").addValueEventListener(new ValueEventListener() {
             @Override

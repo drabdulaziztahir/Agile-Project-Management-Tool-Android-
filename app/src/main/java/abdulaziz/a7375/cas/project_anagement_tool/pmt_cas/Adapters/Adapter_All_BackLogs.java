@@ -71,7 +71,9 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
         holder.tvDescription.setText(backLog.getDescription());
         holder.tvStatus.setText(backLog.getCurrentStatus());
 
-        if (!backLog.getAssignee_thumbnail().isEmpty()) {
+
+        if (backLog.getAssignee_thumbnail()!=null && !backLog.getAssignee_thumbnail().isEmpty()) {
+
             Glide.with(context)
                     .load(getImage(backLog.getAssignee_id()))
                     .into(holder.iv_assignee);

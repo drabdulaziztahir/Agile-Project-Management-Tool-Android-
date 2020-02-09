@@ -228,8 +228,6 @@ public class Fragment_BackLogs extends Fragment {
             @Override
             public void onSuccess(Void aVoid) {
                 ///remove its attachments too
-                backLogsList.remove(adapterPos);
-                mBackLogAdapter.notifyDataSetChanged();
                 alertDialog.dismiss();
                 Toast.makeText(getActivity(), "deleted", Toast.LENGTH_SHORT).show();
             }
@@ -238,7 +236,6 @@ public class Fragment_BackLogs extends Fragment {
         }).addOnFailureListener(new OnFailureListener() {
             @Override
             public void onFailure(@NonNull Exception e) {
-                mBackLogAdapter.notifyDataSetChanged();
                 alertDialog.dismiss();
                 Common_Alerts.ShowAlertDialog(getActivity(), "Error Cause ", e.getLocalizedMessage());
             }

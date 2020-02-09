@@ -10,7 +10,7 @@
         android:id="@+id/cover"
         android:layout_width="0dp"
         android:layout_height="96dp"
-        android:background="@drawable/all_projects_gradient"
+        android:background="@color/colorPrimaryDark"
         android:scaleType="centerCrop"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

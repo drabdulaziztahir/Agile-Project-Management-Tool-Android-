@@ -1,5 +1,6 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment;
 
+import android.app.Dialog;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -36,14 +37,14 @@ public class Fragment_Admin_Profile extends Fragment {
     private Adapter_For_Admin adapter_for_admin;
     private List<Admin_Profile_View> list = new ArrayList<>();
     HashMap<String, Model_Developer> map;
-    TextView tvEdir;
+    TextView tvEdit;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View v = inflater.inflate(R.layout.activity_activaty__admin__profile, null);
         rv_Profile_View = v.findViewById(R.id.rv_Profile_View);
-        tvEdir = v.findViewById(R.id.tv_edit_admin_profile);
+        tvEdit = v.findViewById(R.id.tv_edit_admin_profile);
 
 
         map = new HashMap<>();
@@ -54,13 +55,20 @@ public class Fragment_Admin_Profile extends Fragment {
         rv_Profile_View.setAdapter(adapter_for_admin);
         rv_Profile_View.addItemDecoration(new DividerItemDecoration(v.getContext(), DividerItemDecoration.VERTICAL));
 
-        tvEdir.setOnClickListener(new View.OnClickListener() {
+        tvEdit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(getContext(), "Yahan dialog ly k ao jo pehly bna hua h developer k lye", Toast.LENGTH_LONG).show();
+               final Dialog dialog = new Dialog(getContext());
+                dialog.setContentView(R.layout.dialog_for_edit_admin_profile);
+
+
+
+                dialog.show();
             }
         });
+
         return v;
+
     }
 
     public void generateData() {

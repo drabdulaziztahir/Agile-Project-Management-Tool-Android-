@@ -8,6 +8,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -46,6 +47,8 @@ public class Dialog_Select_Developers_For_Sprint extends DialogFragment {
     private String developers_from_where;
     Button btnSelectDevelopers;
 
+    ProgressBar pgbSelectDevelopers;
+
     //constructor
     public Dialog_Select_Developers_For_Sprint(boolean select_project_developers) {
         this.select_project_developers = select_project_developers;
@@ -61,6 +64,8 @@ public class Dialog_Select_Developers_For_Sprint extends DialogFragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         super.onCreateView(inflater, container, savedInstanceState);
         View view = inflater.inflate(R.layout.dialog_select_developers, container, false);
+
+        pgbSelectDevelopers = view.findViewById(R.id.pgbSelectDevelopers);
 
         selectedDevelopersKeys = new ArrayList<>();
         developersList = new ArrayList<>();

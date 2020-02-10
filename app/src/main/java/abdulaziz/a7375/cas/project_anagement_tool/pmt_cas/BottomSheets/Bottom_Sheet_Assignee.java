@@ -6,6 +6,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -39,6 +40,7 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
     private Adapter_All_Developers adapter_all_developers;
     public  static String TAG="assigneTag";
     private String backLogId;
+    ProgressBar pgbAssignee;
 private TaskAssignedListener mTaskListener;
     public interface TaskAssignedListener{
         void onTaskAssigned(String backLogId, String assigneeId, String developerThumbnail);
@@ -65,6 +67,7 @@ private TaskAssignedListener mTaskListener;
         rv_assign_developers = view.findViewById(R.id.rv_assign_developers);
         rv_assign_developers.setHasFixedSize(true);
         rv_assign_developers.setLayoutManager(new LinearLayoutManager(getContext()));
+        pgbAssignee = view.findViewById(R.id.pgbAssignee);
 
         developerList = new ArrayList<>();
         generateDevelopers();

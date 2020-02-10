@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -37,11 +38,14 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
     List<Model_BackLog> selectedBackLogs;
     List<Model_BackLog> list_all_backlogs;
     int counter;
+    ProgressBar pgbCreateSprints;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__create__sprint_3);
+
+        pgbCreateSprints = findViewById(R.id.pgbCreateSprints);
 
         btnFinish = findViewById(R.id.btn_create_sprint);
         fabAddBacklogs = findViewById(R.id.fab_add_backlogs_to_sprint);

@@ -12,6 +12,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -61,6 +62,7 @@ public class Fragment_Developer_Profile extends Fragment {
     private StorageReference firebaseStorage;
     public String imageUrl = "";
     public String thumbImg = "";
+
 
     public Fragment_Developer_Profile(String id) {
         //this.name = name;

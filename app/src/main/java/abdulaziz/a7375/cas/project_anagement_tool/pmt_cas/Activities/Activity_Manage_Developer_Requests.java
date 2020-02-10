@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ProgressBar;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -30,11 +31,14 @@ public class Activity_Manage_Developer_Requests extends AppCompatActivity {
     RecyclerView rvManageDeveloper;
     Adapter_Manage_Developer_Requests adapter;
     Button btnDone;
+    ProgressBar pgbRequest;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__manage__developer__requests);
+
+        pgbRequest = findViewById(R.id.pgbRequest);
 
         Intent intent = getIntent();
         String companyKey = intent.getStringExtra("CompanyKey");

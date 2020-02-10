@@ -6,6 +6,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -33,6 +34,7 @@ public class Bottom_Sheet_Select_Company extends BottomSheetDialogFragment {
     private List<Model_Company> companyList;
     private RecyclerView rv_assign_company;
     private Adapter_All_Companies adapter_all_companies;
+    private ProgressBar pgbSheetSelectCompany;
 
     public Bottom_Sheet_Select_Company(ItemClickListener mListener) {
         this.mListener = mListener;
@@ -54,6 +56,8 @@ public class Bottom_Sheet_Select_Company extends BottomSheetDialogFragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.bottom_sheet_dialog_show_all_companies, container, false);
+
+        pgbSheetSelectCompany = view.findViewById(R.id.pgbSheetSelectCompany);
 
         //View childView = getLayoutInflater().inflate(R.layout.bottom_sheet_dialog_assignee_row, null);
         rv_assign_company = view.findViewById(R.id.rv_all_companies);

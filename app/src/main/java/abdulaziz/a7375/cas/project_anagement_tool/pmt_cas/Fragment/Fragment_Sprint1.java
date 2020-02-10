@@ -16,7 +16,6 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import androidx.viewpager.widget.ViewPager;
 
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.database.DataSnapshot;
@@ -47,7 +46,6 @@ public class Fragment_Sprint1 extends Fragment {
     public static boolean isThereActiveSprint;
     HashMap<String, Model_Developer> mapDevelopers;
     View view;
-    String activeSprintId;
     Adapter_Show_BackLogs_Active_Sprint.IStatusChangeListener iStatusChangeListener;
 
     @Nullable
@@ -79,7 +77,6 @@ public class Fragment_Sprint1 extends Fragment {
         tvEndSprintNow.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
                 AlertDialog.Builder builder = new AlertDialog.Builder(getContext(), 0);
                 builder.setMessage(R.string.AlertDialog_End_Sprint_Now)
                         .setPositiveButton(R.string.End, new DialogInterface.OnClickListener() {
@@ -87,13 +84,12 @@ public class Fragment_Sprint1 extends Fragment {
                                 HashMap map = new HashMap();
                                 map.put("active", false);
                                 map.put("status", "Completed");
-                                MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).child(activeSprintId).child("SprintInfo").updateChildren(map).addOnSuccessListener(new OnSuccessListener() {
+                                MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).child(modelSprint.getId()).child("SprintInfo").updateChildren(map).addOnSuccessListener(new OnSuccessListener() {
                                     @Override
                                     public void onSuccess(Object o) {
                                         Toast.makeText(getContext(), "Sprint Completed.", Toast.LENGTH_SHORT).show();
-                                        activeSprintId = null;
                                         isThereActiveSprint = false;
-                                        changeUi(false);
+                                        changeUi();
                                     }
                                 });
                             }
@@ -109,14 +105,12 @@ public class Fragment_Sprint1 extends Fragment {
         MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                modelSprint = null;
                 for (final DataSnapshot snapshot : dataSnapshot.getChildren()) {
                     modelSprint = snapshot.child("SprintInfo").getValue(Model_Sprint.class);
                     Log.d("xxxxxxxxx", modelSprint.getHeading() + modelSprint.getDescription() + modelSprint.getNoOfBacklogs());
                     //Log.d("xzxzxzxzxzxzzx", modelSprint.isActive() + "");
                     if (modelSprint.getStatus().equalsIgnoreCase("InProgress")) {
                         isThereActiveSprint = true;
-                        activeSprintId = modelSprint.getId();
                         for (DataSnapshot data : snapshot.child("SprintBackLogs").getChildren()) {
                             final String backLogkey = data.getKey();
                             Log.d("xxxxxxxx", "String id" + backLogkey);
@@ -129,10 +123,9 @@ public class Fragment_Sprint1 extends Fragment {
                     }//if sprint is active sprint..
 
                 }//Finiding active sprint.
-                if (activeSprintId == null) {
-                    changeUi(false);
+                if (!isThereActiveSprint) {
+                    changeUi();
                 } else {
-                    changeUi(true);
                     getBackLogs();
                 }
             }
@@ -188,17 +181,11 @@ public class Fragment_Sprint1 extends Fragment {
 
     }
 
-    private void changeUi(boolean sprintIsActive) {
+    private void changeUi() {
+        Toast.makeText(getContext(), "There is no active sprint", Toast.LENGTH_SHORT).show();
         LinearLayout activeSprint = view.findViewById(R.id.active_sprint_container);
+        activeSprint.setVisibility(View.GONE);
         LinearLayout noActiveSprint = view.findViewById(R.id.no_active_sprint_container);
-        if (sprintIsActive)
-        {
-            activeSprint.setVisibility(View.VISIBLE);
-            noActiveSprint.setVisibility(View.GONE);
-        }else{
-            Toast.makeText(getContext(), "There is no active sprint", Toast.LENGTH_SHORT).show();
-            activeSprint.setVisibility(View.GONE);
-            noActiveSprint.setVisibility(View.VISIBLE);
-        }
+        noActiveSprint.setVisibility(View.VISIBLE);
     }
 }

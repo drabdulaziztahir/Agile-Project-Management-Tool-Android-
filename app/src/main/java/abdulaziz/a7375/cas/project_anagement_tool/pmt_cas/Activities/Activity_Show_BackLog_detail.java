@@ -16,6 +16,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import com.airbnb.lottie.LottieAnimationView;
@@ -64,6 +65,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
     ImageView ivAssigne;
     String backLogKey, projectKey;
     DatabaseReference mRef;
+    ProgressBar pgbShowBacklogDetail;
 
     ProgressDialog progressDialog;
 
@@ -76,6 +78,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
         progressDialog.setCancelable(false);
         progressDialog.setCanceledOnTouchOutside(false);
         progressDialog.create();
+        pgbShowBacklogDetail = findViewById(R.id.pgbShowBacklogDetail);
 
         initViews();
         mRef = FirebaseDatabase.getInstance().getReference("PMT_CAS");

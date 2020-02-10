@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -39,12 +40,16 @@ public class Fragment_Admin_Profile extends Fragment {
     HashMap<String, Model_Developer> map;
     TextView tvEdit;
 
+    ProgressBar pgb;
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View v = inflater.inflate(R.layout.activity_activaty__admin__profile, null);
         rv_Profile_View = v.findViewById(R.id.rv_Profile_View);
         tvEdit = v.findViewById(R.id.tv_edit_admin_profile);
+
+        pgb = v.findViewById(R.id.pgb);
 
 
         map = new HashMap<>();

@@ -22,6 +22,7 @@ import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -55,6 +56,7 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_Add_New_BackLog extends AppCompatActivity implements Bottom_Sheet_Assignee.ItemClickListener, Bottom_Sheet_Attachment.ItemAttachmentClickListener {
 
+    ProgressBar pgbAddBacklog;
 
     FirebaseDatabase database;
     DatabaseReference mRef;
@@ -94,6 +96,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         database = FirebaseDatabase.getInstance();
         mRef = database.getReference("PMT_CAS");
         initViews();
+        pgbAddBacklog = findViewById(R.id.pgbAddBacklog);
 
         //progress dialog for uploading attachments and images
         progressDialog = new ProgressDialog(this);

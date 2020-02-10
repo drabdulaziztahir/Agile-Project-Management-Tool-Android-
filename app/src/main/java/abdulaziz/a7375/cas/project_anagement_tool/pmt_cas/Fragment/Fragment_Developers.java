@@ -6,6 +6,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -35,6 +36,7 @@ public class Fragment_Developers extends Fragment {
     FloatingActionButton fabAddDevelopers;
     Adapter_All_Developers adapterAllDevelopers;
     List<Model_Developer> list;
+    ProgressBar pgb;
 
     @Nullable
     @Override
@@ -43,6 +45,8 @@ public class Fragment_Developers extends Fragment {
         RecyclerView recyclerView;
         recyclerView = view.findViewById(R.id.rc_developers_container);
         fabAddDevelopers = view.findViewById(R.id.fabAddDevelopers);
+
+        pgb = view.findViewById(R.id.pgb);
 
 
         list = new ArrayList<>();

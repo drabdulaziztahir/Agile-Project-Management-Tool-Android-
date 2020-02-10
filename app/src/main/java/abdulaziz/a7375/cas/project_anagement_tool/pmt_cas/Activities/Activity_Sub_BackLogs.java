@@ -16,6 +16,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -52,6 +53,7 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
     public static int adapterPositionToChangeStatus;
     FirebaseDatabase database;
     static DatabaseReference mRef;
+    ProgressBar pgbSubBacklog;
 
     ChildEventListener childEventListener;
 
@@ -59,6 +61,8 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__sub__back_logs);
+
+        pgbSubBacklog = findViewById(R.id.pgbSubBacklog);
         database = FirebaseDatabase.getInstance();
         mRef = database.getReference("PMT_CAS");
         mRef.keepSynced(true);

@@ -18,6 +18,7 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -71,6 +72,8 @@ public class Activity_AllProjects extends AppCompatActivity {
     public String imageUrl = "";
     public String thumbImg = "";
 
+    ProgressBar pgbAllProjects;
+
     ProgressDialog progressDialog;
     de.hdodenhof.circleimageview.CircleImageView circleImageView;    //of Dialouge
 
@@ -82,6 +85,8 @@ public class Activity_AllProjects extends AppCompatActivity {
         progressDialog.setTitle("uploading image");
         progressDialog.setMessage("uploading image please wait");
         progressDialog.setCanceledOnTouchOutside(false);
+
+        pgbAllProjects = findViewById(R.id.pgbAllProjects);
 
         //firebase
         mRef = MyFireBase.ROOT_REFERENCE;

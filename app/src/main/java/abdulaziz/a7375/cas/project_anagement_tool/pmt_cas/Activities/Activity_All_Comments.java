@@ -8,6 +8,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -40,6 +41,8 @@ public class Activity_All_Comments extends AppCompatActivity {
     ImageView ivPost;
     String backlogid;
 
+    ProgressBar pgbAllShowComment;
+
 
     @Override
     public boolean onContextItemSelected(@NonNull final MenuItem item) {
@@ -66,8 +69,7 @@ public class Activity_All_Comments extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__all__comments);
 
-
-
+        pgbAllShowComment = findViewById(R.id.pgbAllShowComment);
         commentslist = new ArrayList<>();
         rvComments = findViewById(R.id.rv_all_comments);
         ivPost = findViewById(R.id.all_comments_btn_post);

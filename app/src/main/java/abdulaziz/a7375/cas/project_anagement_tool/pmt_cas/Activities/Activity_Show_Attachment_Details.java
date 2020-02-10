@@ -16,6 +16,7 @@ import android.provider.MediaStore;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
@@ -58,11 +59,14 @@ public class Activity_Show_Attachment_Details extends AppCompatActivity implemen
     private String backLogkey, projectKey;
     private FloatingActionButton fabAddNewAttachment;
     private ProgressDialog progressDialog;
+    private ProgressBar pgbAttachmentDetail;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__show__attachment__details);
+
+        pgbAttachmentDetail = findViewById(R.id.pgbAttachmentDetail);
 
 
         //progress dialog for uploading attachments and images

@@ -1,6 +1,7 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 
 import android.content.Context;
+import android.view.ContextMenu;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -63,7 +64,7 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
         return list.size();
     }
 
-    class All_Developers_ViewHolder extends RecyclerView.ViewHolder {
+    class All_Developers_ViewHolder extends RecyclerView.ViewHolder implements View.OnCreateContextMenuListener {
         TextView tvName, tvDescription;
         CircleImageView iv_developer_picture;
         //LottieAnimationView lottieDone;
@@ -74,6 +75,8 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
             tvDescription = itemView.findViewById(R.id.tv_developer_description);
             iv_developer_picture = itemView.findViewById(R.id.iv_developer_picture);
 
+            itemView.setOnCreateContextMenuListener(this);
+
             itemView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -81,6 +84,15 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
                     mDeveloperOnClick.developerOnClick(getAdapterPosition(), list.get(getAdapterPosition()).getUid(), list.get(getAdapterPosition()).getDeveloperThumbnail());
                 }
             });
+        }
+
+        @Override
+        public void onCreateContextMenu(ContextMenu contextMenu, View v, ContextMenu.ContextMenuInfo menuInfo) {
+            contextMenu.setHeaderTitle("chose action");
+            contextMenu.add(getAdapterPosition(), 0, getAdapterPosition(), "Delete");
+            contextMenu.add(getAdapterPosition(), 1, getAdapterPosition(), "Update");
+            contextMenu.add(getAdapterPosition(), 2, getAdapterPosition(), "Cancel");
+
         }
     }
 }

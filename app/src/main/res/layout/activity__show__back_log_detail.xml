@@ -240,6 +240,19 @@
                         app:layout_constraintStart_toStartOf="@+id/linearLayout4"
                         app:layout_constraintTop_toBottomOf="@+id/linearLayout7">
 
+                        <ProgressBar
+                            android:theme="@style/ProgressBarStyle"
+                            android:id="@+id/pgbShowBacklogDetail"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                            android:layout_marginStart="50dp"
+                            android:layout_marginEnd="50dp"
+                            android:indeterminate="true"
+                            android:visibility="visible"
+                            />
+
                         <TextView
                             android:id="@+id/tv_sub_bl_title_detail_act"
                             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -253,7 +266,9 @@
                         <androidx.recyclerview.widget.RecyclerView
                             android:id="@+id/rv_subtasks_act_show_bl_details"
                             android:layout_width="match_parent"
-                            android:layout_height="wrap_content" />
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            />
 
                         <androidx.appcompat.widget.AppCompatButton
                             android:id="@+id/btnSubAct_act_show_bl_details"

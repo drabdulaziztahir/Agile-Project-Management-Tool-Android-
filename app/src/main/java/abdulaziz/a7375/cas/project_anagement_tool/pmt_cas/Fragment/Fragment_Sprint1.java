@@ -8,6 +8,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -46,12 +47,15 @@ public class Fragment_Sprint1 extends Fragment {
     public static boolean isThereActiveSprint;
     HashMap<String, Model_Developer> mapDevelopers;
     View view;
+    ProgressBar pgb;
     Adapter_Show_BackLogs_Active_Sprint.IStatusChangeListener iStatusChangeListener;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable final ViewGroup container, @Nullable Bundle savedInstanceState) {
         view = inflater.inflate(R.layout.fragment_sprint_1, null);
+
+        view = view.findViewById(R.id.pgb);
 
         backLogsKeys = new ArrayList<>();
         mapDevelopers = new HashMap<>();

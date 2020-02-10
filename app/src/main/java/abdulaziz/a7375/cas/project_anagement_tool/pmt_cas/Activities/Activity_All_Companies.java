@@ -11,6 +11,7 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -48,6 +49,7 @@ public class Activity_All_Companies extends AppCompatActivity {
     public static final int ID_LOGOUT = 99;
     FirebaseAuth mAuth;
     ProgressDialog progressDialog;
+    ProgressBar pgbShowAllCompany;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,6 +67,7 @@ public class Activity_All_Companies extends AppCompatActivity {
         //Initializing...
         rvShowCompanies = findViewById(R.id.rv_show_companies);
         fabCreateNewCompany = findViewById(R.id.fabCreateNewCompnay);
+        pgbShowAllCompany  = findViewById(R.id.pgbShowAllCompany);
         companyList = new ArrayList<>();
         mAuth = FirebaseAuth.getInstance();
 

@@ -10,6 +10,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -57,6 +58,7 @@ public class Fragment_BackLogs extends Fragment {
     private Dialog alertDialog;
     private LottieAnimationView lottieAnimationView;
     private HashMap<String, String> mapDevelopersImageUrl;
+    ProgressBar pgb;
 
     @Nullable
     @Override
@@ -68,10 +70,13 @@ public class Fragment_BackLogs extends Fragment {
         projectKey = MainActivity.projectKey;
         Log.d("mytag", "inblf projectKey= " + MainActivity.projectKey);
 
+
         final View view = inflater.inflate(R.layout.fragment_backlogs, container, false);
         rv_all_backLogs = view.findViewById(R.id.rc_all_backlogs_container);
         rv_all_backLogs.setHasFixedSize(true);
         rv_all_backLogs.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
+
+        pgb  =  view.findViewById(R.id.pgb);
 
         mBackLogAdapter = new Adapter_All_BackLogs(backLogsList, new Adapter_All_BackLogs.OnBackLogListener() {
             @Override

@@ -85,7 +85,7 @@ public class Fragment_Developers extends Fragment {
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                     for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                         Log.d("zzzzzzzzzzzzzz", "Getting project developers....snapshot key" + snapshot.getKey());
-                        MyFireBase.DEVELOPERS_REFERENCE.child(snapshot.getKey()).addListenerForSingleValueEvent(new ValueEventListener() {
+                        MyFireBase.DEVELOPERS_REFERENCE.child(snapshot.getKey()).addValueEventListener(new ValueEventListener() {
                             @Override
                             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                                 Model_Developer developer = dataSnapshot.getValue(Model_Developer.class);
@@ -102,14 +102,11 @@ public class Fragment_Developers extends Fragment {
                             }
                         });
                     }
-                    Toast.makeText(getContext(), "" + dataSnapshot.getKey(), Toast.LENGTH_SHORT).show();
 
-                    Log.d("zzzzzzzzzzzzzz", "Getting project developers" + dataSnapshot.getKey());
                 }
 
                 @Override
                 public void onCancelled(@NonNull DatabaseError databaseError) {
-
                 }
             });
         } else

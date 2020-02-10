@@ -56,6 +56,12 @@ public class Adapter_All_Sprints extends RecyclerView.Adapter<Adapter_All_Sprint
             holder.tvStatus.setText("Currently Running");
             //holder.tvStatus.setBackgroundColor();
         }
+        if (isThereActiveSprint)
+            holder.btnStart.setVisibility(View.GONE);
+
+        if (!MainActivity.isCurrentUserAdmin)
+            holder.btnStart.setVisibility(View.GONE);
+
         if (!isThereActiveSprint){
             holder.btnStart.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -84,11 +90,7 @@ public class Adapter_All_Sprints extends RecyclerView.Adapter<Adapter_All_Sprint
             tvStatus = itemView.findViewById(R.id.row_rv_sprint_status);
             btnStart = itemView.findViewById(R.id.row_rv_sprint_btn_start);
 
-            if (isThereActiveSprint)
-                btnStart.setVisibility(View.GONE);
 
-            if (!MainActivity.isCurrentUserAdmin)
-                btnStart.setVisibility(View.GONE);
         }
     }
     private void startSprint(String sprintId){
@@ -101,6 +103,8 @@ public class Adapter_All_Sprints extends RecyclerView.Adapter<Adapter_All_Sprint
             @Override
             public void onSuccess(Object o) {
                 Toast.makeText(context, "Sprint started.", Toast.LENGTH_SHORT).show();
+                Fragment_Sprint1.isThereActiveSprint = true;
+                isThereActiveSprint = true;
                 notifyDataSetChanged();
             }
         });

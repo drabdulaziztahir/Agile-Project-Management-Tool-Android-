@@ -22,6 +22,7 @@ import com.facebook.CallbackManager;
 import com.facebook.FacebookCallback;
 import com.facebook.FacebookException;
 import com.facebook.FacebookSdk;
+import com.facebook.login.LoginManager;
 import com.facebook.login.LoginResult;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
@@ -92,19 +93,7 @@ public class Activity_SignIn extends AppCompatActivity {
                                 if (task.isSuccessful()) {
                                     //login success
                                     progressDialog.dismiss();
-
-                                    //Store User In Shared Preferences
-                                    SharedPreferences sharedPreferences = Activity_SignIn.this.getSharedPreferences(getResources().getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
-                                    SharedPreferences.Editor editor = sharedPreferences.edit();
-                                    editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User), mAuth.getUid());
-                                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), true);
-                                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), true);
-                                    //-------------------------------LOGICAL MISSTAKE-------------------------------//
-                                    editor.apply();
-
                                     showDialog(mAuth.getUid());
-                                    startActivity(new Intent(Activity_SignIn.this, Activity_All_Companies.class));
-                                    finish();
 
                                 } else {
                                     //login failed
@@ -171,7 +160,6 @@ public class Activity_SignIn extends AppCompatActivity {
         fbLogInButton.registerCallback(callbackManager, new FacebookCallback<LoginResult>() {
             @Override
             public void onSuccess(LoginResult loginResult) {
-                //
                 Log.d("myfbtag", "facebook:onSuccess:" + loginResult);
                 handleFacebookAccessToken(loginResult.getAccessToken());
             }
@@ -200,8 +188,8 @@ public class Activity_SignIn extends AppCompatActivity {
 
             }
         });
-
     }
+
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
@@ -211,15 +199,20 @@ public class Activity_SignIn extends AppCompatActivity {
         // for google login
         if (requestCode == RC_SIGN_IN) {
             Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
-            try {
-                // Google Sign In was successful, authenticate with Firebase
-                GoogleSignInAccount account = task.getResult(ApiException.class);
-                firebaseAuthWithGoogle(account);
+            if (task.isSuccessful()){
+                try {
+                    // Google Sign In was successful, authenticate with Firebase
+                    GoogleSignInAccount account = task.getResult(ApiException.class);
+                    firebaseAuthWithGoogle(account);
 
-            } catch (ApiException e) {
-                // Google Sign In failed, update UI appropriately
-                Log.w("mytag", "Google Sign In Failed", e);
+                } catch (ApiException e) {
+                    // Google Sign In failed, update UI appropriately
+                    Log.w("mytag", "Google Sign In Failed", e);
+                }
+            }else{
+                Toast.makeText(this, "Login failed.", Toast.LENGTH_SHORT).show();
             }
+
         }
     }
 
@@ -239,7 +232,6 @@ public class Activity_SignIn extends AppCompatActivity {
         progressDialog.show();
 
         AuthCredential credential = FacebookAuthProvider.getCredential(accessToken.getToken());
-        Log.d("accesstokenn", accessToken.getToken().toString());
         mAuth.signInWithCredential(credential).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
             @Override
             public void onComplete(@NonNull Task<AuthResult> task) {
@@ -247,8 +239,6 @@ public class Activity_SignIn extends AppCompatActivity {
                     progressDialog.dismiss();
                     Log.d("mytag", "fbUser= " + mAuth.getCurrentUser().getEmail());
                     Toast.makeText(Activity_SignIn.this, "logged in", Toast.LENGTH_SHORT).show();
-                    //startActivity(new Intent(Activity_SignUp.this, MainActivity.class));
-                    /////////////////----------------------------Pass actual Email here--------------------------------
                     Set<String> permissions = accessToken.getPermissions();
                     showDialog(mAuth.getUid());
 
@@ -266,7 +256,6 @@ public class Activity_SignIn extends AppCompatActivity {
                             })
                             .create();
                     alertDialog.show();
-                    Toast.makeText(Activity_SignIn.this, "Login failed", Toast.LENGTH_SHORT).show();
                 }
             }
         });
@@ -284,9 +273,6 @@ public class Activity_SignIn extends AppCompatActivity {
 
                 if (task.isSuccessful()) {
                     progressDialog.dismiss();
-                    Log.d("mytag", "fbUser= " + mAuth.getCurrentUser().getEmail());
-                    Toast.makeText(Activity_SignIn.this, "logged in", Toast.LENGTH_SHORT).show();
-                    /////////////////----------------------------Pass actual Email here--------------------------------
                     showDialog(mAuth.getUid());
 
                 } else {
@@ -318,25 +304,38 @@ public class Activity_SignIn extends AppCompatActivity {
 
     private void showDialog(final String id) {
 
-        Log.d("zzzzzzzzzz", "String ID" + id);
-        MyFireBase.USERS_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+        if (id!=null){
+            MyFireBase.USERS_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
+                @Override
+                public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
 
-                if (dataSnapshot.child("Developers").hasChild(id) | dataSnapshot.child("Admins").hasChild(id)) {
-                    Log.d("zzzzzzzzzz", "String ID" + id + "If statement true....");
-                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(id, false);
-                    dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
+                    if (dataSnapshot.child("Developers").hasChild(id) | dataSnapshot.child("Admins").hasChild(id)) {
+                        Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(id, false);
+                        dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
+                    }else{
+                        Toast.makeText(Activity_SignIn.this, "You dont have any account. Signup First.", Toast.LENGTH_SHORT).show();
+                    }
+                }
+
+                @Override
+                public void onCancelled(@NonNull DatabaseError databaseError) {
 
                 }
-            }
-            @Override
-            public void onCancelled(@NonNull DatabaseError databaseError) {
-
-            }
-        });
+            });
+        }
 
     }
 
-
+    @Override
+    public void onBackPressed() {
+        mAuth.signOut();
+        LoginManager.getInstance().logOut();
+        SharedPreferences sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
+        SharedPreferences.Editor editor = sharedPreferences.edit();
+        editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), false);
+        editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
+        editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null);
+        editor.apply();
+        super.onBackPressed();
+    }
 }

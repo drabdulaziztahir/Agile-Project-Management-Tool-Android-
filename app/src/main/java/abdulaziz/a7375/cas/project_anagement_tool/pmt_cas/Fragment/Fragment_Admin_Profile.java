@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -38,6 +39,7 @@ public class Fragment_Admin_Profile extends Fragment {
     private List<Admin_Profile_View> list = new ArrayList<>();
     HashMap<String, Model_Developer> map;
     TextView tvEdit;
+    ProgressBar progressBar;
 
     @Nullable
     @Override
@@ -45,6 +47,7 @@ public class Fragment_Admin_Profile extends Fragment {
         View v = inflater.inflate(R.layout.activity_activaty__admin__profile, null);
         rv_Profile_View = v.findViewById(R.id.rv_Profile_View);
         tvEdit = v.findViewById(R.id.tv_edit_admin_profile);
+        progressBar = v.findViewById(R.id.progress_bar);
 
 
         map = new HashMap<>();
@@ -84,7 +87,7 @@ public class Fragment_Admin_Profile extends Fragment {
                     String commentRef = MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).child(backLogKey).child("Comments").getKey();
                     if (commentRef != null) {
                         //Means backlog have any comment.
-                        MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).child(backLogKey).child("Comments").limitToFirst(1).addListenerForSingleValueEvent(new ValueEventListener() {
+                        MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).child(backLogKey).child("Comments").limitToFirst(1).addValueEventListener(new ValueEventListener() {
                             @Override
                             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                                 list.clear();
@@ -93,7 +96,6 @@ public class Fragment_Admin_Profile extends Fragment {
                                     Admin_Profile_View view = new Admin_Profile_View(0, "", backLogName, backLogKey, comments.getComment(), comments.getPostedDate(),backLogAssigneeId);
                                     map.put(view.getBackLogAssignedToId(), new Model_Developer());
                                         list.add(view);
-
                                 }
                                 MyFireBase.DEVELOPERS_REFERENCE.addValueEventListener(new ValueEventListener() {
                                     @Override
@@ -103,6 +105,7 @@ public class Fragment_Admin_Profile extends Fragment {
                                                 map.put(snapshot1.getValue(Model_Developer.class).getUid(), snapshot1.getValue(Model_Developer.class));
                                             }
                                         }
+
                                         Adapter_For_Admin.setMapDeveloper(map);
                                         adapter_for_admin.notifyDataSetChanged();
                                     }

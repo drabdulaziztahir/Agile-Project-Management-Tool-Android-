@@ -18,6 +18,7 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -70,7 +71,7 @@ public class Activity_AllProjects extends AppCompatActivity {
     public static String projectPushKey;           ///used to update to create a project and its image for updation and creation
     public String imageUrl = "";
     public String thumbImg = "";
-
+    private ProgressBar progressBar;
     ProgressDialog progressDialog;
     de.hdodenhof.circleimageview.CircleImageView circleImageView;    //of Dialouge
 
@@ -78,6 +79,8 @@ public class Activity_AllProjects extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__all_projects);
+
+        progressBar = findViewById(R.id.pgbAllProjects);
         progressDialog = new ProgressDialog(this);
         progressDialog.setTitle("uploading image");
         progressDialog.setMessage("uploading image please wait");
@@ -216,6 +219,7 @@ public class Activity_AllProjects extends AppCompatActivity {
                 Model_Project project = dataSnapshot.getValue(Model_Project.class);
                 if (!all_projects_modelsList.contains(project)) {
                     all_projects_modelsList.add(project);
+                    progressBar.setVisibility(View.GONE);
                     adapter_all_projects.notifyDataSetChanged();
                 }
             }

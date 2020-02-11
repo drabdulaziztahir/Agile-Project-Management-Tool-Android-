@@ -35,7 +35,7 @@ public class Fragment_Sprint2 extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_sprint_2,null);
 
-        pgb = view.findViewById(R.id.pgb);
+        pgb = view.findViewById(R.id.progress_bar);
         rvSprints = view.findViewById(R.id.rv_all_sprints);
         rvSprints.setHasFixedSize(true);
         rvSprints.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -51,6 +51,7 @@ public class Fragment_Sprint2 extends Fragment {
                     sprint.getHeading();
                     sprintList.add(sprint);
                 }
+                pgb.setVisibility(View.GONE);
                 Adapter_All_Sprints adapter = new Adapter_All_Sprints(sprintList);
                 rvSprints.setAdapter(adapter);
             }

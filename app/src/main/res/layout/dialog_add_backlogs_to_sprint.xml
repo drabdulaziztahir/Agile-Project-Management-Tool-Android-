@@ -24,7 +24,7 @@
 
     <ProgressBar
         android:theme="@style/ProgressBarStyle"
-        android:id="@+id/pgb"
+        android:id="@+id/progress_bar"
         android:layout_width="150dp"
         android:layout_height="wrap_content"
         style="@style/Widget.AppCompat.ProgressBar.Horizontal"
@@ -48,7 +48,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.454"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/pgb" />
+        app:layout_constraintTop_toBottomOf="@+id/progress_bar" />
 
     <Button
         android:id="@+id/btn_select"

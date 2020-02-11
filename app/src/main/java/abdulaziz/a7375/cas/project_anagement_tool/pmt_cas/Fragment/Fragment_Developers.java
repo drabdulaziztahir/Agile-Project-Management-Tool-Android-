@@ -46,7 +46,7 @@ public class Fragment_Developers extends Fragment {
         recyclerView = view.findViewById(R.id.rc_developers_container);
         fabAddDevelopers = view.findViewById(R.id.fabAddDevelopers);
 
-        pgb = view.findViewById(R.id.pgb);
+        pgb = view.findViewById(R.id.progress_bar);
 
 
         list = new ArrayList<>();
@@ -81,7 +81,6 @@ public class Fragment_Developers extends Fragment {
         return view;
     }
 
-
     private void generateDevelopers() {
         if (MainActivity.projectKey != null) {
             MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).child("Developers").addValueEventListener(new ValueEventListener() {
@@ -92,6 +91,7 @@ public class Fragment_Developers extends Fragment {
                         MyFireBase.DEVELOPERS_REFERENCE.child(snapshot.getKey()).addValueEventListener(new ValueEventListener() {
                             @Override
                             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                                pgb.setVisibility(View.GONE);
                                 Model_Developer developer = dataSnapshot.getValue(Model_Developer.class);
                                 Log.d("xxxxxxxxx", "Developer details" + developer.getName() + developer.getDescription() + developer.getPhoneNumber() + developer.getUid());
                                 if (!list.contains(developer)) {

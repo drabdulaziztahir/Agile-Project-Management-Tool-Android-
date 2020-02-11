@@ -76,7 +76,7 @@ public class Fragment_BackLogs extends Fragment {
         rv_all_backLogs.setHasFixedSize(true);
         rv_all_backLogs.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
 
-        pgb  =  view.findViewById(R.id.pgb);
+        pgb  =  view.findViewById(R.id.progress_bar);
 
         mBackLogAdapter = new Adapter_All_BackLogs(backLogsList, new Adapter_All_BackLogs.OnBackLogListener() {
             @Override
@@ -251,7 +251,6 @@ public class Fragment_BackLogs extends Fragment {
 
     private void attachListerner() {
         backLogsList.clear();
-        mBackLogAdapter.notifyDataSetChanged();
         mRef.child("BackLogs").child(projectKey).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
@@ -270,6 +269,7 @@ public class Fragment_BackLogs extends Fragment {
                                 mapDevelopersImageUrl.put(developer.getUid(), developer.getDeveloperThumbnail());
                             }
                         }
+                        pgb.setVisibility(View.GONE);
                         Adapter_All_BackLogs.setDeveloperImages(mapDevelopersImageUrl);
                         mBackLogAdapter.notifyDataSetChanged();
 

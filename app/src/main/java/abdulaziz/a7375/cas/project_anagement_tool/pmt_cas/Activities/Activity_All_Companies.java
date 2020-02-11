@@ -224,6 +224,9 @@ public class Activity_All_Companies extends AppCompatActivity {
                         }
                     }
                 }
+                if (companyList.size()>0){
+                    pgbShowAllCompany.setVisibility(View.GONE);
+                }
                 adapterRvCompanies = new Adapter_Show_Companies(companyList);
                 rvShowCompanies.setAdapter(adapterRvCompanies);
 

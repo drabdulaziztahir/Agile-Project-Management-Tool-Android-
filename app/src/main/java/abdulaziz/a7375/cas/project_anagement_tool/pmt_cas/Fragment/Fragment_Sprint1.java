@@ -8,6 +8,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -47,6 +48,7 @@ public class Fragment_Sprint1 extends Fragment {
     HashMap<String, Model_Developer> mapDevelopers;
     View view;
     Adapter_Show_BackLogs_Active_Sprint.IStatusChangeListener iStatusChangeListener;
+    private ProgressBar progressBar;
 
     @Nullable
     @Override
@@ -59,7 +61,7 @@ public class Fragment_Sprint1 extends Fragment {
         tvSprintDescription = view.findViewById(R.id.tv_sprint_description);
         tvSprintDaysLeft = view.findViewById(R.id.tv_sprint_days_left);
         tvEndSprintNow = view.findViewById(R.id.tvEndSprintNow);
-
+        progressBar = view.findViewById(R.id.progress_bar);
         backLogsInActiveSprint = new ArrayList<>();
 
         rvBackLogs = view.findViewById(R.id.rv_show_backlogs_active_sprint);
@@ -161,6 +163,8 @@ public class Fragment_Sprint1 extends Fragment {
                                 mapDevelopers.put(developer.getUid(), developer);
                             }
                         }
+                        progressBar.setVisibility(View.GONE);
+
                         adapterBackLogs = new Adapter_Show_BackLogs_Active_Sprint(backLogsInActiveSprint,getContext(),iStatusChangeListener);
                         Adapter_Show_BackLogs_Active_Sprint.setDeveloperImages(mapDevelopers);
                         rvBackLogs.setAdapter(adapterBackLogs);

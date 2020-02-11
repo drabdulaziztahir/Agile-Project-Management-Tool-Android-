@@ -42,7 +42,9 @@ public class Activity_All_Companies extends AppCompatActivity {
     RecyclerView rvShowCompanies;
     Adapter_Show_Companies adapterRvCompanies;
     List<Model_Company> companyList;
+
     public static String currentUserKey;
+
     static Boolean isCurrentUserAdmin;
     FloatingActionButton fabCreateNewCompany;
     public static final int CREATE_COMPANY_REQUEST = 1;
@@ -75,7 +77,7 @@ public class Activity_All_Companies extends AppCompatActivity {
         rvShowCompanies.setLayoutManager(new LinearLayoutManager(this));
 
 
-        SharedPreferences preferences = Activity_All_Companies.this.getSharedPreferences(getString(R.string.Shared_Preferences), Activity_All_Companies.MODE_PRIVATE);
+        SharedPreferences preferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Activity_All_Companies.MODE_PRIVATE);
         isCurrentUserAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
         currentUserKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User),null);
         Log.d("ggggggggggg","Getting developer id from shared preferences"+preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User),null),null);

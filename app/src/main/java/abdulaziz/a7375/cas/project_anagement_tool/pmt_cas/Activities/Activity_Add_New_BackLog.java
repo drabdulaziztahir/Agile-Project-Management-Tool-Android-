@@ -261,8 +261,6 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                                 }
                             }
                         });
-
-
                     }
                     Toast.makeText(Activity_Add_New_BackLog.this, "Enter BackLog Description", Toast.LENGTH_SHORT).show();
                 }

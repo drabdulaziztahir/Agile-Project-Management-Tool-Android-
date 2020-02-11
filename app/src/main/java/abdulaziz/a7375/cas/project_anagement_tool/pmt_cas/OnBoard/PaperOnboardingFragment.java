@@ -22,10 +22,10 @@ public class PaperOnboardingFragment extends Fragment {
     private PaperOnboardingOnChangeListener mOnChangeListener;
     private PaperOnboardingOnRightOutListener mOnRightOutListener;
     private PaperOnboardingOnLeftOutListener mOnLeftOutListener;
-    private ArrayList<PaperOnboardingPage> mElements;
+    private ArrayList<ModelPaperOnboardingPage> mElements;
 
 
-    public static PaperOnboardingFragment newInstance(ArrayList<PaperOnboardingPage> elements) {
+    public static PaperOnboardingFragment newInstance(ArrayList<ModelPaperOnboardingPage> elements) {
         PaperOnboardingFragment fragment = new PaperOnboardingFragment();
         Bundle args = new Bundle();
         args.putSerializable(ELEMENTS_PARAM, elements);
@@ -37,7 +37,7 @@ public class PaperOnboardingFragment extends Fragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         if (getArguments() != null) {
-            mElements = (ArrayList<PaperOnboardingPage>) getArguments().get(ELEMENTS_PARAM);
+            mElements = (ArrayList<ModelPaperOnboardingPage>) getArguments().get(ELEMENTS_PARAM);
         }
     }
 
@@ -46,6 +46,9 @@ public class PaperOnboardingFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.onboarding_main_layout, container, false);
 
+        getActivity().getWindow().getDecorView().setSystemUiVisibility(
+                View.SYSTEM_UI_FLAG_LAYOUT_STABLE |
+                        View.SYSTEM_UI_FLAG_FULLSCREEN);
         // create engine for onboarding element
         PaperOnboardingEngine mPaperOnboardingEngine = new PaperOnboardingEngine(view.findViewById(R.id.onboardingRootView), mElements, getActivity().getApplicationContext());
         // set listeners
@@ -56,11 +59,11 @@ public class PaperOnboardingFragment extends Fragment {
         return view;
     }
 
-    public void setElements(ArrayList<PaperOnboardingPage> elements) {
+    public void setElements(ArrayList<ModelPaperOnboardingPage> elements) {
         this.mElements = elements;
     }
 
-    public ArrayList<PaperOnboardingPage> getElements() {
+    public ArrayList<ModelPaperOnboardingPage> getElements() {
         return mElements;
     }
 

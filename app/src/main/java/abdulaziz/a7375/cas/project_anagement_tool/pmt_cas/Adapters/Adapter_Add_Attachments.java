@@ -15,14 +15,11 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.request.RequestOptions;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
 
 import java.util.List;
 
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Show_Attachment_Details;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.ModelAttachments;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 

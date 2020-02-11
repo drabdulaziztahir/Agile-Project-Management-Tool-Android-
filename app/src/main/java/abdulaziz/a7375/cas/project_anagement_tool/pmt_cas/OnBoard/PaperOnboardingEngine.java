@@ -52,7 +52,7 @@ public class PaperOnboardingEngine implements PaperOnboardingEngineDefaults {
     private final Context mAppContext;
 
     // state variables
-    private ArrayList<PaperOnboardingPage> mElements = new ArrayList<>();
+    private ArrayList<ModelPaperOnboardingPage> mElements = new ArrayList<>();
     private int mActiveElementIndex = 0;
 
     // params for Pager position calculations, virtually final, but initializes in onGlobalLayoutListener
@@ -73,7 +73,7 @@ public class PaperOnboardingEngine implements PaperOnboardingEngineDefaults {
      * @param contentElements ordered list of prepared content elements for onboarding
      * @param appContext      application context
      */
-    public PaperOnboardingEngine(View rootLayout, ArrayList<PaperOnboardingPage> contentElements, Context appContext) {
+    public PaperOnboardingEngine(View rootLayout, ArrayList<ModelPaperOnboardingPage> contentElements, Context appContext) {
         if (contentElements == null || contentElements.isEmpty())
             throw new IllegalArgumentException("No content elements provided");
 
@@ -171,12 +171,12 @@ public class PaperOnboardingEngine implements PaperOnboardingEngineDefaults {
     protected void initializeStartingState() {
         // Create bottom bar icons for all elements with big first icon
         for (int i = 0; i < mElements.size(); i++) {
-            PaperOnboardingPage PaperOnboardingPage = mElements.get(i);
+            ModelPaperOnboardingPage PaperOnboardingPage = mElements.get(i);
             ViewGroup bottomBarIconElement = createPagerIconElement(PaperOnboardingPage.getBottomBarIconRes(), i == 0);
             mPagerIconsContainer.addView(bottomBarIconElement);
         }
         // Initialize first element on screen
-        PaperOnboardingPage activeElement = getActiveElement();
+        ModelPaperOnboardingPage activeElement = getActiveElement();
         // initial content texts
         ViewGroup initialContentText = createContentTextView(activeElement);
         mContentTextContainer.addView(initialContentText);
@@ -192,7 +192,7 @@ public class PaperOnboardingEngine implements PaperOnboardingEngineDefaults {
      */
     protected void toggleContent(boolean prev) {
         int oldElementIndex = mActiveElementIndex;
-        PaperOnboardingPage newElement = prev ? toggleToPreviousElement() : toggleToNextElement();
+        ModelPaperOnboardingPage newElement = prev ? toggleToPreviousElement() : toggleToNextElement();
 
         if (newElement == null) {
             if (prev && mOnLeftOutListener != null)
@@ -464,7 +464,7 @@ public class PaperOnboardingEngine implements PaperOnboardingEngineDefaults {
      * @param PaperOnboardingPage new content page to show
      * @return configured view with new content texts
      */
-    protected ViewGroup createContentTextView(PaperOnboardingPage PaperOnboardingPage) {
+    protected ViewGroup createContentTextView(ModelPaperOnboardingPage PaperOnboardingPage) {
         LayoutInflater vi = LayoutInflater.from(mAppContext);
         ViewGroup contentTextView = (ViewGroup) vi.inflate(R.layout.onboarding_text_content_layout, mContentTextContainer, false);
         TextView contentTitle = (TextView) contentTextView.getChildAt(0);
@@ -478,7 +478,7 @@ public class PaperOnboardingEngine implements PaperOnboardingEngineDefaults {
      * @param PaperOnboardingPage new content page to show
      * @return configured view with new content image
      */
-    protected ImageView createContentIconView(PaperOnboardingPage PaperOnboardingPage) {
+    protected ImageView createContentIconView(ModelPaperOnboardingPage PaperOnboardingPage) {
         ImageView contentIcon = new ImageView(mAppContext);
         contentIcon.setImageResource(PaperOnboardingPage.getContentIconRes());
         FrameLayout.LayoutParams iconLP = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -499,7 +499,7 @@ public class PaperOnboardingEngine implements PaperOnboardingEngineDefaults {
      *
      * @return content for currently active element
      */
-    protected PaperOnboardingPage getActiveElement() {
+    protected ModelPaperOnboardingPage getActiveElement() {
         return mElements.size() > mActiveElementIndex ? mElements.get(mActiveElementIndex) : null;
     }
 
@@ -508,7 +508,7 @@ public class PaperOnboardingEngine implements PaperOnboardingEngineDefaults {
      *
      * @return content for previous element
      */
-    protected PaperOnboardingPage toggleToPreviousElement() {
+    protected ModelPaperOnboardingPage toggleToPreviousElement() {
         if (mActiveElementIndex - 1 >= 0) {
             mActiveElementIndex--;
             return mElements.size() > mActiveElementIndex ? mElements.get(mActiveElementIndex) : null;
@@ -521,7 +521,7 @@ public class PaperOnboardingEngine implements PaperOnboardingEngineDefaults {
      *
      * @return content for next element
      */
-    protected PaperOnboardingPage toggleToNextElement() {
+    protected ModelPaperOnboardingPage toggleToNextElement() {
         if (mActiveElementIndex + 1 < mElements.size()) {
             mActiveElementIndex++;
             return mElements.size() > mActiveElementIndex ? mElements.get(mActiveElementIndex) : null;

@@ -10,7 +10,6 @@ import android.view.Window;
 import android.view.WindowManager;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
@@ -32,7 +31,7 @@ public class FragmentsActivity extends AppCompatActivity {
 
         //getActionBar().hide();
         getSupportActionBar().hide();
-        setStatusBarGradiant(this);
+       // setStatusBarGradiant(this);
         final PaperOnboardingFragment onBoardingFragment = PaperOnboardingFragment.newInstance(getDataForOnboarding());
 
         FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
@@ -51,37 +50,37 @@ public class FragmentsActivity extends AppCompatActivity {
 
     }
 
+//
+//    @TargetApi(Build.VERSION_CODES.LOLLIPOP)
+//    public static void setStatusBarGradiant(Activity activity) {
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+//            Window window = activity.getWindow();
+//            // Drawable background = activity.getResources().getDrawable(R.drawable.all_projects_gradient);
+//            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+//            window.setStatusBarColor(activity.getResources().getColor(android.R.color.transparent));
+//            window.setNavigationBarColor(activity.getResources().getColor(android.R.color.transparent));
+//            // window.setBackgroundDrawable(background);
+//        }
+//    }
 
-    @TargetApi(Build.VERSION_CODES.LOLLIPOP)
-    public static void setStatusBarGradiant(Activity activity) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            Window window = activity.getWindow();
-            // Drawable background = activity.getResources().getDrawable(R.drawable.all_projects_gradient);
-            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-            window.setStatusBarColor(activity.getResources().getColor(android.R.color.transparent));
-            window.setNavigationBarColor(activity.getResources().getColor(android.R.color.transparent));
-            // window.setBackgroundDrawable(background);
-        }
-    }
-
-        private ArrayList<PaperOnboardingPage> getDataForOnboarding() {
+        private ArrayList<ModelPaperOnboardingPage> getDataForOnboarding() {
         // prepare data
 
 
-        PaperOnboardingPage scr1 = new PaperOnboardingPage("Company", "Create your own company & Add your projects to it. ",
+        ModelPaperOnboardingPage scr1 = new ModelPaperOnboardingPage("Company", "Create your own company & Add your projects to it. ",
                 Color.parseColor("#678FB4"), R.drawable.company_pic, R.drawable.key);
-        PaperOnboardingPage scr2 = new PaperOnboardingPage("Tasks Management", "Tasks of project can bee added and its Status is monitored thoroughly.",
+        ModelPaperOnboardingPage scr2 = new ModelPaperOnboardingPage("Tasks Management", "Tasks of project can bee added and its Status is monitored thoroughly.",
                 Color.parseColor("#65B0B4"), R.drawable.projects, R.drawable.key);
-        PaperOnboardingPage scr3 = new PaperOnboardingPage("Assign Tasks to Developers", "You can assign tasks to any developer included in that project",
+        ModelPaperOnboardingPage scr3 = new ModelPaperOnboardingPage("Assign Tasks to Developers", "You can assign tasks to any developer included in that project",
                 Color.parseColor("#9B90BC"), R.drawable.task, R.drawable.key);
 
-        PaperOnboardingPage scr4 = new PaperOnboardingPage("Sprint", "Add your Sprint and Customize it the way you want.",
+        ModelPaperOnboardingPage scr4 = new ModelPaperOnboardingPage("Sprint", "Add your Sprint and Customize it the way you want.",
                 Color.parseColor("#9B90EA"), R.drawable.sprint, R.drawable.key);
 
-        PaperOnboardingPage scr5 = new PaperOnboardingPage("Time Estimation", "You can monitor and Estimate remaining time of current Project",
+        ModelPaperOnboardingPage scr5 = new ModelPaperOnboardingPage("Time Estimation", "You can monitor and Estimate remaining time of current Project",
                 Color.parseColor("#7A8AF8"), R.drawable.person, R.drawable.key);
 
-        ArrayList<PaperOnboardingPage> elements = new ArrayList<>();
+        ArrayList<ModelPaperOnboardingPage> elements = new ArrayList<>();
         elements.add(scr1);
         elements.add(scr2);
         elements.add(scr3);

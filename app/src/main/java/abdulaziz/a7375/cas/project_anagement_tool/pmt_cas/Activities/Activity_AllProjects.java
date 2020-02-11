@@ -18,7 +18,6 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -34,10 +33,10 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.firebase.database.ChildEventListener;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
@@ -53,6 +52,7 @@ import java.util.Objects;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_Projects;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Project;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import id.zelory.compressor.Compressor;
@@ -71,7 +71,9 @@ public class Activity_AllProjects extends AppCompatActivity {
     public static String projectPushKey;           ///used to update to create a project and its image for updation and creation
     public String imageUrl = "";
     public String thumbImg = "";
-    private ProgressBar progressBar;
+    ValueEventListener ValueEventListener;
+    String currentUserId;
+
     ProgressDialog progressDialog;
     de.hdodenhof.circleimageview.CircleImageView circleImageView;    //of Dialouge
 
@@ -79,12 +81,11 @@ public class Activity_AllProjects extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__all_projects);
-
-        progressBar = findViewById(R.id.pgbAllProjects);
         progressDialog = new ProgressDialog(this);
         progressDialog.setTitle("uploading image");
         progressDialog.setMessage("uploading image please wait");
         progressDialog.setCanceledOnTouchOutside(false);
+
 
         //firebase
         mRef = MyFireBase.ROOT_REFERENCE;
@@ -108,8 +109,9 @@ public class Activity_AllProjects extends AppCompatActivity {
         Intent intent = getIntent();
         companyKey = intent.getStringExtra("companyKey");
         SharedPreferences sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
+        currentUserId = sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User),null);
         sharedPreferences.edit().putString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID), companyKey).apply();
-
+        Log.d("ggggggggggg","Getting developer id from shared preferences"+sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User),null),null);
         getSupportActionBar().hide();
         //add new project
         fabAddProject = findViewById(R.id.fab_add_project);
@@ -171,7 +173,7 @@ public class Activity_AllProjects extends AppCompatActivity {
         setStatusBarGradiant(this);
 
 //attaching listener
-        attachChildListener();
+        attachListener(sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),false));
 
     }
 
@@ -211,44 +213,53 @@ public class Activity_AllProjects extends AppCompatActivity {
 
     }
 
-    private void attachChildListener() {
+    private void attachListener(boolean isAdmin) {
+        DatabaseReference reference = MyFireBase.PROJECTS_REFERENCE.child(companyKey);
+        if (isAdmin) {
 
-        mRef.child("Projects").child(companyKey).addChildEventListener(new ChildEventListener() {
-            @Override
-            public void onChildAdded(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
-                Model_Project project = dataSnapshot.getValue(Model_Project.class);
-                if (!all_projects_modelsList.contains(project)) {
-                    all_projects_modelsList.add(project);
-                    progressBar.setVisibility(View.GONE);
+            ValueEventListener = new ValueEventListener() {
+                @Override
+                public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                    all_projects_modelsList.clear();
+
+                    for (DataSnapshot snapshot : dataSnapshot.getChildren()){
+                        Model_Project project = snapshot.getValue(Model_Project.class);
+                        all_projects_modelsList.add(project);
+                    }
                     adapter_all_projects.notifyDataSetChanged();
                 }
-            }
 
-            @Override
-            public void onChildChanged(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
+                @Override
+                public void onCancelled(@NonNull DatabaseError databaseError) {
 
-            }
+                }
+            };
+            reference.addValueEventListener(ValueEventListener);
 
-            @Override
-            public void onChildRemoved(@NonNull DataSnapshot dataSnapshot) {
+        } else {
 
-            }
+            ValueEventListener = new ValueEventListener() {
+                @Override
+                public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                    all_projects_modelsList.clear();
+                    for (DataSnapshot snapshot : dataSnapshot.getChildren()){
+                        Model_Project project = snapshot.getValue(Model_Project.class);
+                        if (snapshot.child("Developers").hasChild(currentUserId)){
+                            all_projects_modelsList.add(project);
+                        }
+                    }
+                    adapter_all_projects.notifyDataSetChanged();
+                }
 
-            @Override
-            public void onChildMoved(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
+                @Override
+                public void onCancelled(@NonNull DatabaseError databaseError) {
 
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError databaseError) {
-
-            }
-        });
+                }
+            };
+            reference.addValueEventListener(ValueEventListener);
+        }
 
     }
-
-
-    //create project in firebase
 
     @Override
     public boolean onContextItemSelected(@NonNull final MenuItem item) {
@@ -449,6 +460,11 @@ public class Activity_AllProjects extends AppCompatActivity {
         }
     }
 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        ValueEventListener = null;
+    }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {

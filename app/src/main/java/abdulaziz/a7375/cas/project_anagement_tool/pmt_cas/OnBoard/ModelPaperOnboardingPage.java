@@ -5,7 +5,7 @@ import java.io.Serializable;
 /**
  * Represents content for one page of Paper Onboarding
  */
-public class PaperOnboardingPage implements Serializable {
+public class ModelPaperOnboardingPage implements Serializable {
 
     private String titleText;
     private String descriptionText;
@@ -13,10 +13,10 @@ public class PaperOnboardingPage implements Serializable {
     private int contentIconRes;
     private int bottomBarIconRes;
 
-    public PaperOnboardingPage() {
+    public ModelPaperOnboardingPage() {
     }
 
-    public PaperOnboardingPage(String titleText, String descriptionText, int bgColor, int contentIconRes, int bottomBarIconRes) {
+    public ModelPaperOnboardingPage(String titleText, String descriptionText, int bgColor, int contentIconRes, int bottomBarIconRes) {
         this.bgColor = bgColor;
         this.contentIconRes = contentIconRes;
         this.bottomBarIconRes = bottomBarIconRes;
@@ -69,7 +69,7 @@ public class PaperOnboardingPage implements Serializable {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
 
-        PaperOnboardingPage that = (PaperOnboardingPage) o;
+        ModelPaperOnboardingPage that = (ModelPaperOnboardingPage) o;
 
         if (bgColor != that.bgColor) return false;
         if (contentIconRes != that.contentIconRes) return false;
@@ -92,7 +92,7 @@ public class PaperOnboardingPage implements Serializable {
 
     @Override
     public String toString() {
-        return "PaperOnboardingPage{" +
+        return "ModelPaperOnboardingPage{" +
                 "titleText='" + titleText + '\'' +
                 ", descriptionText='" + descriptionText + '\'' +
                 ", bgColor=" + bgColor +

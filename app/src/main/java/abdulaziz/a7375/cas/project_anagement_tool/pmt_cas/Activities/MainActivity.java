@@ -59,6 +59,9 @@ public class MainActivity extends AppCompatActivity {
         projectKey = intent.getStringExtra("projectKey");
         isCurrentUserAdmin = Activity_All_Companies.isCurrentUserAdmin;
 
+        SharedPreferences preferences = this.getSharedPreferences(getString(R.string.Shared_Preferences),MODE_PRIVATE);
+        currentUserId = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), "");
+
         Toast.makeText(this, "Project Key"+projectKey, Toast.LENGTH_SHORT).show();
 
         ActionBar actionBar = getSupportActionBar();

@@ -140,6 +140,7 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
                                                             intent1.putExtra("CompanyId", devSelectedCompanyId);
                                                             intent1.putExtra("RequestedDeveloperId", userPrimaryKey);
                                                             startActivity(intent1);
+                                                            finish();
                                                         }
                                                     }
                                                 });

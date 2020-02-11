@@ -70,7 +70,9 @@ public class Activity_Developer_Approval extends AppCompatActivity {
                     if (dataSnapshot.getValue().equals("Added")){
                         editor = sharedPreferences.edit();
                         editor.putString(getString(R.string.Shared_Preferences_Key_Developer_Waiting_CompanyId),null);
-                        editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting),true);
+                        editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting),false);
+                        editor.commit();
+                        Log.d("bbbbbbbbbbbbbb","Saved value . . . . ."+sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting),false));
                         Intent intent1 = new Intent(Activity_Developer_Approval.this, Activity_All_Companies.class);
                         startActivity(intent1);
                         finish();
@@ -84,7 +86,6 @@ public class Activity_Developer_Approval extends AppCompatActivity {
 
             }
         });
-
         lottieWaiting = findViewById(R.id.lottie_waiting);
         lottieWaiting.setAnimation(R.raw.waiting);
         lottieWaiting.loop(true);

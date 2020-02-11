@@ -209,13 +209,17 @@ public class Activity_SignUp extends AppCompatActivity {
                     startActivity(new Intent(Activity_SignUp.this, Activity_All_Companies.class));
                     finish();
                 } else {
-                    //
+                    //User is developer..
+                    Log.d("bbbbbbbbbbbbbb","Getting value. . . ."+sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting),false));
                     if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting), true)) {
                         startActivity(new Intent(Activity_SignUp.this, Activity_Developer_Approval.class));
+                        finish();
+                    }else{
+                        startActivity(new Intent(Activity_SignUp.this, Activity_All_Companies.class));
+                        finish();
                     }
                 }
             }
-
         }
     }
 

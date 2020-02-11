@@ -42,8 +42,8 @@ public class FragmentsActivity extends AppCompatActivity {
             @Override
             public void onRightOut() {
                 Intent intent = new Intent(getApplicationContext(), Activity_SignUp.class);
-
                 startActivity(intent);
+                finish();
             }
         });
 

@@ -138,7 +138,7 @@ public class Fragment_Developer_Profile extends Fragment {
                 }
             });
         }
-        
+
         ivDeveloperImage.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

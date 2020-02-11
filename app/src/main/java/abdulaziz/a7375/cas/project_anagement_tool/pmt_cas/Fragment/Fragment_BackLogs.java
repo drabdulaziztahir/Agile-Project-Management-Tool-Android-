@@ -258,6 +258,7 @@ public class Fragment_BackLogs extends Fragment {
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                     Model_BackLog backLog = snapshot.child("BackLogProfile").getValue(Model_BackLog.class);
                     backLogsList.add(backLog);
+                    //DataSnapshot snapshot1 = (DataSnapshot) snapshot.child("BackLogProfile").getValue();
                     if (backLog.getAssignee_id()!=null){
                         mapDevelopersImageUrl.put(backLog.getAssignee_id(), "");
                     }

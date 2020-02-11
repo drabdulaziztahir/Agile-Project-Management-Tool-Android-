@@ -18,6 +18,7 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -73,7 +74,7 @@ public class Activity_AllProjects extends AppCompatActivity {
     public String thumbImg = "";
     ValueEventListener ValueEventListener;
     String currentUserId;
-
+    ProgressBar progressBar;
     ProgressDialog progressDialog;
     de.hdodenhof.circleimageview.CircleImageView circleImageView;    //of Dialouge
 
@@ -85,7 +86,7 @@ public class Activity_AllProjects extends AppCompatActivity {
         progressDialog.setTitle("uploading image");
         progressDialog.setMessage("uploading image please wait");
         progressDialog.setCanceledOnTouchOutside(false);
-
+        progressBar = findViewById(R.id.pgbAllProjects);
 
         //firebase
         mRef = MyFireBase.ROOT_REFERENCE;
@@ -119,8 +120,8 @@ public class Activity_AllProjects extends AppCompatActivity {
             fabAddProject.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    projectPushKey = mRef.child("Projects").child(companyKey).push().getKey();
 
+                    projectPushKey = mRef.child("Projects").child(companyKey).push().getKey();
                     final Dialog dialog = new Dialog(Activity_AllProjects.this);
                     dialog.setContentView(R.layout.dialog_add_project);
                     circleImageView = dialog.findViewById(R.id.projecIvDilgAddProject);
@@ -226,6 +227,7 @@ public class Activity_AllProjects extends AppCompatActivity {
                         Model_Project project = snapshot.getValue(Model_Project.class);
                         all_projects_modelsList.add(project);
                     }
+                    progressBar.setVisibility(View.GONE);
                     adapter_all_projects.notifyDataSetChanged();
                 }
 
@@ -248,6 +250,7 @@ public class Activity_AllProjects extends AppCompatActivity {
                             all_projects_modelsList.add(project);
                         }
                     }
+                    progressBar.setVisibility(View.GONE);
                     adapter_all_projects.notifyDataSetChanged();
                 }
 

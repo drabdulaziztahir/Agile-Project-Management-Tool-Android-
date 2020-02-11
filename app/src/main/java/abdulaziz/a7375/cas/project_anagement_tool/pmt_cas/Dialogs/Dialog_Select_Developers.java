@@ -42,19 +42,17 @@ public class Dialog_Select_Developers extends DialogFragment {
     private Adapter_Select_Developers adapterDevelopers;
     public static String TAG = "FullScreenDialog";
 
-    public static final String COMPANY_DEVELOPERS = "TRAVERSE_THROUGH_COMPANY_DEVELOPERS";
-    public static final String PROJECT_DEVELOPERS = "TRAVERSE_THROUGH_PROJECT_DEVELOPERS";
-    private boolean select_project_developers;
     List<String> selectedDevelopersKeys;
     List<Model_Developer> developersList;
     private String currentCompanyKey;
     private String developers_from_where;
     private Button btnSelectDevelopers;
     ProgressBar pgbSelectDevelopers;
+    IOnDialogDismissListener mDialogDismissListener;
 
     //constructor
-    public Dialog_Select_Developers(boolean select_project_developers) {
-        this.select_project_developers = select_project_developers;
+    public Dialog_Select_Developers(IOnDialogDismissListener mDialogDismissListener) {
+        this.mDialogDismissListener = mDialogDismissListener;
     }
 
     @Override
@@ -100,7 +98,9 @@ public class Dialog_Select_Developers extends DialogFragment {
                         Log.d("aaaaaaaaaa", "Setting dev id" + str);
                     }
 
+                    mDialogDismissListener.onDismiss();
                     dismiss();
+
                 }
             }});
 
@@ -120,10 +120,11 @@ public class Dialog_Select_Developers extends DialogFragment {
     }
 
     private void getDevelopers(String reference) {
-        if (select_project_developers) {
+
             MyFireBase.COMPANY_REFERENCE.child(currentCompanyKey).child("Developers").addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                    pgbSelectDevelopers.setVisibility(View.GONE);
                     for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                         //String approval = snapshot.child("Status").getValue(String.class);
                         if (snapshot.getValue().equals("Added")) {
@@ -167,11 +168,10 @@ public class Dialog_Select_Developers extends DialogFragment {
 
                 }
             });
-        }else{
-            //Creating sprint...& Selecting developers for sprint.
 
-
-        }
+    }
+    public interface IOnDialogDismissListener{
+        public void onDismiss();
     }
 }
 

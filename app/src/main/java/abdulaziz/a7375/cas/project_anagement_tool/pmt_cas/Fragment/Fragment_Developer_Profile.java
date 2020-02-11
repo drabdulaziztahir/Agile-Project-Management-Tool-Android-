@@ -263,9 +263,9 @@ public class Fragment_Developer_Profile extends Fragment {
                     tvExperience.setText("No Skills added.");
                 }if (!developer.getDeveloperThumbnail().isEmpty()){
                     try {
-                        Glide.with(getContext()).load(developer.getDeveloperThumbnail()).into(ivDeveloperImage);
+                        Glide.with(getActivity()).load(developer.getDeveloperThumbnail()).into(ivDeveloperImage);
                     }catch (Exception e){
-                        Toast.makeText(getContext(), e.getMessage(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getActivity(), e.getMessage(), Toast.LENGTH_SHORT).show();
                     }
                 }
 

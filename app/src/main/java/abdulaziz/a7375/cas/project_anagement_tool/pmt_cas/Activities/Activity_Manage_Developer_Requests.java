@@ -61,6 +61,7 @@ public class Activity_Manage_Developer_Requests extends AppCompatActivity {
         MyFireBase.COMPANY_REFERENCE.child(companyKey).child("Developers").addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                pgbRequest.setVisibility(View.GONE);
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
 
                     if (snapshot.getKey() != null) {

@@ -205,7 +205,6 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
 
                     }
                 });
-
             }
 
             @Override
@@ -223,6 +222,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
 
+                pgbShowBacklogDetail.setVisibility(View.GONE);
                 if (dataSnapshot.hasChildren()) {
                     progressDialog.show();
                     for (DataSnapshot snapshot : dataSnapshot.getChildren()) {

@@ -73,7 +73,6 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
                 final Adapter_Select_BackLogs_For_Sprint dialog_adapter = new Adapter_Select_BackLogs_For_Sprint(list_all_backlogs);
                 rc_select_backlogs.setAdapter(dialog_adapter);
                 rc_select_backlogs.setLayoutManager(new LinearLayoutManager(Activity_Create_Sprint_3.this, LinearLayoutManager.VERTICAL, false));
-
                 //dialog.findViewById(R.id.rv_select_developers_for_sprint);
                 dialog.setTitle("Select BackLogs For Sprint");
 
@@ -153,6 +152,7 @@ public class Activity_Create_Sprint_3 extends AppCompatActivity {
         MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                pgbCreateSprints.setVisibility(View.GONE);
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                     //reomve object after testing
                     Model_BackLog backLog = snapshot.child("BackLogProfile").getValue(Model_BackLog.class);

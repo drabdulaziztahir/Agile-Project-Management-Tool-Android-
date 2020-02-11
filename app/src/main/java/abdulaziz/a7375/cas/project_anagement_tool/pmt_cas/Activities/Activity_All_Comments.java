@@ -127,6 +127,7 @@ public class Activity_All_Comments extends AppCompatActivity {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 commentslist.clear();
+                pgbAllShowComment.setVisibility(View.GONE);
                 Log.d("ooooooooo", "Data snapshot before loop........" + dataSnapshot.toString());
 //                Log.d("ooooooooo","Snapshot......."+snapshot.toString());
 

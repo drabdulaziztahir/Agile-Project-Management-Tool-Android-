@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ProgressBar;
@@ -15,6 +16,7 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -60,8 +62,14 @@ public class Fragment_Developers extends Fragment {
         fabAddDevelopers.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Dialog_Select_Developers dialog_select_developers = new Dialog_Select_Developers(true);
+                Dialog_Select_Developers dialog_select_developers = new Dialog_Select_Developers(new Dialog_Select_Developers.IOnDialogDismissListener() {
+                    @Override
+                    public void onDismiss() {
+                        generateDevelopers();
+                    }
+                });
                 dialog_select_developers.show(getFragmentManager(), "Getting_Company_Developers");
+
             }
         });
 
@@ -83,21 +91,21 @@ public class Fragment_Developers extends Fragment {
 
     private void generateDevelopers() {
         if (MainActivity.projectKey != null) {
-            MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).child("Developers").addValueEventListener(new ValueEventListener() {
+            MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).child("Developers").addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                    list.clear();
+                    pgb.setVisibility(View.GONE);
                     for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                         Log.d("zzzzzzzzzzzzzz", "Getting project developers....snapshot key" + snapshot.getKey());
-                        MyFireBase.DEVELOPERS_REFERENCE.child(snapshot.getKey()).addValueEventListener(new ValueEventListener() {
+                        MyFireBase.DEVELOPERS_REFERENCE.child(snapshot.getKey()).addListenerForSingleValueEvent(new ValueEventListener() {
                             @Override
                             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                                pgb.setVisibility(View.GONE);
+
                                 Model_Developer developer = dataSnapshot.getValue(Model_Developer.class);
                                 Log.d("xxxxxxxxx", "Developer details" + developer.getName() + developer.getDescription() + developer.getPhoneNumber() + developer.getUid());
-                                if (!list.contains(developer)) {
-                                    list.add(developer);
-                                    adapterAllDevelopers.notifyDataSetChanged();
-                                }
+                                list.add(developer);
+                                adapterAllDevelopers.notifyDataSetChanged();
                             }
 
                             @Override
@@ -119,4 +127,21 @@ public class Fragment_Developers extends Fragment {
 
     }
 
+    @Override
+    public boolean onContextItemSelected(@NonNull final MenuItem item) {
+        super.onContextItemSelected(item);
+        if (item.getItemId() == 0) {
+            MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).child("Developers").child(list.get(item.getOrder()).getUid()).removeValue().addOnSuccessListener(new OnSuccessListener<Void>() {
+                @Override
+                public void onSuccess(Void aVoid) {
+                    Toast.makeText(getContext(), "Removed from project.", Toast.LENGTH_SHORT).show();
+                    list.remove(item.getOrder());
+                    adapterAllDevelopers.notifyItemRemoved(item.getOrder());
+                }
+            });
+            return true;
+        } else {
+            return false;
+        }
+    }
 }

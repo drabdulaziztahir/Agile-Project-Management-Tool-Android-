@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -65,97 +66,102 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 username = etGetUsername.getText().toString();
-                FirebaseDatabase database = FirebaseDatabase.getInstance();
-                DatabaseReference dbref = null;
-                dbref = isAdmin ? database.getReference("PMT_CAS").child("Users").child("Admins") : database.getReference("PMT_CAS").child("Users").child("Developers");
-                if (isAdmin) {
-                    Model_Admin admin = new Model_Admin();
-                    admin.setName(username);
-                    admin.setUid(userPrimaryKey);
+                if (!username.isEmpty()) {
+                    FirebaseDatabase database = FirebaseDatabase.getInstance();
+                    DatabaseReference dbref = null;
+                    dbref = isAdmin ? database.getReference("PMT_CAS").child("Users").child("Admins") : database.getReference("PMT_CAS").child("Users").child("Developers");
+                    if (isAdmin) {
+                        Model_Admin admin = new Model_Admin();
+                        admin.setName(username);
+                        admin.setUid(userPrimaryKey);
 
-                    if (userPrimaryKey != null) {
-                        dbref.child(userPrimaryKey).setValue(admin).addOnCompleteListener(new OnCompleteListener<Void>() {
-                            @Override
-                            public void onComplete(@NonNull Task<Void> task) {
-                                if (task.isSuccessful()) {
-                                    Toast.makeText(Activity_SignUp_Step2.this, "UserName Inserted Sucessfully.", Toast.LENGTH_SHORT).show();
+                        if (userPrimaryKey != null) {
+                            dbref.child(userPrimaryKey).setValue(admin).addOnCompleteListener(new OnCompleteListener<Void>() {
+                                @Override
+                                public void onComplete(@NonNull Task<Void> task) {
+                                    if (task.isSuccessful()) {
+                                        Toast.makeText(Activity_SignUp_Step2.this, "UserName Inserted Sucessfully.", Toast.LENGTH_SHORT).show();
 
-                                    editor = sharedPreferences.edit();
-                                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), true);
-                                    editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User), userPrimaryKey);
-                                    editor.apply();
+                                        editor = sharedPreferences.edit();
+                                        editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), true);
+                                        editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User), userPrimaryKey);
+                                        editor.apply();
 
-                                    //Goto Admin page
-                                    Intent intent = new Intent(Activity_SignUp_Step2.this, Activity_All_Companies.class);
-                                    intent.putExtra("UserPrimaryKey", userPrimaryKey);
-                                    startActivity(intent);
-                                    finish();
+                                        //Goto Admin page
+                                        Intent intent = new Intent(Activity_SignUp_Step2.this, Activity_All_Companies.class);
+                                        intent.putExtra("UserPrimaryKey", userPrimaryKey);
+                                        startActivity(intent);
+                                        finish();
 
-                                } else {
-                                    //IF Any Error Occurs...Task Unsccessful
-                                    Toast.makeText(Activity_SignUp_Step2.this, "Some Error Occured Please try again", Toast.LENGTH_SHORT).show();
+                                    } else {
+                                        //IF Any Error Occurs...Task Unsccessful
+                                        Toast.makeText(Activity_SignUp_Step2.this, "Some Error Occured Please try again", Toast.LENGTH_SHORT).show();
+                                    }
                                 }
-                            }
-                        });
+                            });
 
-                    }//User Null..
+                        }//User Null..
 
 
-                } else {
-                    Model_Developer developer = new Model_Developer(username, "My Description", false);
-                    developer.setDeveloperThumbnail("");
-                    developer.setUid(userPrimaryKey);
+                    } else {
+                        Model_Developer developer = new Model_Developer(username, "My Description", false);
+                        developer.setDeveloperThumbnail("");
+                        developer.setUid(userPrimaryKey);
 
-                    if (userPrimaryKey != null) {
-                        dbref.child(userPrimaryKey).setValue(developer).addOnCompleteListener(new OnCompleteListener<Void>() {
-                            @Override
-                            public void onComplete(@NonNull Task<Void> task) {
-                                if (task.isSuccessful()) {
-                                    Toast.makeText(Activity_SignUp_Step2.this, "UserName Inserted Sucessfully.", Toast.LENGTH_SHORT).show();
+                        if (userPrimaryKey != null) {
+                            dbref.child(userPrimaryKey).setValue(developer).addOnCompleteListener(new OnCompleteListener<Void>() {
+                                @Override
+                                public void onComplete(@NonNull Task<Void> task) {
+                                    if (task.isSuccessful()) {
+                                        Toast.makeText(Activity_SignUp_Step2.this, "UserName Inserted Sucessfully.", Toast.LENGTH_SHORT).show();
 
-                                    editor = sharedPreferences.edit();
-                                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), true);
-                                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
-                                    editor.apply();
+                                        editor = sharedPreferences.edit();
+                                        editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), true);
+                                        editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
+                                        editor.apply();
 
-                                    MyFireBase.COMPANY_REFERENCE.child(devSelectedCompanyId)
-                                            .child("Developers")
-                                            .child(userPrimaryKey)
-                                            //.child("Status")
-                                            .setValue("Request_Is_Pending")
-                                            .addOnCompleteListener(new OnCompleteListener<Void>() {
-                                                @Override
-                                                public void onComplete(@NonNull Task<Void> task) {
-                                                    if (task.isSuccessful()) {
-                                                        editor = sharedPreferences.edit();
-                                                        editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting), true);
-                                                        editor.putString(getString(R.string.Shared_Preferences_Key_Developer_Waiting_CompanyId), devSelectedCompanyId);
-                                                        editor.apply();
-                                                        Intent intent1 = new Intent(Activity_SignUp_Step2.this, Activity_Developer_Approval.class);
-                                                        intent1.putExtra("CompanyName", devSelectedCompanyName);
-                                                        intent1.putExtra("CompanyId", devSelectedCompanyId);
-                                                        intent1.putExtra("RequestedDeveloperId", userPrimaryKey);
-                                                        startActivity(intent1);
+                                        MyFireBase.COMPANY_REFERENCE.child(devSelectedCompanyId)
+                                                .child("Developers")
+                                                .child(userPrimaryKey)
+                                                //.child("Status")
+                                                .setValue("Request_Is_Pending")
+                                                .addOnCompleteListener(new OnCompleteListener<Void>() {
+                                                    @Override
+                                                    public void onComplete(@NonNull Task<Void> task) {
+                                                        if (task.isSuccessful()) {
+                                                            editor = sharedPreferences.edit();
+                                                            editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting), true);
+                                                            editor.putString(getString(R.string.Shared_Preferences_Key_Developer_Waiting_CompanyId), devSelectedCompanyId);
+                                                            Log.d("ggggggggggg","Putting key in pref"+userPrimaryKey);
+                                                            editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User),userPrimaryKey);
+                                                            editor.commit();
+                                                            Intent intent1 = new Intent(Activity_SignUp_Step2.this, Activity_Developer_Approval.class);
+                                                            intent1.putExtra("CompanyName", devSelectedCompanyName);
+                                                            intent1.putExtra("CompanyId", devSelectedCompanyId);
+                                                            intent1.putExtra("RequestedDeveloperId", userPrimaryKey);
+                                                            startActivity(intent1);
+                                                        }
                                                     }
-                                                }
-                                            });
-                                    //FirebaseDatabase database1 = FirebaseDatabase.getInstance().getReference();
-                                    //Goto Admin page
-                                    Intent intent = new Intent(Activity_SignUp_Step2.this, Activity_All_Companies.class);
-                                    intent.putExtra("UserPrimaryKey", userPrimaryKey);
-                                    startActivity(intent);
-                                    finish();
+                                                });
+                                        //FirebaseDatabase database1 = FirebaseDatabase.getInstance().getReference();
+                                        //Goto Admin page
+                                        Intent intent = new Intent(Activity_SignUp_Step2.this, Activity_All_Companies.class);
+                                        intent.putExtra("UserPrimaryKey", userPrimaryKey);
+                                        startActivity(intent);
+                                        finish();
 
-                                } else {
-                                    //IF Any Error Occurs...Task Unsccessful
-                                    Toast.makeText(Activity_SignUp_Step2.this, "Some Error Occured Please try again", Toast.LENGTH_SHORT).show();
+                                    } else {
+                                        //IF Any Error Occurs...Task Unsccessful
+                                        Toast.makeText(Activity_SignUp_Step2.this, "Some Error Occured Please try again", Toast.LENGTH_SHORT).show();
+                                    }
                                 }
-                            }
-                        });
+                            });
 
-                    }//User Null..
+                        }//User Null..
 
-                }//user is developer.
+                    }//user is developer.
+
+                }//Check if username is provided.
 
             }//On Click.
 
@@ -163,6 +169,4 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
 
     }//On create.
 
-    public void gotoNext(Object obj) {
-    }
 }

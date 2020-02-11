@@ -109,6 +109,7 @@ private TaskAssignedListener mTaskListener;
             MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).child("Developers").addValueEventListener(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                    pgbAssignee.setVisibility(View.GONE);
                     for (DataSnapshot snapshot :dataSnapshot.getChildren()){
                         Log.d("zzzzzzzzzzzzzz", "Getting project developers....snapshot key"+snapshot.getKey());
                         MyFireBase.DEVELOPERS_REFERENCE.child(snapshot.getKey()).addListenerForSingleValueEvent(new ValueEventListener() {

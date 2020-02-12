@@ -17,6 +17,9 @@ import com.google.android.gms.tasks.Task;
 import com.vivekkaushik.datepicker.DatePickerTimeline;
 import com.vivekkaushik.datepicker.OnDateSelectedListener;
 
+import java.util.Calendar;
+import java.util.Date;
+
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Sprint;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
@@ -25,6 +28,7 @@ public class Activity_Create_Sprint2 extends AppCompatActivity {
     Button btn_next2;
     boolean isStartDateSelected, isEndDateSelected;
     TextView tvStartDate, tvEndDate;
+    Date date;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +39,9 @@ public class Activity_Create_Sprint2 extends AppCompatActivity {
 
         tvEndDate = findViewById(R.id.textView14);
         tvStartDate = findViewById(R.id.textView13);
+        date = Calendar.getInstance().getTime();
+
+
 
         btn_next2 = findViewById(R.id.btn_next2);
         btn_next2.setOnClickListener(new View.OnClickListener() {
@@ -61,7 +68,7 @@ public class Activity_Create_Sprint2 extends AppCompatActivity {
         DatePickerTimeline start_date_picker = findViewById(R.id.start_date_picker);
 
         // Set a Start date (Default, 1 Jan 1970)
-        start_date_picker.setInitialDate(2019, 3, 21);
+        start_date_picker.setInitialDate(date.getYear(), date.getMonth(), date.getDay());
 
         // Set a date Selected Listener
         start_date_picker.setOnDateSelectedListener(new OnDateSelectedListener() {
@@ -79,9 +86,11 @@ public class Activity_Create_Sprint2 extends AppCompatActivity {
 
 
         DatePickerTimeline end_date_picker = findViewById(R.id.end_date_picker);
-// Set a Start date (Default, 1 Jan 1970)
-        end_date_picker.setInitialDate(2019, 3, 21);
-// Set a date Selected Listener
+
+        // Set a Start date (Default, 1 Jan 1970)
+        end_date_picker.setInitialDate(date.getYear(), date.getMonth(), date.getDay());
+
+        // Set a date Selected Listener
         end_date_picker.setOnDateSelectedListener(new OnDateSelectedListener() {
             @Override
             public void onDateSelected(int year, int month, int day, int dayOfWeek) {

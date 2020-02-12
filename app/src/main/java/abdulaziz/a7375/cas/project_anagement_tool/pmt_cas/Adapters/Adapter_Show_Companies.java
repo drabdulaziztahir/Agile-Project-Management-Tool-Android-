@@ -27,6 +27,7 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Companies.ViewHolder_Show_Companies> {
     private Context context;
     private List<Model_Company> companyList;
+
     public Adapter_Show_Companies(List<Model_Company> companyList) {
         this.companyList = companyList;
     }
@@ -73,8 +74,18 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
             ivCompanyLogo = itemView.findViewById(R.id.imageView2);
             tv_manage_company_requests = itemView.findViewById(R.id.tv_manage_company_requests);
 
-            if (Activity_All_Companies.isCurrentUserAdmin){
+            if (Activity_All_Companies.isCurrentUserAdmin) {
                 itemView.setOnCreateContextMenuListener(this);
+                tv_manage_company_requests.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        Intent intent = new Intent(context, Activity_Manage_Developer_Requests.class);
+                        intent.putExtra("CompanyKey", companyList.get(getAdapterPosition()).getDomainUnique());
+                        context.startActivity(intent);
+                    }
+                });
+            } else {
+                tv_manage_company_requests.setVisibility(View.GONE);
             }
 
             itemView.setOnClickListener(new View.OnClickListener() {
@@ -87,15 +98,7 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
                 }
             });
 
-            tv_manage_company_requests.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    Intent intent = new Intent(context, Activity_Manage_Developer_Requests.class);
-                    intent.putExtra("CompanyKey", companyList.get(getAdapterPosition()).getDomainUnique());
-                    context.startActivity(intent);
-                }
-            });
-            
+
         }
 
         @Override

@@ -16,6 +16,7 @@
     <string name="Shared_Preferences_Key_Developer_Waiting_CompanyId">DEVELOPER_WAITING_COMPANY_ID</string>
     <string name="Shared_Preferences_Key_Get_Current_Company_ID">CURRENT_COMPANY_ID</string>
     <string name="click_here_to_add_subtasks">Click Here to Add SubTasks</string>
+    <string name="Shared_Preferences_First_Time_Setup_Complete">IS_APP_RUNNING_FIRST_TIME</string>
     <string name="AlertDialog_Detete_Company_Title">All your BackLogs and  Sprints will be deleted.</string>
     <string name="Delete">Delete</string>
     <string name="cancel">Cancel</string>

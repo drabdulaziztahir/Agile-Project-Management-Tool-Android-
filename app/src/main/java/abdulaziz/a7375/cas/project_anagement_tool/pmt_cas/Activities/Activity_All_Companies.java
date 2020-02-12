@@ -159,7 +159,6 @@ public class Activity_All_Companies extends AppCompatActivity {
                                             @Override
                                             public void onComplete(@NonNull Task<Void> task) {
                                                 if (task.isSuccessful()) {
-
                                                     //
                                                     FirebaseStorage.getInstance().getReference("PMT_CAS").child("CompanyLogos").child(companyKey).delete().addOnCompleteListener(new OnCompleteListener<Void>() {
                                                         @Override

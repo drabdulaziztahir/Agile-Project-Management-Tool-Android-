@@ -27,13 +27,15 @@ import java.util.ArrayList;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Project;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Fragment_Project extends Fragment {
-    Model_Project project ;
-    TextView tvProjectTitle, tvProjectDescription, tvEstimatedTime;
-
+    private Model_Project project ;
+    private TextView tvProjectTitle, tvProjectDescription, tvEstimatedTime, tvTotalBackLogs, tvDoneBackLogs, tvRemainingBackLogs;
+    private int totalBackLogs, remainingBacklogs;
+    private int doneBacklogs = 0;
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -43,6 +45,10 @@ public class Fragment_Project extends Fragment {
         tvProjectTitle = v.findViewById(R.id.tvProjectTitle);
         tvProjectDescription = v.findViewById(R.id.tvProjectDescription);
         tvEstimatedTime = v.findViewById(R.id.tvEstimatedTimeProjects);
+        tvTotalBackLogs = v.findViewById(R.id.textView31);
+        tvDoneBackLogs = v.findViewById(R.id.textView32);
+        tvRemainingBackLogs = v.findViewById(R.id.textView33);
+
 
         final ProgressDialog progressDialog = new ProgressDialog(getContext());
         progressDialog.setTitle("Getting Your Data.\n Please Wait..!!");
@@ -61,6 +67,29 @@ public class Fragment_Project extends Fragment {
                     }
                 }
                 progressDialog.dismiss();
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+
+        //Getting backlogs detail.
+        MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                totalBackLogs =(int) dataSnapshot.getChildrenCount();
+
+                for (DataSnapshot snapshot: dataSnapshot.getChildren()){
+                    if (snapshot.child("BackLogProfile").getValue(Model_BackLog.class).getCurrentStatus().equals("Done")){
+                        doneBacklogs++;
+                    }
+                }
+                tvTotalBackLogs.setText(String.valueOf(totalBackLogs));
+                tvDoneBackLogs.setText(String.valueOf(doneBacklogs));
+                remainingBacklogs = totalBackLogs-doneBacklogs;
+                tvRemainingBackLogs.setText(String.valueOf(remainingBacklogs));
             }
 
             @Override

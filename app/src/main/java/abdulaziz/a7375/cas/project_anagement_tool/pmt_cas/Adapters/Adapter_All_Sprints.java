@@ -51,6 +51,7 @@ public class Adapter_All_Sprints extends RecyclerView.Adapter<Adapter_All_Sprint
         }
         else if (sprint.getStatus().equalsIgnoreCase("completed")){
             holder.tvStatus.setText("Completed");
+            holder.btnStart.setVisibility(View.GONE);
         }else {
             //is currently active
             holder.tvStatus.setText("Currently Running");

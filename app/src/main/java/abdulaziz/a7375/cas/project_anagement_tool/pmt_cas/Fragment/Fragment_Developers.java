@@ -49,10 +49,7 @@ public class Fragment_Developers extends Fragment {
         fabAddDevelopers = view.findViewById(R.id.fabAddDevelopers);
 
         pgb = view.findViewById(R.id.progress_bar);
-
-
         list = new ArrayList<>();
-        generateDevelopers();
 
         if (!MainActivity.isCurrentUserAdmin) {
             fabAddDevelopers.hide();
@@ -90,6 +87,7 @@ public class Fragment_Developers extends Fragment {
     }
 
     private void generateDevelopers() {
+        list.clear();
         if (MainActivity.projectKey != null) {
             MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).child("Developers").addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
@@ -125,6 +123,12 @@ public class Fragment_Developers extends Fragment {
             Toast.makeText(getContext(), "Project Key null", Toast.LENGTH_SHORT).show();
 
 
+    }
+
+    @Override
+    public void onResume() {
+        generateDevelopers();
+        super.onResume();
     }
 
     @Override

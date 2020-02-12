@@ -57,15 +57,12 @@ public class Fragment_Developer_Profile extends Fragment {
     private TextView tvName, tvDoneTasks, tvAllTasks, tvRemainingTasks, tvEmail, tvPhoneNo, tvExperience, tvSkills;
     private Model_Developer developer;
     private static ImageView ivDeveloperImage;
-    private static final int REQUEST_CODE = 13;
     public static final int REQUEST_CODE_PICK_DEVELOPER_IMAGE = 101;
     private StorageReference firebaseStorage;
     public String imageUrl = "";
     public String thumbImg = "";
 
-
     public Fragment_Developer_Profile(String id) {
-        //this.name = name;
         this.id = id;
     }
 
@@ -78,7 +75,7 @@ public class Fragment_Developer_Profile extends Fragment {
 
         tvName = v.findViewById(R.id.tv_profile_dev_name);
         tvAllTasks = v.findViewById(R.id.tv_all_tasks);
-        tvDoneTasks = v.findViewById(R.id.tv_done_tasts);
+        tvDoneTasks = v.findViewById(R.id.tv_done_tasks);
         tvRemainingTasks = v.findViewById(R.id.tv_remaining_tasks);
         tvEmail = v.findViewById(R.id.tv_developer_email);
         tvPhoneNo = v.findViewById(R.id.tv_developer_phoneNo);
@@ -125,10 +122,11 @@ public class Fragment_Developer_Profile extends Fragment {
                                 @Override
                                 public void onComplete(@NonNull Task task) {
                                     if (task.isSuccessful()) {
-                                        Toast.makeText(getContext(), "Updation Successful.", Toast.LENGTH_SHORT).show();
+                                        Toast.makeText(getActivity(), "Updation Successful.", Toast.LENGTH_SHORT).show();
+                                        attachListener();
                                         dialog.dismiss();
                                     } else {
-                                        Toast.makeText(getContext(), "Updation UnSuccessful.", Toast.LENGTH_SHORT).show();
+                                        Toast.makeText(getActivity(), "Updation UnSuccessful.", Toast.LENGTH_SHORT).show();
                                     }
                                 }
                             });
@@ -149,58 +147,7 @@ public class Fragment_Developer_Profile extends Fragment {
         });
 
 
-        MyFireBase.DEVELOPERS_REFERENCE.child(id).addValueEventListener(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                Log.d("zxzxzxzxzx", "Datasnapshot" + dataSnapshot.toString());
-                developer = dataSnapshot.getValue(Model_Developer.class);
-                Log.d("zxzxzxzxzx", "Developer...." + developer.getUid());
-                tvName.setText(developer.getName());
 
-                //tvAllTasks.setText();
-                if (developer.getEmail() != null) {
-                    tvEmail.setText(developer.getEmail());
-                } else {
-                    tvEmail.setText("No email added.");
-                }
-                if (developer.getPhoneNumber() != null) {
-                    tvPhoneNo.setText(developer.getPhoneNumber());
-                } else {
-                    tvPhoneNo.setText("No Phone Number added.");
-                }
-                if (developer.getExperience() != null) {
-                    tvExperience.setText(developer.getExperience());
-                } else {
-                    tvExperience.setText("No Experience added.");
-                }
-                if (developer.getSkills() != null) {
-                    tvSkills.setText(developer.getSkills());
-                } else {
-                    tvExperience.setText("No Skills added.");
-                }
-                if (!developer.getDeveloperThumbnail().isEmpty()) {
-                    try {
-                        Glide.with(getActivity()).load(developer.getDeveloperThumbnail()).into(ivDeveloperImage);
-                    } catch (Exception e) {
-                        Toast.makeText(getActivity(), e.getMessage(), Toast.LENGTH_SHORT).show();
-                    }
-                }
-
-
-                int doneTasks = (developer.getDoneTasks());
-                int allTasks = developer.getAssignedTasks();
-                int remainingTasks = allTasks - doneTasks;
-                tvDoneTasks.setText(String.valueOf(doneTasks));
-                tvAllTasks.setText(String.valueOf(allTasks));
-                tvRemainingTasks.setText(String.valueOf(remainingTasks));
-
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError databaseError) {
-
-            }
-        });
 
         ArrayList<PieEntry> NoOfEmp = new ArrayList();
         NoOfEmp.add(new PieEntry(945f, 0));
@@ -236,11 +183,75 @@ public class Fragment_Developer_Profile extends Fragment {
         return v;
     }
 
+    private void attachListener() {
+        MyFireBase.DEVELOPERS_REFERENCE.child(id).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                Log.d("zxzxzxzxzx", "Datasnapshot" + dataSnapshot.toString());
+                developer = dataSnapshot.getValue(Model_Developer.class);
+                Log.d("zxzxzxzxzx", "Developer...." + developer.getUid());
+                tvName.setText(developer.getName());
+
+                //tvAllTasks.setText();
+                if (developer.getEmail() != null) {
+                    tvEmail.setText(developer.getEmail());
+                } else {
+                    tvEmail.setText("No email added.");
+                }
+                if (developer.getPhoneNumber() != null) {
+                    tvPhoneNo.setText(developer.getPhoneNumber());
+                } else {
+                    tvPhoneNo.setText("No Phone Number added.");
+                }
+                if (developer.getExperience() != null) {
+                    tvExperience.setText(developer.getExperience());
+                } else {
+                    tvExperience.setText("No Experience added.");
+                }
+                if (developer.getSkills() != null) {
+                    tvSkills.setText(developer.getSkills());
+                } else {
+                    tvExperience.setText("No Skills added.");
+                }
+                if (!developer.getDeveloperThumbnail().isEmpty()) {
+                    try {
+                        Glide.with(getActivity())
+                                .load(developer.getDeveloperThumbnail())
+                                .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
+                                .into(ivDeveloperImage);
+                    } catch (Exception e) {
+                        Toast.makeText(getActivity(), e.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                }
+
+
+                int doneTasks = (developer.getDoneTasks());
+                int allTasks = developer.getAssignedTasks();
+                int remainingTasks = allTasks - doneTasks;
+                tvDoneTasks.setText(String.valueOf(doneTasks));
+                tvAllTasks.setText(String.valueOf(allTasks));
+                tvRemainingTasks.setText(String.valueOf(remainingTasks));
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+    }
+
     public static void setDeveloperImage(Intent data) {
         Uri uri = data.getData();
         ivDeveloperImage.setImageURI(uri);
-
 //        --------------------------------------------UPLOAD THIS IMAGE OT FIREBASE------------------------------------------------
+    }
+
+
+    @Override
+    public void onResume() {
+        attachListener();
+        super.onResume();
     }
 
     @Override
@@ -252,7 +263,6 @@ public class Fragment_Developer_Profile extends Fragment {
                 Uri imageUri = data.getData();
                 //start crop image activity
                 CropImage.activity(imageUri).setAspectRatio(1, 1).start(getContext(), this);
-
             }
         }
         if (requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE) {
@@ -285,12 +295,13 @@ public class Fragment_Developer_Profile extends Fragment {
                         if (task.isSuccessful()) {
                             //getting download link for image
 
+
                             filePath.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
                                 @Override
                                 public void onSuccess(Uri uri) {
+                                    filePath.getPath();
                                     Log.d("sssssssssssssss", task.isSuccessful() + "Is task successful");
                                     imageUrl = uri.toString();
-
                                     Log.d("ssssssssssssss", imageUrl.toString());
                                     Map<String, Object> updateurlmapforimage = new HashMap<String, Object>();
                                     updateurlmapforimage.put("developerThumbnail", imageUrl);

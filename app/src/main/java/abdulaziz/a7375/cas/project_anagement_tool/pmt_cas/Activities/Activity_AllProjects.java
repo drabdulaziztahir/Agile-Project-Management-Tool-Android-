@@ -110,9 +110,9 @@ public class Activity_AllProjects extends AppCompatActivity {
         Intent intent = getIntent();
         companyKey = intent.getStringExtra("companyKey");
         SharedPreferences sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
-        currentUserId = sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User),null);
+        currentUserId = sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null);
         sharedPreferences.edit().putString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID), companyKey).apply();
-        Log.d("ggggggggggg","Getting developer id from shared preferences"+sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User),null),null);
+        Log.d("ggggggggggg", "Getting developer id from shared preferences" + sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null), null);
         getSupportActionBar().hide();
         //add new project
         fabAddProject = findViewById(R.id.fab_add_project);
@@ -174,7 +174,7 @@ public class Activity_AllProjects extends AppCompatActivity {
         setStatusBarGradiant(this);
 
 //attaching listener
-        attachListener(sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),false));
+        attachListener(sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false));
 
     }
 
@@ -223,7 +223,7 @@ public class Activity_AllProjects extends AppCompatActivity {
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                     all_projects_modelsList.clear();
 
-                    for (DataSnapshot snapshot : dataSnapshot.getChildren()){
+                    for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                         Model_Project project = snapshot.getValue(Model_Project.class);
                         all_projects_modelsList.add(project);
                     }
@@ -244,9 +244,9 @@ public class Activity_AllProjects extends AppCompatActivity {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                     all_projects_modelsList.clear();
-                    for (DataSnapshot snapshot : dataSnapshot.getChildren()){
+                    for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                         Model_Project project = snapshot.getValue(Model_Project.class);
-                        if (snapshot.child("Developers").hasChild(currentUserId)){
+                        if (snapshot.child("Developers").hasChild(currentUserId)) {
                             all_projects_modelsList.add(project);
                         }
                     }
@@ -281,7 +281,7 @@ public class Activity_AllProjects extends AppCompatActivity {
                         if (task.isSuccessful()) {
                             Toast.makeText(Activity_AllProjects.this, "project removed", Toast.LENGTH_SHORT).show();
 
-                            //delete its Picture In fireStorage too
+                            //delete its Picture In fireStorage too and attachments too
                             if (!all_projects_model.getProjectImages().equals("")) {
 
                                 if (!all_projects_model.getProjectImageThumb().equals("")) {
@@ -295,7 +295,10 @@ public class Activity_AllProjects extends AppCompatActivity {
 
                                             if (task.isSuccessful()) {
 
-                                                Toast.makeText(Activity_AllProjects.this, "deleted images too", Toast.LENGTH_SHORT).show();
+                                                Toast.makeText(Activity_AllProjects.this, "Deleted Images Too", Toast.LENGTH_SHORT).show();
+                                            } else {
+                                                Toast.makeText(Activity_AllProjects.this, "Deletion Thumbs Error", Toast.LENGTH_SHORT).show();
+
                                             }
                                         }
                                     });
@@ -305,6 +308,13 @@ public class Activity_AllProjects extends AppCompatActivity {
 
 //delete its images
                                 StorageReference imgToDelete = FirebaseStorage.getInstance().getReferenceFromUrl(all_projects_model.getProjectImages());
+                                imgToDelete.delete().addOnCompleteListener(new OnCompleteListener<Void>() {
+                                    @Override
+                                    public void onComplete(@NonNull Task<Void> task) {
+                                        Toast.makeText(Activity_AllProjects.this, "Projects Images Deleted", Toast.LENGTH_SHORT).show();
+                                    }
+                                });
+
                                 Log.d("mytag", imgToDelete.toString());
 
 
@@ -317,7 +327,6 @@ public class Activity_AllProjects extends AppCompatActivity {
 
                             //deleteItsBackLogsToo
                             deleteitsBackLogs(all_projects_model.getProjectId());
-
                             all_projects_modelsList.remove(all_projects_model);
                             adapter_all_projects.notifyDataSetChanged();
                         } else {
@@ -433,22 +442,66 @@ public class Activity_AllProjects extends AppCompatActivity {
     }
 
     //called when deleteing projects ,,to delete its backlogs too
-    private void deleteitsBackLogs(String projectId) {
+    private void deleteitsBackLogs(final String projectId) {
 
+
+        //delete backlogs attachments then backLog itself
+        Log.d("parentsnap", " in deleting backlogs");
+        mRef.child("BackLogs").child(projectId).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                if (dataSnapshot.hasChildren()) {
+
+                    for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                        if (snapshot.hasChild("Attachments")) {
+                            for (DataSnapshot attachmentSnapShot : snapshot.child("Attachments").getChildren()) {
+                                if (attachmentSnapShot.hasChildren()) {
+                                    Log.d("mytagggg", attachmentSnapShot.child("url").getValue() + " :::::::::");
+                                    StorageReference deleteAttachmentRef = FirebaseStorage.getInstance().getReferenceFromUrl(attachmentSnapShot.child("url").getValue().toString());
+                                    deleteAttachmentRef.delete().addOnCompleteListener(new OnCompleteListener<Void>() {
+                                        @Override
+                                        public void onComplete(@NonNull Task<Void> task) {
+                                            Toast.makeText(Activity_AllProjects.this, "Attachments Deleted", Toast.LENGTH_SHORT).show();
+                                        }
+                                    });
+
+                                }
+
+                            }
+                        }
+
+
+                    }
+
+                    deleteBackLogsOfThis(projectId);
+
+                }
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+
+
+    }
+
+    private void deleteBackLogsOfThis(String projectId) {
         mRef.child("BackLogs").child(projectId).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
             @Override
             public void onComplete(@NonNull Task<Void> task) {
                 if (task.isSuccessful()) {
 
-                    Toast.makeText(Activity_AllProjects.this, "its backlog deleted too ", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Activity_AllProjects.this, "BackLogs Deleted ", Toast.LENGTH_SHORT).show();
                 } else {
 
-                    Toast.makeText(Activity_AllProjects.this, "its backlogs deletion failed", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Activity_AllProjects.this, "BackLogs Deletion Failed", Toast.LENGTH_SHORT).show();
                 }
 
             }
         });
-
     }
 
     @TargetApi(Build.VERSION_CODES.LOLLIPOP)

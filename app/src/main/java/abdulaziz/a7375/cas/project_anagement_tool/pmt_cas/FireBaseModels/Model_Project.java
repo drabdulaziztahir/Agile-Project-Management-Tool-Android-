@@ -7,8 +7,7 @@ public class Model_Project {           ///-----0
     private String projectId;
     private String projectName;
     private String projectDescription;
-    private String projectImages;
-    private String projectImageThumb;
+    private int projectDrawableId;
     private String projectEstimatedTime;
     private String projectAdmin;
 
@@ -16,27 +15,18 @@ public class Model_Project {           ///-----0
 //constructor
 
 
-
-    public Model_Project() {
-    }
-
-    public Model_Project(String projectId, String projectName, String projectDescription, String projectImages, String projectImageThumb, String projectEstimatedTime, String projectAdmin) {
+    public Model_Project(String projectId, String projectName, String projectDescription, int projectDrawableId, String projectEstimatedTime, String projectAdmin) {
         this.projectId = projectId;
         this.projectName = projectName;
         this.projectDescription = projectDescription;
-        this.projectImages = projectImages;
-        this.projectImageThumb = projectImageThumb;
+        this.projectDrawableId = projectDrawableId;
         this.projectEstimatedTime = projectEstimatedTime;
         this.projectAdmin = projectAdmin;
     }
 
-    public String getProjectImageThumb() {
-        return projectImageThumb;
+    public Model_Project() {
     }
 
-    public void setProjectImageThumb(String projectImageThumb) {
-        this.projectImageThumb = projectImageThumb;
-    }
 
     //getter and setters
     public String getProjectId() {
@@ -71,12 +61,12 @@ public class Model_Project {           ///-----0
         this.projectDescription = projectDescription;
     }
 
-    public String getProjectImages() {
-        return projectImages;
+    public int getProjectDrawableId() {
+        return projectDrawableId;
     }
 
-    public void setProjectImages(String projectImages) {
-        this.projectImages = projectImages;
+    public void setProjectDrawableId(int projectDrawableId) {
+        this.projectDrawableId = projectDrawableId;
     }
 
     public String getProjectEstimatedTime() {

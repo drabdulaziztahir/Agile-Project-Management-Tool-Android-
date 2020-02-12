@@ -2,6 +2,7 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 
 import android.content.Context;
 import android.content.Intent;
+import android.util.Log;
 import android.view.ContextMenu;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -16,6 +17,8 @@ import com.bumptech.glide.request.RequestOptions;
 
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Project;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
@@ -48,40 +51,10 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
         holder.tvProjectName.setText(project.getProjectName());
         holder.tvProjectDescription.setText(project.getProjectDescription());
         holder.tvProjectEstimatedTime.setText(project.getProjectEstimatedTime());
+        //drawable id set with switch case of id
+        holder.imageView.setImageResource(R.drawable.projects);
 
-        if (!project.getProjectImageThumb().equals("")) {
-            Glide.with(context)
-                    .load(project.getProjectImageThumb())
-                    .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.ic_project))
-                    .into(holder.imageView);
-        }
-
-//        switch (project.getProjectImages()) {
-//            case 1:
-//                holder.imageView.setImageDrawable();
-//            case 2:
-//                holder.imageView.setImageDrawable();
-//
-//            case 3:
-//                holder.imageView.setImageDrawable();
-//
-//            case 4:
-//                holder.imageView.setImageDrawable();
-//
-//            case 5:
-//                holder.imageView.setImageDrawable();
-//
-//            case 6:
-//                holder.imageView.setImageDrawable();
-//
-//            case 7:
-//                holder.imageView.setImageDrawable();
-//
-//            case 8:
-//                holder.imageView.setImageDrawable();
-//        }
     }
-
 
     @Override
     public int getItemCount() {
@@ -94,6 +67,7 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
 
         public ProjectViewHolder(@NonNull final View itemView) {
             super(itemView);
+
             imageView = itemView.findViewById(R.id.ivProjectImageAllProject);
             tvProjectName = itemView.findViewById(R.id.tvProjectNameAllProject);
             tvProjectDescription = itemView.findViewById(R.id.tv_project_descriptionAllProject);
@@ -102,6 +76,8 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
             if (context.getSharedPreferences(context.getString(R.string.Shared_Preferences), Context.MODE_PRIVATE).getBoolean(context.getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false)) {
                 itemView.setOnCreateContextMenuListener(this);
             }
+
+
             itemView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -110,8 +86,11 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
                     //projectKey getting from list
                     intent.putExtra("projectKey", list.get(getAdapterPosition()).getProjectId());
                     context.startActivity(intent);
+
+
                 }
             });
+
 
         }
 

@@ -14,12 +14,13 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".Activities.Activity_All_Comments"></activity>
+        <activity android:name=".Activities.Activity_Select_Image_For_Project"></activity>
+        <activity android:name=".Activities.Activity_All_Comments" />
         <activity android:name=".Activities.Activity_Manage_Developer_Requests" />
         <activity android:name=".Activities.Activity_Show_Attachment_Details" />
         <activity android:name=".Activities.Activity_All_Companies" />
+        <activity android:name=".Activities.Activity_AllProjects" />
 
-        <activity android:name=".Activities.Activity_AllProjects"/>
         <meta-data
             android:name="com.facebook.sdk.ApplicationId"
             android:value="@string/facebook_app_id" />

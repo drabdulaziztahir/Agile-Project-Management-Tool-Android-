@@ -73,11 +73,11 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
         holder.tvStatus.setText(backLog.getCurrentStatus());
 
 
-        if (backLog.getAssignee_thumbnail()!=null && !backLog.getAssignee_thumbnail().isEmpty()) {
+        if (backLog.getAssignee_id()!=null) {
 
             Glide.with(context)
-                    .load(getImage(backLog.getAssignee_thumbnail()))
-                    .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
+                    .load(getImage(backLog.getAssignee_id()))
+                    //.apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
                     .into((holder.iv_assignee));
 
         } else {

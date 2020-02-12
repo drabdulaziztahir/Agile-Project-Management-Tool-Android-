@@ -1,10 +1,13 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment;
 
 import android.app.Dialog;
+import android.app.ProgressDialog;
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -147,8 +150,6 @@ public class Fragment_Developer_Profile extends Fragment {
         });
 
 
-
-
         ArrayList<PieEntry> NoOfEmp = new ArrayList();
         NoOfEmp.add(new PieEntry(945f, 0));
         NoOfEmp.add(new PieEntry(1040f, 1));
@@ -217,7 +218,7 @@ public class Fragment_Developer_Profile extends Fragment {
                     try {
                         Glide.with(getActivity())
                                 .load(developer.getDeveloperThumbnail())
-                                .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
+                                //.apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
                                 .into(ivDeveloperImage);
                     } catch (Exception e) {
                         Toast.makeText(getActivity(), e.getMessage(), Toast.LENGTH_SHORT).show();
@@ -268,6 +269,9 @@ public class Fragment_Developer_Profile extends Fragment {
         if (requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE) {
             Log.d("sssssssssssssss", "result code crop image");
             CropImage.ActivityResult result = CropImage.getActivityResult(data);
+            final ProgressDialog dialog = new ProgressDialog(getContext());
+            dialog.setTitle("Uploading image");
+            dialog.show();
             if (resultCode == RESULT_OK) {
                 Uri resultUri = result.getUri();
                 //file path for saving image cropped //it will be projectKey to identity it
@@ -277,58 +281,32 @@ public class Fragment_Developer_Profile extends Fragment {
                         .setMaxWidth(200)
                         .setQuality(50)
                         .compressToBitmap(actualImageFile);
-                //converting to thumb bit map
-                ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-                //commpressing bitmap into output stream
-                bitmap.compress(Bitmap.CompressFormat.JPEG, 80, outputStream);
-                //output stream into byte array
-                final byte[] thumbsbytesarray = outputStream.toByteArray();
-                //reference in storage
+
                 final StorageReference filePath = firebaseStorage.child("Users").child("Developers").child(developer.getUid() + ".jpg");
-                final StorageReference filePathforthumbs = firebaseStorage.child("Users").child("Developers").child(developer.getUid() + ".jpg");
-                Log.d("sssssssssssssss", "File path . ." + filePath.toString() + "File path for thumbs . . " + filePathforthumbs + "Uri result" + resultUri.toString());
                 filePath.putFile(resultUri).addOnCompleteListener(new OnCompleteListener<UploadTask.TaskSnapshot>() {
                     @Override
                     public void onComplete(@NonNull final Task<UploadTask.TaskSnapshot> task) {
                         Log.d("sssssssssssssss", task.isSuccessful() + "Is task successful");
+                        Log.d("sssssssssssssss", "Is task successful" + "Image path" + filePath);
                         //    firebaseStorage
                         if (task.isSuccessful()) {
-                            //getting download link for image
-
+                            final Map<String, Object> mapImage = new HashMap();
 
                             filePath.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
                                 @Override
                                 public void onSuccess(Uri uri) {
-                                    filePath.getPath();
-                                    Log.d("sssssssssssssss", task.isSuccessful() + "Is task successful");
-                                    imageUrl = uri.toString();
-                                    Log.d("ssssssssssssss", imageUrl.toString());
-                                    Map<String, Object> updateurlmapforimage = new HashMap<String, Object>();
-                                    updateurlmapforimage.put("developerThumbnail", imageUrl);
-                                    MyFireBase.DEVELOPERS_REFERENCE.child(developer.getUid()).updateChildren(updateurlmapforimage);
+                                    mapImage.put("developerThumbnail",uri.toString());
+                                    MyFireBase.DEVELOPERS_REFERENCE.child(developer.getUid()).updateChildren(mapImage).addOnSuccessListener(new OnSuccessListener<Void>() {
+                                        @Override
+                                        public void onSuccess(Void aVoid) {
+                                            dialog.dismiss();
+                                            Log.d("sssssssssssssss", "Image updated in developer id." + developer.getUid());
 
+                                        }
+                                    });
                                 }
                             });
-                            //putting thumbail
-                            UploadTask uploadTask = filePathforthumbs.putBytes(thumbsbytesarray);
-                            uploadTask.addOnCompleteListener(new OnCompleteListener<UploadTask.TaskSnapshot>() {
-                                @Override
-                                public void onComplete(@NonNull Task<UploadTask.TaskSnapshot> task) {
-                                    //thumbnail download url
-                                    filePathforthumbs.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
-                                                                                                @Override
-                                                                                                public void onSuccess(Uri uri) {
-                                                                                                    thumbImg = uri.toString();
 
-                                                                                                    Glide.with(getContext())
-                                                                                                            .load(thumbImg)
-                                                                                                            .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
-                                                                                                            .into(ivDeveloperImage);
-                                                                                                }
-                                                                                            }
-                                    );
-                                }
-                            });
                         }
                     }
                 });

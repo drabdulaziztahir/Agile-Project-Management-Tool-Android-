@@ -1,6 +1,7 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment;
 
 import android.app.Dialog;
+import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -268,6 +269,9 @@ public class Fragment_Developer_Profile extends Fragment {
         if (requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE) {
             Log.d("sssssssssssssss", "result code crop image");
             CropImage.ActivityResult result = CropImage.getActivityResult(data);
+            final ProgressDialog dialog = new ProgressDialog(getContext());
+            dialog.setTitle("Uploading image");
+            dialog.show();
             if (resultCode == RESULT_OK) {
                 Uri resultUri = result.getUri();
                 //file path for saving image cropped //it will be projectKey to identity it
@@ -277,18 +281,6 @@ public class Fragment_Developer_Profile extends Fragment {
                         .setMaxWidth(200)
                         .setQuality(50)
                         .compressToBitmap(actualImageFile);
-                //Uri uri = getImageUri(getContext(), bitmap);
-                //Log.d("ssssssssssssss","Image before processing.."+bitmap.toString());
-                //Log.d("ssssssssssssss","Image after processing..URI"+uri.toString());
-//                //converting to thumb bit map
-//                ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-//                //commpressing bitmap into output stream
-//                bitmap.compress(Bitmap.CompressFormat.JPEG, 80, outputStream);
-//
-//                //output stream into byte array
-//                final byte[] thumbsbytesarray = outputStream.toByteArray();
-//
-                //Reference in storage
 
                 final StorageReference filePath = firebaseStorage.child("Users").child("Developers").child(developer.getUid() + ".jpg");
                 filePath.putFile(resultUri).addOnCompleteListener(new OnCompleteListener<UploadTask.TaskSnapshot>() {
@@ -298,15 +290,23 @@ public class Fragment_Developer_Profile extends Fragment {
                         Log.d("sssssssssssssss", "Is task successful" + "Image path" + filePath);
                         //    firebaseStorage
                         if (task.isSuccessful()) {
-                            Map<String, Object> mapImage = new HashMap();
-                            
-                            mapImage.put("developerThumbnail", filePath.getDownloadUrl());
-                            MyFireBase.DEVELOPERS_REFERENCE.child(developer.getUid()).updateChildren(mapImage).addOnSuccessListener(new OnSuccessListener<Void>() {
+                            final Map<String, Object> mapImage = new HashMap();
+
+                            filePath.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
                                 @Override
-                                public void onSuccess(Void aVoid) {
-                                    Log.d("sssssssssssssss", "Image updated in developer id." + developer.getUid());
+                                public void onSuccess(Uri uri) {
+                                    mapImage.put("developerThumbnail",uri.toString());
+                                    MyFireBase.DEVELOPERS_REFERENCE.child(developer.getUid()).updateChildren(mapImage).addOnSuccessListener(new OnSuccessListener<Void>() {
+                                        @Override
+                                        public void onSuccess(Void aVoid) {
+                                            dialog.dismiss();
+                                            Log.d("sssssssssssssss", "Image updated in developer id." + developer.getUid());
+
+                                        }
+                                    });
                                 }
                             });
+
                         }
                     }
                 });
@@ -314,13 +314,6 @@ public class Fragment_Developer_Profile extends Fragment {
         } else if (resultCode == CropImage.CROP_IMAGE_ACTIVITY_RESULT_ERROR_CODE) {
             Toast.makeText(getContext(), "error crop image activity", Toast.LENGTH_LONG).show();
         }
-    }
-
-    public Uri getImageUri(Context inContext, Bitmap inImage) {
-        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-        inImage.compress(Bitmap.CompressFormat.JPEG, 100, bytes);
-        String path = MediaStore.Images.Media.insertImage(inContext.getContentResolver(), inImage, "CompressingImage", null);
-        return Uri.parse(path);
     }
 
 

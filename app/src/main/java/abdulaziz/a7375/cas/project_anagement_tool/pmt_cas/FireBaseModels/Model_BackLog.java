@@ -8,7 +8,6 @@ public class Model_BackLog {
     private boolean isSelected;
     private boolean isExpanded;
     private String currentStatus,
-            assignee_thumbnail,
             assignee_id, backLogName;
     private String commentId;
     private String description;
@@ -25,11 +24,11 @@ public class Model_BackLog {
     public Model_BackLog() {
     }
 
-    public Model_BackLog(String backLogId, boolean isSelected, String currentStatus, String assignee_thumbnail, String assignee_id, String backLogName, String commentId, String description) {
+    public Model_BackLog(String backLogId, boolean isSelected, String currentStatus,String assignee_id, String backLogName, String commentId, String description) {
         this.backLogId = backLogId;
         this.isSelected = isSelected;
         this.currentStatus = currentStatus;
-        this.assignee_thumbnail = assignee_thumbnail;
+
         this.assignee_id = assignee_id;
         this.backLogName = backLogName;
         this.commentId = commentId;
@@ -58,14 +57,6 @@ public class Model_BackLog {
 
     public void setCurrentStatus(String currentStatus) {
         this.currentStatus = currentStatus;
-    }
-
-    public String getAssignee_thumbnail() {
-        return assignee_thumbnail;
-    }
-
-    public void setAssignee_thumbnail(String assignee_thumbnail) {
-        this.assignee_thumbnail = assignee_thumbnail;
     }
 
     public String getAssignee_id() {

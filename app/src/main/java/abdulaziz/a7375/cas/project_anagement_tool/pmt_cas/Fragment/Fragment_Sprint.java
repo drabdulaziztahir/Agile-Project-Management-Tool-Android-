@@ -154,20 +154,6 @@ public class Fragment_Sprint extends Fragment implements Bottom_Sheet_MoveTo.Mov
         }
     }
 
-
-    public List<Model_BackLog> generateBackLogs() {
-        List<Model_BackLog> list = new ArrayList<>();
-        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
-        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
-        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
-        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
-        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
-        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
-        list.add(new Model_BackLog("id", false, "zoha", "asd", "sdf", "sd", "asd", "asdf"));
-
-        return list;
-    }
-
     @Override
     public void onAttachmentItemClick(String item) {
 

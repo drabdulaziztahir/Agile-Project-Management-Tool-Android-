@@ -59,8 +59,8 @@ public class Adapter_Show_BackLogs_Active_Sprint extends RecyclerView.Adapter<Ad
         holder.tvBackLogStatus.setText(backLog.getCurrentStatus());
         holder.tvBackLogAssigneeName.setText(mapDevelopers.get(backLog.getAssignee_id()).getName());
         //holder.tvBackLogAssigneeName.setText(backLog.getass);
-        Log.d("aaaaaaaaaaaaaaaaaaa",backLog.getBackLogName()+backLog.getCurrentStatus()+backLog.getAssignee_id()+backLog.getAssignee_thumbnail());
-        if (!backLog.getAssignee_thumbnail().isEmpty()){
+        Log.d("aaaaaaaaaaaaaaaaaaa",backLog.getBackLogName()+backLog.getCurrentStatus()+backLog.getAssignee_id()+backLog.getAssignee_id());
+        if (!backLog.getAssignee_id().isEmpty()){
             Glide.with(context)
                     .load(getImage(backLog.getAssignee_id()))
                     .into(holder.ivAssignee);

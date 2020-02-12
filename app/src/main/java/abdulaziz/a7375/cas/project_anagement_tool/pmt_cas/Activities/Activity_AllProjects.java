@@ -68,6 +68,8 @@ public class Activity_AllProjects extends AppCompatActivity {
     de.hdodenhof.circleimageview.CircleImageView circleImageView;    //of Dialouge
     DatabaseReference reference;
 
+    int projectIconId;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -172,7 +174,8 @@ public class Activity_AllProjects extends AppCompatActivity {
     }
 
     private void choseProjectIcon() {
-        Toast.makeText(this, "Select Icon Yet to Implement", Toast.LENGTH_SHORT).show();
+        Intent intentToPickIcon = new Intent(this, Activity_Select_Image_For_Project.class);
+        startActivityForResult(intentToPickIcon, REQUEST_CODE);
     }
 
     private void createProject(String projectPushKey, final String name, String description, String estimatedTIme) {
@@ -185,7 +188,14 @@ public class Activity_AllProjects extends AppCompatActivity {
 
         all_projects_model.setProjectDescription(description);
         //drawable id from static member
-        all_projects_model.setProjectDrawableId(0);
+        if (projectIconId != 0) {
+            all_projects_model.setProjectDrawableId(projectIconId);
+            projectIconId = 0;
+        } else {
+            all_projects_model.setProjectDrawableId(0);
+
+        }
+
         all_projects_model.setProjectEstimatedTime(estimatedTIme);
         all_projects_model.setProjectAdmin("adminKey");
 
@@ -300,8 +310,51 @@ public class Activity_AllProjects extends AppCompatActivity {
 
                 circleImageView = dialog.findViewById(R.id.projecIvDilgAddProject);
                 //set drawable with drawable id
-                circleImageView.setImageResource(R.drawable.projects);
+                if (projects_model.getProjectDrawableId() != 0) {
+                    switch (projects_model.getProjectDrawableId()) {
 
+
+                        case 1:
+                            circleImageView.setImageResource(R.drawable.projects);
+
+                            break;
+
+                        case 2:
+                            circleImageView.setImageResource(R.drawable.projects);
+
+                            break;
+                        case 3:
+                            circleImageView.setImageResource(R.drawable.projects);
+
+                            break;
+                        case 4:
+                            circleImageView.setImageResource(R.drawable.projects);
+
+                            break;
+                        case 5:
+                            circleImageView.setImageResource(R.drawable.projects);
+
+                            break;
+                        case 6:
+                            circleImageView.setImageResource(R.drawable.projects);
+
+                            break;
+                        case 7:
+                            circleImageView.setImageResource(R.drawable.projects);
+
+                            break;
+                        case 8:
+                            circleImageView.setImageResource(R.drawable.projects);
+
+                            break;
+                        default:
+                            circleImageView.setImageResource(R.drawable.projects);
+
+                    }
+                } else { //default icon
+
+                    circleImageView.setImageResource(R.drawable.projects);
+                }
 
                 final EditText etProjectName = dialog.findViewById(R.id.et_project_name);
                 etProjectName.setText(projects_model.getProjectName());
@@ -316,7 +369,7 @@ public class Activity_AllProjects extends AppCompatActivity {
                 Button btnCreateProject = dialog.findViewById(R.id.btn_create_project);
                 btnCreateProject.setText("update");
 
-                ///upload image to firebase and get its download url
+
                 TextView tvAddPic = dialog.findViewById(R.id.tvAddProjectImgDilgAddProject);
                 tvAddPic.setText("update images?");
 
@@ -340,7 +393,13 @@ public class Activity_AllProjects extends AppCompatActivity {
                         String estimatedTIme = etEstimatedTime.getText().toString();
 
                         //pass chosed drawable id here
-                        projects_model.setProjectDrawableId(0);
+                        if (projectIconId != 0) {
+                            projects_model.setProjectDrawableId(projectIconId);
+                            projectIconId = 0;
+                        } else {
+                            projects_model.setProjectDrawableId(0);
+
+                        }
                         projects_model.setProjectId(id);
                         projects_model.setProjectName(name);
                         projects_model.setProjectDescription(description);
@@ -349,7 +408,7 @@ public class Activity_AllProjects extends AppCompatActivity {
                         map.put(id, projects_model);
 
                         Log.d("mytag", "c update " + "key " + id + ",, " + map);
-                        mRef.child("Projects").child("companyKey").updateChildren(map).addOnCompleteListener(new OnCompleteListener() {
+                        mRef.child("Projects").child(companyKey).updateChildren(map).addOnCompleteListener(new OnCompleteListener() {
                             @Override
                             public void onComplete(@NonNull Task task) {
                                 if (task.isSuccessful()) {
@@ -466,6 +525,15 @@ public class Activity_AllProjects extends AppCompatActivity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == REQUEST_CODE) {
+
+            if (resultCode == RESULT_OK) {
+                projectIconId = data.getIntExtra("SELECTED_IMAGE", 0);
+
+            }
+
+        }
 
     } //end onactresult
 }//end main

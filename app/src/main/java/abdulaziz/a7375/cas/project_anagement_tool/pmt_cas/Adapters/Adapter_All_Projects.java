@@ -52,8 +52,47 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
         holder.tvProjectDescription.setText(project.getProjectDescription());
         holder.tvProjectEstimatedTime.setText(project.getProjectEstimatedTime());
         //drawable id set with switch case of id
-        holder.imageView.setImageResource(R.drawable.projects);
+        switch (project.getProjectDrawableId()) {
 
+            case 0:  //if no new icon was selected in case no icon was uploaded
+                holder.imageView.setImageResource(R.drawable.projects);
+
+                break;
+            case 1:
+                holder.imageView.setImageResource(R.drawable.projects);
+
+                break;
+
+            case 2:
+                holder.imageView.setImageResource(R.drawable.projects);
+
+                break;
+            case 3:
+                holder.imageView.setImageResource(R.drawable.projects);
+
+                break;
+            case 4:
+                holder.imageView.setImageResource(R.drawable.projects);
+
+                break;
+            case 5:
+                holder.imageView.setImageResource(R.drawable.projects);
+
+                break;
+            case 6:
+                holder.imageView.setImageResource(R.drawable.projects);
+
+                break;
+            case 7:
+                holder.imageView.setImageResource(R.drawable.projects);
+
+                break;
+            case 8:
+                holder.imageView.setImageResource(R.drawable.projects);
+
+                break;
+            default:
+        }
     }
 
     @Override

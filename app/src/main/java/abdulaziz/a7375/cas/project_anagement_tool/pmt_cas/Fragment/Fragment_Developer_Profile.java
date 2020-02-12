@@ -57,15 +57,12 @@ public class Fragment_Developer_Profile extends Fragment {
     private TextView tvName, tvDoneTasks, tvAllTasks, tvRemainingTasks, tvEmail, tvPhoneNo, tvExperience, tvSkills;
     private Model_Developer developer;
     private static ImageView ivDeveloperImage;
-    private static final int REQUEST_CODE = 13;
     public static final int REQUEST_CODE_PICK_DEVELOPER_IMAGE = 101;
     private StorageReference firebaseStorage;
     public String imageUrl = "";
     public String thumbImg = "";
 
-
     public Fragment_Developer_Profile(String id) {
-        //this.name = name;
         this.id = id;
     }
 
@@ -78,7 +75,7 @@ public class Fragment_Developer_Profile extends Fragment {
 
         tvName = v.findViewById(R.id.tv_profile_dev_name);
         tvAllTasks = v.findViewById(R.id.tv_all_tasks);
-        tvDoneTasks = v.findViewById(R.id.tv_done_tasts);
+        tvDoneTasks = v.findViewById(R.id.tv_done_tasks);
         tvRemainingTasks = v.findViewById(R.id.tv_remaining_tasks);
         tvEmail = v.findViewById(R.id.tv_developer_email);
         tvPhoneNo = v.findViewById(R.id.tv_developer_phoneNo);
@@ -218,8 +215,6 @@ public class Fragment_Developer_Profile extends Fragment {
                 }
                 if (!developer.getDeveloperThumbnail().isEmpty()) {
                     try {
-
-
                         Glide.with(getActivity())
                                 .load(developer.getDeveloperThumbnail())
                                 .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
@@ -268,7 +263,6 @@ public class Fragment_Developer_Profile extends Fragment {
                 Uri imageUri = data.getData();
                 //start crop image activity
                 CropImage.activity(imageUri).setAspectRatio(1, 1).start(getContext(), this);
-
             }
         }
         if (requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE) {
@@ -301,12 +295,13 @@ public class Fragment_Developer_Profile extends Fragment {
                         if (task.isSuccessful()) {
                             //getting download link for image
 
+
                             filePath.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
                                 @Override
                                 public void onSuccess(Uri uri) {
+                                    filePath.getPath();
                                     Log.d("sssssssssssssss", task.isSuccessful() + "Is task successful");
                                     imageUrl = uri.toString();
-
                                     Log.d("ssssssssssssss", imageUrl.toString());
                                     Map<String, Object> updateurlmapforimage = new HashMap<String, Object>();
                                     updateurlmapforimage.put("developerThumbnail", imageUrl);

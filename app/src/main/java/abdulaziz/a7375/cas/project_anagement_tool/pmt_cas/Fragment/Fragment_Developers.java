@@ -49,10 +49,7 @@ public class Fragment_Developers extends Fragment {
         fabAddDevelopers = view.findViewById(R.id.fabAddDevelopers);
 
         pgb = view.findViewById(R.id.progress_bar);
-
-
         list = new ArrayList<>();
-
 
         if (!MainActivity.isCurrentUserAdmin) {
             fabAddDevelopers.hide();

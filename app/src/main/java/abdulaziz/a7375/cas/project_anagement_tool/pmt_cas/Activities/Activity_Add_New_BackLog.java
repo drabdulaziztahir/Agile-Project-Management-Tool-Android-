@@ -6,7 +6,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import android.app.AlertDialog;
 import android.app.Dialog;
 import android.app.ProgressDialog;
 import android.content.Intent;
@@ -125,7 +124,6 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
 
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
 
-
         tvAddNewAttchMent.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -135,7 +133,6 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                 bottomSheetAttachment.show(getSupportFragmentManager(), Bottom_Sheet_Attachment.TAG);
             }
         });
-
 
         ivAssigne.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -148,9 +145,8 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         //if no attachment available show lottie animation  and set gone rvAttachments else show attachments
         nothing_to_show.setAnimation(R.raw.nothing_to_show);
         nothing_to_show.playAnimation();
+
         //add sub backLogs
-
-
         btnSubBackLogs.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -161,7 +157,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                 final EditText etTitle = dialogAddNewSubBL.findViewById(R.id.etTitle_dialogue_add_new_sub_Bl);
                 final EditText etDescription = dialogAddNewSubBL.findViewById(R.id.etDescription_dialogue_add_new_sub_Bl);
                 EditText etStatusSpinner = dialogAddNewSubBL.findViewById(R.id.et_Status_dialogue_add_new_sub_Bl);
-                etStatusSpinner.setText("To do");
+                etStatusSpinner.setText("Todo");
                 etStatusSpinner.setEnabled(false);
 
                 Button btnAdd = dialogAddNewSubBL.findViewById(R.id.btnAdd_dialogue_add_new_sub_Bl);
@@ -170,7 +166,6 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                 btnAdd.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-
                         String pushId = mRef.child("BackLogs").child(projectKey).child(backLogKey).child("SubBackLogs").push().getKey();
 
                         Model_sub_back_logs subBackLogs = new Model_sub_back_logs();
@@ -201,12 +196,10 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
             }
         });
 
-
         btnCreateNewBLFinal.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 //create model and set in firebase
-
                 if (!etBackLogName.getText().toString().equals("")) {
 
                     if (!etBackLogDescription.getText().toString().equals("")) {
@@ -228,7 +221,6 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                         //create comments node and add initial comment
                         progressDialog.setMessage("uploading Comments");
 
-
                         //updating node for backLog Profile
                         progressDialog.setMessage("uploading backLog Profile");
 
@@ -239,7 +231,6 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                         backLogProfileMap.put("currentStatus", "Todo");
                         backLogProfileMap.put("backLogName", etBackLogName.getText().toString());
                         backLogProfileMap.put("description", etBackLogDescription.getText().toString());
-
 
                         Log.d("downloadurlll", Thread.currentThread().getName() + "");
 
@@ -369,51 +360,51 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         rv_Sub_Bl = findViewById(R.id.rv_subtasks__add_new_bl);
     }
 
-//    private List<Model_sub_back_logs> generateDate() {
-//
-//        mRef.child("BackLogs").child(projectKey).child(backLogKey).addChildEventListener(new ChildEventListener() {
-//            @Override
-//            public void onChildAdded(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
-//
-//                for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
-//
-//                    if (dataSnapshot.child("SubBackLogs").exists()) {
-//
-//                        Model_sub_back_logs subBackLogs = snapshot.child("SubBackLogs").getValue(Model_sub_back_logs.class);
-//                        model_sub_back_logsList.add(subBackLogs);
-//                        Log.d("subBackLogs", subBackLogs.getTitle() + "  added");
-//                    }
-//
-//                }
-//                adapter_sub_backLogs.notifyDataSetChanged();
-//
-//
-//            }
-//
-//            @Override
-//            public void onChildChanged(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
-//
-//            }
-//
-//            @Override
-//            public void onChildRemoved(@NonNull DataSnapshot dataSnapshot) {
-//
-//            }
-//
-//            @Override
-//            public void onChildMoved(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
-//
-//            }
-//
-//            @Override
-//            public void onCancelled(@NonNull DatabaseError databaseError) {
-//
-//            }
-//        });
-//
-//
-//        return model_sub_back_logsList;
-//    }
+    private List<Model_sub_back_logs> generateDate() {
+
+        mRef.child("BackLogs").child(projectKey).child(backLogKey).addChildEventListener(new ChildEventListener() {
+            @Override
+            public void onChildAdded(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
+
+                for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+
+                    if (dataSnapshot.child("SubBackLogs").exists()) {
+
+                        Model_sub_back_logs subBackLogs = snapshot.child("SubBackLogs").getValue(Model_sub_back_logs.class);
+                        model_sub_back_logsList.add(subBackLogs);
+                        Log.d("subBackLogs", subBackLogs.getTitle() + "  added");
+                    }
+
+                }
+                adapter_sub_backLogs.notifyDataSetChanged();
+
+
+            }
+
+            @Override
+            public void onChildChanged(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
+
+            }
+
+            @Override
+            public void onChildRemoved(@NonNull DataSnapshot dataSnapshot) {
+
+            }
+
+            @Override
+            public void onChildMoved(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+
+
+        return model_sub_back_logsList;
+    }
 
     @Override
     public void onItemClick(String itemId) {
@@ -423,7 +414,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
 
     @Override
     public void onAttachmentItemClick(String item) {
-        Toast.makeText(this, item + " clickedd", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, item + " clicked", Toast.LENGTH_SHORT).show();
     }
 
     @Override

@@ -31,7 +31,7 @@
                 app:layout_constraintTop_toTopOf="parent">
 
                 <de.hdodenhof.circleimageview.CircleImageView
-                    android:id="@+id/ivImageProjects"
+                    android:id="@+id/ivImageProject"
                     android:layout_width="80dp"
                     android:layout_height="80dp"
                     android:layout_marginStart="8dp"
@@ -48,8 +48,8 @@
                     android:layout_marginStart="8dp"
                     android:text="Project 1"
                     android:textStyle="bold"
-                    app:layout_constraintStart_toEndOf="@+id/ivImageProjects"
-                    app:layout_constraintTop_toTopOf="@+id/ivImageProjects" />
+                    app:layout_constraintStart_toEndOf="@+id/ivImageProject"
+                    app:layout_constraintTop_toTopOf="@+id/ivImageProject" />
 
                 <TextView
                     android:id="@+id/txtProjectEstimatedTime"
@@ -88,10 +88,9 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
-                    android:inputType="textMultiLine"
+                    android:layout_marginEnd="15dp"
                     android:maxLines="4"
                     android:text="Description"
-                    android:layout_marginEnd="15dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/txtProjectDescription"
                     app:layout_constraintTop_toTopOf="@+id/txtProjectDescription" />
@@ -247,21 +246,16 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/tvSprintHading" />
 
-                <androidx.core.widget.NestedScrollView
+
+                <TextView
                     android:id="@+id/all_sprint_headings"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:text=" text view\n text view \n text view"
+                    app:layout_constraintEnd_toEndOf="@+id/tvTotalSprint"
+                    app:layout_constraintHorizontal_bias="0.0"
                     app:layout_constraintStart_toStartOf="@+id/tvTotalSprint"
-                    app:layout_constraintTop_toBottomOf="@+id/tvTotalSprint">
-
-                    <TextView
-                        android:id="@+id/tvList"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text=" text view\n text view \n text view" />
-
-                </androidx.core.widget.NestedScrollView>
-
+                    app:layout_constraintTop_toBottomOf="@+id/tvTotalSprint" />
 
                 <TextView
                     android:id="@+id/tvActiveSprint"
@@ -276,9 +270,11 @@
 
                 <TextView
                     android:id="@+id/tvActiveSprintHeading"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:text=" text view"
+                    app:layout_constraintEnd_toEndOf="@+id/tvActiveSprint"
+                    app:layout_constraintHorizontal_bias="0.0"
                     app:layout_constraintStart_toStartOf="@+id/tvActiveSprint"
                     app:layout_constraintTop_toBottomOf="@+id/tvActiveSprint" />
 

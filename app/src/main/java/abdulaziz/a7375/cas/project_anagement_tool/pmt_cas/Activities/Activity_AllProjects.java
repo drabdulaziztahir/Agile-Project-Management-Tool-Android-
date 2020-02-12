@@ -109,10 +109,10 @@ public class Activity_AllProjects extends AppCompatActivity {
         //add new project
         fabAddProject = findViewById(R.id.fab_add_project);
         if (Activity_All_Companies.isCurrentUserAdmin) {
+
             fabAddProject.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-
                     projectPushKey = mRef.child("Projects").child(companyKey).push().getKey();
                     final Dialog dialog = new Dialog(Activity_AllProjects.this);
                     dialog.setContentView(R.layout.dialog_add_project);
@@ -125,22 +125,14 @@ public class Activity_AllProjects extends AppCompatActivity {
                     tvAddPic.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public void onClick(View view) {
-
-                            choseProjectIcon();
-
-//                            Intent gallaryIntent = new Intent();
-//                            gallaryIntent.setType("image/*");
-//                            gallaryIntent.setAction(Intent.ACTION_GET_CONTENT);
-//                            startActivityForResult(Intent.createChooser(gallaryIntent, "Select Image"), REQUEST_CODE);
+                            chooseProjectIcon();
                         }
                     });
-
 
                     Button btnCreateProject = dialog.findViewById(R.id.btn_create_project);
                     btnCreateProject.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public void onClick(View v) {
-
                             String name = etProjectName.getText().toString();
                             String description = etProjectDescription.getText().toString();
                             String estimatedTIme = etEstimatedTime.getText().toString();
@@ -168,24 +160,22 @@ public class Activity_AllProjects extends AppCompatActivity {
                 WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
         setStatusBarGradiant(this);
 
-//attaching listener
+        //attaching listener
         attachListener(sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false));
 
     }
 
-    private void choseProjectIcon() {
+    private void chooseProjectIcon() {
         Intent intentToPickIcon = new Intent(this, Activity_Select_Image_For_Project.class);
         startActivityForResult(intentToPickIcon, REQUEST_CODE);
     }
 
     private void createProject(String projectPushKey, final String name, String description, String estimatedTIme) {
 
-
         Model_Project all_projects_model = new Model_Project();
 
         all_projects_model.setProjectId(projectPushKey);
         all_projects_model.setProjectName(name);
-
         all_projects_model.setProjectDescription(description);
         //drawable id from static member
         if (projectIconId != 0) {
@@ -193,12 +183,9 @@ public class Activity_AllProjects extends AppCompatActivity {
             projectIconId = 0;
         } else {
             all_projects_model.setProjectDrawableId(0);
-
         }
-
         all_projects_model.setProjectEstimatedTime(estimatedTIme);
         all_projects_model.setProjectAdmin("adminKey");
-
 
         mRef.child("Projects").child(companyKey).child(projectPushKey).setValue(all_projects_model).addOnCompleteListener(new OnCompleteListener<Void>() {
             @Override
@@ -217,7 +204,6 @@ public class Activity_AllProjects extends AppCompatActivity {
     private void attachListener(boolean isAdmin) {
         reference = MyFireBase.PROJECTS_REFERENCE.child(companyKey);
         if (isAdmin) {
-
             ValueEventListener = new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
@@ -239,7 +225,6 @@ public class Activity_AllProjects extends AppCompatActivity {
             reference.addValueEventListener(ValueEventListener);
 
         } else {
-
             ValueEventListener = new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
@@ -273,7 +258,6 @@ public class Activity_AllProjects extends AppCompatActivity {
             case 0:
                 //delete adapter position is item.getGroupId()
                 final Model_Project all_projects_model = all_projects_modelsList.get(item.getGroupId());
-
                 Log.d("delete", all_projects_model.getProjectId());
                 mRef.child("Projects").child(companyKey).child(all_projects_model.getProjectId()).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
                     @Override
@@ -294,67 +278,23 @@ public class Activity_AllProjects extends AppCompatActivity {
                 break;
 
 
-            case 1: //update
-/////delete their files too in fileStorage
-
+            case 1:
+                //update
+            //delete their files too in fileStorage
 
                 final Model_Project projects_model = all_projects_modelsList.get(item.getGroupId());
-
                 projectPushKey = projects_model.getProjectId();
-
-                Log.d("mytag", projects_model.getProjectId() + " adapter pos:: " + item.getGroupId() + "listsize:: " + all_projects_modelsList.size());
-
 
                 final Dialog dialog = new Dialog(Activity_AllProjects.this);
                 dialog.setContentView(R.layout.dialog_add_project);
 
                 circleImageView = dialog.findViewById(R.id.projecIvDilgAddProject);
-                //set drawable with drawable id
-                if (projects_model.getProjectDrawableId() != 0) {
-                    switch (projects_model.getProjectDrawableId()) {
-
-
-                        case 1:
-                            circleImageView.setImageResource(R.drawable.projects);
-
-                            break;
-
-                        case 2:
-                            circleImageView.setImageResource(R.drawable.projects);
-
-                            break;
-                        case 3:
-                            circleImageView.setImageResource(R.drawable.projects);
-
-                            break;
-                        case 4:
-                            circleImageView.setImageResource(R.drawable.projects);
-
-                            break;
-                        case 5:
-                            circleImageView.setImageResource(R.drawable.projects);
-
-                            break;
-                        case 6:
-                            circleImageView.setImageResource(R.drawable.projects);
-
-                            break;
-                        case 7:
-                            circleImageView.setImageResource(R.drawable.projects);
-
-                            break;
-                        case 8:
-                            circleImageView.setImageResource(R.drawable.projects);
-
-                            break;
-                        default:
-                            circleImageView.setImageResource(R.drawable.projects);
-
+                circleImageView.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        chooseProjectIcon();
                     }
-                } else { //default icon
-
-                    circleImageView.setImageResource(R.drawable.projects);
-                }
+                });
 
                 final EditText etProjectName = dialog.findViewById(R.id.et_project_name);
                 etProjectName.setText(projects_model.getProjectName());
@@ -365,49 +305,30 @@ public class Activity_AllProjects extends AppCompatActivity {
                 final EditText etEstimatedTime = dialog.findViewById(R.id.et_estimated_time);
                 etEstimatedTime.setText(projects_model.getProjectEstimatedTime());
 
-
                 Button btnCreateProject = dialog.findViewById(R.id.btn_create_project);
-                btnCreateProject.setText("update");
-
-
-                TextView tvAddPic = dialog.findViewById(R.id.tvAddProjectImgDilgAddProject);
-                tvAddPic.setText("update images?");
-
-                tvAddPic.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-                        //chose project drawable
-                        choseProjectIcon();
-                    }
-                });
-
+                btnCreateProject.setText("Update");
 
                 btnCreateProject.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
 
-                        String id = projects_model.getProjectId();
-
                         String name = etProjectName.getText().toString();
                         String description = etProjectDescription.getText().toString();
                         String estimatedTIme = etEstimatedTime.getText().toString();
 
-                        //pass chosed drawable id here
                         if (projectIconId != 0) {
                             projects_model.setProjectDrawableId(projectIconId);
                             projectIconId = 0;
                         } else {
                             projects_model.setProjectDrawableId(0);
-
                         }
-                        projects_model.setProjectId(id);
+                        projects_model.setProjectId(projects_model.getProjectId());
                         projects_model.setProjectName(name);
                         projects_model.setProjectDescription(description);
                         projects_model.setProjectEstimatedTime(estimatedTIme);
                         Map<String, Object> map = new HashMap<String, Object>();
-                        map.put(id, projects_model);
+                        map.put(projects_model.getProjectId(), projects_model);
 
-                        Log.d("mytag", "c update " + "key " + id + ",, " + map);
                         mRef.child("Projects").child(companyKey).updateChildren(map).addOnCompleteListener(new OnCompleteListener() {
                             @Override
                             public void onComplete(@NonNull Task task) {
@@ -419,19 +340,18 @@ public class Activity_AllProjects extends AppCompatActivity {
                                 } else {
 
                                     Toast.makeText(Activity_AllProjects.this, "updation error" + task.getException().getLocalizedMessage(), Toast.LENGTH_SHORT).show();
-
                                     Log.d("mytag", task.getException().getLocalizedMessage());
                                 }
                             }
                         });
-
                     }
                 });
                 dialog.create();
                 dialog.show();
                 break;
-            case 2: //cancel
 
+            case 2:
+                //cancel
 
                 break;
             default:
@@ -531,9 +451,36 @@ public class Activity_AllProjects extends AppCompatActivity {
             if (resultCode == RESULT_OK) {
                 projectIconId = data.getIntExtra("SELECTED_IMAGE", 0);
 
+                switch (projectIconId) {
+                    case 1:
+                        circleImageView.setImageResource(R.drawable.projects);
+                        break;
+                    case 2:
+                        circleImageView.setImageResource(R.drawable.projects);
+                        break;
+                    case 3:
+                        circleImageView.setImageResource(R.drawable.projects);
+                        break;
+                    case 4:
+                        circleImageView.setImageResource(R.drawable.projects);
+                        break;
+                    case 5:
+                        circleImageView.setImageResource(R.drawable.projects);
+                        break;
+                    case 6:
+                        circleImageView.setImageResource(R.drawable.projects);
+                        break;
+                    case 7:
+                        circleImageView.setImageResource(R.drawable.projects);
+                        break;
+                    case 8:
+                        circleImageView.setImageResource(R.drawable.projects);
+                        break;
+                    default:
+                        circleImageView.setImageResource(R.drawable.projects);
+                }
             }
 
         }
-
     } //end onactresult
 }//end main

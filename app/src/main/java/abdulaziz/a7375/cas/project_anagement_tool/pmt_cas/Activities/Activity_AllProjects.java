@@ -7,8 +7,6 @@ import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Bitmap;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
@@ -28,10 +26,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.request.RequestOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.database.DataSnapshot;
@@ -40,11 +35,7 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
-import com.google.firebase.storage.UploadTask;
-import com.theartofdev.edmodo.cropper.CropImage;
 
-import java.io.ByteArrayOutputStream;
-import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -53,10 +44,8 @@ import java.util.Objects;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_Projects;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Project;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
-import id.zelory.compressor.Compressor;
 
 public class Activity_AllProjects extends AppCompatActivity {
 
@@ -77,6 +66,7 @@ public class Activity_AllProjects extends AppCompatActivity {
     ProgressBar progressBar;
     ProgressDialog progressDialog;
     de.hdodenhof.circleimageview.CircleImageView circleImageView;    //of Dialouge
+    DatabaseReference reference;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -133,10 +123,13 @@ public class Activity_AllProjects extends AppCompatActivity {
                     tvAddPic.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public void onClick(View view) {
-                            Intent gallaryIntent = new Intent();
-                            gallaryIntent.setType("image/*");
-                            gallaryIntent.setAction(Intent.ACTION_GET_CONTENT);
-                            startActivityForResult(Intent.createChooser(gallaryIntent, "Select Image"), REQUEST_CODE);
+
+                            choseProjectIcon();
+
+//                            Intent gallaryIntent = new Intent();
+//                            gallaryIntent.setType("image/*");
+//                            gallaryIntent.setAction(Intent.ACTION_GET_CONTENT);
+//                            startActivityForResult(Intent.createChooser(gallaryIntent, "Select Image"), REQUEST_CODE);
                         }
                     });
 
@@ -178,24 +171,21 @@ public class Activity_AllProjects extends AppCompatActivity {
 
     }
 
+    private void choseProjectIcon() {
+        Toast.makeText(this, "Select Icon Yet to Implement", Toast.LENGTH_SHORT).show();
+    }
+
     private void createProject(String projectPushKey, final String name, String description, String estimatedTIme) {
 
-
-//        Map<String, Object> map = new HashMap<>();
-//        map.put("projectId", projectPushKey);
-//        map.put("projectName", name);
-//        map.put("projectDescription", description);
-//        map.put("projectImages", imageUrl);
-//        map.put("projectImageThumb", thumbImg);
-//        map.put("projectEstimatedTime", estimatedTIme);
 
         Model_Project all_projects_model = new Model_Project();
 
         all_projects_model.setProjectId(projectPushKey);
         all_projects_model.setProjectName(name);
-        all_projects_model.setProjectImageThumb(thumbImg);
+
         all_projects_model.setProjectDescription(description);
-        all_projects_model.setProjectImages(imageUrl);
+        //drawable id from static member
+        all_projects_model.setProjectDrawableId(0);
         all_projects_model.setProjectEstimatedTime(estimatedTIme);
         all_projects_model.setProjectAdmin("adminKey");
 
@@ -215,7 +205,7 @@ public class Activity_AllProjects extends AppCompatActivity {
     }
 
     private void attachListener(boolean isAdmin) {
-        DatabaseReference reference = MyFireBase.PROJECTS_REFERENCE.child(companyKey);
+        reference = MyFireBase.PROJECTS_REFERENCE.child(companyKey);
         if (isAdmin) {
 
             ValueEventListener = new ValueEventListener() {
@@ -281,52 +271,9 @@ public class Activity_AllProjects extends AppCompatActivity {
                         if (task.isSuccessful()) {
                             Toast.makeText(Activity_AllProjects.this, "project removed", Toast.LENGTH_SHORT).show();
 
-                            //delete its Picture In fireStorage too and attachments too
-                            if (!all_projects_model.getProjectImages().equals("")) {
-
-                                if (!all_projects_model.getProjectImageThumb().equals("")) {
-
-//delete its thumbs
-                                    StorageReference imgToDelete = FirebaseStorage.getInstance().getReferenceFromUrl(all_projects_model.getProjectImageThumb());
-
-                                    imgToDelete.delete().addOnCompleteListener(new OnCompleteListener<Void>() {
-                                        @Override
-                                        public void onComplete(@NonNull Task<Void> task) {
-
-                                            if (task.isSuccessful()) {
-
-                                                Toast.makeText(Activity_AllProjects.this, "Deleted Images Too", Toast.LENGTH_SHORT).show();
-                                            } else {
-                                                Toast.makeText(Activity_AllProjects.this, "Deletion Thumbs Error", Toast.LENGTH_SHORT).show();
-
-                                            }
-                                        }
-                                    });
-                                } else {
-                                    Log.d("mytag", "deleted thumbs");
-                                }
-
-//delete its images
-                                StorageReference imgToDelete = FirebaseStorage.getInstance().getReferenceFromUrl(all_projects_model.getProjectImages());
-                                imgToDelete.delete().addOnCompleteListener(new OnCompleteListener<Void>() {
-                                    @Override
-                                    public void onComplete(@NonNull Task<Void> task) {
-                                        Toast.makeText(Activity_AllProjects.this, "Projects Images Deleted", Toast.LENGTH_SHORT).show();
-                                    }
-                                });
-
-                                Log.d("mytag", imgToDelete.toString());
-
-
-                            } else {
-                                Log.d("mytag", "deleted images");
-
-
-                            }
-
-
                             //deleteItsBackLogsToo
-                            deleteitsBackLogs(all_projects_model.getProjectId());
+                            deleteBackLogsAttachments(all_projects_model.getProjectId());
+
                             all_projects_modelsList.remove(all_projects_model);
                             adapter_all_projects.notifyDataSetChanged();
                         } else {
@@ -352,11 +299,8 @@ public class Activity_AllProjects extends AppCompatActivity {
                 dialog.setContentView(R.layout.dialog_add_project);
 
                 circleImageView = dialog.findViewById(R.id.projecIvDilgAddProject);
-
-                Glide.with(Activity_AllProjects.this)
-                        .load(projects_model.getProjectImageThumb())
-                        .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
-                        .into(circleImageView);
+                //set drawable with drawable id
+                circleImageView.setImageResource(R.drawable.projects);
 
 
                 final EditText etProjectName = dialog.findViewById(R.id.et_project_name);
@@ -379,10 +323,8 @@ public class Activity_AllProjects extends AppCompatActivity {
                 tvAddPic.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        Intent gallaryIntent = new Intent();
-                        gallaryIntent.setType("image/*");
-                        gallaryIntent.setAction(Intent.ACTION_GET_CONTENT);
-                        startActivityForResult(Intent.createChooser(gallaryIntent, "Select Image"), REQUEST_CODE);
+                        //chose project drawable
+                        choseProjectIcon();
                     }
                 });
 
@@ -397,11 +339,10 @@ public class Activity_AllProjects extends AppCompatActivity {
                         String description = etProjectDescription.getText().toString();
                         String estimatedTIme = etEstimatedTime.getText().toString();
 
-
+                        //pass chosed drawable id here
+                        projects_model.setProjectDrawableId(0);
                         projects_model.setProjectId(id);
                         projects_model.setProjectName(name);
-                        projects_model.setProjectImages(imageUrl);
-                        projects_model.setProjectImageThumb(thumbImg);
                         projects_model.setProjectDescription(description);
                         projects_model.setProjectEstimatedTime(estimatedTIme);
                         Map<String, Object> map = new HashMap<String, Object>();
@@ -442,7 +383,7 @@ public class Activity_AllProjects extends AppCompatActivity {
     }
 
     //called when deleteing projects ,,to delete its backlogs too
-    private void deleteitsBackLogs(final String projectId) {
+    private void deleteBackLogsAttachments(final String projectId) {
 
 
         //delete backlogs attachments then backLog itself
@@ -519,89 +460,12 @@ public class Activity_AllProjects extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        ValueEventListener = null;
+        reference.removeEventListener(ValueEventListener);
     }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQUEST_CODE && resultCode == RESULT_OK && data != null) {
 
-            Uri imageUri = data.getData();
-            //start crop image activity
-            CropImage.activity(imageUri).setAspectRatio(1, 1).start(this);
-        }
-        progressDialog.show();
-
-        if (requestCode == CropImage.CROP_IMAGE_ACTIVITY_REQUEST_CODE) {
-
-            CropImage.ActivityResult result = CropImage.getActivityResult(data);
-            if (resultCode == RESULT_OK) {
-                Uri resultUri = result.getUri();
-                //file path for saving image cropped //it will be projectKey to identity it
-                final File actualImageFile = new File(resultUri.getPath());
-
-                Bitmap bitmap = new Compressor(this)
-                        .setMaxHeight(200)
-                        .setMaxWidth(200)
-                        .setQuality(50)
-                        .compressToBitmap(actualImageFile);
-                //converting to thumb bit map
-                ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-                //commpressing bitmap into output stream
-                bitmap.compress(Bitmap.CompressFormat.JPEG, 80, outputStream);
-                //output stream into byte array
-                final byte[] thumbsbytesarray = outputStream.toByteArray();
-                //reference in storage
-                final StorageReference filePath = firebaseStorage.child("Projects_images").child(projectPushKey + ".jpg");
-                final StorageReference filePathforthumbs = firebaseStorage.child("Projects_images").child("thumbs").child(projectPushKey + ".jpg");
-
-                filePath.putFile(resultUri).addOnCompleteListener(new OnCompleteListener<UploadTask.TaskSnapshot>() {
-                    @Override
-                    public void onComplete(@NonNull Task<UploadTask.TaskSnapshot> task) {
-
-                        if (task.isSuccessful()) {
-                            //getting download link for image
-                            filePath.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
-                                @Override
-                                public void onSuccess(Uri uri) {
-                                    imageUrl = uri.toString();
-//                                    Map<String, Object> updateurlmapforimage = new HashMap<String, Object>();
-//                                    updateurlmapforimage.put("projectImages", dowloadlinkforimage);
-//                                    mRef.child("Projects").child(companyKey).child(projectPushKey).updateChildren(updateurlmapforimage);
-
-                                }
-                            });
-                            //putting thumbail
-                            UploadTask uploadTask = filePathforthumbs.putBytes(thumbsbytesarray);
-                            uploadTask.addOnCompleteListener(new OnCompleteListener<UploadTask.TaskSnapshot>() {
-                                @Override
-                                public void onComplete(@NonNull Task<UploadTask.TaskSnapshot> task) {
-                                    //thumbnail download url
-                                    filePathforthumbs.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
-                                                                                                @Override
-                                                                                                public void onSuccess(Uri uri) {
-                                                                                                    thumbImg = uri.toString();
-//                                                                                                    Map<String, Object> updateurlmapforthumb = new HashMap<>();
-//                                                                                                    updateurlmapforthumb.put("projectImageThumb", downloadurlforThumbnail);
-
-                                                                                                    Glide.with(Activity_AllProjects.this)
-                                                                                                            .load(thumbImg)
-                                                                                                            .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
-                                                                                                            .into(circleImageView);
-
-                                                                                                    progressDialog.dismiss();
-                                                                                                }
-                                                                                            }
-                                    );
-                                }
-                            });
-                        }
-                    }
-                });
-            }
-        } else if (resultCode == CropImage.CROP_IMAGE_ACTIVITY_RESULT_ERROR_CODE) {
-            Toast.makeText(Activity_AllProjects.this, "error crop image activity", Toast.LENGTH_LONG).show();
-        }
     } //end onactresult
 }//end main

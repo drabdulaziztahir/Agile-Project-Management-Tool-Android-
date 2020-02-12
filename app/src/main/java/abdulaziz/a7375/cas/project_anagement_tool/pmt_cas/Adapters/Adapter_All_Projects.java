@@ -47,17 +47,12 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
     public void onBindViewHolder(@NonNull ProjectViewHolder holder, int position) {
         Model_Project project = list.get(position);
         //holder.imageView.setImageDrawable(project.getProjectImages());
-      //  Log.d("bindviewholder", project.getProjectName() + " listsize" + list.size());
+        //  Log.d("bindviewholder", project.getProjectName() + " listsize" + list.size());
         holder.tvProjectName.setText(project.getProjectName());
         holder.tvProjectDescription.setText(project.getProjectDescription());
         holder.tvProjectEstimatedTime.setText(project.getProjectEstimatedTime());
-
-           if(!project.getProjectImageThumb().equals("")) {
-               Glide.with(context)
-                       .load(project.getProjectImageThumb())
-                       .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.ic_error_outline_black_24dp))
-                       .into(holder.imageView);
-           }
+        //drawable id set with switch case of id
+        holder.imageView.setImageResource(R.drawable.projects);
 
     }
 
@@ -78,7 +73,7 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
             tvProjectDescription = itemView.findViewById(R.id.tv_project_descriptionAllProject);
             tvProjectEstimatedTime = itemView.findViewById(R.id.tv_project_estimated_timeAllProject);
 
-            if (context.getSharedPreferences(context.getString(R.string.Shared_Preferences),Context.MODE_PRIVATE).getBoolean(context.getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),false)){
+            if (context.getSharedPreferences(context.getString(R.string.Shared_Preferences), Context.MODE_PRIVATE).getBoolean(context.getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false)) {
                 itemView.setOnCreateContextMenuListener(this);
             }
 

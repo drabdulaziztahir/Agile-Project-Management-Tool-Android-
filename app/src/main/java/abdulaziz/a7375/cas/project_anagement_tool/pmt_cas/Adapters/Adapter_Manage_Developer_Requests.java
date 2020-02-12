@@ -22,15 +22,13 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Adapter_Manage_Developer_Requests extends RecyclerView.Adapter<Adapter_Manage_Developer_Requests.ViewHolder_Manage_Develoeprs> {
     List<Model_Developer> list;
+    String companyKey;
+    Context context;
 
     public Adapter_Manage_Developer_Requests(List<Model_Developer> list, String companyKey) {
         this.list = list;
         this.companyKey = companyKey;
     }
-
-    String companyKey;
-    Context context;
-
 
     @NonNull
     @Override
@@ -71,8 +69,8 @@ public class Adapter_Manage_Developer_Requests extends RecyclerView.Adapter<Adap
                         @Override
                         public void onSuccess(Void aVoid) {
                             Toast.makeText(context, "Added to your Company", Toast.LENGTH_SHORT).show();
-//                            list.remove(getAdapterPosition());
-//                            notifyDataSetChanged();
+                            list.remove(getAdapterPosition());
+                            notifyItemRemoved(getAdapterPosition());
                             dialog.dismiss();
                         }
                     });
@@ -88,8 +86,8 @@ public class Adapter_Manage_Developer_Requests extends RecyclerView.Adapter<Adap
                         @Override
                         public void onSuccess(Void aVoid) {
                             Toast.makeText(context, "Rejected", Toast.LENGTH_SHORT).show();
-//                            list.remove(getAdapterPosition());
-//                            notifyItemRemoved(getAdapterPosition());
+                            list.remove(getAdapterPosition());
+                            notifyItemRemoved(getAdapterPosition());
                             dialog.dismiss();
                         }
                     });

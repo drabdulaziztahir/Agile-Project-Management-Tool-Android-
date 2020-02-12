@@ -79,36 +79,41 @@ public class Fragment_Sprint1 extends Fragment {
             }
         };
 
-        tvEndSprintNow.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
+        if (MainActivity.isCurrentUserAdmin){
+            tvEndSprintNow.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
 
-                AlertDialog.Builder builder = new AlertDialog.Builder(getContext(), 0);
-                builder.setMessage(R.string.AlertDialog_End_Sprint_Now)
-                        .setPositiveButton(R.string.End, new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface dialog, int id) {
-                                HashMap map = new HashMap();
-                                map.put("active", false);
-                                map.put("status", "Completed");
-                                MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).child(activeSprintId).child("SprintInfo").updateChildren(map).addOnSuccessListener(new OnSuccessListener() {
-                                    @Override
-                                    public void onSuccess(Object o) {
-                                        Toast.makeText(getContext(), "Sprint Completed.", Toast.LENGTH_SHORT).show();
-                                        activeSprintId = null;
-                                        isThereActiveSprint = false;
-                                        changeUi(false);
-                                    }
-                                });
-                            }
-                        })
-                        .setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
-                            public void onClick(DialogInterface dialog, int id) {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(getContext(), 0);
+                    builder.setMessage(R.string.AlertDialog_End_Sprint_Now)
+                            .setPositiveButton(R.string.End, new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface dialog, int id) {
+                                    HashMap map = new HashMap();
+                                    map.put("active", false);
+                                    map.put("status", "Completed");
+                                    MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).child(activeSprintId).child("SprintInfo").updateChildren(map).addOnSuccessListener(new OnSuccessListener() {
+                                        @Override
+                                        public void onSuccess(Object o) {
+                                            Toast.makeText(getContext(), "Sprint Completed.", Toast.LENGTH_SHORT).show();
+                                            activeSprintId = null;
+                                            isThereActiveSprint = false;
+                                            changeUi(false);
+                                        }
+                                    });
+                                }
+                            })
+                            .setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface dialog, int id) {
 
-                            }
-                        });
-                builder.show();
-            }
-        });
+                                }
+                            });
+                    builder.show();
+                }
+            });
+        }else{
+            tvEndSprintNow.setVisibility(View.GONE);
+        }
+
         MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {

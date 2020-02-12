@@ -248,6 +248,7 @@
                     app:layout_constraintTop_toBottomOf="@+id/tvSprintHading" />
 
                 <androidx.core.widget.NestedScrollView
+                    android:id="@+id/all_sprint_headings"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     app:layout_constraintStart_toStartOf="@+id/tvTotalSprint"
@@ -274,7 +275,7 @@
                     app:layout_constraintTop_toBottomOf="@+id/tvSprintHading" />
 
                 <TextView
-                    android:id="@+id/tvActiveSprintList"
+                    android:id="@+id/tvActiveSprintHeading"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text=" text view"

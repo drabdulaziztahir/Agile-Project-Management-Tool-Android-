@@ -29,13 +29,16 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivit
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Project;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Sprint;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Fragment_Project extends Fragment {
     private Model_Project project ;
-    private TextView tvProjectTitle, tvProjectDescription, tvEstimatedTime, tvTotalBackLogs, tvDoneBackLogs, tvRemainingBackLogs;
+    private TextView tvProjectTitle, tvProjectDescription, tvEstimatedTime, tvTotalBackLogs, tvDoneBackLogs, tvRemainingBackLogs, tvAllSprintHeadings, tvActiveSprintHeading;
     private int totalBackLogs, remainingBacklogs;
     private int doneBacklogs = 0;
+    private StringBuffer allSprintsHeadings = new StringBuffer();
+    private String activeSprintHeading;
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -48,6 +51,8 @@ public class Fragment_Project extends Fragment {
         tvTotalBackLogs = v.findViewById(R.id.textView31);
         tvDoneBackLogs = v.findViewById(R.id.textView32);
         tvRemainingBackLogs = v.findViewById(R.id.textView33);
+        tvAllSprintHeadings = v.findViewById(R.id.all_sprint_headings);
+        tvActiveSprintHeading = v.findViewById(R.id.tvActiveSprintHeading);
 
 
         final ProgressDialog progressDialog = new ProgressDialog(getContext());
@@ -98,6 +103,27 @@ public class Fragment_Project extends Fragment {
             }
         });
 
+        //Getting Sprints Details..
+
+        MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                for (DataSnapshot snapshot : dataSnapshot.getChildren()){
+                    Model_Sprint sprint = snapshot.child("SprintInfo").getValue(Model_Sprint.class);
+                    if (sprint.getStatus().equals("InProgress")){
+                        activeSprintHeading = sprint.getHeading();
+                    }
+                   allSprintsHeadings.append("\n"+ sprint.getHeading());
+                }
+                tvAllSprintHeadings.setText(allSprintsHeadings);
+                tvActiveSprintHeading.setText(activeSprintHeading);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
 
         ArrayList<Entry> entries = new ArrayList<>();
         entries.add(new Entry(0, 4));

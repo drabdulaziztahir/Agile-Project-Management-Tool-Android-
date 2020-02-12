@@ -96,7 +96,7 @@ public class Fragment_BackLogs extends Fragment {
                 Bottom_Sheet_Assignee assignee = new Bottom_Sheet_Assignee(backLogId, new Bottom_Sheet_Assignee.TaskAssignedListener() {
                     @Override
                     public void onTaskAssigned(String backLogId, String assigneeId, String developerThumbnail) {
-
+                        attachListerner();
                     }
                 });
                 assignee.show(Objects.requireNonNull(getActivity()).getSupportFragmentManager(), "Attachment_Bottom_Sheet");

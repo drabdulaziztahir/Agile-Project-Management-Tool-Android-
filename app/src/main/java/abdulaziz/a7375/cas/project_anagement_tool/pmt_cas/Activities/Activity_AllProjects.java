@@ -133,10 +133,12 @@ public class Activity_AllProjects extends AppCompatActivity {
                     tvAddPic.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public void onClick(View view) {
-                            Intent gallaryIntent = new Intent();
+                            Intent i = new Intent(Activity_AllProjects.this,Activity_Select_Image_For_Project.class);
+                            startActivity(i);
+                           /* Intent gallaryIntent = new Intent();
                             gallaryIntent.setType("image/*");
                             gallaryIntent.setAction(Intent.ACTION_GET_CONTENT);
-                            startActivityForResult(Intent.createChooser(gallaryIntent, "Select Image"), REQUEST_CODE);
+                            startActivityForResult(Intent.createChooser(gallaryIntent, "Select Image"), REQUEST_CODE);*/
                         }
                     });
 

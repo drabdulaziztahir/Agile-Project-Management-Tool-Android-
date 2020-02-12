@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ProgressBar;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -30,6 +31,7 @@ public class Activity_Manage_Developer_Requests extends AppCompatActivity {
     RecyclerView rvManageDeveloper;
     Adapter_Manage_Developer_Requests adapter;
     Button btnDone;
+    ProgressBar progressBar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,6 +43,7 @@ public class Activity_Manage_Developer_Requests extends AppCompatActivity {
 
         rvManageDeveloper = findViewById(R.id.rv_manage_developers);
         btnDone = findViewById(R.id.btn_done);
+        progressBar = findViewById(R.id.progress_bar);
 
         rvManageDeveloper.setHasFixedSize(true);
         rvManageDeveloper.setLayoutManager(new LinearLayoutManager(this));
@@ -57,6 +60,7 @@ public class Activity_Manage_Developer_Requests extends AppCompatActivity {
         MyFireBase.COMPANY_REFERENCE.child(companyKey).child("Developers").addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                progressBar.setVisibility(View.GONE);
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
 
                     if (snapshot.getKey() != null) {

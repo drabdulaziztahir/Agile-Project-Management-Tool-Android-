@@ -17,6 +17,8 @@ import com.bumptech.glide.request.RequestOptions;
 
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Project;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
@@ -76,14 +78,17 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
             tvProjectDescription = itemView.findViewById(R.id.tv_project_descriptionAllProject);
             tvProjectEstimatedTime = itemView.findViewById(R.id.tv_project_estimated_timeAllProject);
 
-            itemView.setOnCreateContextMenuListener(this);
+            if (context.getSharedPreferences(context.getString(R.string.Shared_Preferences),Context.MODE_PRIVATE).getBoolean(context.getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin),false)){
+                itemView.setOnCreateContextMenuListener(this);
+            }
+
 
             itemView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     //pass project id along
                     Intent intent = new Intent(context, MainActivity.class);
-//projectKey getting from list
+                    //projectKey getting from list
                     intent.putExtra("projectKey", list.get(getAdapterPosition()).getProjectId());
                     context.startActivity(intent);
 

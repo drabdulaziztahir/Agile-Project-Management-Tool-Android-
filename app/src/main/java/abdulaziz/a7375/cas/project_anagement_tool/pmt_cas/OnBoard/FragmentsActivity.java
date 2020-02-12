@@ -1,13 +1,9 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.OnBoard;
 
-import android.annotation.TargetApi;
-import android.app.Activity;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
-import android.os.Build;
 import android.os.Bundle;
-import android.view.Window;
-import android.view.WindowManager;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentManager;
@@ -29,9 +25,15 @@ public class FragmentsActivity extends AppCompatActivity {
         setContentView(R.layout.fragments_activity_layout);
         fragmentManager = getSupportFragmentManager();
 
+
         //getActionBar().hide();
         getSupportActionBar().hide();
-       // setStatusBarGradiant(this);
+        // setStatusBarGradiant(this);
+
+        SharedPreferences.Editor editor = this.getSharedPreferences(getString(R.string.Shared_Preferences), MODE_PRIVATE).edit();
+        editor.putBoolean(getString(R.string.Shared_Preferences_First_Time_Setup_Complete), true);
+        editor.apply();
+
         final PaperOnboardingFragment onBoardingFragment = PaperOnboardingFragment.newInstance(getDataForOnboarding());
 
         FragmentTransaction fragmentTransaction = fragmentManager.beginTransaction();
@@ -41,6 +43,7 @@ public class FragmentsActivity extends AppCompatActivity {
         onBoardingFragment.setOnRightOutListener(new PaperOnboardingOnRightOutListener() {
             @Override
             public void onRightOut() {
+
                 Intent intent = new Intent(getApplicationContext(), Activity_SignUp.class);
                 startActivity(intent);
                 finish();
@@ -63,7 +66,7 @@ public class FragmentsActivity extends AppCompatActivity {
 //        }
 //    }
 
-        private ArrayList<ModelPaperOnboardingPage> getDataForOnboarding() {
+    private ArrayList<ModelPaperOnboardingPage> getDataForOnboarding() {
         // prepare data
 
 

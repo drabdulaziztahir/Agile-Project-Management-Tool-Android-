@@ -64,9 +64,7 @@ public class Fragment_Sprint1 extends Fragment {
         tvSprintDaysLeft = view.findViewById(R.id.tv_sprint_days_left);
         tvEndSprintNow = view.findViewById(R.id.tvEndSprintNow);
         progressBar = view.findViewById(R.id.progress_bar);
-
         backLogsInActiveSprint = new ArrayList<>();
-
         rvBackLogs = view.findViewById(R.id.rv_show_backlogs_active_sprint);
         rvBackLogs.setHasFixedSize(true);
         rvBackLogs.setLayoutManager(new LinearLayoutManager(view.getContext()));
@@ -83,7 +81,6 @@ public class Fragment_Sprint1 extends Fragment {
             tvEndSprintNow.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-
                     AlertDialog.Builder builder = new AlertDialog.Builder(getContext(), 0);
                     builder.setMessage(R.string.AlertDialog_End_Sprint_Now)
                             .setPositiveButton(R.string.End, new DialogInterface.OnClickListener() {
@@ -104,7 +101,6 @@ public class Fragment_Sprint1 extends Fragment {
                             })
                             .setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
                                 public void onClick(DialogInterface dialog, int id) {
-
                                 }
                             });
                     builder.show();

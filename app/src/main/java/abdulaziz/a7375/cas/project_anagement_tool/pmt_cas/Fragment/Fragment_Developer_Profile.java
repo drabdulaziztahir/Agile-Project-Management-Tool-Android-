@@ -125,10 +125,10 @@ public class Fragment_Developer_Profile extends Fragment {
                                 @Override
                                 public void onComplete(@NonNull Task task) {
                                     if (task.isSuccessful()) {
-                                        Toast.makeText(getContext(), "Updation Successful.", Toast.LENGTH_SHORT).show();
+                                        Toast.makeText(getActivity(), "Updation Successful.", Toast.LENGTH_SHORT).show();
                                         dialog.dismiss();
                                     } else {
-                                        Toast.makeText(getContext(), "Updation UnSuccessful.", Toast.LENGTH_SHORT).show();
+                                        Toast.makeText(getActivity(), "Updation UnSuccessful.", Toast.LENGTH_SHORT).show();
                                     }
                                 }
                             });
@@ -149,58 +149,7 @@ public class Fragment_Developer_Profile extends Fragment {
         });
 
 
-        MyFireBase.DEVELOPERS_REFERENCE.child(id).addValueEventListener(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                Log.d("zxzxzxzxzx", "Datasnapshot" + dataSnapshot.toString());
-                developer = dataSnapshot.getValue(Model_Developer.class);
-                Log.d("zxzxzxzxzx", "Developer...." + developer.getUid());
-                tvName.setText(developer.getName());
 
-                //tvAllTasks.setText();
-                if (developer.getEmail() != null) {
-                    tvEmail.setText(developer.getEmail());
-                } else {
-                    tvEmail.setText("No email added.");
-                }
-                if (developer.getPhoneNumber() != null) {
-                    tvPhoneNo.setText(developer.getPhoneNumber());
-                } else {
-                    tvPhoneNo.setText("No Phone Number added.");
-                }
-                if (developer.getExperience() != null) {
-                    tvExperience.setText(developer.getExperience());
-                } else {
-                    tvExperience.setText("No Experience added.");
-                }
-                if (developer.getSkills() != null) {
-                    tvSkills.setText(developer.getSkills());
-                } else {
-                    tvExperience.setText("No Skills added.");
-                }
-                if (!developer.getDeveloperThumbnail().isEmpty()) {
-                    try {
-                        Glide.with(getActivity()).load(developer.getDeveloperThumbnail()).into(ivDeveloperImage);
-                    } catch (Exception e) {
-                        Toast.makeText(getActivity(), e.getMessage(), Toast.LENGTH_SHORT).show();
-                    }
-                }
-
-
-                int doneTasks = (developer.getDoneTasks());
-                int allTasks = developer.getAssignedTasks();
-                int remainingTasks = allTasks - doneTasks;
-                tvDoneTasks.setText(String.valueOf(doneTasks));
-                tvAllTasks.setText(String.valueOf(allTasks));
-                tvRemainingTasks.setText(String.valueOf(remainingTasks));
-
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError databaseError) {
-
-            }
-        });
 
         ArrayList<PieEntry> NoOfEmp = new ArrayList();
         NoOfEmp.add(new PieEntry(945f, 0));
@@ -236,11 +185,78 @@ public class Fragment_Developer_Profile extends Fragment {
         return v;
     }
 
+    private void attachListener() {
+        MyFireBase.DEVELOPERS_REFERENCE.child(id).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                Log.d("zxzxzxzxzx", "Datasnapshot" + dataSnapshot.toString());
+                developer = dataSnapshot.getValue(Model_Developer.class);
+                Log.d("zxzxzxzxzx", "Developer...." + developer.getUid());
+                tvName.setText(developer.getName());
+
+                //tvAllTasks.setText();
+                if (developer.getEmail() != null) {
+                    tvEmail.setText(developer.getEmail());
+                } else {
+                    tvEmail.setText("No email added.");
+                }
+                if (developer.getPhoneNumber() != null) {
+                    tvPhoneNo.setText(developer.getPhoneNumber());
+                } else {
+                    tvPhoneNo.setText("No Phone Number added.");
+                }
+                if (developer.getExperience() != null) {
+                    tvExperience.setText(developer.getExperience());
+                } else {
+                    tvExperience.setText("No Experience added.");
+                }
+                if (developer.getSkills() != null) {
+                    tvSkills.setText(developer.getSkills());
+                } else {
+                    tvExperience.setText("No Skills added.");
+                }
+                if (!developer.getDeveloperThumbnail().isEmpty()) {
+                    try {
+
+
+                        Glide.with(getActivity())
+                                .load(developer.getDeveloperThumbnail())
+                                .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
+                                .into(ivDeveloperImage);
+                    } catch (Exception e) {
+                        Toast.makeText(getActivity(), e.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                }
+
+
+                int doneTasks = (developer.getDoneTasks());
+                int allTasks = developer.getAssignedTasks();
+                int remainingTasks = allTasks - doneTasks;
+                tvDoneTasks.setText(String.valueOf(doneTasks));
+                tvAllTasks.setText(String.valueOf(allTasks));
+                tvRemainingTasks.setText(String.valueOf(remainingTasks));
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+    }
+
     public static void setDeveloperImage(Intent data) {
         Uri uri = data.getData();
         ivDeveloperImage.setImageURI(uri);
 
 //        --------------------------------------------UPLOAD THIS IMAGE OT FIREBASE------------------------------------------------
+    }
+
+
+    @Override
+    public void onResume() {
+        attachListener();
+        super.onResume();
     }
 
     @Override

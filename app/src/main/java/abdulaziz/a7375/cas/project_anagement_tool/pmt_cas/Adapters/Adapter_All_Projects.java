@@ -55,7 +55,7 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
            if(!project.getProjectImageThumb().equals("")) {
                Glide.with(context)
                        .load(project.getProjectImageThumb())
-                       .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.ic_error_outline_black_24dp))
+                       .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.ic_project))
                        .into(holder.imageView);
            }
 

@@ -41,6 +41,7 @@ import java.util.Objects;
 import java.util.Set;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Dialogs.Dialog_Create_Join_Company;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.OnBoard.FragmentsActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_SignUp extends AppCompatActivity {
@@ -152,7 +153,7 @@ public class Activity_SignUp extends AppCompatActivity {
                                     progressDialog.dismiss();
                                     //goTO next Process of signUp
                                     Log.d("loginException", email + " \n  " + password);
-                                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid(),true);
+                                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid(), true);
                                     dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
 
                                 }
@@ -201,27 +202,36 @@ public class Activity_SignUp extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
+        SharedPreferences sharedPreferences = getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
+
         if (mAuth.getCurrentUser() != null) {
-            SharedPreferences sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
-            if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), false)) {
-                if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false)) {
-                    //Means user is admin..So show companies..
-                    startActivity(new Intent(Activity_SignUp.this, Activity_All_Companies.class));
+
+            if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false)) {
+                //Means user is admin..So show companies..
+                startActivity(new Intent(Activity_SignUp.this, Activity_All_Companies.class));
+                finish();
+            } else {
+                //User is developer..
+                Log.d("bbbbbbbbbbbbbb", "Getting value. . . ." + sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting), false));
+                if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting), false)) {
+                    startActivity(new Intent(Activity_SignUp.this, Activity_Developer_Approval.class));
                     finish();
                 } else {
-                    //User is developer..
-                    Log.d("bbbbbbbbbbbbbb","Getting value. . . ."+sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting),false));
-                    if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting), true)) {
-                        startActivity(new Intent(Activity_SignUp.this, Activity_Developer_Approval.class));
-                        finish();
-                    }else{
-                        startActivity(new Intent(Activity_SignUp.this, Activity_All_Companies.class));
-                        finish();
-                    }
+                    startActivity(new Intent(Activity_SignUp.this, Activity_All_Companies.class));
+                    finish();
                 }
+            }
+
+        }//current user null..
+        else {
+            Log.d("GGGGGGGGGGGGGGGGG", "Getting statup complete" + sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), true));
+            if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), false)) {
+                //User is entering first time.
+                startActivity(new Intent(Activity_SignUp.this, FragmentsActivity.class));
             }
         }
     }
+
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
@@ -259,7 +269,7 @@ public class Activity_SignUp extends AppCompatActivity {
                     Toast.makeText(Activity_SignUp.this, "logged in", Toast.LENGTH_SHORT).show();
 
                     /////////////////----------------------------Pass actual Email here--------------------------------
-                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid(),true);
+                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid(), true);
                     dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
                 } else {
                     Log.d("myfbtag", "error:::: in else login");
@@ -311,7 +321,7 @@ public class Activity_SignUp extends AppCompatActivity {
                     /////////////////----------------------------Pass actual Email here--------------------------------
                     Set<String> permissions = accessToken.getPermissions();
 
-                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid(),true);
+                    Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid(), true);
                     dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
 
                 } else {

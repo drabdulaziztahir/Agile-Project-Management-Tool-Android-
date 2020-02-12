@@ -17,6 +17,7 @@ import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.request.RequestOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DatabaseReference;
@@ -75,8 +76,10 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
         if (backLog.getAssignee_thumbnail()!=null && !backLog.getAssignee_thumbnail().isEmpty()) {
 
             Glide.with(context)
-                    .load(getImage(backLog.getAssignee_id()))
-                    .into(holder.iv_assignee);
+                    .load(getImage(backLog.getAssignee_thumbnail()))
+                    .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
+                    .into((holder.iv_assignee));
+
         } else {
             holder.iv_assignee.setImageResource(R.drawable.ic_person);
         }

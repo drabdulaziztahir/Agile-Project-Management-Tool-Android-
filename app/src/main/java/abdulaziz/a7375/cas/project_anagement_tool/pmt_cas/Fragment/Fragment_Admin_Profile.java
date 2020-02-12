@@ -7,7 +7,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -61,9 +60,8 @@ public class Fragment_Admin_Profile extends Fragment {
         tvEdit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-               final Dialog dialog = new Dialog(getContext());
+                final Dialog dialog = new Dialog(getContext());
                 dialog.setContentView(R.layout.dialog_for_edit_admin_profile);
-
 
 
                 dialog.show();
@@ -75,7 +73,8 @@ public class Fragment_Admin_Profile extends Fragment {
     }
 
     public void generateData() {
-        MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).addValueEventListener(new ValueEventListener() {
+        list.clear();
+        MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
 
@@ -94,15 +93,15 @@ public class Fragment_Admin_Profile extends Fragment {
                                 list.clear();
                                 for (DataSnapshot snapshot1 : dataSnapshot.getChildren()) {
                                     Model_Comments comments = snapshot1.getValue(Model_Comments.class);
-                                    Admin_Profile_View view = new Admin_Profile_View(0, "", backLogName, backLogKey, comments.getComment(), comments.getPostedDate(),backLogAssigneeId);
+                                    Admin_Profile_View view = new Admin_Profile_View(0, "", backLogName, backLogKey, comments.getComment(), comments.getPostedDate(), backLogAssigneeId);
                                     map.put(view.getBackLogAssignedToId(), new Model_Developer());
-                                        list.add(view);
+                                    list.add(view);
                                 }
                                 MyFireBase.DEVELOPERS_REFERENCE.addValueEventListener(new ValueEventListener() {
                                     @Override
                                     public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                                        for (DataSnapshot snapshot1 : dataSnapshot.getChildren()){
-                                            if (map.containsKey(snapshot1.getValue(Model_Developer.class).getUid())){
+                                        for (DataSnapshot snapshot1 : dataSnapshot.getChildren()) {
+                                            if (map.containsKey(snapshot1.getValue(Model_Developer.class).getUid())) {
                                                 map.put(snapshot1.getValue(Model_Developer.class).getUid(), snapshot1.getValue(Model_Developer.class));
                                             }
                                         }
@@ -135,4 +134,10 @@ public class Fragment_Admin_Profile extends Fragment {
         });
     }
 
+
+    @Override
+    public void onResume() {
+       generateData();
+        super.onResume();
+    }
 }

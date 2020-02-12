@@ -126,6 +126,7 @@ public class Fragment_Developer_Profile extends Fragment {
                                 public void onComplete(@NonNull Task task) {
                                     if (task.isSuccessful()) {
                                         Toast.makeText(getActivity(), "Updation Successful.", Toast.LENGTH_SHORT).show();
+                                        attachListener();
                                         dialog.dismiss();
                                     } else {
                                         Toast.makeText(getActivity(), "Updation UnSuccessful.", Toast.LENGTH_SHORT).show();
@@ -248,7 +249,6 @@ public class Fragment_Developer_Profile extends Fragment {
     public static void setDeveloperImage(Intent data) {
         Uri uri = data.getData();
         ivDeveloperImage.setImageURI(uri);
-
 //        --------------------------------------------UPLOAD THIS IMAGE OT FIREBASE------------------------------------------------
     }
 

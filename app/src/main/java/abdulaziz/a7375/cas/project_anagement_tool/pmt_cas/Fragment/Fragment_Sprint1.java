@@ -130,6 +130,7 @@ public class Fragment_Sprint1 extends Fragment {
                         //Setting display views.
                         tvSprintHeading.setText(modelSprint.getHeading());
                         tvSprintDescription.setText(modelSprint.getDescription());
+                        tvSprintDaysLeft.setText("Ending Date: "+modelSprint.getEndDate());
 
                     }//if sprint is active sprint..
 

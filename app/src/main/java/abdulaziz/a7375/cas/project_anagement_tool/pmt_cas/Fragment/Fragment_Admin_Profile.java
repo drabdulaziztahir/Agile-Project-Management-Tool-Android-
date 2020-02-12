@@ -77,7 +77,7 @@ public class Fragment_Admin_Profile extends Fragment {
         MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-
+                progressBar.setVisibility(View.GONE);
                 //Getting backLog on which comment is placed.
                 for (final DataSnapshot snapshot : dataSnapshot.getChildren()) {
                     final String backLogName = snapshot.child("BackLogProfile").child("backLogName").getValue(String.class);
@@ -105,7 +105,7 @@ public class Fragment_Admin_Profile extends Fragment {
                                                 map.put(snapshot1.getValue(Model_Developer.class).getUid(), snapshot1.getValue(Model_Developer.class));
                                             }
                                         }
-                                        progressBar.setVisibility(View.GONE);
+
                                         Adapter_For_Admin.setMapDeveloper(map);
                                         adapter_for_admin.notifyDataSetChanged();
                                     }

@@ -72,19 +72,14 @@ public class Activity_ProjectSetting extends AppCompatActivity {
             public void onClick(View view) {
 
                 String updatedProjectDes = etEditProjectName.getText().toString();
-
                 if (!updatedProjectDes.equals("")) {
-
-
                     final Model_Project updatedModel = new Model_Project();
                     updatedModel.setProjectName("updatedName");
                     updatedModel.setProjectDescription("updated Des");
                     updatedModel.setProjectEstimatedTime("updated etsTime");
 
-
                     Map updateMap = new HashMap();
                     updateMap.put(projectUpdateKey, updatedModel);
-
                     mRef.child("Projects").child(companyKey).updateChildren(updateMap).addOnCompleteListener(new OnCompleteListener() {
                         @Override
                         public void onComplete(@NonNull Task task) {
@@ -106,15 +101,10 @@ public class Activity_ProjectSetting extends AppCompatActivity {
                         }
                     });
                 } else {
-
-
                     Toast.makeText(Activity_ProjectSetting.this, "enter in all fields", Toast.LENGTH_SHORT).show();
                 }
-
             }
         });
-
-
     }
 
     private void initViews() {

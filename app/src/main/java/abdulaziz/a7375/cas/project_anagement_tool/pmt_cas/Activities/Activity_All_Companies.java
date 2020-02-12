@@ -27,6 +27,8 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.storage.FirebaseStorage;
 
@@ -42,7 +44,9 @@ public class Activity_All_Companies extends AppCompatActivity {
     RecyclerView rvShowCompanies;
     Adapter_Show_Companies adapterRvCompanies;
     List<Model_Company> companyList;
+
     public static String currentUserKey;
+
     static Boolean isCurrentUserAdmin;
     FloatingActionButton fabCreateNewCompany;
     public static final int CREATE_COMPANY_REQUEST = 1;
@@ -50,14 +54,17 @@ public class Activity_All_Companies extends AppCompatActivity {
     FirebaseAuth mAuth;
     ProgressDialog progressDialog;
     ProgressBar pgbShowAllCompany;
+    DatabaseReference mRef;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__show__companies);
 
-        getSupportActionBar().setTitle("All companies");
 
+        mRef = FirebaseDatabase.getInstance().getReference("PMT_CAS");
+
+        getSupportActionBar().setTitle("All companies");
         progressDialog = new ProgressDialog(this);
         progressDialog.setTitle("please wait");
         progressDialog.setCanceledOnTouchOutside(false);
@@ -67,7 +74,7 @@ public class Activity_All_Companies extends AppCompatActivity {
         //Initializing...
         rvShowCompanies = findViewById(R.id.rv_show_companies);
         fabCreateNewCompany = findViewById(R.id.fabCreateNewCompnay);
-        pgbShowAllCompany  = findViewById(R.id.pgbShowAllCompany);
+        pgbShowAllCompany = findViewById(R.id.pgbShowAllCompany);
         companyList = new ArrayList<>();
         mAuth = FirebaseAuth.getInstance();
 
@@ -77,8 +84,8 @@ public class Activity_All_Companies extends AppCompatActivity {
 
         SharedPreferences preferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Activity_All_Companies.MODE_PRIVATE);
         isCurrentUserAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
-        currentUserKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User),null);
-        Log.d("ggggggggggg","Getting developer id from shared preferences"+preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User),null),null);
+        currentUserKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null);
+        Log.d("ggggggggggg", "Getting developer id from shared preferences" + preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null), null);
         if (isCurrentUserAdmin) {
             fabCreateNewCompany.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -134,10 +141,63 @@ public class Activity_All_Companies extends AppCompatActivity {
 
     private void deleteCompany(final int adapterPositionItem) {
 
+        final String companyKey = companyList.get(adapterPositionItem).getDomainUnique();
         AlertDialog.Builder builder = new AlertDialog.Builder(this, 0);
         builder.setMessage(R.string.AlertDialog_Detete_Company_Title)
                 .setPositiveButton(R.string.Delete, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int id) {
+                        //check if company has projects ,, if yes first show dialoge that delete projects first
+                        //delete company
+                        mRef.child("Projects").addListenerForSingleValueEvent(new ValueEventListener() {
+                            @Override
+                            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                                if (dataSnapshot.hasChild(companyKey)) {
+                                    Toast.makeText(Activity_All_Companies.this, "company has projects to delete company delete its projects first", Toast.LENGTH_SHORT).show();
+                                } else {
+                                    //no projects related delete company
+                                    if (!companyKey.equals("")) {
+                                        progressDialog.show();
+                                        //delete its projects then company then its images...while deleting projects projects images and projects will be deleted along
+                                        //deleting projects
+                                        MyFireBase.COMPANY_REFERENCE.child(companyKey).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
+                                            @Override
+                                            public void onComplete(@NonNull Task<Void> task) {
+                                                if (task.isSuccessful()) {
+
+                                                    //
+                                                    FirebaseStorage.getInstance().getReference("PMT_CAS").child("CompanyLogos").child(companyKey).delete().addOnCompleteListener(new OnCompleteListener<Void>() {
+                                                        @Override
+                                                        public void onComplete(@NonNull Task<Void> task) {
+                                                            if (task.isSuccessful()) {
+                                                                progressDialog.dismiss();
+                                                                companyList.remove(adapterPositionItem);
+                                                                adapterRvCompanies.notifyDataSetChanged();
+                                                            } else {
+
+                                                                progressDialog.dismiss();
+                                                                Toast.makeText(Activity_All_Companies.this, "Deletion Images Failed " + task.getException().getLocalizedMessage(), Toast.LENGTH_LONG).show();
+                                                            }
+                                                        }
+                                                    });
+                                                } else {
+                                                    progressDialog.dismiss();
+                                                    Toast.makeText(Activity_All_Companies.this, "Deletion of Company Failed", Toast.LENGTH_SHORT).show();
+                                                }
+                                            }
+                                        });
+                                    }
+
+
+                                }
+
+
+                            }
+
+                            @Override
+                            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                            }
+                        });
 
                     }
                 })
@@ -148,33 +208,6 @@ public class Activity_All_Companies extends AppCompatActivity {
                 });
         builder.show();
 
-        final String companyKey = companyList.get(adapterPositionItem).getDomainUnique();
-
-        if (!companyKey.equals("")) {
-            progressDialog.show();
-            //delete its projects then company then its images...while deleting projects projects images and projects will be deleted along
-            //deleting projects
-            MyFireBase.COMPANY_REFERENCE.child(companyKey).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
-                @Override
-                public void onComplete(@NonNull Task<Void> task) {
-                    if (task.isSuccessful()) {
-                        progressDialog.dismiss();
-                        companyList.remove(adapterPositionItem);
-                        adapterRvCompanies.notifyDataSetChanged();
-                        //
-                        FirebaseStorage.getInstance().getReference("PMT_CAS").child("CompanyLogos").child(companyKey).delete();
-                        MyFireBase.PROJECTS_REFERENCE.child(companyKey).removeValue();
-                        FirebaseStorage.getInstance().getReference("PMT_CAS").child("ProjectImages").child(companyKey).child("/*").delete();
-
-                    } else {
-                        progressDialog.dismiss();
-                        Toast.makeText(Activity_All_Companies.this, "Deletion Failed", Toast.LENGTH_SHORT).show();
-                    }
-                }
-            });
-
-
-        }
 
     }
 
@@ -224,7 +257,7 @@ public class Activity_All_Companies extends AppCompatActivity {
                         }
                     }
                 }
-                if (companyList.size()>0){
+                if (companyList.size() > 0) {
                     pgbShowAllCompany.setVisibility(View.GONE);
                 }
                 adapterRvCompanies = new Adapter_Show_Companies(companyList);

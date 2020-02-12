@@ -261,8 +261,6 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                                 }
                             }
                         });
-
-
                     }
                     Toast.makeText(Activity_Add_New_BackLog.this, "Enter BackLog Description", Toast.LENGTH_SHORT).show();
                 }
@@ -281,12 +279,11 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
 
         bottomSheetAssignee = new Bottom_Sheet_Assignee(backLogKey, new Bottom_Sheet_Assignee.TaskAssignedListener() {
             @Override
-            public void onTaskAssigned(String backLogKey,String assigneeId,String developerThumbnail) {
+            public void onTaskAssigned(String backLogKey, String assigneeId, String developerThumbnail) {
 
             }
         });
     }
-
 
 
     private void uploadSubTasks(List<Model_sub_back_logs> model_sub_back_logsList) {

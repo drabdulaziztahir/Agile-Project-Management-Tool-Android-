@@ -22,14 +22,18 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.airbnb.lottie.LottieAnimationView;
+import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -76,7 +80,7 @@ public class Fragment_BackLogs extends Fragment {
         rv_all_backLogs.setHasFixedSize(true);
         rv_all_backLogs.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
 
-        pgb  =  view.findViewById(R.id.progress_bar);
+        pgb = view.findViewById(R.id.progress_bar);
 
         mBackLogAdapter = new Adapter_All_BackLogs(backLogsList, new Adapter_All_BackLogs.OnBackLogListener() {
             @Override
@@ -183,6 +187,7 @@ public class Fragment_BackLogs extends Fragment {
                                 lottieAnimationView.addAnimatorListener(new Animator.AnimatorListener() {
                                     @Override
                                     public void onAnimationStart(Animator animator) {
+                                        on_Confirm_delete(projectKey, viewHolder.getAdapterPosition());
 
                                     }
 
@@ -197,7 +202,6 @@ public class Fragment_BackLogs extends Fragment {
 
                                     @Override
                                     public void onAnimationRepeat(Animator animator) {
-                                        on_Confirm_delete(projectKey, viewHolder.getAdapterPosition());
 
                                     }
                                 });
@@ -223,18 +227,54 @@ public class Fragment_BackLogs extends Fragment {
 
     //
     private void on_Confirm_delete(String projectKey, final int adapterPos) {
-        String backLogId = backLogsList.get(adapterPos).getBackLogId();
+        final String backLogId = backLogsList.get(adapterPos).getBackLogId();
         if (alertDialog != null) {
             TextView textView = alertDialog.findViewById(R.id.deleteAlertDlgBl);
             textView.setText("Please Wait..");
         }
 
+
+        //listen to all attachments and delete one by one then delete this node of backLogs
+        mRef.child("BackLogs").child(projectKey).child(backLogId).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                if (dataSnapshot.hasChild("Attachments")) {
+                    Log.d("attachmentsInBackLog", dataSnapshot + " ok? ");
+                    for (DataSnapshot snapshot : dataSnapshot.child("Attachments").getChildren()) {
+                        Log.d("attachmentUrlsss", snapshot.child("url").getValue() + " ");
+                        //Delete all attachments one by one
+                        StorageReference deleteImageRef = FirebaseStorage.getInstance().getReferenceFromUrl(snapshot.child("url").getValue().toString());
+                        deleteImageRef.delete();
+                    }
+                    alertDialog.setTitle("All Attachments Deleted");
+                    deleteInDataBase(backLogId);
+                } else {
+
+                    alertDialog.setTitle("No Attachment To Delete");
+                    deleteInDataBase(backLogId);
+
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+
+
+    }
+
+    public void deleteInDataBase(String backLogId) {
+
         mRef.child("BackLogs").child(projectKey).child(backLogId).removeValue().addOnSuccessListener(new OnSuccessListener<Void>() {
             @Override
             public void onSuccess(Void aVoid) {
                 ///remove its attachments too
+
                 alertDialog.dismiss();
-                Toast.makeText(getActivity(), "deleted", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), "Deleted", Toast.LENGTH_SHORT).show();
+                attachListerner();
             }
 
 
@@ -243,23 +283,26 @@ public class Fragment_BackLogs extends Fragment {
             public void onFailure(@NonNull Exception e) {
                 alertDialog.dismiss();
                 Common_Alerts.ShowAlertDialog(getActivity(), "Error Cause ", e.getLocalizedMessage());
+                attachListerner();
             }
         });
-
     }
-
 
     private void attachListerner() {
         backLogsList.clear();
-        mRef.child("BackLogs").child(projectKey).addValueEventListener(new ValueEventListener() {
+        mRef.child("BackLogs").child(projectKey).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 backLogsList.clear();
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                     Model_BackLog backLog = snapshot.child("BackLogProfile").getValue(Model_BackLog.class);
+                    Log.d("backlogsnapp", backLog + "  ");
                     backLogsList.add(backLog);
+
+
                     //DataSnapshot snapshot1 = (DataSnapshot) snapshot.child("BackLogProfile").getValue();
-                    if (backLog.getAssignee_id()!=null){
+                    assert backLog != null;
+                    if (backLog.getAssignee_id() != null) {
                         mapDevelopersImageUrl.put(backLog.getAssignee_id(), "");
                     }
                 }

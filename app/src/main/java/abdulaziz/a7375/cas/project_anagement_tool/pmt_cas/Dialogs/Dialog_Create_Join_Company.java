@@ -36,6 +36,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
     TextView tvSelectDevelopers;
     String selectedCompanyName, selectedCompanyId;
     boolean isSignUp;
+    Bottom_Sheet_Select_Company selectCompany ;
 
     public Dialog_Create_Join_Company(String userPrimaryKey, boolean isSignUp) {
         this.userPrimaryKey = userPrimaryKey;
@@ -57,7 +58,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
         sharedPreferences = v.getContext().getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
 
         if (isSignUp) {
-            final Bottom_Sheet_Select_Company selectCompany = new Bottom_Sheet_Select_Company(new Bottom_Sheet_Select_Company.ItemClickListener() {
+            selectCompany = new Bottom_Sheet_Select_Company(new Bottom_Sheet_Select_Company.ItemClickListener() {
                 @Override
                 public void onItemClick(String itemId, String itemName) {
                     Toast.makeText(getContext(), itemName + " Selected.", Toast.LENGTH_SHORT).show();
@@ -65,6 +66,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
                     Log.d("bbbbbb", "Selected company name" + itemName);
                     selectedCompanyId = itemId;
                     selectedCompanyName = itemName;
+                    selectCompany.dismiss();
                 }
             });
 

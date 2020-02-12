@@ -8,6 +8,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -49,6 +50,7 @@ public class Fragment_Sprint1 extends Fragment {
     View view;
     String activeSprintId;
     Adapter_Show_BackLogs_Active_Sprint.IStatusChangeListener iStatusChangeListener;
+    ProgressBar progressBar;
 
     @Nullable
     @Override
@@ -61,6 +63,7 @@ public class Fragment_Sprint1 extends Fragment {
         tvSprintDescription = view.findViewById(R.id.tv_sprint_description);
         tvSprintDaysLeft = view.findViewById(R.id.tv_sprint_days_left);
         tvEndSprintNow = view.findViewById(R.id.tvEndSprintNow);
+        progressBar = view.findViewById(R.id.progress_bar);
 
         backLogsInActiveSprint = new ArrayList<>();
 
@@ -110,6 +113,7 @@ public class Fragment_Sprint1 extends Fragment {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 modelSprint = null;
+                progressBar.setVisibility(View.GONE);
                 for (final DataSnapshot snapshot : dataSnapshot.getChildren()) {
                     modelSprint = snapshot.child("SprintInfo").getValue(Model_Sprint.class);
                     Log.d("xxxxxxxxx", modelSprint.getHeading() + modelSprint.getDescription() + modelSprint.getNoOfBacklogs());

@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ProgressBar;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -27,12 +28,14 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 public class Fragment_Sprint2 extends Fragment {
     List<Model_Sprint> sprintList;
     RecyclerView rvSprints;
-
+    ProgressBar progressBar;
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_sprint_2,null);
         rvSprints = view.findViewById(R.id.rv_all_sprints);
+        progressBar = view.findViewById(R.id.progress_bar);
+
         rvSprints.setHasFixedSize(true);
         rvSprints.setLayoutManager(new LinearLayoutManager(getContext()));
         sprintList = new ArrayList<>();
@@ -41,6 +44,7 @@ public class Fragment_Sprint2 extends Fragment {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 sprintList.clear();
+                progressBar.setVisibility(View.GONE);
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()){
                     Model_Sprint sprint = snapshot.child("SprintInfo").getValue(Model_Sprint.class);
                     sprint.getId();

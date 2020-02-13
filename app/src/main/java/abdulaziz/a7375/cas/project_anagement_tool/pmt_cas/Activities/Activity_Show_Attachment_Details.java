@@ -84,7 +84,7 @@ public class Activity_Show_Attachment_Details extends AppCompatActivity implemen
         attachmentsList = new ArrayList<>();
 
         adapter_add_attachments = new Adapter_Add_Attachments(true, attachmentsList);
-        rvShowAttachmentDetails.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false));
+        rvShowAttachmentDetails.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
         rvShowAttachmentDetails.setAdapter(adapter_add_attachments);
         rvShowAttachmentDetails.setHasFixedSize(true);
         adapter_add_attachments.notifyDataSetChanged();
@@ -109,7 +109,9 @@ public class Activity_Show_Attachment_Details extends AppCompatActivity implemen
 
                 attachmentsList.add(dataSnapshot.getValue(ModelAttachments.class));
                 Log.d("mytaag", "attachmentIddd:: " + dataSnapshot.getValue());
+              pgbAttachmentDetail.setVisibility(View.GONE);
                 adapter_add_attachments.notifyDataSetChanged();
+
             }
 
             @Override

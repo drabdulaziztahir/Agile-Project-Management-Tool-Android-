@@ -332,8 +332,6 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                         Map<String, Object> map = new HashMap<>();
                         map.put("url", uri.toString());
                         map.put("attachmentId", attachmentId);
-
-
                         mRef.child("BackLogs").child(projectKey).child(backLogKey).child("Attachments").child(attachmentId).updateChildren(map);
                         Log.d("downloadurlll", " url is ok ::" + downloadUrlForImage);
                         progressDialog.setMessage("image uploaded " + attachmentId);
@@ -435,6 +433,8 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
             Log.d("bitmappp", "request code ok");
             Bitmap bitmap = null;
             switch (requestCode) {
+
+                //for attachments
                 case Bottom_Sheet_Attachment.REQUEST_CODE_CAMERA:
                     Log.d("bitmappp", "bitmap camera");
                     bitmap = (Bitmap) data.getExtras().get("data");

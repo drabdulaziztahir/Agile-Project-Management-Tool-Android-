@@ -17,7 +17,6 @@ import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ProgressBar;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -67,8 +66,7 @@ public class Activity_AllProjects extends AppCompatActivity {
     ProgressDialog progressDialog;
     de.hdodenhof.circleimageview.CircleImageView circleImageView;    //of Dialouge
     DatabaseReference reference;
-
-    int projectIconId;
+    int selectedImage = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -120,11 +118,9 @@ public class Activity_AllProjects extends AppCompatActivity {
                     final EditText etProjectName = dialog.findViewById(R.id.et_project_name);
                     final EditText etProjectDescription = dialog.findViewById(R.id.et_project_description);
                     final EditText etEstimatedTime = dialog.findViewById(R.id.et_estimated_time);
-                    ///upload image to firebase and get its download url
-                    TextView tvAddPic = dialog.findViewById(R.id.tvAddProjectImgDilgAddProject);
-                    tvAddPic.setOnClickListener(new View.OnClickListener() {
+                    circleImageView.setOnClickListener(new View.OnClickListener() {
                         @Override
-                        public void onClick(View view) {
+                        public void onClick(View v) {
                             chooseProjectIcon();
                         }
                     });
@@ -139,9 +135,17 @@ public class Activity_AllProjects extends AppCompatActivity {
 
                             if (!name.isEmpty()) {
                                 if (!description.isEmpty()) {
-                                    createProject(projectPushKey, name, description, estimatedTIme);
-                                    dialog.dismiss();
+                                    if (selectedImage != 0) {
+                                        createProject(projectPushKey, name, description, estimatedTIme);
+                                        dialog.dismiss();
+                                    } else {
+                                        Toast.makeText(Activity_AllProjects.this, "Select Project Image.", Toast.LENGTH_SHORT).show();
+                                    }
+                                } else {
+                                    etProjectDescription.setError("Enter Description.");
                                 }
+                            } else {
+                                etProjectName.setError("Enter Name.");
                             }
                         }
                     });
@@ -172,26 +176,21 @@ public class Activity_AllProjects extends AppCompatActivity {
 
     private void createProject(String projectPushKey, final String name, String description, String estimatedTIme) {
 
-        Model_Project all_projects_model = new Model_Project();
+        Model_Project project = new Model_Project();
 
-        all_projects_model.setProjectId(projectPushKey);
-        all_projects_model.setProjectName(name);
-        all_projects_model.setProjectDescription(description);
-        //drawable id from static member
-        if (projectIconId != 0) {
-            all_projects_model.setProjectDrawableId(projectIconId);
-            projectIconId = 0;
-        } else {
-            all_projects_model.setProjectDrawableId(0);
-        }
-        all_projects_model.setProjectEstimatedTime(estimatedTIme);
-        all_projects_model.setProjectAdmin("adminKey");
+        project.setProjectId(projectPushKey);
+        project.setProjectName(name);
+        project.setProjectDescription(description);
+        project.setProjectDrawableId(selectedImage);
+        project.setProjectEstimatedTime(estimatedTIme);
+        project.setProjectAdmin("adminKey");
 
-        mRef.child("Projects").child(companyKey).child(projectPushKey).setValue(all_projects_model).addOnCompleteListener(new OnCompleteListener<Void>() {
+        mRef.child("Projects").child(companyKey).child(projectPushKey).setValue(project).addOnCompleteListener(new OnCompleteListener<Void>() {
             @Override
             public void onComplete(@NonNull Task<Void> task) {
 
                 if (task.isSuccessful()) {
+                    selectedImage = 0;
                     Toast.makeText(Activity_AllProjects.this, "Project created successfully: " + name, Toast.LENGTH_SHORT).show();
                 } else {
                     Toast.makeText(Activity_AllProjects.this, "Failed to create Project" + Objects.requireNonNull(task.getException()).getLocalizedMessage(), Toast.LENGTH_SHORT).show();
@@ -252,7 +251,6 @@ public class Activity_AllProjects extends AppCompatActivity {
     @Override
     public boolean onContextItemSelected(@NonNull final MenuItem item) {
 
-
         switch (item.getItemId()) {
 
             case 0:
@@ -280,8 +278,7 @@ public class Activity_AllProjects extends AppCompatActivity {
 
             case 1:
                 //update
-            //delete their files too in fileStorage
-
+                //delete their files too in fileStorage
                 final Model_Project projects_model = all_projects_modelsList.get(item.getGroupId());
                 projectPushKey = projects_model.getProjectId();
 
@@ -298,10 +295,8 @@ public class Activity_AllProjects extends AppCompatActivity {
 
                 final EditText etProjectName = dialog.findViewById(R.id.et_project_name);
                 etProjectName.setText(projects_model.getProjectName());
-
                 final EditText etProjectDescription = dialog.findViewById(R.id.et_project_description);
                 etProjectDescription.setText(projects_model.getProjectDescription());
-
                 final EditText etEstimatedTime = dialog.findViewById(R.id.et_estimated_time);
                 etEstimatedTime.setText(projects_model.getProjectEstimatedTime());
 
@@ -316,44 +311,42 @@ public class Activity_AllProjects extends AppCompatActivity {
                         String description = etProjectDescription.getText().toString();
                         String estimatedTIme = etEstimatedTime.getText().toString();
 
-                        if (projectIconId != 0) {
-                            projects_model.setProjectDrawableId(projectIconId);
-                            projectIconId = 0;
-                        } else {
-                            projects_model.setProjectDrawableId(0);
-                        }
-                        projects_model.setProjectId(projects_model.getProjectId());
-                        projects_model.setProjectName(name);
-                        projects_model.setProjectDescription(description);
-                        projects_model.setProjectEstimatedTime(estimatedTIme);
-                        Map<String, Object> map = new HashMap<String, Object>();
-                        map.put(projects_model.getProjectId(), projects_model);
 
-                        mRef.child("Projects").child(companyKey).updateChildren(map).addOnCompleteListener(new OnCompleteListener() {
-                            @Override
-                            public void onComplete(@NonNull Task task) {
-                                if (task.isSuccessful()) {
-                                    all_projects_modelsList.set(item.getGroupId(), projects_model);
-                                    adapter_all_projects.notifyDataSetChanged();
-                                    Toast.makeText(Activity_AllProjects.this, "updation successfull", Toast.LENGTH_SHORT).show();
-                                    dialog.dismiss();
-                                } else {
+                        if (selectedImage != 0) {
+                            projects_model.setProjectId(projects_model.getProjectId());
+                            projects_model.setProjectName(name);
+                            projects_model.setProjectDescription(description);
+                            projects_model.setProjectEstimatedTime(estimatedTIme);
+                            projects_model.setProjectDrawableId(selectedImage);
+                            Map<String, Object> map = new HashMap<String, Object>();
+                            map.put(projects_model.getProjectId(), projects_model);
 
-                                    Toast.makeText(Activity_AllProjects.this, "updation error" + task.getException().getLocalizedMessage(), Toast.LENGTH_SHORT).show();
-                                    Log.d("mytag", task.getException().getLocalizedMessage());
+                            mRef.child("Projects").child(companyKey).updateChildren(map).addOnCompleteListener(new OnCompleteListener() {
+                                @Override
+                                public void onComplete(@NonNull Task task) {
+                                    if (task.isSuccessful()) {
+                                        all_projects_modelsList.set(item.getGroupId(), projects_model);
+                                        adapter_all_projects.notifyDataSetChanged();
+                                        Toast.makeText(Activity_AllProjects.this, "Updation successful", Toast.LENGTH_SHORT).show();
+                                        selectedImage = 0;
+                                        dialog.dismiss();
+                                    } else {
+
+                                        Toast.makeText(Activity_AllProjects.this, "updation error" + task.getException().getLocalizedMessage(), Toast.LENGTH_SHORT).show();
+                                        Log.d("mytag", task.getException().getLocalizedMessage());
+                                    }
                                 }
-                            }
-                        });
+                            });
+                        }else{
+                            Toast.makeText(Activity_AllProjects.this, "Select any project Image.", Toast.LENGTH_SHORT).show();
+                        }
+
                     }
                 });
                 dialog.create();
                 dialog.show();
                 break;
 
-            case 2:
-                //cancel
-
-                break;
             default:
                 break;
 
@@ -449,35 +442,42 @@ public class Activity_AllProjects extends AppCompatActivity {
         if (requestCode == REQUEST_CODE) {
 
             if (resultCode == RESULT_OK) {
-                projectIconId = data.getIntExtra("SELECTED_IMAGE", 0);
-
-                switch (projectIconId) {
+                selectedImage = data.getIntExtra("SELECTED_IMAGE", 0);
+                switch (selectedImage) {
                     case 1:
-                        circleImageView.setImageResource(R.drawable.projects);
+                        selectedImage = 1;
+                        circleImageView.setImageResource(R.drawable.project_icon_1);
                         break;
                     case 2:
-                        circleImageView.setImageResource(R.drawable.projects);
+                        selectedImage = 2;
+                        circleImageView.setImageResource(R.drawable.project_icon_2);
                         break;
                     case 3:
-                        circleImageView.setImageResource(R.drawable.projects);
+                        selectedImage = 3;
+                        circleImageView.setImageResource(R.drawable.project_icon_3);
                         break;
                     case 4:
-                        circleImageView.setImageResource(R.drawable.projects);
+                        selectedImage = 4;
+                        circleImageView.setImageResource(R.drawable.project_icon_4);
                         break;
                     case 5:
-                        circleImageView.setImageResource(R.drawable.projects);
+                        selectedImage = 5;
+                        circleImageView.setImageResource(R.drawable.project_icon_5);
                         break;
                     case 6:
-                        circleImageView.setImageResource(R.drawable.projects);
+                        selectedImage = 6;
+                        circleImageView.setImageResource(R.drawable.project_icon_6);
                         break;
                     case 7:
-                        circleImageView.setImageResource(R.drawable.projects);
+                        selectedImage = 7;
+                        circleImageView.setImageResource(R.drawable.project_icon_7);
                         break;
                     case 8:
-                        circleImageView.setImageResource(R.drawable.projects);
+                        selectedImage = 8;
+                        circleImageView.setImageResource(R.drawable.project_icon_8);
                         break;
                     default:
-                        circleImageView.setImageResource(R.drawable.projects);
+                        circleImageView.setImageResource(R.drawable.project_icon_3);
                 }
             }
 

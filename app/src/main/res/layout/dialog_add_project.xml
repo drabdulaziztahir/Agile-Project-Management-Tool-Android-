@@ -30,7 +30,7 @@
         android:layout_height="100dp"
         android:layout_gravity="center"
         android:layout_marginTop="15dp"
-        android:src="@drawable/ic_project" />
+        android:src="@drawable/project_icon_3" />
 
     <TextView
         android:id="@+id/tvAddProjectImgDilgAddProject"

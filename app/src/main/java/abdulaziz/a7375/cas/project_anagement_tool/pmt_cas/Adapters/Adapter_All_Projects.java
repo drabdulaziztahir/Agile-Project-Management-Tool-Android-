@@ -46,52 +46,47 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
     @Override
     public void onBindViewHolder(@NonNull ProjectViewHolder holder, int position) {
         Model_Project project = list.get(position);
-        //holder.imageView.setImageDrawable(project.getProjectImages());
-        //  Log.d("bindviewholder", project.getProjectName() + " listsize" + list.size());
         holder.tvProjectName.setText(project.getProjectName());
         holder.tvProjectDescription.setText(project.getProjectDescription());
         holder.tvProjectEstimatedTime.setText(project.getProjectEstimatedTime());
-        //drawable id set with switch case of id
-        switch (project.getProjectDrawableId()) {
 
+        //Setting project drawable.
+        switch (project.getProjectDrawableId()) {
             case 0:  //if no new icon was selected in case no icon was uploaded
                 holder.imageView.setImageResource(R.drawable.projects);
 
                 break;
             case 1:
-                holder.imageView.setImageResource(R.drawable.projects);
+                holder.imageView.setImageResource(R.drawable.project_icon_1);
 
                 break;
 
             case 2:
-                holder.imageView.setImageResource(R.drawable.projects);
+                holder.imageView.setImageResource(R.drawable.project_icon_2);
 
                 break;
             case 3:
-                holder.imageView.setImageResource(R.drawable.projects);
+                holder.imageView.setImageResource(R.drawable.project_icon_3);
 
                 break;
             case 4:
-                holder.imageView.setImageResource(R.drawable.projects);
+                holder.imageView.setImageResource(R.drawable.project_icon_4);
 
                 break;
             case 5:
-                holder.imageView.setImageResource(R.drawable.projects);
+                holder.imageView.setImageResource(R.drawable.project_icon_5);
 
                 break;
             case 6:
-                holder.imageView.setImageResource(R.drawable.projects);
+                holder.imageView.setImageResource(R.drawable.project_icon_6);
 
                 break;
             case 7:
-                holder.imageView.setImageResource(R.drawable.projects);
+                holder.imageView.setImageResource(R.drawable.project_icon_7);
 
                 break;
             case 8:
-                holder.imageView.setImageResource(R.drawable.projects);
-
-                break;
-            default:
+                holder.imageView.setImageResource(R.drawable.project_icon_8);
         }
     }
 
@@ -104,9 +99,8 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
         CircleImageView imageView;
         TextView tvProjectName, tvProjectDescription, tvProjectEstimatedTime;
 
-        public ProjectViewHolder(@NonNull final View itemView) {
+        private ProjectViewHolder(@NonNull final View itemView) {
             super(itemView);
-
             imageView = itemView.findViewById(R.id.ivProjectImageAllProject);
             tvProjectName = itemView.findViewById(R.id.tvProjectNameAllProject);
             tvProjectDescription = itemView.findViewById(R.id.tv_project_descriptionAllProject);
@@ -116,7 +110,6 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
                 itemView.setOnCreateContextMenuListener(this);
             }
 
-
             itemView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -125,11 +118,8 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
                     //projectKey getting from list
                     intent.putExtra("projectKey", list.get(getAdapterPosition()).getProjectId());
                     context.startActivity(intent);
-
-
                 }
             });
-
 
         }
 

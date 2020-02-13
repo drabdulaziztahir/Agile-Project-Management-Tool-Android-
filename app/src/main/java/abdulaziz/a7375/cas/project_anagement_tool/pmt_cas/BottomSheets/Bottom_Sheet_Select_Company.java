@@ -88,6 +88,7 @@ public class Bottom_Sheet_Select_Company extends BottomSheetDialogFragment {
         MyFireBase.COMPANY_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                pgbSheetSelectCompany.setVisibility(View.GONE);
                 for (DataSnapshot dataSnapshot1 : dataSnapshot.getChildren()){
                     Log.d("aaaaaaaaaaaaaa", "Getting all Companies ...IN_METHOD");
                     Model_Company company = dataSnapshot1.child("CompanyDetails").getValue(Model_Company.class);

@@ -95,7 +95,6 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         database = FirebaseDatabase.getInstance();
         mRef = database.getReference("PMT_CAS");
         initViews();
-        pgbAddBacklog = findViewById(R.id.pgbAddBacklog);
 
         //progress dialog for uploading attachments and images
         progressDialog = new ProgressDialog(this);

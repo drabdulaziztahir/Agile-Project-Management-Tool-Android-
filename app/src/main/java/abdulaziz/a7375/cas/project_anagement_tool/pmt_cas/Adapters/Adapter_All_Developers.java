@@ -78,15 +78,15 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
 
             if (MainActivity.isCurrentUserAdmin){
                 itemView.setOnCreateContextMenuListener(this);
-            }
 
-            itemView.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    Toast.makeText(context, "Developer.....", Toast.LENGTH_SHORT).show();
-                    mDeveloperOnClick.developerOnClick(getAdapterPosition(), list.get(getAdapterPosition()).getUid(), list.get(getAdapterPosition()).getDeveloperThumbnail());
-                }
-            });
+                itemView.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        Toast.makeText(context, "Developer.....", Toast.LENGTH_SHORT).show();
+                        mDeveloperOnClick.developerOnClick(getAdapterPosition(), list.get(getAdapterPosition()).getUid(), list.get(getAdapterPosition()).getDeveloperThumbnail());
+                    }
+                });
+            }
         }
 
         @Override

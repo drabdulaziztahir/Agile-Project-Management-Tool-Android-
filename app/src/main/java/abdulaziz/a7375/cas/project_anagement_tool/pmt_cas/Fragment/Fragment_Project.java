@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -29,26 +30,33 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivit
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Project;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Sprint;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Fragment_Project extends Fragment {
-    private Model_Project project ;
-    private TextView tvProjectTitle, tvProjectDescription, tvEstimatedTime, tvTotalBackLogs, tvDoneBackLogs, tvRemainingBackLogs;
+    private Model_Project project;
+    private TextView tvProjectTitle, tvProjectDescription, tvEstimatedTime, tvTotalBackLogs, tvDoneBackLogs, tvRemainingBackLogs, tvAllSprintHeadings, tvActiveSprintHeading;
+    private ImageView ivProjectImage;
     private int totalBackLogs, remainingBacklogs;
     private int doneBacklogs = 0;
+    private StringBuffer allSprintsHeadings = new StringBuffer();
+    private String activeSprintHeading = "";
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View v = inflater.inflate(R.layout.fragment_project,null);
+        View v = inflater.inflate(R.layout.fragment_project, null);
 
-        LineChart lineChart  = v.findViewById(R.id.line_chart_project);
+        LineChart lineChart = v.findViewById(R.id.line_chart_project);
         tvProjectTitle = v.findViewById(R.id.tvProjectTitle);
         tvProjectDescription = v.findViewById(R.id.tvProjectDescription);
         tvEstimatedTime = v.findViewById(R.id.tvEstimatedTimeProjects);
         tvTotalBackLogs = v.findViewById(R.id.textView31);
         tvDoneBackLogs = v.findViewById(R.id.textView32);
         tvRemainingBackLogs = v.findViewById(R.id.textView33);
-
+        tvAllSprintHeadings = v.findViewById(R.id.all_sprint_headings);
+        tvActiveSprintHeading = v.findViewById(R.id.tvActiveSprintHeading);
+        ivProjectImage = v.findViewById(R.id.ivImageProject);
 
         final ProgressDialog progressDialog = new ProgressDialog(getContext());
         progressDialog.setTitle("Getting Your Data.\n Please Wait..!!");
@@ -57,12 +65,33 @@ public class Fragment_Project extends Fragment {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 project = dataSnapshot.getValue(Model_Project.class);
-                if (project!=null){
+                if (project != null) {
                     tvProjectTitle.setText(project.getProjectName());
                     tvProjectDescription.setText(project.getProjectDescription());
-                    if (project.getProjectEstimatedTime().isEmpty()){
+
+                    //Setting project icon..
+//                    switch (project.getProjectDrawableId()) {
+//                        case 1:
+//                            ivProjectImage.setImageDrawable(getContext().getDrawable(R.drawable));
+//                        case 2:
+//                            ivProjectImage.setImageDrawable(getContext().getDrawable(R.drawable));
+//                        case 3:
+//                            ivProjectImage.setImageDrawable(getContext().getDrawable(R.drawable));
+//                        case 4:
+//                            ivProjectImage.setImageDrawable(getContext().getDrawable(R.drawable));
+//                        case 5:
+//                            ivProjectImage.setImageDrawable(getContext().getDrawable(R.drawable));
+//                        case 6:
+//                            ivProjectImage.setImageDrawable(getContext().getDrawable(R.drawable));
+//                        case 7:
+//                            ivProjectImage.setImageDrawable(getContext().getDrawable(R.drawable));
+//                        case 8:
+//                            ivProjectImage.setImageDrawable(getContext().getDrawable(R.drawable));
+//                    }
+//
+                    if (project.getProjectEstimatedTime().isEmpty()) {
                         tvEstimatedTime.setText("Not estimated yet.");
-                    }else{
+                    } else {
                         tvEstimatedTime.setText(project.getProjectEstimatedTime());
                     }
                 }
@@ -79,16 +108,16 @@ public class Fragment_Project extends Fragment {
         MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                totalBackLogs =(int) dataSnapshot.getChildrenCount();
+                totalBackLogs = (int) dataSnapshot.getChildrenCount();
 
-                for (DataSnapshot snapshot: dataSnapshot.getChildren()){
-                    if (snapshot.child("BackLogProfile").getValue(Model_BackLog.class).getCurrentStatus().equals("Done")){
+                for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                    if (snapshot.child("BackLogProfile").getValue(Model_BackLog.class).getCurrentStatus().equals("Done")) {
                         doneBacklogs++;
                     }
                 }
                 tvTotalBackLogs.setText(String.valueOf(totalBackLogs));
                 tvDoneBackLogs.setText(String.valueOf(doneBacklogs));
-                remainingBacklogs = totalBackLogs-doneBacklogs;
+                remainingBacklogs = totalBackLogs - doneBacklogs;
                 tvRemainingBackLogs.setText(String.valueOf(remainingBacklogs));
             }
 
@@ -98,6 +127,33 @@ public class Fragment_Project extends Fragment {
             }
         });
 
+        //Getting Sprints Details..
+        MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                    Model_Sprint sprint = snapshot.child("SprintInfo").getValue(Model_Sprint.class);
+                    if (sprint.getStatus().equals("InProgress")) {
+                        activeSprintHeading = sprint.getHeading();
+                    }
+                    allSprintsHeadings.append("\n" + sprint.getHeading());
+                }
+                if (allSprintsHeadings.length() >= 1){
+                    tvAllSprintHeadings.setText(allSprintsHeadings);
+                }
+                if (!activeSprintHeading.isEmpty()){
+                    tvActiveSprintHeading.setText(activeSprintHeading);
+                }else{
+                    tvActiveSprintHeading.setText("No active Sprint Found.");
+                }
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
 
         ArrayList<Entry> entries = new ArrayList<>();
         entries.add(new Entry(0, 4));
@@ -116,12 +172,10 @@ public class Fragment_Project extends Fragment {
         //Customizing x axis value
         final String[] months = new String[]{"Jan", "Feb", "Mar", "Apr"};
 
-        //***
         // Controlling right side of y axis
         YAxis yAxisRight = lineChart.getAxisRight();
         yAxisRight.setEnabled(false);
 
-        //***
         // Controlling left side of y axis
         YAxis yAxisLeft = lineChart.getAxisLeft();
         yAxisLeft.setGranularity(1f);

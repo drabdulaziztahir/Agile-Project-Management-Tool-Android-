@@ -35,5 +35,6 @@ public class MyFireBase {
     public static DatabaseReference USERS_REFERENCE = MyFireBase.DATABASE_INSTANCE.getReference("PMT_CAS").child("Users");
     public static DatabaseReference ADMINS_REFERENCE = MyFireBase.DATABASE_INSTANCE.getReference("PMT_CAS").child("Users").child("Admins");
     public static DatabaseReference DEVELOPERS_REFERENCE = MyFireBase.DATABASE_INSTANCE.getReference("PMT_CAS").child("Users").child("Developers");
+    public static DatabaseReference SUB_ADMINS_REFERENCE = MyFireBase.DATABASE_INSTANCE.getReference("PMT_CAS").child("Users").child("SubAdmins");
     //public static DatabaseReference COMPANY_REFERENCE = MyFireBase.DATABASE_INSTANCE.getReference("PMT_CAS").child("Company");
 }

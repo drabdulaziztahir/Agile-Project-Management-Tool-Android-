@@ -74,7 +74,7 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
             ivCompanyLogo = itemView.findViewById(R.id.imageView2);
             tv_manage_company_requests = itemView.findViewById(R.id.tv_manage_company_requests);
 
-            if (Activity_All_Companies.isCurrentUserAdmin) {
+            if (Activity_All_Companies.isCurrentUserAdmin || Activity_All_Companies.isCurrentUserSubAdmin) {
                 itemView.setOnCreateContextMenuListener(this);
                 tv_manage_company_requests.setOnClickListener(new View.OnClickListener() {
                     @Override
@@ -94,6 +94,9 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
                     Intent intent = new Intent(context, Activity_AllProjects.class);
                     intent.putExtra("companyKey", companyList.get(getAdapterPosition()).getDomainUnique());
                     intent.putExtra("adminKey", companyList.get(getAdapterPosition()).getAdminId());
+                    if (Activity_All_Companies.isCurrentUserSubAdmin){
+                        Activity_All_Companies.isCurrentUserAdmin = true;
+                    }
                     context.startActivity(intent);
                 }
             });

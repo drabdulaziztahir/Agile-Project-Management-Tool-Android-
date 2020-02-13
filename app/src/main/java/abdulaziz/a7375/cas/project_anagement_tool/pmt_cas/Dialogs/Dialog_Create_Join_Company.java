@@ -33,7 +33,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
     private Spinner spinner_companies;
     private SharedPreferences sharedPreferences;
     private SharedPreferences.Editor editor;
-    TextView tvSelectDevelopers;
+    TextView tvSelectCompanyDeveloper, tvSelectCompanySubAdmin;
     String selectedCompanyName, selectedCompanyId;
     boolean isSignUp;
     Bottom_Sheet_Select_Company selectCompany ;
@@ -49,11 +49,14 @@ public class Dialog_Create_Join_Company extends DialogFragment {
         setStyle(DialogFragment.STYLE_NO_TITLE, R.style.FullScreenDialogStyle);
         View v = inflater.inflate(R.layout.dialog_create_join_company, container);
 
-        Button continue_as_admin, continue_as_developer;
+        Button continue_as_admin, continue_as_developer, continue_as_sub_admin;
         continue_as_admin = v.findViewById(R.id.btn_continue_as_admin);
         continue_as_developer = v.findViewById(R.id.btn_continue_as_developer);
+        continue_as_sub_admin = v.findViewById(R.id.btn_continue_as_sub_admin);
+
         getDialog().setCancelable(false);
-        tvSelectDevelopers = v.findViewById(R.id.textView40);
+        tvSelectCompanyDeveloper = v.findViewById(R.id.textView40);
+        tvSelectCompanySubAdmin = v.findViewById(R.id.tvSelectCompanySubAdmin);
 
         sharedPreferences = v.getContext().getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
 
@@ -62,7 +65,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
                 @Override
                 public void onItemClick(String itemId, String itemName) {
                     Toast.makeText(getContext(), itemName + " Selected.", Toast.LENGTH_SHORT).show();
-                    tvSelectDevelopers.setText(itemName);
+                    tvSelectCompanyDeveloper.setText(itemName);
                     Log.d("bbbbbb", "Selected company name" + itemName);
                     selectedCompanyId = itemId;
                     selectedCompanyName = itemName;
@@ -70,14 +73,14 @@ public class Dialog_Create_Join_Company extends DialogFragment {
                 }
             });
 
-            tvSelectDevelopers.setOnClickListener(new View.OnClickListener() {
+            tvSelectCompanyDeveloper.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     selectCompany.show(getFragmentManager(), "Bottom_Sheet_Select_Company");
                 }
             });
         } else {
-            tvSelectDevelopers.setVisibility(View.GONE);
+            tvSelectCompanyDeveloper.setVisibility(View.GONE);
         }
 
 
@@ -129,6 +132,37 @@ public class Dialog_Create_Join_Company extends DialogFragment {
                     Log.d("ggggggggggg","developer Id putting in shared preference at signin.."+userPrimaryKey);
                     editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User), userPrimaryKey);
                     editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
+                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), true);
+                    editor.commit();
+                    Log.d("ggggggggggg","Getting developer id from shared preferences"+sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User),null),null);
+                    gotoNextActivity();
+                }
+            }
+        });
+
+        continue_as_sub_admin.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (isSignUp) {
+                    if (selectedCompanyId != null) {
+                        Intent intent = new Intent(getContext(), Activity_SignUp_Step2.class);
+                        intent.putExtra("UserPrimaryKey", userPrimaryKey);
+                        intent.putExtra("IsAdmin", false);
+                        intent.putExtra("IsSubAdmin", true);
+                        intent.putExtra("SelectedCompanyName", selectedCompanyName);
+                        intent.putExtra("SelectedCompanyId", selectedCompanyId);
+                        startActivity(intent);
+                        getActivity().finish();
+                    } else {
+                        Toast.makeText(getContext(), "Select Company First", Toast.LENGTH_SHORT).show();
+                    }
+                } else {
+                    // IF USER IS SIGNING IN..
+                    editor = sharedPreferences.edit();
+                    Log.d("ggggggggggg","developer Id putting in shared preference at signin.."+userPrimaryKey);
+                    editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User), userPrimaryKey);
+                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
+                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin), true);
                     editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), true);
                     editor.commit();
                     Log.d("ggggggggggg","Getting developer id from shared preferences"+sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User),null),null);

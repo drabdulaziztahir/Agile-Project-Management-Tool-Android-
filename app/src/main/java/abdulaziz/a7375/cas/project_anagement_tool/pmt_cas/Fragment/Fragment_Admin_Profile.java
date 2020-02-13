@@ -2,9 +2,12 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment;
 
 import android.app.Dialog;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
@@ -15,6 +18,7 @@ import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.ValueEventListener;
@@ -22,13 +26,17 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_For_Admin;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Admin_Profile_View;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Admin;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Comments;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Sub_Admin;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Fragment_Admin_Profile extends Fragment {
@@ -37,7 +45,7 @@ public class Fragment_Admin_Profile extends Fragment {
     private Adapter_For_Admin adapter_for_admin;
     private List<Admin_Profile_View> list = new ArrayList<>();
     HashMap<String, Model_Developer> map;
-    TextView tvEdit;
+    TextView tvEdit, tvName, tvEmail;
     ProgressBar progressBar;
 
     @Nullable
@@ -47,15 +55,17 @@ public class Fragment_Admin_Profile extends Fragment {
         rv_Profile_View = v.findViewById(R.id.rv_Profile_View);
         tvEdit = v.findViewById(R.id.tv_edit_admin_profile);
         progressBar = v.findViewById(R.id.progress_bar);
-
+        tvName = v.findViewById(R.id.txtProfileAdminName);
+        tvEmail = v.findViewById(R.id.txtEmailAdminProfile);
 
         map = new HashMap<>();
-        generateData();
         rv_Profile_View.setHasFixedSize(true);
         adapter_for_admin = new Adapter_For_Admin(list, getContext());
         rv_Profile_View.setLayoutManager(new LinearLayoutManager(v.getContext(), LinearLayoutManager.VERTICAL, false));
         rv_Profile_View.setAdapter(adapter_for_admin);
         rv_Profile_View.addItemDecoration(new DividerItemDecoration(v.getContext(), DividerItemDecoration.VERTICAL));
+
+        getProfileInfo();
 
         tvEdit.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -63,7 +73,45 @@ public class Fragment_Admin_Profile extends Fragment {
                 final Dialog dialog = new Dialog(getContext());
                 dialog.setContentView(R.layout.dialog_for_edit_admin_profile);
 
+                final EditText etName = dialog.findViewById(R.id.etEditNameOfAdmin);
+                final EditText etEmail = dialog.findViewById(R.id.etEditEmailOfAdmin);
+                Button btnUpdate = dialog.findViewById(R.id.btnUpdateAdminProfile);
+                btnUpdate.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        if (!etName.getText().toString().isEmpty()) {
 
+                            if (!etEmail.getText().toString().isEmpty()) {
+
+                                if (Activity_All_Companies.isCurrentUserSubAdmin) {
+                                    Map map = new HashMap();
+                                    map.put("name", etName.getText().toString());
+                                    map.put("email", etEmail.getText().toString());
+                                    MyFireBase.SUB_ADMINS_REFERENCE.child(MainActivity.currentUserId).updateChildren(map).addOnSuccessListener(new OnSuccessListener() {
+                                        @Override
+                                        public void onSuccess(Object o) {
+                                            getProfileInfo();
+                                        }
+                                    });
+                                } else {
+                                    Map map = new HashMap();
+                                    map.put("name", etName.getText().toString());
+                                    map.put("email", etEmail.getText().toString());
+                                    MyFireBase.ADMINS_REFERENCE.child(MainActivity.currentUserId).updateChildren(map).addOnSuccessListener(new OnSuccessListener() {
+                                        @Override
+                                        public void onSuccess(Object o) {
+                                            getProfileInfo();
+                                        }
+                                    });
+                                }
+                            } else {
+                                etEmail.setError("Required");
+                            }
+                        } else {
+                            etName.setError("Required");
+                        }
+                    }
+                });
                 dialog.show();
             }
         });
@@ -74,6 +122,7 @@ public class Fragment_Admin_Profile extends Fragment {
 
     public void generateData() {
         list.clear();
+        Log.d("ssssssssssss", "On Resume called...Generate data..");
         MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
@@ -87,17 +136,16 @@ public class Fragment_Admin_Profile extends Fragment {
                     String commentRef = MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).child(backLogKey).child("Comments").getKey();
                     if (commentRef != null) {
                         //Means backlog have any comment.
-                        MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).child(backLogKey).child("Comments").limitToFirst(1).addValueEventListener(new ValueEventListener() {
+                        MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).child(backLogKey).child("Comments").limitToFirst(1).addListenerForSingleValueEvent(new ValueEventListener() {
                             @Override
                             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                                list.clear();
                                 for (DataSnapshot snapshot1 : dataSnapshot.getChildren()) {
                                     Model_Comments comments = snapshot1.getValue(Model_Comments.class);
                                     Admin_Profile_View view = new Admin_Profile_View(0, "", backLogName, backLogKey, comments.getComment(), comments.getPostedDate(), backLogAssigneeId);
                                     map.put(view.getBackLogAssignedToId(), new Model_Developer());
                                     list.add(view);
                                 }
-                                MyFireBase.DEVELOPERS_REFERENCE.addValueEventListener(new ValueEventListener() {
+                                MyFireBase.DEVELOPERS_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
                                     @Override
                                     public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                                         for (DataSnapshot snapshot1 : dataSnapshot.getChildren()) {
@@ -134,10 +182,50 @@ public class Fragment_Admin_Profile extends Fragment {
         });
     }
 
+    private  void getProfileInfo(){
+        if (Activity_All_Companies.isCurrentUserSubAdmin) {
+            MyFireBase.SUB_ADMINS_REFERENCE.child(MainActivity.currentUserId).addListenerForSingleValueEvent(new ValueEventListener() {
+                @Override
+                public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                    Model_Sub_Admin subAdmin = dataSnapshot.getValue(Model_Sub_Admin.class);
+                    tvName.setText(subAdmin.getName());
+                    if (subAdmin.getEmail() != null) {
+                        tvEmail.setText(subAdmin.getEmail());
+                    } else {
+                        tvEmail.setText("Email not provided.");
+                    }
+                }
+
+                @Override
+                public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                }
+            });
+        } else {
+            MyFireBase.ADMINS_REFERENCE.child(MainActivity.currentUserId).addListenerForSingleValueEvent(new ValueEventListener() {
+                @Override
+                public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                    Model_Admin admin = dataSnapshot.getValue(Model_Admin.class);
+                    tvName.setText(admin.getName());
+                    if (admin.getEmail() != null) {
+                        tvEmail.setText(admin.getEmail());
+                    } else {
+                        tvEmail.setText("Email not provided.");
+                    }
+                }
+
+                @Override
+                public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                }
+            });
+        }
+    }
 
     @Override
     public void onResume() {
-       generateData();
         super.onResume();
+        generateData();
+
     }
 }

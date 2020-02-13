@@ -78,10 +78,9 @@ public class Dialog_Select_Developers extends DialogFragment {
         btnSelectDevelopers.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                btnSelectDevelopers.setEnabled(false);
-                if (!adapterDevelopers.getCurrentList().isEmpty()){
+                if (adapterDevelopers != null){
+                    btnSelectDevelopers.setEnabled(false);
                     DatabaseReference dbref = MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).child("Developers");
-
                     Toast.makeText(getContext(), "Selecting Developers for project.", Toast.LENGTH_SHORT).show();
                     for (final String str : adapterDevelopers.getCurrentList()){
                         dbref.child(str).child("DeveloperId").setValue(str).addOnSuccessListener(new OnSuccessListener<Void>() {

@@ -47,7 +47,7 @@ public class Activity_All_Companies extends AppCompatActivity {
 
     public static String currentUserKey;
 
-    public static Boolean isCurrentUserAdmin;
+    public static Boolean isCurrentUserAdmin, isCurrentUserSubAdmin;
     FloatingActionButton fabCreateNewCompany;
     public static final int CREATE_COMPANY_REQUEST = 1;
     public static final int ID_LOGOUT = 99;
@@ -55,6 +55,7 @@ public class Activity_All_Companies extends AppCompatActivity {
     ProgressDialog progressDialog;
     ProgressBar pgbShowAllCompany;
     DatabaseReference mRef;
+    ValueEventListener valueEventListener;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -80,10 +81,13 @@ public class Activity_All_Companies extends AppCompatActivity {
         rvShowCompanies.setHasFixedSize(true);
         rvShowCompanies.setLayoutManager(new LinearLayoutManager(this));
 
+
         SharedPreferences preferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Activity_All_Companies.MODE_PRIVATE);
         isCurrentUserAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
+        isCurrentUserSubAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin),false);
         currentUserKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null);
-        Log.d("ggggggggggg", "Getting developer id from shared preferences" + preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null), null);
+
+
         if (isCurrentUserAdmin) {
             fabCreateNewCompany.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -91,8 +95,10 @@ public class Activity_All_Companies extends AppCompatActivity {
                     startActivityForResult(new Intent(Activity_All_Companies.this, Activity_Create_Company.class), CREATE_COMPANY_REQUEST);
                 }
             });
-
-        } else {
+        }else if (isCurrentUserSubAdmin){
+            fabCreateNewCompany.hide();
+        }
+        else {
             fabCreateNewCompany.hide();
         }
         //Setting adapter
@@ -204,9 +210,10 @@ public class Activity_All_Companies extends AppCompatActivity {
 
     public List<Model_Company> getFilteredCompanies() {
         companyList.clear();
-        MyFireBase.COMPANY_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
+        valueEventListener = new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                pgbShowAllCompany.setVisibility(View.GONE);
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                     Model_Company company = snapshot.child("CompanyDetails").getValue(Model_Company.class);
 
@@ -228,7 +235,22 @@ public class Activity_All_Companies extends AppCompatActivity {
                         } else {
                             Toast.makeText(Activity_All_Companies.this, "Current User Key not found", Toast.LENGTH_SHORT).show();
                         }
-                    } else {
+                    }else if (isCurrentUserSubAdmin){
+                        //Checking for sub admins..
+                        for (DataSnapshot snapshot1 : snapshot.child("SubAdmins").getChildren()){
+                            String str = snapshot1.getKey();
+                            if (currentUserKey.equals(str)){
+                                if (snapshot1.getValue().equals("Added")) {
+
+                                    companyList.add(company);
+                                    if (adapterRvCompanies != null) {
+                                        adapterRvCompanies.notifyDataSetChanged();
+                                    }
+                                }
+                            }
+
+                        }
+                    }else {
                         //Check developers....
                         Log.d("pppppppppp", "I'm a developer");
                         for (DataSnapshot snapshot1 : snapshot.child("Developers").getChildren()) {
@@ -247,8 +269,12 @@ public class Activity_All_Companies extends AppCompatActivity {
                         }
                     }
                 }
-                if (companyList.size() > 0) {
-                    pgbShowAllCompany.setVisibility(View.GONE);
+                if (companyList.size() == 0) {
+                    if (isCurrentUserAdmin){
+                        Toast.makeText(Activity_All_Companies.this, "You have no Company.", Toast.LENGTH_SHORT).show();
+                    }else {
+                        Toast.makeText(Activity_All_Companies.this, "You are not selected for any Company.", Toast.LENGTH_SHORT).show();
+                    }
                 }
                 adapterRvCompanies = new Adapter_Show_Companies(companyList);
                 rvShowCompanies.setAdapter(adapterRvCompanies);
@@ -259,7 +285,9 @@ public class Activity_All_Companies extends AppCompatActivity {
             public void onCancelled(@NonNull DatabaseError databaseError) {
 
             }
-        });
+        };
+
+        MyFireBase.COMPANY_REFERENCE.addValueEventListener(valueEventListener);
 
         return companyList;
     }
@@ -297,5 +325,11 @@ public class Activity_All_Companies extends AppCompatActivity {
             }
         }
         return true;
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        valueEventListener =null;
     }
 }

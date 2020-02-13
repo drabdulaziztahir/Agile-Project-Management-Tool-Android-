@@ -18,16 +18,19 @@ import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_User_Request;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Adapter_Manage_Developer_Requests extends RecyclerView.Adapter<Adapter_Manage_Developer_Requests.ViewHolder_Manage_Develoeprs> {
-    List<Model_Developer> list;
+    List<Model_User_Request> list;
     String companyKey;
     Context context;
+    IUserRequestHandler iUserRequestHandler;
 
-    public Adapter_Manage_Developer_Requests(List<Model_Developer> list, String companyKey) {
+    public Adapter_Manage_Developer_Requests(List<Model_User_Request> list, String companyKey, IUserRequestHandler iUserRequestHandler) {
         this.list = list;
         this.companyKey = companyKey;
+        this.iUserRequestHandler = iUserRequestHandler;
     }
 
     @NonNull
@@ -40,8 +43,8 @@ public class Adapter_Manage_Developer_Requests extends RecyclerView.Adapter<Adap
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder_Manage_Develoeprs holder, int position) {
-        Model_Developer developer = list.get(position);
-        holder.tvName.setText(developer.getName());
+        Model_User_Request request = list.get(position);
+        holder.tvName.setText(request.getName());
     }
 
     @Override
@@ -63,36 +66,20 @@ public class Adapter_Manage_Developer_Requests extends RecyclerView.Adapter<Adap
             btnAccept.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    final ProgressDialog dialog = new ProgressDialog(context);
-                    dialog.show();
-                    MyFireBase.COMPANY_REFERENCE.child(companyKey).child("Developers").child(list.get(getAdapterPosition()).getUid()).setValue("Added").addOnSuccessListener(new OnSuccessListener<Void>() {
-                        @Override
-                        public void onSuccess(Void aVoid) {
-                            Toast.makeText(context, "Added to your Company", Toast.LENGTH_SHORT).show();
-                            list.remove(getAdapterPosition());
-                            notifyItemRemoved(getAdapterPosition());
-                            dialog.dismiss();
-                        }
-                    });
+                    iUserRequestHandler.onAccept(list.get(getAdapterPosition()));
                 }
             });
 
             btnDecline.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    final ProgressDialog dialog = new ProgressDialog(context);
-                    dialog.show();
-                    MyFireBase.COMPANY_REFERENCE.child(companyKey).child("Developers").child(list.get(getAdapterPosition()).getUid()).setValue("Rejected").addOnSuccessListener(new OnSuccessListener<Void>() {
-                        @Override
-                        public void onSuccess(Void aVoid) {
-                            Toast.makeText(context, "Rejected", Toast.LENGTH_SHORT).show();
-                            list.remove(getAdapterPosition());
-                            notifyItemRemoved(getAdapterPosition());
-                            dialog.dismiss();
-                        }
-                    });
+                    iUserRequestHandler.onAccept(list.get(getAdapterPosition()));
                 }
             });
         }
+    }
+    public interface IUserRequestHandler{
+        public void onAccept(Model_User_Request modelUserRequest);
+        public void onReject(Model_User_Request modelUserRequest);
     }
 }

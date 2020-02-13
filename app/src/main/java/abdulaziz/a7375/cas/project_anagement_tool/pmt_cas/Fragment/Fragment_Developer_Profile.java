@@ -91,6 +91,7 @@ public class Fragment_Developer_Profile extends Fragment {
 
         if (!MainActivity.currentUserId.equals(id)) {
             btnEdit.setVisibility(View.GONE);
+            ivDeveloperImage.setClickable(false);
         } else {
             btnEdit.setOnClickListener(new View.OnClickListener() {
                 @Override

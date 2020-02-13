@@ -1,11 +1,5 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
 import android.app.Dialog;
 import android.app.ProgressDialog;
 import android.content.Intent;
@@ -24,6 +18,12 @@ import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.airbnb.lottie.LottieAnimationView;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -85,7 +85,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
     public static String downloadUrlForImage;
     Bottom_Sheet_Assignee bottomSheetAssignee;
     ProgressDialog progressDialog;
-
+    public static String assignee_id;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -204,58 +204,68 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
 
                     if (!etBackLogDescription.getText().toString().equals("")) {
 
-                        progressDialog.create();
-                        progressDialog.setCancelable(false);
-                        progressDialog.show();
-                        progressDialog.setMessage("please wait Uploading");
-                        //    ProgressDialog.show(Activity_Add_New_BackLog.this,"please wait","uploading Images",false,false);
+                        if (assignee_id != null) {
 
-                        //uploading sub Tasks First
-                        progressDialog.setMessage("uploading SubBackLog");
-                        uploadSubTasks(model_sub_back_logsList);
+                            progressDialog.create();
+                            progressDialog.setCancelable(false);
+                            progressDialog.show();
+                            progressDialog.setMessage("please wait Uploading");
+                            //    ProgressDialog.show(Activity_Add_New_BackLog.this,"please wait","uploading Images",false,false);
 
-                        //updating node for  AttachMents
-                        progressDialog.setMessage("uploading Attachments");
-                        generataMetaDataOfImageUpload();
+                            //uploading sub Tasks First
+                            progressDialog.setMessage("uploading SubBackLog");
+                            uploadSubTasks(model_sub_back_logsList);
 
-                        //create comments node and add initial comment
-                        progressDialog.setMessage("uploading Comments");
+                            //updating node for  AttachMents
+                            progressDialog.setMessage("uploading Attachments");
+                            generataMetaDataOfImageUpload();
 
-                        //updating node for backLog Profile
-                        progressDialog.setMessage("uploading backLog Profile");
+                            //create comments node and add initial comment
+                            progressDialog.setMessage("uploading Comments");
 
-                        Map<String, Object> backLogProfileMap = new HashMap<>();
-                        backLogProfileMap.put("backLogId", backLogKey);
-                        backLogProfileMap.put("isSelected", false);
-                        backLogProfileMap.put("assignee_id", "");
-                        backLogProfileMap.put("currentStatus", "Todo");
-                        backLogProfileMap.put("backLogName", etBackLogName.getText().toString());
-                        backLogProfileMap.put("description", etBackLogDescription.getText().toString());
+                            //updating node for backLog Profile
+                            progressDialog.setMessage("uploading backLog Profile");
 
-                        Log.d("downloadurlll", Thread.currentThread().getName() + "");
+                            Map<String, Object> backLogProfileMap = new HashMap<>();
+                            backLogProfileMap.put("backLogId", backLogKey);
+                            backLogProfileMap.put("isSelected", false);
+                            backLogProfileMap.put("assignee_id", assignee_id);
+                            backLogProfileMap.put("currentStatus", "Todo");
+                            backLogProfileMap.put("backLogName", etBackLogName.getText().toString());
+                            backLogProfileMap.put("description", etBackLogDescription.getText().toString());
 
-                        mRef.child("BackLogs").child(projectKey).child(backLogKey).child("BackLogProfile").updateChildren(backLogProfileMap).addOnCompleteListener(new OnCompleteListener<Void>() {
-                            @Override
-                            public void onComplete(@NonNull Task<Void> task) {
-                                if (task.isSuccessful()) {
-                                    Toast.makeText(Activity_Add_New_BackLog.this, "backLog added successfull", Toast.LENGTH_SHORT).show();
-                                    //   Fragment_BackLogs.backLogsList.add(model_backLog);
-                                    // Fragment_BackLogs.mBackLogAdapter.notifyDataSetChanged();
-                                    Log.d("downloadurlll", "upload db finished");
-                                    progressDialog.setMessage("task created");
-                                    progressDialog.dismiss();
-                                    finish();
-                                } else {
-                                    Toast.makeText(Activity_Add_New_BackLog.this, "backLogAdded failed: " + task.getException().getLocalizedMessage(), Toast.LENGTH_SHORT).show();
-                                    progressDialog.setMessage("task creation failed");
-                                    progressDialog.setCancelable(true);
+                            Log.d("downloadurlll", Thread.currentThread().getName() + "");
+
+                            mRef.child("BackLogs").child(projectKey).child(backLogKey).child("BackLogProfile").updateChildren(backLogProfileMap).addOnCompleteListener(new OnCompleteListener<Void>() {
+                                @Override
+                                public void onComplete(@NonNull Task<Void> task) {
+                                    if (task.isSuccessful()) {
+                                        Toast.makeText(Activity_Add_New_BackLog.this, "backLog added successfull", Toast.LENGTH_SHORT).show();
+                                        //   Fragment_BackLogs.backLogsList.add(model_backLog);
+                                        // Fragment_BackLogs.mBackLogAdapter.notifyDataSetChanged();
+                                        Log.d("downloadurlll", "upload db finished");
+                                        progressDialog.setMessage("task created");
+                                        progressDialog.dismiss();
+                                        assignee_id = null;
+                                        finish();
+                                    } else {
+                                        Toast.makeText(Activity_Add_New_BackLog.this, "backLogAdded failed: " + task.getException().getLocalizedMessage(), Toast.LENGTH_SHORT).show();
+                                        progressDialog.setMessage("task creation failed");
+                                        progressDialog.setCancelable(true);
+                                    }
                                 }
-                            }
-                        });
+                            });
+                        } else {
+                            Toast.makeText(Activity_Add_New_BackLog.this, "Assign this Task first.", Toast.LENGTH_SHORT).show();
+                        }
+
+                    } else {
+                        Toast.makeText(Activity_Add_New_BackLog.this, "Enter BackLog Description", Toast.LENGTH_SHORT).show();
                     }
-                    Toast.makeText(Activity_Add_New_BackLog.this, "Enter BackLog Description", Toast.LENGTH_SHORT).show();
+
+                } else {
+                    Toast.makeText(Activity_Add_New_BackLog.this, "Enter BackLog Name", Toast.LENGTH_SHORT).show();
                 }
-                Toast.makeText(Activity_Add_New_BackLog.this, "Enter BackLog Name", Toast.LENGTH_SHORT).show();
 
 
             }
@@ -273,7 +283,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
             public void onTaskAssigned(String backLogKey, String assigneeId, String developerThumbnail) {
 
             }
-        });
+        }, false);
     }
 
 
@@ -440,12 +450,12 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                     }
                     break;
                 case Bottom_Sheet_Attachment.REQUEST_CODE_PICK_FILE:
-                    Toast.makeText(this, "not yet implemented this feature", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Not yet implemented this feature", Toast.LENGTH_SHORT).show();
                     break;
             }
             if (null != bitmap) {
                 tvAddNewAttchMent.setText("Add More Attachments");
-                nothing_to_show.setVisibility(View.INVISIBLE);
+                nothing_to_show.setVisibility(View.GONE);
                 rv_attachment_list.setVisibility(View.VISIBLE);
                 attachMentList.add(bitmap);
                 adapter_add_attachments.notifyDataSetChanged();

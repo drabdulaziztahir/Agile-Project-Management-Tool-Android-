@@ -9,6 +9,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -72,11 +73,12 @@ public class Bottom_Sheet_Attachment extends BottomSheetDialogFragment implement
         pick_file.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-                intent.setType("*/*");
-                intent.setAction(Intent.ACTION_GET_CONTENT);
-
-                startActivityForResult(intent, REQUEST_CODE_PICK_FILE);
+//                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+//                intent.setType("*/*");
+//                intent.setAction(Intent.ACTION_GET_CONTENT);
+//
+//                startActivityForResult(intent, REQUEST_CODE_PICK_FILE);
+                Toast.makeText(getContext(), "Comming Soon.", Toast.LENGTH_SHORT).show();
             }
         });
 

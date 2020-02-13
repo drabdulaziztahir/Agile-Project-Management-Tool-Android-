@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Add_New_BackLog;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_Developers;
@@ -38,18 +39,21 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
     private List<Model_Developer> developerList;
     private RecyclerView rv_assign_developers;
     private Adapter_All_Developers adapter_all_developers;
-    public  static String TAG="assigneTag";
+    public static String TAG = "assigneTag";
     private String backLogId;
     ProgressBar pgbAssignee;
-private TaskAssignedListener mTaskListener;
-    public interface TaskAssignedListener{
+    private TaskAssignedListener mTaskListener;
+    private boolean isBackLogAlreadyCreated;
+
+    public interface TaskAssignedListener {
         void onTaskAssigned(String backLogId, String assigneeId, String developerThumbnail);
     }
-    public Bottom_Sheet_Assignee(String backLogId, TaskAssignedListener listener){
+
+    public Bottom_Sheet_Assignee(String backLogId, TaskAssignedListener listener, boolean isBackLogAlreadyCreated) {
         this.backLogId = backLogId;
         this.mTaskListener = listener;
+        this.isBackLogAlreadyCreated = isBackLogAlreadyCreated;
     }
-
 
     @Override
     public void onClick(View v) {
@@ -68,7 +72,6 @@ private TaskAssignedListener mTaskListener;
         rv_assign_developers.setHasFixedSize(true);
         rv_assign_developers.setLayoutManager(new LinearLayoutManager(getContext()));
         pgbAssignee = view.findViewById(R.id.pgbAssignee);
-
         developerList = new ArrayList<>();
         generateDevelopers();
 
@@ -80,16 +83,16 @@ private TaskAssignedListener mTaskListener;
 //        Bitmap bitmap = BitmapFactory.decodeFile(uri.toString());
 //        parentLayout.addView(childView);
 
-     return view;
+        return view;
     }
 
     @Override
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
-        if (context instanceof ItemClickListener){
+        if (context instanceof ItemClickListener) {
             mListener = (ItemClickListener) context;
-        }else{
-           // throw new RuntimeException(context.toString()+"Must implement ItemClickListener");
+        } else {
+            // throw new RuntimeException(context.toString()+"Must implement ItemClickListener");
         }
     }
 
@@ -105,18 +108,18 @@ private TaskAssignedListener mTaskListener;
 
 
     private List<Model_Developer> generateDevelopers() {
-        if (MainActivity.projectKey!=null){
+        if (MainActivity.projectKey != null) {
             MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).child("Developers").addValueEventListener(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                     pgbAssignee.setVisibility(View.GONE);
-                    for (DataSnapshot snapshot :dataSnapshot.getChildren()){
-                        Log.d("zzzzzzzzzzzzzz", "Getting project developers....snapshot key"+snapshot.getKey());
+                    for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                        Log.d("zzzzzzzzzzzzzz", "Getting project developers....snapshot key" + snapshot.getKey());
                         MyFireBase.DEVELOPERS_REFERENCE.child(snapshot.getKey()).addListenerForSingleValueEvent(new ValueEventListener() {
                             @Override
                             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                                 Model_Developer developer = dataSnapshot.getValue(Model_Developer.class);
-                                Log.d("xxxxxxxxx","Developer details"+developer.getName()+developer.getDescription()+developer.getPhoneNumber()+developer.getUid());
+                                Log.d("xxxxxxxxx", "Developer details" + developer.getName() + developer.getDescription() + developer.getPhoneNumber() + developer.getUid());
                                 developerList.add(developer);
                                 adapter_all_developers.notifyDataSetChanged();
                             }
@@ -127,9 +130,9 @@ private TaskAssignedListener mTaskListener;
                             }
                         });
                     }
-                    Toast.makeText(getContext(), ""+dataSnapshot.getKey(), Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), "" + dataSnapshot.getKey(), Toast.LENGTH_SHORT).show();
 
-                    Log.d("zzzzzzzzzzzzzz", "Getting project developers"+dataSnapshot.getKey());
+                    Log.d("zzzzzzzzzzzzzz", "Getting project developers" + dataSnapshot.getKey());
                 }
 
                 @Override
@@ -140,25 +143,31 @@ private TaskAssignedListener mTaskListener;
             adapter_all_developers = new Adapter_All_Developers(developerList, new Adapter_All_Developers.DeveloperOnClick() {
                 @Override
                 public void developerOnClick(int position, final String id, final String developerThumbnail) {
-                    final Model_Developer developer = developerList.get(position);
-                    HashMap<String , Object > hashMap = new HashMap<>();
-                    hashMap.put("assignee_id", id);
-                    hashMap.put("assignee_thumbnail", developerThumbnail);
-                    MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).child(backLogId).child("BackLogProfile").updateChildren(hashMap).addOnSuccessListener(new OnSuccessListener<Void>() {
-                        @Override
-                        public void onSuccess(Void aVoid) {
-                            Toast.makeText(getContext(), "Task assigned to "+developer.getName(), Toast.LENGTH_SHORT).show();
-                            mTaskListener.onTaskAssigned(backLogId,id,developerThumbnail);
-                            getDialog().dismiss();
-                        }
-                    });
-                    Toast.makeText(getContext(), ""+developer.getName(), Toast.LENGTH_SHORT).show();
+
+                    if (isBackLogAlreadyCreated){
+                        final Model_Developer developer = developerList.get(position);
+                        HashMap<String, Object> hashMap = new HashMap<>();
+                        hashMap.put("assignee_id", id);
+                        //  hashMap.put("assignee_thumbnail", developerThumbnail);
+                        MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).child(backLogId).child("BackLogProfile").updateChildren(hashMap).addOnSuccessListener(new OnSuccessListener<Void>() {
+                            @Override
+                            public void onSuccess(Void aVoid) {
+                                Toast.makeText(getContext(), "Task assigned to " + developer.getName(), Toast.LENGTH_SHORT).show();
+                                mTaskListener.onTaskAssigned(backLogId, id, developerThumbnail);
+                                getDialog().dismiss();
+                            }
+                        });
+                        Toast.makeText(getContext(), "" + developer.getName(), Toast.LENGTH_SHORT).show();
+
+                    }else{
+                        Toast.makeText(getContext(), "Id selected"+id, Toast.LENGTH_SHORT).show();
+                        Activity_Add_New_BackLog.assignee_id = id;
+                    }
                 }
             });
             rv_assign_developers.setAdapter(adapter_all_developers);
 
-
-        }else{
+        } else {
             Toast.makeText(getContext(), "Project Key null", Toast.LENGTH_SHORT).show();
         }
 

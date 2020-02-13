@@ -177,7 +177,6 @@ public class Fragment_Sprint1 extends Fragment {
                         adapterBackLogs = new Adapter_Show_BackLogs_Active_Sprint(backLogsInActiveSprint,getContext(),iStatusChangeListener);
                         Adapter_Show_BackLogs_Active_Sprint.setDeveloperImages(mapDevelopers);
                         rvBackLogs.setAdapter(adapterBackLogs);
-
                     }
 
                     @Override
@@ -198,13 +197,16 @@ public class Fragment_Sprint1 extends Fragment {
         LinearLayout activeSprint = view.findViewById(R.id.active_sprint_container);
         LinearLayout noActiveSprint = view.findViewById(R.id.no_active_sprint_container);
         if (sprintIsActive)
-        {
-            activeSprint.setVisibility(View.VISIBLE);
+        {   activeSprint.setVisibility(View.VISIBLE);
             noActiveSprint.setVisibility(View.GONE);
         }else{
-            Toast.makeText(getContext(), "There is no active sprint", Toast.LENGTH_SHORT).show();
             activeSprint.setVisibility(View.GONE);
             noActiveSprint.setVisibility(View.VISIBLE);
         }
+    }
+
+    @Override
+    public void onStop() {
+        super.onStop();
     }
 }

@@ -98,7 +98,7 @@ public class Fragment_BackLogs extends Fragment {
                     public void onTaskAssigned(String backLogId, String assigneeId, String developerThumbnail) {
                         attachListerner();
                     }
-                });
+                },true);
                 assignee.show(Objects.requireNonNull(getActivity()).getSupportFragmentManager(), "Attachment_Bottom_Sheet");
             }
         });

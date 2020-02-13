@@ -55,8 +55,6 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_Add_New_BackLog extends AppCompatActivity implements Bottom_Sheet_Assignee.ItemClickListener, Bottom_Sheet_Attachment.ItemAttachmentClickListener {
 
-    ProgressBar pgbAddBacklog;
-
     FirebaseDatabase database;
     DatabaseReference mRef;
 
@@ -95,6 +93,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         database = FirebaseDatabase.getInstance();
         mRef = database.getReference("PMT_CAS");
         initViews();
+
 
         //progress dialog for uploading attachments and images
         progressDialog = new ProgressDialog(this);

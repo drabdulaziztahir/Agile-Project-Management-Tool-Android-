@@ -9,8 +9,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="50dp"
+        android:fontFamily="sans-serif-medium"
         android:gravity="center"
         android:hint="Developer name"
+        android:textSize="18sp"
         android:textStyle="bold" />
 
     <TextView
@@ -19,7 +21,25 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:hint="Developer skills"
-        android:textSize="12sp" />
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/tv_request_scrum_master"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/outer_border"
+        android:fontFamily="sans-serif-light"
+        android:gravity="center"
+        android:padding="8dp"
+        android:paddingStart="5dp"
+        android:paddingEnd="5dp"
+        android:text="Request is of Scrum Master.\n Requires full authority."
+        android:textColor="@color/black"
+        android:visibility="visible" />
 
     <LinearLayout
         android:layout_width="match_parent"

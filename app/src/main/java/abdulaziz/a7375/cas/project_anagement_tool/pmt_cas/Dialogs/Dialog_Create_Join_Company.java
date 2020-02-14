@@ -18,6 +18,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
+import com.daimajia.androidanimations.library.Techniques;
+import com.daimajia.androidanimations.library.YoYo;
+
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
@@ -33,7 +36,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
     private Spinner spinner_companies;
     private SharedPreferences sharedPreferences;
     private SharedPreferences.Editor editor;
-    TextView tvSelectCompanyDeveloper, tvSelectCompanySubAdmin;
+    TextView tvSelectCompanyDeveloper;
     String selectedCompanyName, selectedCompanyId;
     boolean isSignUp;
     Bottom_Sheet_Select_Company selectCompany ;
@@ -56,7 +59,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
 
         getDialog().setCancelable(false);
         tvSelectCompanyDeveloper = v.findViewById(R.id.textView40);
-        tvSelectCompanySubAdmin = v.findViewById(R.id.tvSelectCompanySubAdmin);
+
 
         sharedPreferences = v.getContext().getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
 
@@ -124,7 +127,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
                         startActivity(intent);
                         getActivity().finish();
                     } else {
-                        Toast.makeText(getContext(), "Select Company First", Toast.LENGTH_SHORT).show();
+                        YoYo.with(Techniques.Flash).delay(500).playOn(tvSelectCompanyDeveloper);
                     }
                 } else {
                     // IF USER IS SIGNING IN..
@@ -154,7 +157,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
                         startActivity(intent);
                         getActivity().finish();
                     } else {
-                        Toast.makeText(getContext(), "Select Company First", Toast.LENGTH_SHORT).show();
+                        YoYo.with(Techniques.Flash).delay(500).playOn(tvSelectCompanyDeveloper);
                     }
                 } else {
                     // IF USER IS SIGNING IN..

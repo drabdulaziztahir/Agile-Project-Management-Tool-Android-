@@ -45,6 +45,9 @@ public class Adapter_Manage_Developer_Requests extends RecyclerView.Adapter<Adap
     public void onBindViewHolder(@NonNull ViewHolder_Manage_Develoeprs holder, int position) {
         Model_User_Request request = list.get(position);
         holder.tvName.setText(request.getName());
+        if (request.isRequestedForSubAdmin()){
+            holder.tvIsScrumRequest.setVisibility(View.VISIBLE);
+        }
     }
 
     @Override
@@ -54,7 +57,7 @@ public class Adapter_Manage_Developer_Requests extends RecyclerView.Adapter<Adap
 
     public class ViewHolder_Manage_Develoeprs extends RecyclerView.ViewHolder {
         Button btnAccept, btnDecline;
-        TextView tvName, tvStatus;
+        TextView tvName, tvStatus, tvIsScrumRequest;
 
         public ViewHolder_Manage_Develoeprs(@NonNull View itemView) {
             super(itemView);
@@ -62,6 +65,7 @@ public class Adapter_Manage_Developer_Requests extends RecyclerView.Adapter<Adap
             btnDecline = itemView.findViewById(R.id.btn_decline_developer_request);
             tvName = itemView.findViewById(R.id.rv_row_manage_developer_tvname);
             tvStatus = itemView.findViewById(R.id.rv_row_manage_developer_tvstatus);
+            tvIsScrumRequest = itemView.findViewById(R.id.tv_request_scrum_master);
 
             btnAccept.setOnClickListener(new View.OnClickListener() {
                 @Override

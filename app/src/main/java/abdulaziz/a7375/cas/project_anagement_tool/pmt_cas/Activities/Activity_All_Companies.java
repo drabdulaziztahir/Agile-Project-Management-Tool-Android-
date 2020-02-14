@@ -44,9 +44,7 @@ public class Activity_All_Companies extends AppCompatActivity {
     RecyclerView rvShowCompanies;
     Adapter_Show_Companies adapterRvCompanies;
     List<Model_Company> companyList;
-
     public static String currentUserKey;
-
     public static Boolean isCurrentUserAdmin, isCurrentUserSubAdmin;
     FloatingActionButton fabCreateNewCompany;
     public static final int CREATE_COMPANY_REQUEST = 1;
@@ -88,6 +86,7 @@ public class Activity_All_Companies extends AppCompatActivity {
         currentUserKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null);
 
 
+        Log.d("ggggggggggggg","Getting Current user..if it is admin"+isCurrentUserAdmin+"Is current user SubAdmin.."+isCurrentUserSubAdmin);
         if (isCurrentUserAdmin) {
             fabCreateNewCompany.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -98,7 +97,7 @@ public class Activity_All_Companies extends AppCompatActivity {
         }else if (isCurrentUserSubAdmin){
             fabCreateNewCompany.hide();
         }
-        else {
+        else{
             fabCreateNewCompany.hide();
         }
         //Setting adapter
@@ -154,7 +153,7 @@ public class Activity_All_Companies extends AppCompatActivity {
                             @Override
                             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                                 if (dataSnapshot.hasChild(companyKey)) {
-                                    Toast.makeText(Activity_All_Companies.this, "company has projects to delete company delete its projects first", Toast.LENGTH_SHORT).show();
+                                    Toast.makeText(Activity_All_Companies.this, "To delete company delete its Projects first", Toast.LENGTH_LONG).show();
                                 } else {
                                     //no projects related delete company
                                     if (!companyKey.equals("")) {
@@ -319,7 +318,15 @@ public class Activity_All_Companies extends AppCompatActivity {
                 SharedPreferences.Editor editor = sharedPreferences.edit();
                 editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), false);
                 editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
+                editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin),false);
+                editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting),false);
+                editor.putString(getString(R.string.Shared_Preferences_Key_Developer_Waiting_CompanyId),null);
+                editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_UserName),null);
                 editor.apply();
+                isCurrentUserSubAdmin = false;
+                isCurrentUserAdmin = false;
+                currentUserKey = null;
+
                 startActivity(new Intent(Activity_All_Companies.this, Activity_SignIn.class));
                 finish();
             }

@@ -16,6 +16,7 @@ import com.google.android.gms.tasks.OnSuccessListener;
 import java.util.HashMap;
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Sprint;
@@ -60,7 +61,7 @@ public class Adapter_All_Sprints extends RecyclerView.Adapter<Adapter_All_Sprint
         if (isThereActiveSprint)
             holder.btnStart.setVisibility(View.GONE);
 
-        if (!MainActivity.isCurrentUserAdmin)
+        if (!Activity_All_Companies.isCurrentUserAdmin)
             holder.btnStart.setVisibility(View.GONE);
 
         if (!isThereActiveSprint){

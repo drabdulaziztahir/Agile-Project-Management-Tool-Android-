@@ -16,6 +16,7 @@ import com.bumptech.glide.Glide;
 
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
@@ -76,7 +77,7 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
             tvDescription = itemView.findViewById(R.id.tv_developer_description);
             iv_developer_picture = itemView.findViewById(R.id.iv_developer_picture);
 
-            if (MainActivity.isCurrentUserAdmin){
+            if (Activity_All_Companies.isCurrentUserAdmin){
                 itemView.setOnCreateContextMenuListener(this);
 
                 itemView.setOnClickListener(new View.OnClickListener() {

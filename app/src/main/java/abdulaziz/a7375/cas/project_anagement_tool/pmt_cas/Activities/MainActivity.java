@@ -8,6 +8,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -37,7 +38,7 @@ public class MainActivity extends AppCompatActivity {
     FragmentTransaction fragmentTransaction;
     FirebaseAuth mAuth;
     public static String projectKey;
-    public static boolean isCurrentUserAdmin;
+    //public static boolean isCurrentUserAdmin;
     public static String currentUserId;
 
     @Override
@@ -56,7 +57,7 @@ public class MainActivity extends AppCompatActivity {
 
         Intent intent = getIntent();
         projectKey = intent.getStringExtra("projectKey");
-        isCurrentUserAdmin = Activity_All_Companies.isCurrentUserAdmin;
+        //isCurrentUserAdmin = Activity_All_Companies.isCurrentUserAdmin;
 
         SharedPreferences preferences = this.getSharedPreferences(getString(R.string.Shared_Preferences),MODE_PRIVATE);
         currentUserId = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), "");
@@ -117,7 +118,7 @@ public class MainActivity extends AppCompatActivity {
                     case R.id.item_account:
 
                         fragmentTransaction = fragmentManager.beginTransaction();
-                        if (isCurrentUserAdmin){
+                        if (Activity_All_Companies.isCurrentUserAdmin){
                             Fragment_Admin_Profile profile = new Fragment_Admin_Profile();
                             fragmentTransaction.replace(R.id.developer_profile_container, profile, "Profile_Fragment");
                         }else{
@@ -151,7 +152,7 @@ public class MainActivity extends AppCompatActivity {
                 break;
 
             case R.id.item_create_sprint:
-                if (isCurrentUserAdmin){
+                if (Activity_All_Companies.isCurrentUserAdmin){
                     startActivity(new Intent(MainActivity.this, Activity_Create_Sprint1.class));
                 }else{
                     Toast.makeText(this, "Developers are not allowed to create Sprint", Toast.LENGTH_SHORT).show();
@@ -163,6 +164,18 @@ public class MainActivity extends AppCompatActivity {
                 if (mAuth != null) {
                     mAuth.signOut();
                     LoginManager.getInstance().logOut();
+                    SharedPreferences sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
+                    SharedPreferences.Editor editor = sharedPreferences.edit();
+                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), false);
+                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
+                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin),false);
+                    editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting),false);
+                    editor.putString(getString(R.string.Shared_Preferences_Key_Developer_Waiting_CompanyId),null);
+                    editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_UserName),null);
+                    editor.apply();
+                    Activity_All_Companies.isCurrentUserSubAdmin = false;
+                    Activity_All_Companies.isCurrentUserAdmin = false;
+                    Activity_All_Companies.currentUserKey = null;
                     startActivity(new Intent(MainActivity.this, Activity_SignIn.class));
                     finish();
                 }

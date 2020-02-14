@@ -55,7 +55,7 @@ public class Fragment_Admin_Profile extends Fragment {
         rv_Profile_View = v.findViewById(R.id.rv_Profile_View);
         tvEdit = v.findViewById(R.id.tv_edit_admin_profile);
         progressBar = v.findViewById(R.id.progress_bar);
-        tvName = v.findViewById(R.id.txtProfileAdminName);
+        tvName = v.findViewById(R.id.tvProfileAdminName);
         tvEmail = v.findViewById(R.id.txtEmailAdminProfile);
 
         map = new HashMap<>();
@@ -182,7 +182,7 @@ public class Fragment_Admin_Profile extends Fragment {
         });
     }
 
-    private  void getProfileInfo(){
+    private void getProfileInfo() {
         if (Activity_All_Companies.isCurrentUserSubAdmin) {
             MyFireBase.SUB_ADMINS_REFERENCE.child(MainActivity.currentUserId).addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
@@ -205,7 +205,9 @@ public class Fragment_Admin_Profile extends Fragment {
             MyFireBase.ADMINS_REFERENCE.child(MainActivity.currentUserId).addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                    Log.d("zzzzzzzzzzzzzzzz","datasnapshot.."+dataSnapshot.toString());
                     Model_Admin admin = dataSnapshot.getValue(Model_Admin.class);
+
                     tvName.setText(admin.getName());
                     if (admin.getEmail() != null) {
                         tvEmail.setText(admin.getEmail());

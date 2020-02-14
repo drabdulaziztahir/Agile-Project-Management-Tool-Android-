@@ -29,7 +29,7 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_S
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_User_Request;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
-public class Activity_Manage_Developer_Requests extends AppCompatActivity {
+public class Activity_Manage_User_Requests extends AppCompatActivity {
     List<String> developerKeys = new ArrayList<>();
     List<String> subAdminKeys = new ArrayList<>();
     List<Model_User_Request> adapterList = new ArrayList<>();
@@ -63,7 +63,7 @@ public class Activity_Manage_Developer_Requests extends AppCompatActivity {
                 dbref.setValue("Added").addOnSuccessListener(new OnSuccessListener<Void>() {
                     @Override
                     public void onSuccess(Void aVoid) {
-                        Toast.makeText(Activity_Manage_Developer_Requests.this, modelUserRequest.getName() + " Added to Company", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(Activity_Manage_User_Requests.this, modelUserRequest.getName() + " Added to Company", Toast.LENGTH_SHORT).show();
                         getRequests();
                     }
                 });
@@ -75,7 +75,7 @@ public class Activity_Manage_Developer_Requests extends AppCompatActivity {
                 dbref.setValue("Rejected").addOnSuccessListener(new OnSuccessListener<Void>() {
                     @Override
                     public void onSuccess(Void aVoid) {
-                        Toast.makeText(Activity_Manage_Developer_Requests.this, modelUserRequest.getName() + " Added to Company", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(Activity_Manage_User_Requests.this, modelUserRequest.getName() + " Added to Company", Toast.LENGTH_SHORT).show();
                         getRequests();
                     }
                 });
@@ -136,11 +136,14 @@ public class Activity_Manage_Developer_Requests extends AppCompatActivity {
 
                 for (DataSnapshot snapshot : dataSnapshot.child("SubAdmins").getChildren()) {
                     if (snapshot.getKey() != null) {
-                        if (snapshot.getValue().equals("Request_Is_Pending")) {
+                        if (snapshot.getValue(String.class).equals("Request_Is_Pending")) {
+                            Log.d("ccccccccccc","Fetching scrum request.."+snapshot.getKey());
                             subAdminKeys.add(snapshot.getKey());
                         }
                     }
                 }
+
+                //CHECKING SCRUM MASTER REQUESTS..
                 MyFireBase.SUB_ADMINS_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
                     @Override
                     public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
@@ -151,8 +154,7 @@ public class Activity_Manage_Developer_Requests extends AppCompatActivity {
                                 adapterList.add(model_user_request);
                             }
                         }
-
-
+                        adapter.notifyDataSetChanged();
                     }
 
                     @Override
@@ -162,9 +164,9 @@ public class Activity_Manage_Developer_Requests extends AppCompatActivity {
                 });
 
                 Log.d("xxxxxxxxxxxxxxx","CHecking all lists..."+"Developer keys"+developerKeys.size()+"Sub admins keys"+subAdminKeys.size()+"List size...."+adapterList.size());
-                if (adapterList.isEmpty()) {
+                if (adapterList.size()==0) {
                     //Show something...
-
+                    Toast.makeText(Activity_Manage_User_Requests.this, "No Requests To Display.", Toast.LENGTH_LONG).show();
                 } else {
                     rvManageDeveloper.setVisibility(View.VISIBLE);
                     adapter.notifyDataSetChanged();

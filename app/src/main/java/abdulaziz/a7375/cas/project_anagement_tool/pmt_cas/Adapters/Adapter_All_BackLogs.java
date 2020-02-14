@@ -165,7 +165,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                 }
             });
 
-            if (!MainActivity.isCurrentUserAdmin) {
+            if (!Activity_All_Companies.isCurrentUserAdmin) {
                 iv_assignee.setOnClickListener(null);
                 ivExpand.setVisibility(View.GONE);
             } else {

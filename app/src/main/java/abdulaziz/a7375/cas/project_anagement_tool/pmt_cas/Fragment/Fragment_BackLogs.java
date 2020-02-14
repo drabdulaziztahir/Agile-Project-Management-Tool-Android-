@@ -41,6 +41,7 @@ import java.util.List;
 import java.util.Objects;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Add_New_BackLog;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Show_BackLog_detail;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_BackLogs;
@@ -121,12 +122,11 @@ public class Fragment_BackLogs extends Fragment {
             }
         });
 
-        if (MainActivity.isCurrentUserAdmin) {
+        if (Activity_All_Companies.isCurrentUserAdmin) {
             createSwipeToDelete();
         } else {
             add_new_backLog.hide();
         }
-
 
         return view;
 

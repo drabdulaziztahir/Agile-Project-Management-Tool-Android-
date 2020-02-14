@@ -16,7 +16,7 @@
         android:theme="@style/AppTheme">
         <activity android:name=".Activities.Activity_Select_Image_For_Project"></activity>
         <activity android:name=".Activities.Activity_All_Comments" />
-        <activity android:name=".Activities.Activity_Manage_Developer_Requests" />
+        <activity android:name=".Activities.Activity_Manage_User_Requests" />
         <activity android:name=".Activities.Activity_Show_Attachment_Details" />
         <activity android:name=".Activities.Activity_All_Companies" />
         <activity android:name=".Activities.Activity_AllProjects" />

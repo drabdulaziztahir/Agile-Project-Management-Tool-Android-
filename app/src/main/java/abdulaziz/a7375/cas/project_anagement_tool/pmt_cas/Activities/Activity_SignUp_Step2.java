@@ -76,6 +76,7 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
                     FirebaseDatabase database = FirebaseDatabase.getInstance();
                     DatabaseReference dbref = null;
                     dbref = isAdmin ? database.getReference("PMT_CAS").child("Users").child("Admins") : database.getReference("PMT_CAS").child("Users").child("Developers");
+
                     if (isAdmin) {
                         Model_Admin admin = new Model_Admin();
                         admin.setName(username);

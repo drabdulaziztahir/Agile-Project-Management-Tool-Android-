@@ -199,7 +199,7 @@ public class Activity_SignIn extends AppCompatActivity {
         // for google login
         if (requestCode == RC_SIGN_IN) {
             Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
-            if (task.isSuccessful()){
+            if (task.isSuccessful()) {
                 try {
                     // Google Sign In was successful, authenticate with Firebase
                     GoogleSignInAccount account = task.getResult(ApiException.class);
@@ -209,7 +209,7 @@ public class Activity_SignIn extends AppCompatActivity {
                     // Google Sign In failed, update UI appropriately
                     Log.w("mytag", "Google Sign In Failed", e);
                 }
-            }else{
+            } else {
                 Toast.makeText(this, "Login failed.", Toast.LENGTH_SHORT).show();
             }
 
@@ -303,16 +303,15 @@ public class Activity_SignIn extends AppCompatActivity {
     }
 
     private void showDialog(final String id) {
-
-        if (id!=null){
+        if (id != null) {
             MyFireBase.USERS_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
 
-                    if (dataSnapshot.child("Developers").hasChild(id) | dataSnapshot.child("Admins").hasChild(id)) {
+                    if (dataSnapshot.child("Developers").hasChild(id) || dataSnapshot.child("Admins").hasChild(id) || dataSnapshot.child("SubAdmins").hasChild(id)) {
                         Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(id, false);
                         dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
-                    }else{
+                    } else {
                         Toast.makeText(Activity_SignIn.this, "You dont have any account. Signup First.", Toast.LENGTH_SHORT).show();
                     }
                 }

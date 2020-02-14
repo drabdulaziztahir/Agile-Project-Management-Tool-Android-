@@ -20,7 +20,7 @@ import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Manage_Developer_Requests;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Manage_User_Requests;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -79,7 +79,7 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
                 tv_manage_company_requests.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
-                        Intent intent = new Intent(context, Activity_Manage_Developer_Requests.class);
+                        Intent intent = new Intent(context, Activity_Manage_User_Requests.class);
                         intent.putExtra("CompanyKey", companyList.get(getAdapterPosition()).getDomainUnique());
                         context.startActivity(intent);
                     }

@@ -26,6 +26,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Show_Developer_Detail;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_All_Developers;
@@ -51,7 +52,7 @@ public class Fragment_Developers extends Fragment {
         pgb = view.findViewById(R.id.progress_bar);
         list = new ArrayList<>();
 
-        if (!MainActivity.isCurrentUserAdmin) {
+        if (!Activity_All_Companies.isCurrentUserAdmin) {
             fabAddDevelopers.hide();
         }
 

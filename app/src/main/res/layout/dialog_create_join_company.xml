@@ -8,6 +8,21 @@
     android:orientation="vertical">
 
 
+    <TextView
+        android:id="@+id/textView40"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:gravity="center"
+        android:padding="5dp"
+        android:text="Tap to Select Company"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@+id/cardView8"
+        app:layout_constraintStart_toStartOf="@+id/cardView8"
+        app:layout_constraintTop_toBottomOf="@+id/cardView7"
+        app:layout_constraintVertical_bias="0.92" />
+
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline20percent"
         android:layout_width="wrap_content"
@@ -132,14 +147,6 @@
                 android:text="By starting as a SubAdmin your request will be sent to Admin of that company.\n You will have almost all features enabled."
                 android:textStyle="normal" />
 
-            <TextView
-                android:id="@+id/tvSelectCompanySubAdmin"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="Tap to Select Company"
-                android:textStyle="bold" />
-
             <Button
                 android:id="@+id/btn_continue_as_sub_admin"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
@@ -151,6 +158,7 @@
 
     </androidx.cardview.widget.CardView>
 
+
     <androidx.cardview.widget.CardView
         android:id="@+id/cardView7"
         android:layout_width="0dp"
@@ -158,10 +166,10 @@
         android:layout_marginStart="16dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginBottom="8dp"
         app:cardCornerRadius="20dp"
         app:cardElevation="8dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/textView40"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/cardView8">
@@ -184,14 +192,6 @@
                 android:layout_height="wrap_content"
                 android:text="By starting as a worker you will work under your head. You will not have some features as an admin."
                 android:textStyle="normal" />
-
-            <TextView
-                android:id="@+id/textView40"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="Tap to Select Company"
-                android:textStyle="bold" />
 
             <Button
                 android:id="@+id/btn_continue_as_developer"

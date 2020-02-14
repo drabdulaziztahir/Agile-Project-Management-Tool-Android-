@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Show_BackLogs_Active_Sprint;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets.Bottom_Sheet_MoveTo;
@@ -77,7 +78,7 @@ public class Fragment_Sprint1 extends Fragment {
             }
         };
 
-        if (MainActivity.isCurrentUserAdmin){
+        if (Activity_All_Companies.isCurrentUserAdmin){
             tvEndSprintNow.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {

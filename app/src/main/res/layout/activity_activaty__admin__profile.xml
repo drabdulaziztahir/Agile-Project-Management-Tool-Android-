@@ -28,7 +28,7 @@
         android:src="@drawable/download" />
 
     <TextView
-        android:id="@+id/txtProfileAdminName"
+        android:id="@+id/tvProfileAdminName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
@@ -43,8 +43,8 @@
         android:layout_height="wrap_content"
         android:text="rehmanwaris535@gmail.com"
         android:layout_marginTop="5dp"
-        app:layout_constraintStart_toStartOf="@+id/txtProfileAdminName"
-        app:layout_constraintTop_toBottomOf="@+id/txtProfileAdminName" />
+        app:layout_constraintStart_toStartOf="@+id/tvProfileAdminName"
+        app:layout_constraintTop_toBottomOf="@+id/tvProfileAdminName" />
 
     <View
         android:id="@+id/view"

@@ -60,7 +60,6 @@ public class Activity_All_Companies extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__show__companies);
 
-
         mRef = FirebaseDatabase.getInstance().getReference("PMT_CAS");
 
         getSupportActionBar().setTitle("All companies");
@@ -78,13 +77,11 @@ public class Activity_All_Companies extends AppCompatActivity {
         mAuth = FirebaseAuth.getInstance();
         rvShowCompanies.setHasFixedSize(true);
         rvShowCompanies.setLayoutManager(new LinearLayoutManager(this));
-
-
+        
         SharedPreferences preferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Activity_All_Companies.MODE_PRIVATE);
         isCurrentUserAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
         isCurrentUserSubAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin),false);
         currentUserKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null);
-
 
         Log.d("ggggggggggggg","Getting Current user..if it is admin"+isCurrentUserAdmin+"Is current user SubAdmin.."+isCurrentUserSubAdmin);
         if (isCurrentUserAdmin) {

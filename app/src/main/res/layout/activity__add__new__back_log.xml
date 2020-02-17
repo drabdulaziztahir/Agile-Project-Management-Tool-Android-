@@ -76,15 +76,33 @@
                         <LinearLayout
 
                             android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:orientation="vertical">
 
                             <de.hdodenhof.circleimageview.CircleImageView
                                 android:id="@+id/iv_act_add_new_Bl"
                                 android:layout_width="80dp"
-                                android:layout_height="81dp"
+                                android:layout_height="80dp"
                                 android:layout_gravity="end"
-                                android:src="@drawable/person" />
+                                android:layout_marginBottom="5dp"
+                                android:src="@drawable/person"
+                                app:civ_border_width="4dp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:text="    Task Assigned To: "
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvTaskAssignedToActBlDetail"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center|end"
+                                android:text="No One" />
+
 
                         </LinearLayout>
 

@@ -75,6 +75,7 @@ public class Fragment_Admin_Profile extends Fragment {
 
                 final EditText etName = dialog.findViewById(R.id.etEditNameOfAdmin);
                 final EditText etEmail = dialog.findViewById(R.id.etEditEmailOfAdmin);
+                etName.setText(tvName.getText());
                 Button btnUpdate = dialog.findViewById(R.id.btnUpdateAdminProfile);
                 btnUpdate.setOnClickListener(new View.OnClickListener() {
                     @Override
@@ -87,9 +88,10 @@ public class Fragment_Admin_Profile extends Fragment {
                                     Map map = new HashMap();
                                     map.put("name", etName.getText().toString());
                                     map.put("email", etEmail.getText().toString());
-                                    MyFireBase.SUB_ADMINS_REFERENCE.child(MainActivity.currentUserId).updateChildren(map).addOnSuccessListener(new OnSuccessListener() {
+                                    MyFireBase.SUB_ADMINS_REFERENCE.child(Activity_All_Companies.currentUserKey).updateChildren(map).addOnSuccessListener(new OnSuccessListener() {
                                         @Override
                                         public void onSuccess(Object o) {
+                                            dialog.dismiss();
                                             getProfileInfo();
                                         }
                                     });
@@ -97,9 +99,10 @@ public class Fragment_Admin_Profile extends Fragment {
                                     Map map = new HashMap();
                                     map.put("name", etName.getText().toString());
                                     map.put("email", etEmail.getText().toString());
-                                    MyFireBase.ADMINS_REFERENCE.child(MainActivity.currentUserId).updateChildren(map).addOnSuccessListener(new OnSuccessListener() {
+                                    MyFireBase.ADMINS_REFERENCE.child(Activity_All_Companies.currentUserKey).updateChildren(map).addOnSuccessListener(new OnSuccessListener() {
                                         @Override
                                         public void onSuccess(Object o) {
+                                            dialog.dismiss();
                                             getProfileInfo();
                                         }
                                     });
@@ -184,7 +187,7 @@ public class Fragment_Admin_Profile extends Fragment {
 
     private void getProfileInfo() {
         if (Activity_All_Companies.isCurrentUserSubAdmin) {
-            MyFireBase.SUB_ADMINS_REFERENCE.child(MainActivity.currentUserId).addListenerForSingleValueEvent(new ValueEventListener() {
+            MyFireBase.SUB_ADMINS_REFERENCE.child(Activity_All_Companies.currentUserKey).addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                     Model_Sub_Admin subAdmin = dataSnapshot.getValue(Model_Sub_Admin.class);
@@ -202,7 +205,7 @@ public class Fragment_Admin_Profile extends Fragment {
                 }
             });
         } else {
-            MyFireBase.ADMINS_REFERENCE.child(MainActivity.currentUserId).addListenerForSingleValueEvent(new ValueEventListener() {
+            MyFireBase.ADMINS_REFERENCE.child(Activity_All_Companies.currentUserKey).addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                     Log.d("zzzzzzzzzzzzzzzz","datasnapshot.."+dataSnapshot.toString());

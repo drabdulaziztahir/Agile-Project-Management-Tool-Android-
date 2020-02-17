@@ -105,7 +105,7 @@ public class Activity_All_Comments extends AppCompatActivity {
                     //Preparing comment
                     Model_Comments comment_model = new Model_Comments();
                     comment_model.setId(ref.getKey());
-                    comment_model.setCommentedById(MainActivity.currentUserId);
+                    comment_model.setCommentedById(Activity_All_Companies.currentUserKey);
                     comment_model.setComment(commentText);
                     comment_model.setPostedDate(date);
 

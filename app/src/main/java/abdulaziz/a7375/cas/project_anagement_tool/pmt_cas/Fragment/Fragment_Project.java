@@ -69,26 +69,45 @@ public class Fragment_Project extends Fragment {
                     tvProjectTitle.setText(project.getProjectName());
                     tvProjectDescription.setText(project.getProjectDescription());
 
-                    //Setting project icon..
-//                    switch (project.getProjectDrawableId()) {
-//                        case 1:
-//                            ivProjectImage.setImageDrawable(getContext().getDrawable(R.drawable));
-//                        case 2:
-//                            ivProjectImage.setImageDrawable(getContext().getDrawable(R.drawable));
-//                        case 3:
-//                            ivProjectImage.setImageDrawable(getContext().getDrawable(R.drawable));
-//                        case 4:
-//                            ivProjectImage.setImageDrawable(getContext().getDrawable(R.drawable));
-//                        case 5:
-//                            ivProjectImage.setImageDrawable(getContext().getDrawable(R.drawable));
-//                        case 6:
-//                            ivProjectImage.setImageDrawable(getContext().getDrawable(R.drawable));
-//                        case 7:
-//                            ivProjectImage.setImageDrawable(getContext().getDrawable(R.drawable));
-//                        case 8:
-//                            ivProjectImage.setImageDrawable(getContext().getDrawable(R.drawable));
-//                    }
-//
+
+                    //Setting project drawable.
+                    switch (project.getProjectDrawableId()) {
+                        case 0:  //if no new icon was selected in case no icon was uploaded
+                            ivProjectImage.setImageResource(R.drawable.projects);
+                            break;
+                        case 1:
+                            ivProjectImage.setImageResource(R.drawable.project_icon_1);
+
+                            break;
+
+                        case 2:
+                            ivProjectImage.setImageResource(R.drawable.project_icon_2);
+
+                            break;
+                        case 3:
+                            ivProjectImage.setImageResource(R.drawable.project_icon_3);
+
+                            break;
+                        case 4:
+                            ivProjectImage.setImageResource(R.drawable.project_icon_4);
+
+                            break;
+                        case 5:
+                            ivProjectImage.setImageResource(R.drawable.project_icon_5);
+
+                            break;
+                        case 6:
+                            ivProjectImage.setImageResource(R.drawable.project_icon_6);
+
+                            break;
+                        case 7:
+                            ivProjectImage.setImageResource(R.drawable.project_icon_7);
+
+                            break;
+                        case 8:
+                            ivProjectImage.setImageResource(R.drawable.project_icon_8);
+                    }
+
                     if (project.getProjectEstimatedTime().isEmpty()) {
                         tvEstimatedTime.setText("Not estimated yet.");
                     } else {

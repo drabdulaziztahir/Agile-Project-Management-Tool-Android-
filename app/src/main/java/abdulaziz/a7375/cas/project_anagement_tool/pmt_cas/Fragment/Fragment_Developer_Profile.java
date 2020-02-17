@@ -46,6 +46,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
@@ -89,7 +90,7 @@ public class Fragment_Developer_Profile extends Fragment {
 
         firebaseStorage = FirebaseStorage.getInstance().getReference("PMT_CAS");
 
-        if (!MainActivity.currentUserId.equals(id)) {
+        if (!Activity_All_Companies.currentUserKey.equals(id)) {
             btnEdit.setVisibility(View.GONE);
             ivDeveloperImage.setClickable(false);
         } else {
@@ -104,6 +105,13 @@ public class Fragment_Developer_Profile extends Fragment {
                     final EditText etSkills = dialog.findViewById(R.id.et_update_skills_develper);
                     final EditText etExperience = dialog.findViewById(R.id.et_update_experience_develper);
                     Button btnUpdate = dialog.findViewById(R.id.btn_update_developer);
+
+                    etusername.setText(tvName.getText().toString());
+                    etPhoneNumber.setText(tvPhoneNo.getText().toString());
+                    etEmail.setText(tvEmail.getText().toString());
+                    etSkills.setText(tvSkills.getText().toString());
+                    etExperience.setText(tvExperience.getText().toString());
+
 
                     btnUpdate.setOnClickListener(new View.OnClickListener() {
                         @Override

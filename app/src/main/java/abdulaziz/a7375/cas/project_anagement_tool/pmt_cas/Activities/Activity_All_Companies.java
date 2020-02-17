@@ -83,6 +83,13 @@ public class Activity_All_Companies extends AppCompatActivity {
         isCurrentUserSubAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin),false);
         currentUserKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null);
 
+        if (currentUserKey == null){
+            Intent intent = getIntent();
+            currentUserKey = intent.getStringExtra("CurrentUserKey");
+            isCurrentUserSubAdmin = intent.getBooleanExtra("IsCurrentUserSubAdmin",false);
+
+
+        }
         Log.d("ggggggggggggg","Getting Current user..if it is admin"+isCurrentUserAdmin+"Is current user SubAdmin.."+isCurrentUserSubAdmin);
         if (isCurrentUserAdmin) {
             fabCreateNewCompany.setOnClickListener(new View.OnClickListener() {
@@ -98,7 +105,6 @@ public class Activity_All_Companies extends AppCompatActivity {
             fabCreateNewCompany.hide();
         }
         //Setting adapter
-
     }
 
     @Override
@@ -115,7 +121,6 @@ public class Activity_All_Companies extends AppCompatActivity {
 
             case 0:
                 //Delete.. its projects and images too
-
                 deleteCompany(item.getGroupId());
 
                 break;

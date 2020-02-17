@@ -98,8 +98,6 @@ public class Activity_AllProjects extends AppCompatActivity {
 
         recyclerView.setAdapter(adapter_all_projects);
         recyclerView.setHasFixedSize(true);
-        adapter_all_projects.notifyDataSetChanged();
-
 
         SharedPreferences sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
         currentUserId = sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null);
@@ -185,7 +183,7 @@ public class Activity_AllProjects extends AppCompatActivity {
         project.setProjectDescription(description);
         project.setProjectDrawableId(selectedImage);
         project.setProjectEstimatedTime(estimatedTIme);
-        project.setProjectAdmin("adminKey");
+        project.setProjectAdmin(Activity_All_Companies.currentUserKey);
 
         mRef.child("Projects").child(companyKey).child(projectPushKey).setValue(project).addOnCompleteListener(new OnCompleteListener<Void>() {
             @Override
@@ -264,10 +262,8 @@ public class Activity_AllProjects extends AppCompatActivity {
                     public void onComplete(@NonNull Task<Void> task) {
                         if (task.isSuccessful()) {
                             Toast.makeText(Activity_AllProjects.this, "project removed", Toast.LENGTH_SHORT).show();
-
                             //deleteItsBackLogsToo
                             deleteBackLogsAttachments(all_projects_model.getProjectId());
-
                             all_projects_modelsList.remove(all_projects_model);
                             adapter_all_projects.notifyDataSetChanged();
                         } else {
@@ -281,8 +277,8 @@ public class Activity_AllProjects extends AppCompatActivity {
             case 1:
                 //update
                 //delete their files too in fileStorage
-                final Model_Project projects_model = all_projects_modelsList.get(item.getGroupId());
-                projectPushKey = projects_model.getProjectId();
+                final Model_Project model_project = all_projects_modelsList.get(item.getGroupId());
+                projectPushKey = model_project.getProjectId();
 
                 final Dialog dialog = new Dialog(Activity_AllProjects.this);
                 dialog.setContentView(R.layout.dialog_add_project);
@@ -296,11 +292,11 @@ public class Activity_AllProjects extends AppCompatActivity {
                 });
 
                 final EditText etProjectName = dialog.findViewById(R.id.et_project_name);
-                etProjectName.setText(projects_model.getProjectName());
+                etProjectName.setText(model_project.getProjectName());
                 final EditText etProjectDescription = dialog.findViewById(R.id.et_project_description);
-                etProjectDescription.setText(projects_model.getProjectDescription());
+                etProjectDescription.setText(model_project.getProjectDescription());
                 final EditText etEstimatedTime = dialog.findViewById(R.id.et_estimated_time);
-                etEstimatedTime.setText(projects_model.getProjectEstimatedTime());
+                etEstimatedTime.setText(model_project.getProjectEstimatedTime());
 
                 Button btnCreateProject = dialog.findViewById(R.id.btn_create_project);
                 btnCreateProject.setText("Update");
@@ -313,33 +309,30 @@ public class Activity_AllProjects extends AppCompatActivity {
                         String description = etProjectDescription.getText().toString();
                         String estimatedTIme = etEstimatedTime.getText().toString();
 
-
                         if (selectedImage != 0) {
-                            projects_model.setProjectId(projects_model.getProjectId());
-                            projects_model.setProjectName(name);
-                            projects_model.setProjectDescription(description);
-                            projects_model.setProjectEstimatedTime(estimatedTIme);
-                            projects_model.setProjectDrawableId(selectedImage);
                             Map<String, Object> map = new HashMap<String, Object>();
-                            map.put(projects_model.getProjectId(), projects_model);
+                            map.put("projectName", name);
+                            map.put("projectId", model_project.getProjectId());
+                            map.put("projectDescription", description);
+                            map.put("projectDrawableId", selectedImage);
+                            map.put("projectEstimatedTime", estimatedTIme);
 
-                            mRef.child("Projects").child(companyKey).updateChildren(map).addOnCompleteListener(new OnCompleteListener() {
+                            MyFireBase.PROJECTS_REFERENCE.child(companyKey).child(model_project.getProjectId()).updateChildren(map).addOnCompleteListener(new OnCompleteListener() {
                                 @Override
                                 public void onComplete(@NonNull Task task) {
                                     if (task.isSuccessful()) {
-                                        all_projects_modelsList.set(item.getGroupId(), projects_model);
-                                        adapter_all_projects.notifyDataSetChanged();
+                                        all_projects_modelsList.set(item.getGroupId(), model_project);
                                         Toast.makeText(Activity_AllProjects.this, "Updation successful", Toast.LENGTH_SHORT).show();
                                         selectedImage = 0;
+                                        attachListener(Activity_All_Companies.isCurrentUserAdmin);
                                         dialog.dismiss();
                                     } else {
-
                                         Toast.makeText(Activity_AllProjects.this, "updation error" + task.getException().getLocalizedMessage(), Toast.LENGTH_SHORT).show();
                                         Log.d("mytag", task.getException().getLocalizedMessage());
                                     }
                                 }
                             });
-                        }else{
+                        } else {
                             Toast.makeText(Activity_AllProjects.this, "Select any project Image.", Toast.LENGTH_SHORT).show();
                         }
 
@@ -489,7 +482,7 @@ public class Activity_AllProjects extends AppCompatActivity {
     @Override
     public void onBackPressed() {
         super.onBackPressed();
-        if (Activity_All_Companies.isCurrentUserSubAdmin){
+        if (Activity_All_Companies.isCurrentUserSubAdmin) {
             Activity_All_Companies.isCurrentUserAdmin = false;
         }
     }

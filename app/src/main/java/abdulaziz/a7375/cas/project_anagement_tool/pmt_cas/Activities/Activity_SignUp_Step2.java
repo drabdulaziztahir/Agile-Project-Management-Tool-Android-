@@ -127,6 +127,8 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
                                         editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User),userPrimaryKey);
                                         editor.apply();
                                         Intent intent1 = new Intent(Activity_SignUp_Step2.this, Activity_All_Companies.class);
+                                        intent1.putExtra("CurrentUserKey",userPrimaryKey);
+                                        intent1.putExtra("IsCurrentUserSubAdmin",true);
                                         startActivity(intent1);
                                         finish();
                                     }
@@ -172,16 +174,11 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
                                                             intent1.putExtra("RequestedDeveloperId", userPrimaryKey);
                                                             startActivity(intent1);
                                                             finish();
+                                                        }else{
+                                                            Toast.makeText(Activity_SignUp_Step2.this, "Error."+task.getException(), Toast.LENGTH_LONG).show();
                                                         }
                                                     }
                                                 });
-                                        //FirebaseDatabase database1 = FirebaseDatabase.getInstance().getReference();
-                                        //Goto Admin page
-                                        Intent intent = new Intent(Activity_SignUp_Step2.this, Activity_All_Companies.class);
-                                        intent.putExtra("UserPrimaryKey", userPrimaryKey);
-                                        startActivity(intent);
-                                        finish();
-
                                     } else {
                                         //IF Any Error Occurs...Task Unsccessful
                                         Toast.makeText(Activity_SignUp_Step2.this, "Some Error Occured Please try again", Toast.LENGTH_SHORT).show();

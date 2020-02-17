@@ -63,7 +63,6 @@ public class Activity_Developer_Approval extends AppCompatActivity {
                 Log.d("zzzzz", "GET String"+dataSnapshot.getValue());
 
                 if (dataSnapshot.getValue()!=null){
-                    String status = (String) dataSnapshot.child("Status").getValue();
                     Log.d("bbbbbbbbbb","Data snapshot .getvalue"+dataSnapshot.child("Status").getValue());
                     Log.d("bbbbbbbbbb","Data snapshot"+dataSnapshot.toString());
                     //status.equals("Added");
@@ -71,9 +70,11 @@ public class Activity_Developer_Approval extends AppCompatActivity {
                         editor = sharedPreferences.edit();
                         editor.putString(getString(R.string.Shared_Preferences_Key_Developer_Waiting_CompanyId),null);
                         editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting),false);
+                        editor.putString(getString(R.string.Shared_Preferences_Key_Developer_Waiting_CompanyId),null);
                         editor.commit();
                         Log.d("bbbbbbbbbbbbbb","Saved value . . . . ."+sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting),false));
                         Intent intent1 = new Intent(Activity_Developer_Approval.this, Activity_All_Companies.class);
+                        intent1.putExtra("CurrentUserKey",userPrimaryKey);
                         startActivity(intent1);
                         finish();
                     }

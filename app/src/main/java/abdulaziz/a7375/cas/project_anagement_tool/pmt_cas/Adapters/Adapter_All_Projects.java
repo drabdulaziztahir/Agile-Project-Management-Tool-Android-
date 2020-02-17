@@ -54,7 +54,6 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
         switch (project.getProjectDrawableId()) {
             case 0:  //if no new icon was selected in case no icon was uploaded
                 holder.imageView.setImageResource(R.drawable.projects);
-
                 break;
             case 1:
                 holder.imageView.setImageResource(R.drawable.project_icon_1);

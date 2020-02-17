@@ -36,7 +36,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
     private Spinner spinner_companies;
     private SharedPreferences sharedPreferences;
     private SharedPreferences.Editor editor;
-    TextView tvSelectCompanyDeveloper;
+    TextView tvSelectCompanyDeveloper,tvSignUpSelectionHeading,tvSignUpSelectionText;
     String selectedCompanyName, selectedCompanyId;
     boolean isSignUp;
     Bottom_Sheet_Select_Company selectCompany ;
@@ -56,11 +56,15 @@ public class Dialog_Create_Join_Company extends DialogFragment {
         continue_as_admin = v.findViewById(R.id.btn_continue_as_admin);
         continue_as_developer = v.findViewById(R.id.btn_continue_as_developer);
         continue_as_sub_admin = v.findViewById(R.id.btn_continue_as_sub_admin);
+        tvSignUpSelectionHeading = v.findViewById(R.id.tvSignUpSelection);
+        tvSignUpSelectionText = v.findViewById(R.id.tvSignUpSelectionText);
 
         getDialog().setCancelable(false);
         tvSelectCompanyDeveloper = v.findViewById(R.id.textView40);
-
-
+        if (isSignUp){
+            tvSignUpSelectionHeading.setText("SigningUp Selection");
+            tvSignUpSelectionText.setText("The way you want to SignUp.");
+        }
         sharedPreferences = v.getContext().getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
 
         if (isSignUp) {

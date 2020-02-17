@@ -12,23 +12,21 @@
         android:id="@+id/textView40"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
         android:gravity="center"
         android:padding="5dp"
         android:text="Tap to Select Company"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="@+id/cardView8"
-        app:layout_constraintStart_toStartOf="@+id/cardView8"
-        app:layout_constraintTop_toBottomOf="@+id/cardView7"
-        app:layout_constraintVertical_bias="0.92" />
+        app:layout_constraintEnd_toEndOf="@+id/cardView7"
+        app:layout_constraintStart_toStartOf="@+id/cardView7"
+        app:layout_constraintTop_toBottomOf="@+id/cardView7" />
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guideline20percent"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.18" />
+        app:layout_constraintGuide_percent="0.12" />
 
     <androidx.cardview.widget.CardView
         android:id="@+id/cardView4"
@@ -36,7 +34,6 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="8dp"
-        android:layout_marginBottom="16dp"
         app:cardElevation="0dp"
         app:layout_constraintBottom_toTopOf="@+id/guideline20percent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -51,6 +48,7 @@
             android:padding="8dp">
 
             <TextView
+                android:id="@+id/tvSignUpSelection"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
@@ -60,6 +58,7 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tvSignUpSelectionText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
@@ -75,7 +74,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="8dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="8dp"
         app:cardCornerRadius="20dp"

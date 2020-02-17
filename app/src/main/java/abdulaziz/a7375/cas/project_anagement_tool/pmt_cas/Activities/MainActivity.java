@@ -39,7 +39,7 @@ public class MainActivity extends AppCompatActivity {
     FirebaseAuth mAuth;
     public static String projectKey;
     //public static boolean isCurrentUserAdmin;
-    public static String currentUserId;
+    public String currentUserId;
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
@@ -64,7 +64,6 @@ public class MainActivity extends AppCompatActivity {
 
         Toast.makeText(this, "Project Key"+projectKey, Toast.LENGTH_SHORT).show();
 
-        ActionBar actionBar = getSupportActionBar();
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
         fragmentManager = getSupportFragmentManager();
         fragmentTransaction = fragmentManager.beginTransaction();

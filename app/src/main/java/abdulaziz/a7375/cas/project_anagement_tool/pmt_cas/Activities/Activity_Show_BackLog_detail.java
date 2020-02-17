@@ -10,6 +10,7 @@ import android.annotation.SuppressLint;
 import android.app.ProgressDialog;
 import android.content.Intent;
 import android.graphics.Bitmap;
+import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.util.Log;
@@ -25,6 +26,7 @@ import com.bumptech.glide.load.DataSource;
 import com.bumptech.glide.load.engine.GlideException;
 import com.bumptech.glide.request.ErrorRequestCoordinator;
 import com.bumptech.glide.request.RequestListener;
+import com.bumptech.glide.request.RequestOptions;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.target.Target;
@@ -45,6 +47,7 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Add_A
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Sub_BackLogs;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_sub_back_logs;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
+import de.hdodenhof.circleimageview.CircleImageView;
 
 public class Activity_Show_BackLog_detail extends AppCompatActivity {
     LottieAnimationView nothing_to_show;
@@ -58,11 +61,10 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
 
     Button btnSubBackLogs;
 
-    String name, description, status;
 
-    TextView tvName, tvDescription, tvStatus, tvCommetns, tvAsBtnAttachmentDetails;
+    TextView tvName, tvDescription, tvStatus, tvCommetns, tvAsBtnAttachmentDetails, tvTaskAssignedToActBlDetail;
 
-    ImageView ivAssigne;
+    CircleImageView ivAssigne;
     String backLogKey, projectKey;
     DatabaseReference mRef;
     ProgressBar pgbShowBacklogDetail;
@@ -90,9 +92,6 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
 
         Log.d("mytag", "BackLogKey in showblDetails ::" + backLogKey);
         getSupportActionBar().setTitle("BackLog Details");
-//        tvName.setText(name);
-//        tvDescription.setText(description);
-//        tvStatus.setText(status);
 
         nothing_to_show.setAnimation(R.raw.nothing_to_show);
         nothing_to_show.playAnimation();
@@ -143,6 +142,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
 
     private void initViews() {
         //Finding Objects
+        tvTaskAssignedToActBlDetail = findViewById(R.id.tvTaskAssignedToActBlDetail);
         tvAsBtnAttachmentDetails = findViewById(R.id.textView37);
         tvName = findViewById(R.id.backlog_name);
         tvDescription = findViewById(R.id.backlog_description_show_bl_details);
@@ -186,6 +186,47 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
                 tvDescription.setText(dataSnapshot.child("description").getValue(String.class));
                 tvStatus.setText(dataSnapshot.child("currentStatus").getValue(String.class));
 
+                if (!dataSnapshot.child("assignee_id").getValue(String.class).equals("")) {
+
+                    mRef.child("Users").child("Developers").child(Objects.requireNonNull(dataSnapshot.child("assignee_id").getValue(String.class))).addListenerForSingleValueEvent(new ValueEventListener() {
+                        @Override
+                        public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+
+                            if (dataSnapshot.hasChildren()) {
+                                String developerName = Objects.requireNonNull(dataSnapshot.child("name").getValue()).toString();
+                                String developerImg = Objects.requireNonNull(dataSnapshot.child("developerThumbnail").getValue()).toString();
+                                tvTaskAssignedToActBlDetail.setText(developerName);
+
+                                if (!developerImg.equals("")) { //assinee has image
+                                    Glide.with(Activity_Show_BackLog_detail.this)
+                                            .load(developerImg)
+                                            .apply(RequestOptions.placeholderOf(R.drawable.person).error(R.drawable.ic_error_outline_black_24dp))
+                                            .into(ivAssigne);
+                                    ivAssigne.setBorderColor(Color.GREEN);
+                                } else {
+                                    //assingee has no image
+                                  ivAssigne.setImageResource(R.drawable.person);
+                                    ivAssigne.setBorderColor(Color.GREEN);
+
+                                }
+
+                            }
+
+                        }
+
+                        @Override
+                        public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                        }
+                    });
+                } else {
+                    // when no one was assigned to task
+                    ivAssigne.setImageResource(R.drawable.ic_person);
+                    ivAssigne.setBorderColor(Color.RED);
+
+                }
+
+                //getting comments to load in last comment textView
                 mRef.child("BackLogs").child(projectKey).child(backLogKey).child("Comments").orderByKey().limitToLast(1).addListenerForSingleValueEvent(new ValueEventListener() {
                     @Override
                     public void onDataChange(@NonNull DataSnapshot dataSnapshot) {

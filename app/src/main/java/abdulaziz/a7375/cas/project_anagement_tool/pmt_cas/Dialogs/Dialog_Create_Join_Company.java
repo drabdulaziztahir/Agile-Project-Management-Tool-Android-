@@ -39,7 +39,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
     TextView tvSelectCompanyDeveloper;
     String selectedCompanyName, selectedCompanyId;
     boolean isSignUp;
-    Bottom_Sheet_Select_Company selectCompany ;
+    Bottom_Sheet_Select_Company selectCompany;
 
     public Dialog_Create_Join_Company(String userPrimaryKey, boolean isSignUp) {
         this.userPrimaryKey = userPrimaryKey;
@@ -59,6 +59,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
 
         getDialog().setCancelable(false);
         tvSelectCompanyDeveloper = v.findViewById(R.id.textView40);
+        Log.d("bbbbbb", "in dialog signup= "+isSignUp );
 
 
         sharedPreferences = v.getContext().getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
@@ -83,6 +84,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
                 }
             });
         } else {
+            Log.d("bbbbb", "in else signup");
             tvSelectCompanyDeveloper.setVisibility(View.GONE);
         }
 
@@ -103,12 +105,12 @@ public class Dialog_Create_Join_Company extends DialogFragment {
                 } else {
                     // IF USER IS SIGNING IN..
                     editor = sharedPreferences.edit();
-                    Log.d("ggggggggggg","Admin Id putting in shared preference at signin.."+userPrimaryKey);
+                    Log.d("ggggggggggg", "Admin Id putting in shared preference at signin.." + userPrimaryKey);
                     editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User), userPrimaryKey);
                     editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), true);
                     editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), true);
                     editor.commit();
-                    Log.d("ggggggggggg","Getting developer id from shared preferences"+sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User),null),null);
+                    Log.d("ggggggggggg", "Getting developer id from shared preferences" + sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null), null);
                     gotoNextActivity();
                 }
             }
@@ -119,6 +121,7 @@ public class Dialog_Create_Join_Company extends DialogFragment {
             public void onClick(View v) {
                 if (isSignUp) {
                     if (selectedCompanyId != null) {
+                        Log.d("mytag", "in continue as developer");
                         Intent intent = new Intent(getContext(), Activity_SignUp_Step2.class);
                         intent.putExtra("UserPrimaryKey", userPrimaryKey);
                         intent.putExtra("IsAdmin", false);
@@ -132,12 +135,12 @@ public class Dialog_Create_Join_Company extends DialogFragment {
                 } else {
                     // IF USER IS SIGNING IN..
                     editor = sharedPreferences.edit();
-                    Log.d("ggggggggggg","developer Id putting in shared preference at signin.."+userPrimaryKey);
+                    Log.d("ggggggggggg", "developer Id putting in shared preference at signin.." + userPrimaryKey);
                     editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User), userPrimaryKey);
                     editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
                     editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), true);
                     editor.commit();
-                    Log.d("ggggggggggg","Getting developer id from shared preferences"+sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User),null),null);
+                    Log.d("ggggggggggg", "Getting developer id from shared preferences" + sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null), null);
                     gotoNextActivity();
                 }
             }
@@ -162,13 +165,13 @@ public class Dialog_Create_Join_Company extends DialogFragment {
                 } else {
                     // IF USER IS SIGNING IN..
                     editor = sharedPreferences.edit();
-                    Log.d("ggggggggggg","developer Id putting in shared preference at signin.."+userPrimaryKey);
+                    Log.d("ggggggggggg", "developer Id putting in shared preference at signin.." + userPrimaryKey);
                     editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User), userPrimaryKey);
                     editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
                     editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin), true);
                     editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), true);
                     editor.commit();
-                    Log.d("ggggggggggg","Getting developer id from shared preferences"+sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User),null),null);
+                    Log.d("ggggggggggg", "Getting developer id from shared preferences" + sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null), null);
                     gotoNextActivity();
                 }
             }

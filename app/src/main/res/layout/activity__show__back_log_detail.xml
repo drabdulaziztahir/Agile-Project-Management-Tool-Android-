@@ -87,14 +87,32 @@
                             <LinearLayout
 
                                 android:layout_width="match_parent"
-                                android:layout_height="match_parent"
+                                android:layout_height="wrap_content"
                                 android:orientation="vertical">
 
-                                <ImageView
+                                <de.hdodenhof.circleimageview.CircleImageView
                                     android:id="@+id/iv_act_show_bl_details"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="match_parent"
-                                    android:src="@drawable/person" />
+                                    android:layout_width="80dp"
+                                    android:layout_height="80dp"
+                                    android:layout_gravity="center|end"
+                                    android:layout_marginBottom="5dp"
+                                    android:src="@drawable/person"
+                                    app:civ_border_width="4dp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:text="    Task Assigned To: "
+                                    android:textSize="16sp"
+                                    android:textStyle="bold" />
+
+                                <TextView
+                                    android:id="@+id/tvTaskAssignedToActBlDetail"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center|end"
+                                    android:text="Muhammad Zohiab" />
 
                             </LinearLayout>
 
@@ -241,17 +259,16 @@
                         app:layout_constraintTop_toBottomOf="@+id/linearLayout7">
 
                         <ProgressBar
-                            android:theme="@style/ProgressBarStyle"
                             android:id="@+id/pgbShowBacklogDetail"
+                            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            style="@style/Widget.AppCompat.ProgressBar.Horizontal"
                             android:layout_marginStart="50dp"
+                            android:layout_marginTop="5dp"
                             android:layout_marginEnd="50dp"
                             android:indeterminate="true"
-                            android:visibility="visible"
-                            />
+                            android:theme="@style/ProgressBarStyle"
+                            android:visibility="visible" />
 
                         <TextView
                             android:id="@+id/tv_sub_bl_title_detail_act"
@@ -267,8 +284,7 @@
                             android:id="@+id/rv_subtasks_act_show_bl_details"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            />
+                            android:layout_marginTop="5dp" />
 
                         <androidx.appcompat.widget.AppCompatButton
                             android:id="@+id/btnSubAct_act_show_bl_details"

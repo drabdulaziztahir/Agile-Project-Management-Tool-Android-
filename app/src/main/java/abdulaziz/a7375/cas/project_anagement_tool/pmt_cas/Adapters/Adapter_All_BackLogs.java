@@ -1,6 +1,7 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 
 import android.content.Context;
+import android.graphics.Color;
 import android.util.Log;
 import android.view.GestureDetector;
 import android.view.LayoutInflater;
@@ -20,7 +21,11 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestOptions;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -40,6 +45,7 @@ import de.hdodenhof.circleimageview.CircleImageView;
 public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackLogs.All_BackLogs_ViewHolder> implements ItemTouchHelperAdapter, Bottom_Sheet_Assignee.ItemClickListener {
     private List<Model_BackLog> list_backlogs;
     private Context context;
+    DatabaseReference mRef = FirebaseDatabase.getInstance().getReference("PMT_CAS");
     OnBackLogListener mOnBackLogListener;
     private ItemTouchHelper mTouchHelper;
     public static HashMap<String, String> mapDeveloperImageUrls = new HashMap<>();
@@ -73,12 +79,39 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
         holder.tvStatus.setText(backLog.getCurrentStatus());
 
 
-        if (backLog.getAssignee_id()!=null) {
+        if (backLog.getAssignee_id() != null) {
 
-            Glide.with(context)
-                    .load(getImage(backLog.getAssignee_id()))
-                    //.apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.arrow))
-                    .into((holder.iv_assignee));
+
+            mRef.child("Users").child("Developers").child(backLog.getAssignee_id()).addListenerForSingleValueEvent(new ValueEventListener() {
+                @Override
+                public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                    if (dataSnapshot.hasChildren()) {
+                        Log.d("mytag", "::: " + dataSnapshot.child("developerThumbnail").getValue().toString());
+                        if (!dataSnapshot.child("developerThumbnail").getValue().toString().equals("")) {
+                            Glide.with(context)
+                                    .load(getImage(dataSnapshot.child("developerThumbnail").getValue().toString()))
+                                    .apply(RequestOptions.placeholderOf(R.drawable.person).error(R.drawable.ic_error_outline_black_24dp))
+                                    .into((holder.iv_assignee));
+
+                        } else {
+                            //no thumbanil of developer
+                            holder.iv_assignee.setImageResource(R.drawable.person);
+
+                        }
+
+                            holder.iv_assignee.setBorderColor(Color.GREEN);
+
+                    }
+
+
+                }
+
+                @Override
+                public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                }
+            });
+
 
         } else {
             holder.iv_assignee.setImageResource(R.drawable.ic_person);
@@ -213,7 +246,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                                         }
                                     });
                                 }
-                            }else{
+                            } else {
                                 Toast.makeText(context, "First assign task to someone.", Toast.LENGTH_SHORT).show();
                             }
                         }

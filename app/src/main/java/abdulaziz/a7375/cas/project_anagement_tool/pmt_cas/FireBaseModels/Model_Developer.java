@@ -1,12 +1,32 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels;
 
 public class Model_Developer {
+    private String deviceTokenId;
     private String name;
     private String description;
     private String picture;
     private String uid;
     private String phoneNumber;
     private String developerThumbnail, skills, experience;
+
+
+
+
+    public Model_Developer(String deviceTokenId, String name, String description, String picture, String uid, String phoneNumber, String developerThumbnail, String skills, String experience, String email, boolean selected, int assignedTasks, int doneTasks) {
+        this.deviceTokenId = deviceTokenId;
+        this.name = name;
+        this.description = description;
+        this.picture = picture;
+        this.uid = uid;
+        this.phoneNumber = phoneNumber;
+        this.developerThumbnail = developerThumbnail;
+        this.skills = skills;
+        this.experience = experience;
+        this.email = email;
+        this.selected = selected;
+        this.assignedTasks = assignedTasks;
+        this.doneTasks = doneTasks;
+    }
 
     public String getDeveloperThumbnail() {
         return developerThumbnail;
@@ -17,6 +37,14 @@ public class Model_Developer {
     }
 
     public Model_Developer() {
+    }
+
+    public String getDeviceTokenId() {
+        return deviceTokenId;
+    }
+
+    public void setDeviceTokenId(String deviceTokenId) {
+        this.deviceTokenId = deviceTokenId;
     }
 
     public String getSkills() {

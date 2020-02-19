@@ -339,6 +339,6 @@ public class Activity_All_Companies extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        valueEventListener =null;
+        MyFireBase.COMPANY_REFERENCE.removeEventListener(valueEventListener);
     }
 }

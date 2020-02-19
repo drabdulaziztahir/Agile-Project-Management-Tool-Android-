@@ -17,7 +17,6 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import androidx.viewpager.widget.ViewPager;
 
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.database.DataSnapshot;
@@ -25,6 +24,8 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 
@@ -49,14 +50,24 @@ public class Fragment_Sprint1 extends Fragment {
     public static boolean isThereActiveSprint;
     HashMap<String, Model_Developer> mapDevelopers;
     View view;
-    String activeSprintId;
     Adapter_Show_BackLogs_Active_Sprint.IStatusChangeListener iStatusChangeListener;
     ProgressBar progressBar;
+
+
+  private static    String activeSprintId;
+    private static String endDate;
+    Calendar calendar;
+    Date date;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable final ViewGroup container, @Nullable Bundle savedInstanceState) {
         view = inflater.inflate(R.layout.fragment_sprint_1, null);
+
+
+        calendar = Calendar.getInstance();
+        date = calendar.getTime();
+        calendar.setTime(date);
 
         backLogsKeys = new ArrayList<>();
         mapDevelopers = new HashMap<>();
@@ -73,12 +84,12 @@ public class Fragment_Sprint1 extends Fragment {
         iStatusChangeListener = new Adapter_Show_BackLogs_Active_Sprint.IStatusChangeListener() {
             @Override
             public void onStatusCardClick(int position) {
-                Bottom_Sheet_MoveTo  bottom_sheet_moveTo = new Bottom_Sheet_MoveTo(backLogsInActiveSprint.get(position).getBackLogId());
-                bottom_sheet_moveTo.show(getFragmentManager(),"Bottom_Sheet_Move_To");
+                Bottom_Sheet_MoveTo bottom_sheet_moveTo = new Bottom_Sheet_MoveTo(backLogsInActiveSprint.get(position).getBackLogId());
+                bottom_sheet_moveTo.show(getFragmentManager(), "Bottom_Sheet_Move_To");
             }
         };
 
-        if (Activity_All_Companies.isCurrentUserAdmin){
+        if (Activity_All_Companies.isCurrentUserAdmin) {
             tvEndSprintNow.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -107,7 +118,7 @@ public class Fragment_Sprint1 extends Fragment {
                     builder.show();
                 }
             });
-        }else{
+        } else {
             tvEndSprintNow.setVisibility(View.GONE);
         }
 
@@ -127,12 +138,16 @@ public class Fragment_Sprint1 extends Fragment {
                             final String backLogkey = data.getKey();
                             Log.d("xxxxxxxx", "String id" + backLogkey);
                             backLogsKeys.add(backLogkey);
-                        }//Getting backlogs
+                        }
+
+                        //Getting backlogs
                         //Setting display views.
                         tvSprintHeading.setText(modelSprint.getHeading());
                         tvSprintDescription.setText(modelSprint.getDescription());
-                        tvSprintDaysLeft.setText("Ending Date: "+modelSprint.getEndDate());
-
+                        tvSprintDaysLeft.setText("Ending Date: " + modelSprint.getEndDate());
+                        //to auto end sprint
+                        endDate = modelSprint.getEndDate();
+                        Log.d("mytag", "ending date in on createView:: " + endDate);
                     }//if sprint is active sprint..
 
                 }//Finiding active sprint.
@@ -162,7 +177,7 @@ public class Fragment_Sprint1 extends Fragment {
                     if (backLogsKeys.contains(snapshot.getKey())) {
                         Model_BackLog model_backLog = snapshot.child("BackLogProfile").getValue(Model_BackLog.class);
                         backLogsInActiveSprint.add(model_backLog);
-                        mapDevelopers.put(model_backLog.getAssignee_id(),null);
+                        mapDevelopers.put(model_backLog.getAssignee_id(), null);
                     }
                 }
 
@@ -175,7 +190,7 @@ public class Fragment_Sprint1 extends Fragment {
                                 mapDevelopers.put(developer.getUid(), developer);
                             }
                         }
-                        adapterBackLogs = new Adapter_Show_BackLogs_Active_Sprint(backLogsInActiveSprint,getContext(),iStatusChangeListener);
+                        adapterBackLogs = new Adapter_Show_BackLogs_Active_Sprint(backLogsInActiveSprint, getContext(), iStatusChangeListener);
                         Adapter_Show_BackLogs_Active_Sprint.setDeveloperImages(mapDevelopers);
                         rvBackLogs.setAdapter(adapterBackLogs);
                     }
@@ -186,24 +201,66 @@ public class Fragment_Sprint1 extends Fragment {
                     }
                 });
             }
-                @Override
-                public void onCancelled (@NonNull DatabaseError databaseError){
 
-                }
-            });
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
 
     }
 
     private void changeUi(boolean sprintIsActive) {
         LinearLayout activeSprint = view.findViewById(R.id.active_sprint_container);
         LinearLayout noActiveSprint = view.findViewById(R.id.no_active_sprint_container);
-        if (sprintIsActive)
-        {   activeSprint.setVisibility(View.VISIBLE);
+        if (sprintIsActive) {
+            activeSprint.setVisibility(View.VISIBLE);
             noActiveSprint.setVisibility(View.GONE);
-        }else{
+        } else {
             activeSprint.setVisibility(View.GONE);
             noActiveSprint.setVisibility(View.VISIBLE);
         }
+    }
+
+
+    @Override
+    public void onResume() {
+        super.onResume();
+Log.d("dateee",isThereActiveSprint+" is active sprint in resume");
+Log.d("dateee",activeSprintId +" act sprint id in resume");
+        Log.d("dateeeee", calendar.get(Calendar.DAY_OF_MONTH) + "/" + (calendar.get(Calendar.MONTH) + 1) + "/" + calendar.get(Calendar.YEAR));
+        String currentDate = calendar.get(Calendar.DAY_OF_MONTH) + "/" + (calendar.get(Calendar.MONTH) + 1) + "/" + calendar.get(Calendar.YEAR);
+       Log.d("dateeee","end date in on resume  :"+endDate);
+        if(currentDate.equals(endDate)){
+     Log.d("dateee","in end date");
+            if(activeSprintId!=null){
+                Log.d("dateee","active s id "+activeSprintId);
+
+                HashMap<String, Object> map = new HashMap<String, Object>();
+                map.put("active", false);
+                map.put("status", "Completed");
+                MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).child(activeSprintId).child("SprintInfo").updateChildren(map).addOnSuccessListener(new OnSuccessListener() {
+                    @Override
+                    public void onSuccess(Object o) {
+                        Toast.makeText(getContext(), "Sprint Expired", Toast.LENGTH_SHORT).show();
+                        activeSprintId = null;
+                        isThereActiveSprint = false;
+                        changeUi(false);
+                    }
+                });
+
+
+            }
+            else {
+                Log.d("dateee","active sprint id in resume :" +activeSprintId);
+            }
+
+
+        }
+
+//if(endDate.equals())
+//
+//    }
     }
 
     @Override

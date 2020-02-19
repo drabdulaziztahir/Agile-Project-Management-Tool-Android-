@@ -29,10 +29,11 @@ public class Fragment_Sprint2 extends Fragment {
     List<Model_Sprint> sprintList;
     RecyclerView rvSprints;
     ProgressBar progressBar;
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_sprint_2,null);
+        View view = inflater.inflate(R.layout.fragment_sprint_2, null);
         rvSprints = view.findViewById(R.id.rv_all_sprints);
         progressBar = view.findViewById(R.id.progress_bar);
 
@@ -40,7 +41,22 @@ public class Fragment_Sprint2 extends Fragment {
         rvSprints.setLayoutManager(new LinearLayoutManager(getContext()));
         sprintList = new ArrayList<>();
 
-        MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).addValueEventListener(new ValueEventListener() {
+        return view;
+    }
+
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        attachListener();
+    }
+
+
+
+    private void attachListener() {
+
+
+        MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 sprintList.clear();
@@ -60,6 +76,10 @@ public class Fragment_Sprint2 extends Fragment {
 
             }
         });
-        return view;
+
+
+
+
     }
+
 }

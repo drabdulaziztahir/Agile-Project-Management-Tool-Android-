@@ -14,7 +14,15 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".Activities.Activity_Select_Image_For_Project"></activity>
+        <service
+            android:name=".FirebaseMessaging.MyFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <activity android:name=".Activities.Activity_Select_Image_For_Project" />
         <activity android:name=".Activities.Activity_All_Comments" />
         <activity android:name=".Activities.Activity_Manage_User_Requests" />
         <activity android:name=".Activities.Activity_Show_Attachment_Details" />
@@ -67,7 +75,6 @@
             </intent-filter>
         </activity>
         <activity android:name=".OnBoard.FragmentsActivity" />
-
     </application>
 
 </manifest>

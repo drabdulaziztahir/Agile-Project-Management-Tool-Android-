@@ -1,7 +1,33 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels;
 
 public class Model_Admin {
-    String uid, name, companyid , pictureId, thumbPictureId, address, contactNo, email, experience, qualification, allCompaniesIds;
+    String deviceTokenId, uid, name, companyid, pictureId, thumbPictureId, address, contactNo, email, experience, qualification, allCompaniesIds;
+
+    public Model_Admin() {
+    }
+
+    public Model_Admin(String deviceTokenId, String uid, String name, String companyid, String pictureId, String thumbPictureId, String address, String contactNo, String email, String experience, String qualification, String allCompaniesIds) {
+        this.deviceTokenId = deviceTokenId;
+        this.uid = uid;
+        this.name = name;
+        this.companyid = companyid;
+        this.pictureId = pictureId;
+        this.thumbPictureId = thumbPictureId;
+        this.address = address;
+        this.contactNo = contactNo;
+        this.email = email;
+        this.experience = experience;
+        this.qualification = qualification;
+        this.allCompaniesIds = allCompaniesIds;
+    }
+
+    public String getDeviceTokenId() {
+        return deviceTokenId;
+    }
+
+    public void setDeviceTokenId(String deviceTokenId) {
+        this.deviceTokenId = deviceTokenId;
+    }
 
     public String getUid() {
         return uid;

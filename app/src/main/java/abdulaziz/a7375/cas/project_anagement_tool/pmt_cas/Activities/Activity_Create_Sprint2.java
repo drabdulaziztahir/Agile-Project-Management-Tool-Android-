@@ -1,10 +1,16 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.app.DatePickerDialog;
+import android.app.Dialog;
+import android.content.DialogInterface;
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
@@ -19,6 +25,7 @@ import com.vivekkaushik.datepicker.OnDateSelectedListener;
 
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Locale;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Sprint;
@@ -28,7 +35,11 @@ public class Activity_Create_Sprint2 extends AppCompatActivity {
     Button btn_next2;
     boolean isStartDateSelected, isEndDateSelected;
     TextView tvStartDate, tvEndDate;
+    Calendar calendar;
     Date date;
+    DatePickerTimeline end_date_picker;
+    DatePickerTimeline start_date_picker;
+    TextView tvTextEndDate;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,8 +50,18 @@ public class Activity_Create_Sprint2 extends AppCompatActivity {
 
         tvEndDate = findViewById(R.id.textView14);
         tvStartDate = findViewById(R.id.textView13);
-        date = Calendar.getInstance().getTime();
+        tvTextEndDate = findViewById(R.id.textView12);
 
+        tvEndDate.setVisibility(View.GONE);
+        tvTextEndDate.setVisibility(View.GONE);
+
+
+        calendar = Calendar.getInstance();
+        date = calendar.getTime();
+        calendar.setTime(date);
+
+        Log.d("mytag", date + "::::");
+        Log.d("mytag", Calendar.getInstance(Locale.getDefault()).getTime() + " ::");
 
 
         btn_next2 = findViewById(R.id.btn_next2);
@@ -50,9 +71,9 @@ public class Activity_Create_Sprint2 extends AppCompatActivity {
                 if (Activity_Create_Sprint1.sprintToCreate.getStartDate() != null) {
                     if (Activity_Create_Sprint1.sprintToCreate.getEndDate() != null) {
 
-                        Intent intent  = new Intent(Activity_Create_Sprint2.this, Activity_Create_Sprint_3.class);
+                        Intent intent = new Intent(Activity_Create_Sprint2.this, Activity_Create_Sprint_3.class);
                         startActivity(intent);
-                        Log.d("zzzzzzzzzzzz","Finishing second activity");
+                        Log.d("zzzzzzzzzzzz", "Finishing second activity");
                         finish();
 
                     } else {
@@ -65,38 +86,48 @@ public class Activity_Create_Sprint2 extends AppCompatActivity {
             }
         });
 
-        DatePickerTimeline start_date_picker = findViewById(R.id.start_date_picker);
+
+        end_date_picker = findViewById(R.id.end_date_picker);
+        end_date_picker.setVisibility(View.GONE);
+        start_date_picker = findViewById(R.id.start_date_picker);
+        start_date_picker.setElevation(10);
 
         // Set a Start date (Default, 1 Jan 1970)
-        start_date_picker.setInitialDate(date.getYear(), date.getMonth(), date.getDay());
-
+        start_date_picker.setInitialDate(calendar.get(Calendar.YEAR), calendar.get(Calendar.MONTH), calendar.get(Calendar.DAY_OF_MONTH));
         // Set a date Selected Listener
         start_date_picker.setOnDateSelectedListener(new OnDateSelectedListener() {
             @Override
-            public void onDateSelected(int year, int month, int day, int dayOfWeek) {
-                tvStartDate.setText(day + "/" + month + "/" + year);
-                Activity_Create_Sprint1.sprintToCreate.setStartDate(day + "/" + month + "/" + year);
-            }
+            public void onDateSelected(final int year, final int month, final int day, int dayOfWeek) {
 
-            @Override
-            public void onDisabledDateSelected(int year, int month, int day, int dayOfWeek, boolean isDisabled) {
-                // Do Something
-            }
-        });
+                end_date_picker.setVisibility(View.GONE);
+                tvEndDate.setVisibility(View.GONE);
+                tvTextEndDate.setVisibility(View.GONE);
+
+                AlertDialog.Builder builder = new AlertDialog.Builder(Activity_Create_Sprint2.this)
+                        .setTitle("Please Confirm Start Date")
+                        .setCancelable(false)
+                        .setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+
+                                ///end_date_picker.setInitialDate(year, month, day + 1);
+                                tvStartDate.setText(day + "/" + month+1 + "/" + year);
+                                Activity_Create_Sprint1.sprintToCreate.setStartDate(day + "/" + (month+1) + "/" + year);
 
 
-        DatePickerTimeline end_date_picker = findViewById(R.id.end_date_picker);
+                                ///handling end date
+                                setupEndDate(day+1, month, year);
 
-        // Set a Start date (Default, 1 Jan 1970)
-        end_date_picker.setInitialDate(date.getYear(), date.getMonth(), date.getDay());
+                            }
+                        }).setNegativeButton("Reselect", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                dialog.dismiss();
+                            }
+                        });
+                builder.create();
+                builder.show();
 
-        // Set a date Selected Listener
-        end_date_picker.setOnDateSelectedListener(new OnDateSelectedListener() {
-            @Override
-            public void onDateSelected(int year, int month, int day, int dayOfWeek) {
-                // Do Something
-                tvEndDate.setText(day + "/" + month + "/" + year);
-                Activity_Create_Sprint1.sprintToCreate.setEndDate(day + "/" + month + "/" + year);
             }
 
             @Override
@@ -109,5 +140,53 @@ public class Activity_Create_Sprint2 extends AppCompatActivity {
 // Disable date
         //Date[] dates = {Calendar.getInstance().getTime()};
         //end_date_picker.deactivateDates(dates);
+    }
+
+    private void setupEndDate(int day, int month, int year) {
+        end_date_picker.setFocusable(false);
+        end_date_picker.setVisibility(View.VISIBLE);
+        tvEndDate.setVisibility(View.VISIBLE);
+        tvEndDate.setText("Selected Date");
+        tvTextEndDate.setVisibility(View.VISIBLE);
+        Date[] dates = {Calendar.getInstance().getTime()};
+        end_date_picker.deactivateDates(dates);
+        end_date_picker.setInitialDate(year, month, day);
+        end_date_picker.refreshDrawableState();
+
+
+        // Set a date Selected Listener
+        end_date_picker.setOnDateSelectedListener(new OnDateSelectedListener() {
+            @Override
+            public void onDateSelected(final int year, final int month, final int day, int dayOfWeek) {
+                // Do Something
+
+                AlertDialog.Builder builder = new AlertDialog.Builder(Activity_Create_Sprint2.this)
+                        .setTitle("Please Confirm End Date")
+                        .setCancelable(false)
+                        .setPositiveButton("Confirm", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                tvEndDate.setText(day + "/" + month+1 + "/" + year);
+                                Activity_Create_Sprint1.sprintToCreate.setEndDate(day + "/" + (month+1) + "/" + year);
+
+                            }
+                        })
+                        .setNegativeButton("Reselect", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(DialogInterface dialog, int which) {
+                                dialog.dismiss();
+                            }
+                        });
+                builder.create();
+                builder.show();
+
+            }
+
+            @Override
+            public void onDisabledDateSelected(int year, int month, int day, int dayOfWeek, boolean isDisabled) {
+                // Do Something
+            }
+        });
+
     }
 }

@@ -135,9 +135,9 @@ public class Activity_SignUp extends AppCompatActivity {
                 email = et_signup_email.getText().toString().trim();
                 password = et_signup_password.getText().toString().trim();
 
-                if (email.isEmpty()) {
+                if (!email.isEmpty()) {
 
-                    if (password.isEmpty()) {
+                    if (!password.isEmpty()) {
 
                         final ProgressDialog progressDialog = new ProgressDialog(Activity_SignUp.this);
                         progressDialog.setTitle("Signing up");
@@ -151,10 +151,14 @@ public class Activity_SignUp extends AppCompatActivity {
                                     //user created
                                     Toast.makeText(Activity_SignUp.this, "User added successfully", Toast.LENGTH_LONG).show();
                                     progressDialog.dismiss();
+
+                                    et_signup_email.setText("");
+                                    et_signup_email.setText("");
                                     //goTO next Process of signUp
                                     Log.d("loginException", email + " \n  " + password);
                                     Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid(), true);
                                     dialog_create_join_company.show(getSupportFragmentManager(), "Dialog_Create_Join_Company");
+
 
                                 }
                                 //user creation failed

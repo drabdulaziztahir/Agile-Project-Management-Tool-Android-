@@ -24,7 +24,7 @@ public class Model_BackLog {
     public Model_BackLog() {
     }
 
-    public Model_BackLog(String backLogId, boolean isSelected, String currentStatus,String assignee_id, String backLogName, String commentId, String description) {
+    public Model_BackLog(String backLogId, boolean isSelected, String currentStatus, String assignee_id, String backLogName, String commentId, String description) {
         this.backLogId = backLogId;
         this.isSelected = isSelected;
         this.currentStatus = currentStatus;

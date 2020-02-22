@@ -56,6 +56,7 @@ public class MainActivity extends AppCompatActivity {
         mAuth = FirebaseAuth.getInstance();
 
         Intent intent = getIntent();
+
         projectKey = intent.getStringExtra("projectKey");
         //isCurrentUserAdmin = Activity_All_Companies.isCurrentUserAdmin;
 

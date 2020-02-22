@@ -1,6 +1,7 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 
 import android.content.Context;
+import android.content.Intent;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -17,6 +18,8 @@ import java.util.HashMap;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Show_Sprint_Report;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Sprint_Create_Report;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Sprint;
@@ -27,6 +30,7 @@ public class Adapter_All_Sprints extends RecyclerView.Adapter<Adapter_All_Sprint
     private List<Model_Sprint> sprintList;
     private boolean isThereActiveSprint = Fragment_Sprint1.isThereActiveSprint;
     Context context;
+    private boolean seeingReport = false, isCurrentlyRunning = false;
 
     public Adapter_All_Sprints(List<Model_Sprint> sprintList) {
         this.sprintList = sprintList;
@@ -40,40 +44,93 @@ public class Adapter_All_Sprints extends RecyclerView.Adapter<Adapter_All_Sprint
     }
 
     @Override
-    public void onBindViewHolder(@NonNull ViewHolder_All_Sprints holder, int position) {
+    public void onBindViewHolder(@NonNull final ViewHolder_All_Sprints holder, int position) {
         final Model_Sprint sprint = sprintList.get(position);
         holder.tvSprintHeading.setText(sprint.getHeading());
         holder.tvSprintDescription.setText(sprint.getDescription());
 
-        Log.d("ccccccccccccc",sprint.getStatus()+"");
+        Log.d("ccccccccccccc", sprint.getStatus() + "");
 
-        if (sprint.getStatus().equalsIgnoreCase("ToDo")){
+        if (sprint.getStatus().equalsIgnoreCase("ToDo")) {
+            holder.btnStart.setVisibility(View.VISIBLE);
             holder.tvStatus.setText("Not started yet");
-        }
-        else if (sprint.getStatus().equalsIgnoreCase("completed")){
+            holder.btnStart.setText("Start");
+            holder.btnStart.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+
+                    if (!isThereActiveSprint) {
+                        holder.btnStart.setText("In Progress");
+                        holder.tvStatus.setText("Currently Running");
+                        startSprint(sprint.getId());
+                    } else {
+
+                        Toast.makeText(context, "Stop Previous Sprint First", Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
+
+        } else if (sprint.getStatus().equalsIgnoreCase("completed")) {
             holder.tvStatus.setText("Completed");
-            holder.btnStart.setVisibility(View.GONE);
-        }else {
+            holder.btnStart.setVisibility(View.VISIBLE);
+            //see reports here
+            holder.btnStart.setText("See Report");
+            holder.btnStart.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent intent_to_report = new Intent(context, Activity_Show_Sprint_Report.class);
+                    intent_to_report.putExtra("projectKey", MainActivity.projectKey);
+                    intent_to_report.putExtra("sprintId", sprint.getId());
+                    context.startActivity(intent_to_report);
+                }
+            });
+
+        } else {
             //is currently active
+            holder.btnStart.setVisibility(View.VISIBLE);
             holder.tvStatus.setText("Currently Running");
+            holder.btnStart.setText("In Progress");
+            holder.btnStart.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Toast.makeText(context, "A Sprint is Currently in Progress", Toast.LENGTH_SHORT).show();
+                }
+            });
             //holder.tvStatus.setBackgroundColor();
         }
-        if (isThereActiveSprint)
-            holder.btnStart.setVisibility(View.GONE);
+
+
+//      if (isThereActiveSprint)
+//      {
+//          seeingReport=true;
+//
+//      }
 
         if (!Activity_All_Companies.isCurrentUserAdmin)
             holder.btnStart.setVisibility(View.GONE);
 
-        if (!isThereActiveSprint){
-            holder.btnStart.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    String id = sprint.getId();
-                    startSprint(id);
 
-                }
-            });
-        }
+        //    if (!isThereActiveSprint) {
+//        holder.btnStart.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//
+//                if (isThereActiveSprint) {
+//
+//                } else {
+//
+//                    String id = sprint.getId();
+//                    startSprint(id);
+//
+//                }
+//
+//
+//            }
+//
+//
+//        });
+        //  }
+
     }
 
     @Override
@@ -83,7 +140,7 @@ public class Adapter_All_Sprints extends RecyclerView.Adapter<Adapter_All_Sprint
 
     class ViewHolder_All_Sprints extends RecyclerView.ViewHolder {
         TextView tvSprintHeading, tvSprintDescription, tvStatus;
-        View btnStart;
+        TextView btnStart;
 
         ViewHolder_All_Sprints(@NonNull View itemView) {
             super(itemView);
@@ -91,23 +148,22 @@ public class Adapter_All_Sprints extends RecyclerView.Adapter<Adapter_All_Sprint
             tvSprintDescription = itemView.findViewById(R.id.row_rv_sprint_description);
             tvStatus = itemView.findViewById(R.id.row_rv_sprint_status);
             btnStart = itemView.findViewById(R.id.row_rv_sprint_btn_start);
-
-
         }
     }
-    private void startSprint(String sprintId){
+
+    private void startSprint(String sprintId) {
         HashMap map = new HashMap();
         map.put("active", true);
         map.put("status", "InProgress");
 
-        Log.d("sssssssssss",sprintId+MainActivity.projectKey);
+        Log.d("sssssssssss", sprintId + MainActivity.projectKey);
         MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).child(sprintId).child("SprintInfo").updateChildren(map).addOnSuccessListener(new OnSuccessListener() {
             @Override
             public void onSuccess(Object o) {
                 Toast.makeText(context, "Sprint started.", Toast.LENGTH_SHORT).show();
                 Fragment_Sprint1.isThereActiveSprint = true;
                 isThereActiveSprint = true;
-                notifyDataSetChanged();
+              //  notifyDataSetChanged();
             }
         });
     }

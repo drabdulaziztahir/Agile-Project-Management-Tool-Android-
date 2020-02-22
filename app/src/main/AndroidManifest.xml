@@ -14,6 +14,9 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
+        <activity android:name=".Activities.Activity_Show_Sprint_Report"></activity>
+        <activity android:name=".Activities.Activity_Sprint_Create_Report" />
+
         <service
             android:name=".FirebaseMessaging.MyFirebaseMessagingService"
             android:exported="false">

@@ -86,11 +86,13 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                 @Override
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                     if (dataSnapshot.hasChildren()) {
-                        Log.d("mytag", "::: " + dataSnapshot.child("developerThumbnail").getValue().toString());
+                        Log.d("mytagjjjj", "::: " + dataSnapshot.child("developerThumbnail").getValue().toString());
+                      //  Log.d("mytagjjjj",getImage(dataSnapshot.child("developerThumbnail").getValue().toString()));
                         if (!dataSnapshot.child("developerThumbnail").getValue().toString().equals("")) {
+
                             Glide.with(context)
-                                    .load(getImage(dataSnapshot.child("developerThumbnail").getValue().toString()))
-                                    .apply(RequestOptions.placeholderOf(R.drawable.person).error(R.drawable.ic_error_outline_black_24dp))
+                                    .load(dataSnapshot.child("developerThumbnail").getValue().toString())
+                                   .apply(RequestOptions.placeholderOf(R.drawable.person).error(R.drawable.ic_error_outline_black_24dp))
                                     .into((holder.iv_assignee));
 
                         } else {

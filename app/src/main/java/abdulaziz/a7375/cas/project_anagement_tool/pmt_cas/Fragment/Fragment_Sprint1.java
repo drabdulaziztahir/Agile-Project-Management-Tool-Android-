@@ -2,6 +2,7 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -30,6 +31,7 @@ import java.util.HashMap;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Sprint_Create_Report;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Show_BackLogs_Active_Sprint;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets.Bottom_Sheet_MoveTo;
@@ -54,7 +56,7 @@ public class Fragment_Sprint1 extends Fragment {
     ProgressBar progressBar;
 
 
-  private static    String activeSprintId;
+    private static String activeSprintId;
     private static String endDate;
     Calendar calendar;
     Date date;
@@ -68,6 +70,9 @@ public class Fragment_Sprint1 extends Fragment {
         calendar = Calendar.getInstance();
         date = calendar.getTime();
         calendar.setTime(date);
+
+
+
 
         backLogsKeys = new ArrayList<>();
         mapDevelopers = new HashMap<>();
@@ -103,6 +108,13 @@ public class Fragment_Sprint1 extends Fragment {
                                     MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).child(activeSprintId).child("SprintInfo").updateChildren(map).addOnSuccessListener(new OnSuccessListener() {
                                         @Override
                                         public void onSuccess(Object o) {
+
+                                            //generate Report here
+                                            Intent intent_to_report = new Intent(getContext(), Activity_Sprint_Create_Report.class);
+                                            intent_to_report.putExtra("projectKey", MainActivity.projectKey);
+                                            intent_to_report.putExtra("sprintId", activeSprintId);
+                                            startActivity(intent_to_report);
+
                                             Toast.makeText(getContext(), "Sprint Completed.", Toast.LENGTH_SHORT).show();
                                             activeSprintId = null;
                                             isThereActiveSprint = false;
@@ -226,15 +238,16 @@ public class Fragment_Sprint1 extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-Log.d("dateee",isThereActiveSprint+" is active sprint in resume");
-Log.d("dateee",activeSprintId +" act sprint id in resume");
+
+        Log.d("dateee", isThereActiveSprint + " is active sprint in resume");
+        Log.d("dateee", activeSprintId + " act sprint id in resume");
         Log.d("dateeeee", calendar.get(Calendar.DAY_OF_MONTH) + "/" + (calendar.get(Calendar.MONTH) + 1) + "/" + calendar.get(Calendar.YEAR));
         String currentDate = calendar.get(Calendar.DAY_OF_MONTH) + "/" + (calendar.get(Calendar.MONTH) + 1) + "/" + calendar.get(Calendar.YEAR);
-       Log.d("dateeee","end date in on resume  :"+endDate);
-        if(currentDate.equals(endDate)){
-     Log.d("dateee","in end date");
-            if(activeSprintId!=null){
-                Log.d("dateee","active s id "+activeSprintId);
+        Log.d("dateeee", "end date in on resume  :" + endDate);
+        if (currentDate.equals(endDate)) {
+            Log.d("dateee", "in end date");
+            if (activeSprintId != null) {
+                Log.d("dateee", "active s id " + activeSprintId);
 
                 HashMap<String, Object> map = new HashMap<String, Object>();
                 map.put("active", false);
@@ -243,6 +256,13 @@ Log.d("dateee",activeSprintId +" act sprint id in resume");
                     @Override
                     public void onSuccess(Object o) {
                         Toast.makeText(getContext(), "Sprint Expired", Toast.LENGTH_SHORT).show();
+
+                        Intent intent_to_report = new Intent(getContext(), Activity_Sprint_Create_Report.class);
+                        intent_to_report.putExtra("projectKey", MainActivity.projectKey);
+                        intent_to_report.putExtra("sprintId", activeSprintId);
+                        startActivity(intent_to_report);
+
+
                         activeSprintId = null;
                         isThereActiveSprint = false;
                         changeUi(false);
@@ -250,9 +270,8 @@ Log.d("dateee",activeSprintId +" act sprint id in resume");
                 });
 
 
-            }
-            else {
-                Log.d("dateee","active sprint id in resume :" +activeSprintId);
+            } else {
+                Log.d("dateee", "active sprint id in resume :" + activeSprintId);
             }
 
 

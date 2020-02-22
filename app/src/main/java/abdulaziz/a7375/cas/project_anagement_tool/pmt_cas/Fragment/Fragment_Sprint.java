@@ -51,29 +51,6 @@ public class Fragment_Sprint extends Fragment implements Bottom_Sheet_MoveTo.Mov
         pagerAdapter = new SprintAdapter(getFragmentManager());
         sprintViewPager.setAdapter(pagerAdapter);
 
-//
-//        recyclerView.setHasFixedSize(true);
-//        recyclerView.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
-//        recyclerView.setAdapter(new Adapter_All_BackLogs(generateBackLogs()));
-
-//        rvTodo = view.findViewById(R.id.rc_todo_tasks);
-//        rvInProgress = view.findViewById(R.id.rc_In_Progress_tasks);
-//        rvDone = view.findViewById(R.id.rc_done_tasks);
-
-//        rvTodo.setHasFixedSize(true);
-//        rvInProgress.setHasFixedSize(true);
-//        rvDone.setHasFixedSize(true);
-//        //Setting layoutmanager
-//        rvTodo.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
-//        rvInProgress.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
-//        rvDone.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
-
-        //Setting adapter
-
-//        rvTodo.setAdapter(adapter_all_backLogs);
-//        rvInProgress.setAdapter(adapter_all_backLogs);
-//        rvDone.setAdapter(adapter_all_backLogs);
-       // rvTodo.setOnTouchListener(simple_callback);
 
         ItemTouchHelper.SimpleCallback simple_callback = new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT| ItemTouchHelper.RIGHT) {
             @Override

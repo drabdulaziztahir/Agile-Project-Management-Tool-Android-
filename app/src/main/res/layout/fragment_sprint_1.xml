@@ -61,6 +61,11 @@
 
                 <TextView
                     android:id="@+id/tv_sprint_description"
+                    android:ellipsize="marquee"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:scrollHorizontally="true"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -68,7 +73,7 @@
                     android:layout_marginEnd="16dp"
                     android:layout_marginBottom="8dp"
                     android:fontFamily="sans-serif-light"
-                    android:singleLine="false"
+                    android:singleLine="true"
                     android:text="This is the description of the sprint that is currently active."
                     android:textSize="16sp"
                     app:layout_constraintBottom_toTopOf="@+id/tv_sprint_days_left"

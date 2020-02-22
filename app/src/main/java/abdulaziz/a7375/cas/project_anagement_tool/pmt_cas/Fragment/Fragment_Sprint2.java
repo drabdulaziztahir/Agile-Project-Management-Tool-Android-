@@ -63,8 +63,10 @@ public class Fragment_Sprint2 extends Fragment {
                 progressBar.setVisibility(View.GONE);
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()){
                     Model_Sprint sprint = snapshot.child("SprintInfo").getValue(Model_Sprint.class);
+
                     sprint.getId();
                     sprint.getHeading();
+
                     sprintList.add(sprint);
                 }
                 Adapter_All_Sprints adapter = new Adapter_All_Sprints(sprintList);

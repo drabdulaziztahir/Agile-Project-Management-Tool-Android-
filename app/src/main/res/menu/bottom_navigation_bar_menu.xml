@@ -5,5 +5,5 @@
     <item android:title="Sprint" android:id="@+id/item_sprint" android:icon="@drawable/sprint"/>
     <item android:title="Developers" android:id="@+id/item_developers" android:icon="@drawable/ic_all_developers" />
     <item android:title="Project" android:id="@+id/item_project" android:icon="@drawable/ic_project"/>
-    <item android:title="Account"  android:id="@+id/item_account" android:icon="@drawable/person"/>
+    <item android:title="Account"  android:id="@+id/item_account" android:icon="@drawable/ic_person_outline_black_24dp"/>
 </menu>

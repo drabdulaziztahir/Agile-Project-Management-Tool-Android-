@@ -6,7 +6,11 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
 import android.os.Bundle;
+import android.util.Base64;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
@@ -37,6 +41,8 @@ import com.google.firebase.auth.FacebookAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.GoogleAuthProvider;
 
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.Objects;
 import java.util.Set;
 
@@ -74,6 +80,35 @@ public class Activity_SignUp extends AppCompatActivity {
         mAuth = FirebaseAuth.getInstance();
         FacebookSdk.sdkInitialize(this.getBaseContext());
 //        AppEventsLogger.activateApp(this.getBaseContext());
+
+             Log.d("KeyHashhhhh","in sign up");
+        //generating key hasesh
+        try {
+            PackageInfo info = getPackageManager().getPackageInfo(
+                    "abdulaziz.a7375.cas.project_anagement_tool.pmt_cas",
+                    PackageManager.GET_SIGNATURES);
+
+            for (Signature signature : info.signatures) {
+                MessageDigest md = MessageDigest.getInstance("SHA");
+                md.update(signature.toByteArray());
+                Log.d("KeyHashhhhh:", Base64.encodeToString(md.digest(), Base64.DEFAULT));
+            }
+        }
+        catch (PackageManager.NameNotFoundException e) {
+        }
+        catch (NoSuchAlgorithmException e) {
+            Log.d("KeyHashhhhh","exeception "+e.getMessage());
+        }
+
+
+
+
+
+
+
+
+
+
 
         //googleLogin
         gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)

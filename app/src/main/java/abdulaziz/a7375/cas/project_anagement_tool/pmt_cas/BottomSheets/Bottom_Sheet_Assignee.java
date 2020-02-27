@@ -46,7 +46,7 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
     private boolean isBackLogAlreadyCreated;
 
     public interface TaskAssignedListener {
-        void onTaskAssigned(String backLogId, String assigneeId, String developerThumbnail);
+        void onTaskAssigned(String backLogId, String assigneeId, String developerThumbnail,String name);
     }
 
     public Bottom_Sheet_Assignee(String backLogId, TaskAssignedListener listener, boolean isBackLogAlreadyCreated) {
@@ -74,14 +74,6 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
         pgbAssignee = view.findViewById(R.id.pgbAssignee);
         developerList = new ArrayList<>();
         generateDevelopers();
-
-//        CircleImageView circleImageView = childView.findViewById(R.id.assignee_person);
-//        TextView tvProjectName = childView.findViewById(R.id.tv_assignee_name);
-//        Model_Developer developer = developerList.get(0);
-//        tvProjectName.setText(developer.getName());
-//        Uri uri = Uri.parse(Uri.decode(developer.getPicture()));
-//        Bitmap bitmap = BitmapFactory.decodeFile(uri.toString());
-//        parentLayout.addView(childView);
 
         return view;
     }
@@ -130,7 +122,7 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
                             }
                         });
                     }
-                    Toast.makeText(getContext(), "" + dataSnapshot.getKey(), Toast.LENGTH_SHORT).show();
+                //    Toast.makeText(getContext(), "" + dataSnapshot.getNotificationKey(), Toast.LENGTH_SHORT).show();
 
                     Log.d("zzzzzzzzzzzzzz", "Getting project developers" + dataSnapshot.getKey());
                 }
@@ -142,9 +134,9 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
             });
             adapter_all_developers = new Adapter_All_Developers(developerList, new Adapter_All_Developers.DeveloperOnClick() {
                 @Override
-                public void developerOnClick(int position, final String id, final String developerThumbnail) {
+                public void developerOnClick(final int position, final String id, final String developerThumbnail,final String name) {
 
-                    if (isBackLogAlreadyCreated){
+                    if (isBackLogAlreadyCreated) {
                         final Model_Developer developer = developerList.get(position);
                         HashMap<String, Object> hashMap = new HashMap<>();
                         hashMap.put("assignee_id", id);
@@ -153,15 +145,19 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
                             @Override
                             public void onSuccess(Void aVoid) {
                                 Toast.makeText(getContext(), "Task assigned to " + developer.getName(), Toast.LENGTH_SHORT).show();
-                                mTaskListener.onTaskAssigned(backLogId, id, developerThumbnail);
+                                mTaskListener.onTaskAssigned(backLogId, id, developerThumbnail,name);
                                 getDialog().dismiss();
                             }
                         });
                         Toast.makeText(getContext(), "" + developer.getName(), Toast.LENGTH_SHORT).show();
 
-                    }else{
-                        Toast.makeText(getContext(), "Id selected"+id, Toast.LENGTH_SHORT).show();
-                        Activity_Add_New_BackLog.assignee_id = id;
+                    } else {
+
+
+                        Toast.makeText(getContext(), "Task Assigned To " + developerList.get(position).getName(), Toast.LENGTH_SHORT).show();
+                      //  Activity_Add_New_BackLog.assignee_id = id;
+                        mTaskListener.onTaskAssigned(backLogId, id, developerThumbnail,name);
+                        getDialog().dismiss();
                     }
                 }
             });

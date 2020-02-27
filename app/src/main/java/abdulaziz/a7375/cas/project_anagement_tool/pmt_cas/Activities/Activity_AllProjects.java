@@ -54,7 +54,6 @@ public class Activity_AllProjects extends AppCompatActivity {
     List<Model_Project> all_projects_modelsList;
     Adapter_All_Projects adapter_all_projects;
     DatabaseReference mRef;
-    public static String companyKey;
     ///firestorge
     private StorageReference firebaseStorage;
     public static String projectPushKey;           ///used to update to create a project and its image for updation and creation
@@ -68,6 +67,9 @@ public class Activity_AllProjects extends AppCompatActivity {
     DatabaseReference reference;
     int selectedImage = 0;
 
+    public static String companyKey;
+    public static String companyName;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -80,6 +82,7 @@ public class Activity_AllProjects extends AppCompatActivity {
 
         Intent intent = getIntent();
         companyKey = intent.getStringExtra("companyKey");
+        companyName = intent.getStringExtra("CompanyName");
 
         //firebase
         mRef = MyFireBase.ROOT_REFERENCE;

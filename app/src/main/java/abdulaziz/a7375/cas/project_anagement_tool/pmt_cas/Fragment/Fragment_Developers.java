@@ -75,7 +75,7 @@ public class Fragment_Developers extends Fragment {
         recyclerView.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
         adapterAllDevelopers = new Adapter_All_Developers(list, new Adapter_All_Developers.DeveloperOnClick() {
             @Override
-            public void developerOnClick(int position, String id, String developerThumbnail) {
+            public void developerOnClick(int position, String id, String developerThumbnail,String name) {
                 //Model_Developer developer= list.get
                 Intent intent = new Intent(getContext(), Activity_Show_Developer_Detail.class);
                 intent.putExtra("Uid", id);

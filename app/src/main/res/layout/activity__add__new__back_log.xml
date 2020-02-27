@@ -52,7 +52,7 @@
 
                             <EditText
                                 android:id="@+id/backlog_name_add_new_bl"
-                                android:layout_width="wrap_content"
+                                android:layout_width="100dp"
                                 android:layout_height="wrap_content"
                                 android:hint="Title"
                                 android:textSize="16sp"
@@ -74,10 +74,10 @@
                         </LinearLayout>
 
                         <LinearLayout
-
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            android:weightSum="10">
 
                             <de.hdodenhof.circleimageview.CircleImageView
                                 android:id="@+id/iv_act_add_new_Bl"
@@ -85,6 +85,7 @@
                                 android:layout_height="80dp"
                                 android:layout_gravity="end"
                                 android:layout_marginBottom="5dp"
+                                android:layout_weight="7"
                                 android:src="@drawable/person"
                                 app:civ_border_width="4dp" />
 
@@ -92,6 +93,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center"
+                                android:layout_weight="2"
                                 android:text="    Task Assigned To: "
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
@@ -101,6 +103,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_gravity="center|end"
+                                android:layout_weight="2"
                                 android:text="No One" />
 
 

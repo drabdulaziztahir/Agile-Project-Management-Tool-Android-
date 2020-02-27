@@ -15,4 +15,9 @@
         android:id="@+id/logOut"
         android:title="Log out" />
 
+    <item
+        android:title="notifications"
+        android:id="@+id/notificationsItemm"
+        app:actionLayout="@layout/view_alertsbadge"
+        app:showAsAction="ifRoom" />
 </menu>

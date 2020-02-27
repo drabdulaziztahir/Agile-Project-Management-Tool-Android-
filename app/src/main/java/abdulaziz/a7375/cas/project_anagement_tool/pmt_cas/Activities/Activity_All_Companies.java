@@ -77,20 +77,25 @@ public class Activity_All_Companies extends AppCompatActivity {
         mAuth = FirebaseAuth.getInstance();
         rvShowCompanies.setHasFixedSize(true);
         rvShowCompanies.setLayoutManager(new LinearLayoutManager(this));
-        
+
         SharedPreferences preferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Activity_All_Companies.MODE_PRIVATE);
         isCurrentUserAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
-        isCurrentUserSubAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin),false);
+        isCurrentUserSubAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin), false);
         currentUserKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null);
 
-        if (currentUserKey == null){
+        if (currentUserKey == null) {
             Intent intent = getIntent();
             currentUserKey = intent.getStringExtra("CurrentUserKey");
-            isCurrentUserSubAdmin = intent.getBooleanExtra("IsCurrentUserSubAdmin",false);
-
-
+            isCurrentUserSubAdmin = intent.getBooleanExtra("IsCurrentUserSubAdmin", false);
         }
-        Log.d("ggggggggggggg","Getting Current user..if it is admin"+isCurrentUserAdmin+"Is current user SubAdmin.."+isCurrentUserSubAdmin);
+
+
+        Log.d("mytaggg", currentUserKey + " ::::from shared ref");
+        Log.d("mytaggg", FirebaseAuth.getInstance().getUid() + ":::::by auth");
+        //currentUserKey = FirebaseAuth.getInstance().getUid();
+
+
+        Log.d("ggggggggggggg", "Getting Current user..if it is admin" + isCurrentUserAdmin + "Is current user SubAdmin.." + isCurrentUserSubAdmin);
         if (isCurrentUserAdmin) {
             fabCreateNewCompany.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -98,19 +103,14 @@ public class Activity_All_Companies extends AppCompatActivity {
                     startActivityForResult(new Intent(Activity_All_Companies.this, Activity_Create_Company.class), CREATE_COMPANY_REQUEST);
                 }
             });
-        }else if (isCurrentUserSubAdmin){
+        } else if (isCurrentUserSubAdmin) {
             fabCreateNewCompany.hide();
-        }
-        else{
+        } else {
             fabCreateNewCompany.hide();
         }
         //Setting adapter
-    }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        //companyList = getAllCompanies();
+
         getFilteredCompanies();
     }
 
@@ -221,7 +221,7 @@ public class Activity_All_Companies extends AppCompatActivity {
                     //isCurrentUserAdmin
                     if (isCurrentUserAdmin) {
                         //Matching Admins....
-                        Log.d("aaaaaaaaaaaaaaaShoW", "isCurrentUserAdmin" + isCurrentUserAdmin);
+                        Log.d("aaaaaaaaaaaaaaaShoW", "isCurrentUserAdmin " + isCurrentUserAdmin);
                         String adminId = company.getAdminId();
                         if (!currentUserKey.isEmpty()) {
 
@@ -236,11 +236,11 @@ public class Activity_All_Companies extends AppCompatActivity {
                         } else {
                             Toast.makeText(Activity_All_Companies.this, "Current User Key not found", Toast.LENGTH_SHORT).show();
                         }
-                    }else if (isCurrentUserSubAdmin){
+                    } else if (isCurrentUserSubAdmin) {
                         //Checking for sub admins..
-                        for (DataSnapshot snapshot1 : snapshot.child("SubAdmins").getChildren()){
+                        for (DataSnapshot snapshot1 : snapshot.child("SubAdmins").getChildren()) {
                             String str = snapshot1.getKey();
-                            if (currentUserKey.equals(str)){
+                            if (currentUserKey.equals(str)) {
                                 if (snapshot1.getValue().equals("Added")) {
 
                                     companyList.add(company);
@@ -251,29 +251,34 @@ public class Activity_All_Companies extends AppCompatActivity {
                             }
 
                         }
-                    }else {
+                    } else {
                         //Check developers....
                         Log.d("pppppppppp", "I'm a developer");
-                        for (DataSnapshot snapshot1 : snapshot.child("Developers").getChildren()) {
-                            Log.d("pppppppppp", "Snapshot" + snapshot1.toString());
-                            String str = snapshot1.getKey();
-                            if (currentUserKey.equals(str)) {
-                                Log.d("pppppppppp", "Snapshot maching with devName" + snapshot1.toString());
-                                if (snapshot1.getValue().equals("Added")) {
+                        if (snapshot.hasChild("Developers")) {//  solution for the error of null object ref
+                            for (DataSnapshot snapshot1 : snapshot.child("Developers").getChildren()) {
+                                Log.d("pppppp", "snapsht children " + snapshot1);
+                                Log.d("pppppppppp", "Snapshot:::" + snapshot1.toString());
+                                String str = snapshot1.getKey();
+                                if (currentUserKey.equals(str)) {     //error because abhi developer node bn rhi hoti h or hum us sy phly usko check krny lgty hain ...
+                                    Log.d("pppppppppp", "Snapshot maching with devName" + snapshot1.toString());
+                                    if (snapshot1.getValue().equals("Added")) {
 
-                                    companyList.add(company);
-                                    if (adapterRvCompanies != null) {
-                                        adapterRvCompanies.notifyDataSetChanged();
+                                        companyList.add(company);
+                                        if (adapterRvCompanies != null) {
+                                            adapterRvCompanies.notifyDataSetChanged();
+                                        }
                                     }
                                 }
+
+
                             }
                         }
                     }
                 }
                 if (companyList.size() == 0) {
-                    if (isCurrentUserAdmin){
+                    if (isCurrentUserAdmin) {
                         Toast.makeText(Activity_All_Companies.this, "You have no Company.", Toast.LENGTH_SHORT).show();
-                    }else {
+                    } else {
                         Toast.makeText(Activity_All_Companies.this, "You are not selected for any Company.", Toast.LENGTH_SHORT).show();
                     }
                 }
@@ -320,10 +325,10 @@ public class Activity_All_Companies extends AppCompatActivity {
                 SharedPreferences.Editor editor = sharedPreferences.edit();
                 editor.putBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), false);
                 editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
-                editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin),false);
-                editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting),false);
-                editor.putString(getString(R.string.Shared_Preferences_Key_Developer_Waiting_CompanyId),null);
-                editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_UserName),null);
+                editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin), false);
+                editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Developer_Waiting), false);
+                editor.putString(getString(R.string.Shared_Preferences_Key_Developer_Waiting_CompanyId), null);
+                editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_UserName), null);
                 editor.apply();
                 isCurrentUserSubAdmin = false;
                 isCurrentUserAdmin = false;
@@ -340,5 +345,12 @@ public class Activity_All_Companies extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         MyFireBase.COMPANY_REFERENCE.removeEventListener(valueEventListener);
+    }
+
+    public void goTOTestNotificatoin(View view) {
+        Intent intent = new Intent(Activity_All_Companies.this, TestToSendPushNotificaton.class);
+        startActivity(intent);
+
+
     }
 }

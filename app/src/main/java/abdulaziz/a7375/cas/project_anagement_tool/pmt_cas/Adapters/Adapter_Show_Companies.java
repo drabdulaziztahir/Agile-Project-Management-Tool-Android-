@@ -81,6 +81,7 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
                     public void onClick(View v) {
                         Intent intent = new Intent(context, Activity_Manage_User_Requests.class);
                         intent.putExtra("CompanyKey", companyList.get(getAdapterPosition()).getDomainUnique());
+                        intent.putExtra("CompanyName",companyList.get(getAdapterPosition()).getName());
                         context.startActivity(intent);
                     }
                 });
@@ -94,6 +95,7 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
                     Intent intent = new Intent(context, Activity_AllProjects.class);
                     intent.putExtra("companyKey", companyList.get(getAdapterPosition()).getDomainUnique());
                     intent.putExtra("adminKey", companyList.get(getAdapterPosition()).getAdminId());
+                    intent.putExtra("CompanyName",companyList.get(getAdapterPosition()).getName());
                     if (Activity_All_Companies.isCurrentUserSubAdmin){
                         Activity_All_Companies.isCurrentUserAdmin = true;
                     }
@@ -108,9 +110,9 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
         public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
             menu.setHeaderTitle("chose action");
             menu.add(getAdapterPosition(), 0, getAdapterPosition(), "Delete");
-            menu.add(getAdapterPosition(), 1, getAdapterPosition(), "Update");
-            menu.add(getAdapterPosition(), 2, getAdapterPosition(), "Cancel");
-            //menu.add(getAdapterPosition(), 3, getAdapterPosition(), "Manage Requests");
+//            menu.add(getAdapterPosition(), 1, getAdapterPosition(), "Update");
+//            menu.add(getAdapterPosition(), 2, getAdapterPosition(), "Cancel");
+//            //menu.add(getAdapterPosition(), 3, getAdapterPosition(), "Manage Requests");
         }
     }
 }

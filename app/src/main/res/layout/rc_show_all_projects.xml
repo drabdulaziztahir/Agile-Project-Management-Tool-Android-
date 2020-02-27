@@ -19,7 +19,7 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/project_container"
             android:layout_width="match_parent"
-            android:layout_height="150dp"
+            android:layout_height="wrap_content"
             android:padding="5dp"
             >
 
@@ -79,6 +79,12 @@
 
 
             <TextView
+                android:ellipsize="marquee"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:scrollHorizontally="true"
+
                 android:id="@+id/tv_project_descriptionAllProject"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

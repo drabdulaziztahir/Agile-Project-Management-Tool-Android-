@@ -16,8 +16,11 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.iid.FirebaseInstanceId;
 import com.google.firebase.iid.InstanceIdResult;
 
@@ -29,11 +32,12 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Admin;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Sub_Admin;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FirebaseMessaging.PushNotification;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_SignUp_Step2 extends AppCompatActivity {
     private String userPrimaryKey, username, devSelectedCompanyName, devSelectedCompanyId;
-    private String deviceTokenId;
+
     private boolean isAdmin, isSubAdmin;
     EditText etGetUsername;
     SharedPreferences sharedPreferences;
@@ -45,7 +49,7 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
         setContentView(R.layout.activity__sign_up__step2);
 
         Button btnSetUsername = findViewById(R.id.btn_set_username);
-        final Intent intent = getIntent();
+        Intent intent = getIntent();
         userPrimaryKey = intent.getStringExtra("UserPrimaryKey");
 
         isAdmin = intent.getBooleanExtra("IsAdmin", false);
@@ -60,7 +64,7 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
         sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
 
         etGetUsername = findViewById(R.id.et_username_signup);
-
+        Log.d("mytagg", userPrimaryKey);
         btnSetUsername.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -76,7 +80,6 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
                         admin.setUid(userPrimaryKey);
 
                         if (userPrimaryKey != null) {
-
 
                             ///setting token
                             generateAndUpdateTokenForUser(dbref, userPrimaryKey);
@@ -173,12 +176,17 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
                                                             Log.d("ggggggggggg", "Putting key in pref" + userPrimaryKey);
                                                             editor.putString(getString(R.string.Shared_Preferences_Key_Get_Current_User), userPrimaryKey);
                                                             editor.commit();
+
+                                                            //////////////////////////////////////////sending notification to Company owner///////////////////////
+                                                            initializeNotificationByDeveloperToOwner(username, devSelectedCompanyId);
+
+
                                                             Intent intent1 = new Intent(Activity_SignUp_Step2.this, Activity_Developer_Approval.class);
                                                             intent1.putExtra("CompanyName", devSelectedCompanyName);
                                                             intent1.putExtra("CompanyId", devSelectedCompanyId);
                                                             intent1.putExtra("RequestedDeveloperId", userPrimaryKey);
                                                             startActivity(intent1);
-                                                            finish();
+                                                            //  finish();
                                                         } else {
                                                             Toast.makeText(Activity_SignUp_Step2.this, "Error." + task.getException(), Toast.LENGTH_LONG).show();
                                                         }
@@ -204,6 +212,103 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
     }//On create.
 
 
+    //sending notification to company owner by  developer
+    private void initializeNotificationByDeveloperToOwner(final String username, final String devSelectedCompanyId) {
+        //get company owner device toke first
+
+        //company Admin is
+        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Company").child(devSelectedCompanyId).child("CompanyDetails").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+
+
+                if (dataSnapshot.hasChildren()) {
+                    String adminKey = dataSnapshot.child("adminId").getValue(String.class);
+                    String companyName = dataSnapshot.child("name").getValue(String.class);
+                    prepareNotificationByDeveloperToOwner(username, userPrimaryKey, devSelectedCompanyId, companyName, adminKey);
+
+                }
+
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+
+
+    }
+
+    private void prepareNotificationByDeveloperToOwner(final String username, final String userKey, final String CompanyKey, final String companyName, String adminKey) {
+        //get token key of admin then send notification along
+        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Users").child("Admins").child(adminKey).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+
+                if (dataSnapshot.hasChildren()) {
+                    String admin_device_token = dataSnapshot.child("deviceTokenId").getValue(String.class);
+                    String amdin_name = dataSnapshot.child("name").getValue(String.class);
+
+                    sendNotificationByDeveloperToOwner(username, userKey, CompanyKey, companyName, amdin_name, admin_device_token);
+
+
+                }
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+
+
+    }
+
+
+    ///sendig notification finally to owner and saving it notification node
+    private void sendNotificationByDeveloperToOwner(String username, String userKey, final String companyKey, final String companyName, String amdin_name, String admin_device_token) {
+        String titleOfNotification = "COMPANY JOIN REQUEST";
+        String msgBody = username + "sent you request to join company " + companyName;
+
+        PushNotification.sendPushNotificationByandTo(titleOfNotification, msgBody, admin_device_token);
+
+        //create notifications node in firebase
+        DatabaseReference ref = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey);
+        String notificationPushId = ref.push().getKey();
+
+        Map<String, Object> map = new HashMap<>();
+        map.put("title", titleOfNotification);
+        map.put("body", msgBody);
+        map.put("flag", "requested");
+        map.put("NotificationKey", notificationPushId);
+        map.put("fromKey", userKey);
+
+        Log.d("cooooooooooo", companyKey);
+
+//        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Company").child(companyKey).child("Notifications").child("JoinRequests").child(userKey)
+
+        ref.child(notificationPushId).updateChildren(map).addOnCompleteListener(new OnCompleteListener() {
+            @Override
+            public void onComplete(@NonNull Task task) {
+                if (task.isSuccessful()) {
+
+                    Toast.makeText(Activity_SignUp_Step2.this, "Notification Sent To Owner of " + companyName, Toast.LENGTH_SHORT).show();
+
+                } else {
+
+                    Toast.makeText(Activity_SignUp_Step2.this, "Unable To send Notification to Owener of " + companyName, Toast.LENGTH_SHORT).show();
+
+                }
+            }
+        });
+
+
+    }
+
+
     //token generation and saving in database
     private void generateAndUpdateTokenForUser(final DatabaseReference dbref, final String userPrimaryKey) {
 
@@ -225,7 +330,7 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
                     dbref.child(userPrimaryKey).updateChildren(tokenMap).addOnCompleteListener(new OnCompleteListener<Void>() {
                         @Override
                         public void onComplete(@NonNull Task<Void> task) {
-                       Log.d("mytag","token updated too "+token);
+                            Log.d("mytag", "token updated too " + token);
                         }
                     });
 

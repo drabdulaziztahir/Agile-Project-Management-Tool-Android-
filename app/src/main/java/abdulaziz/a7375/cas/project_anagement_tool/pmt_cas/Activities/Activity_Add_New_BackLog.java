@@ -15,7 +15,6 @@ import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -26,6 +25,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.airbnb.lottie.LottieAnimationView;
+import com.bumptech.glide.Glide;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
@@ -35,6 +35,7 @@ import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
@@ -51,6 +52,7 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Sub_B
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets.Bottom_Sheet_Assignee;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets.Bottom_Sheet_Attachment;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_sub_back_logs;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FirebaseMessaging.PushNotification;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_Add_New_BackLog extends AppCompatActivity implements Bottom_Sheet_Assignee.ItemClickListener, Bottom_Sheet_Attachment.ItemAttachmentClickListener {
@@ -73,7 +75,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
 
     EditText etBackLogName, etBackLogDescription;
 
-    TextView tvStatus, tvCommentBy, tvAddNewAttchMent, tvAddNewComment;
+    TextView tvStatus, tvAddNewAttchMent, tvTaskAssignedToActBlDetail;
 
     ImageView ivAssigne;
 
@@ -83,7 +85,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
     public static String downloadUrlForImage;
     Bottom_Sheet_Assignee bottomSheetAssignee;
     ProgressDialog progressDialog;
-    public static String assignee_id;
+    private static String assignee_id;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -204,22 +206,13 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
 
                         if (assignee_id != null) {
 
+
                             progressDialog.create();
                             progressDialog.setCancelable(false);
                             progressDialog.show();
                             progressDialog.setMessage("please wait Uploading");
                             //    ProgressDialog.show(Activity_Add_New_BackLog.this,"please wait","uploading Images",false,false);
 
-                            //uploading sub Tasks First
-                            progressDialog.setMessage("uploading SubBackLog");
-                            uploadSubTasks(model_sub_back_logsList);
-
-                            //updating node for  AttachMents
-                            progressDialog.setMessage("uploading Attachments");
-                            generataMetaDataOfImageUpload();
-
-                            //create comments node and add initial comment
-                            progressDialog.setMessage("uploading Comments");
 
                             //updating node for backLog Profile
                             progressDialog.setMessage("uploading backLog Profile");
@@ -231,23 +224,37 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                             backLogProfileMap.put("currentStatus", "Todo");
                             backLogProfileMap.put("backLogName", etBackLogName.getText().toString());
                             backLogProfileMap.put("description", etBackLogDescription.getText().toString());
-
-                            Log.d("downloadurlll", Thread.currentThread().getName() + "");
-
                             mRef.child("BackLogs").child(projectKey).child(backLogKey).child("BackLogProfile").updateChildren(backLogProfileMap).addOnCompleteListener(new OnCompleteListener<Void>() {
                                 @Override
                                 public void onComplete(@NonNull Task<Void> task) {
                                     if (task.isSuccessful()) {
-                                        Toast.makeText(Activity_Add_New_BackLog.this, "backLog added successfull", Toast.LENGTH_SHORT).show();
+                                        Toast.makeText(Activity_Add_New_BackLog.this, "backLog added successful", Toast.LENGTH_SHORT).show();
                                         //   Fragment_BackLogs.backLogsList.add(model_backLog);
                                         // Fragment_BackLogs.mBackLogAdapter.notifyDataSetChanged();
                                         Log.d("downloadurlll", "upload db finished");
                                         progressDialog.setMessage("task created");
                                         progressDialog.dismiss();
-                                        assignee_id = null;
+                                        //finish();
+
+                                        //uploading sub Tasks First
+                                        if (model_sub_back_logsList.size() != 0) {
+                                            progressDialog.setMessage("uploading SubBackLog");
+                                            uploadSubTasks(model_sub_back_logsList);
+                                        }
+
+                                        //updating node for  AttachMents
+                                        if (attachMentList.size() != 0) {
+                                            progressDialog.setMessage("uploading Attachments");
+                                            generataMetaDataOfImageUpload();
+                                        }
+
+
+                                        InitsendNotificationToAssigne(etBackLogName.getText().toString(), assignee_id, projectKey, MainActivity.currentCompanyKey);
+                                        //  assignee_id = null;
+
                                         finish();
                                     } else {
-                                        Toast.makeText(Activity_Add_New_BackLog.this, "backLogAdded failed: " + task.getException().getLocalizedMessage(), Toast.LENGTH_SHORT).show();
+                                        Toast.makeText(Activity_Add_New_BackLog.this, "backLogAdded failed: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
                                         progressDialog.setMessage("task creation failed");
                                         progressDialog.setCancelable(true);
                                     }
@@ -278,16 +285,133 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
 
         bottomSheetAssignee = new Bottom_Sheet_Assignee(backLogKey, new Bottom_Sheet_Assignee.TaskAssignedListener() {
             @Override
-            public void onTaskAssigned(String backLogKey, String assigneeId, String developerThumbnail) {
-
+            public void onTaskAssigned(String backLogKey, String assigneeId, String developerThumbnail, String name) {
+                assignee_id = assigneeId;
+                tvTaskAssignedToActBlDetail.setText(name);
+                if (!developerThumbnail.isEmpty()) {
+                    Glide.with(Activity_Add_New_BackLog.this)
+                            .load(developerThumbnail)
+                            .into(ivAssigne);
+                } else {
+                    ivAssigne.setImageResource(R.drawable.ic_person);
+                }
             }
         }, false);
     }
 
 
+    //sending notification to Assigne that he got assigned a task
+    private void InitsendNotificationToAssigne(final String backLogName, final String assignee_id, final String projectKey, final String currentCompanyKey) {
+
+        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Projects").child(currentCompanyKey).child(projectKey).child("projectName").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+
+
+                String projectName = dataSnapshot.getValue(String.class);
+                if (!projectKey.isEmpty()) {
+                    prepareSendNotificationToAssigne(backLogName, assignee_id, projectName, currentCompanyKey);
+                }
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+
+
+    }
+
+    private void prepareSendNotificationToAssigne(final String backLogName, final String assignee_id, final String projectName, String currentCompanyKey) {
+
+        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Company").child(currentCompanyKey).child("CompanyDetails").child("name").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+
+                String companyName = dataSnapshot.getValue(String.class);
+                if (!companyName.isEmpty()) {
+
+                    sendNotificationToAssignee(backLogName, projectName, companyName, assignee_id);
+                }
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+
+
+    }
+
+
+    //sending notification finally to assignee
+    private void sendNotificationToAssignee(final String backLogName, final String projectName, final String companyName, final String assignee_id) {
+
+        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Users").child("Developers").child(assignee_id).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+
+                String assigneName;
+                final String assgineToken;
+
+                if (dataSnapshot.hasChildren()) {
+                    Log.d("sendnotiToAssigne", dataSnapshot + "");
+                    assigneName = dataSnapshot.child("name").getValue(String.class);
+                    assgineToken = dataSnapshot.child("deviceTokenId").getValue(String.class);
+
+                    if (!assgineToken.isEmpty()) {
+
+                        final String title = "BACKLOG ASSIGNED";
+                        final String body = "hi," + assigneName + " you were assigned backlog of project " + projectName + " in a company " + companyName;
+
+                        //create notifications in notification nodes
+                        DatabaseReference developerNotificationRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Users").child("Developers").child(assignee_id);
+                        String notificationId = developerNotificationRef.push().getKey();
+                        Map<String, Object> map = new HashMap<String, Object>();
+                        map.put("title", title);
+                        map.put("body", body);
+                        map.put("flag", false);
+                        map.put("NotificationKey", notificationId);
+
+                        assert notificationId != null;
+                        developerNotificationRef.child(notificationId).updateChildren(map).addOnCompleteListener(new OnCompleteListener() {
+                            @Override
+                            public void onComplete(@NonNull Task task) {
+                                if (task.isSuccessful()) {
+
+                                    PushNotification.sendPushNotificationByandTo(title, body, assgineToken);
+
+
+                                } else {
+
+                                    Toast.makeText(Activity_Add_New_BackLog.this, "Sending Notification Failed", Toast.LENGTH_SHORT).show();
+                                }
+                            }
+                        });
+
+                    }
+
+                }
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+
+
+    }
+
+
     private void uploadSubTasks(List<Model_sub_back_logs> model_sub_back_logsList) {
 
-        Log.d("mytag", "static subBl list size::: " + model_sub_back_logsList + "");
+        Log.d("mytag", "static subBl list size::: " + model_sub_back_logsList.size() + "");
         Log.d("mytag", "uploading subBAckLogs via create new backLog");
 
         for (Model_sub_back_logs subBackLogs : model_sub_back_logsList) {
@@ -364,6 +488,8 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         nothing_to_show = findViewById(R.id.lottie_nothing_to_show_act_add_newBl);
         rv_attachment_list = findViewById(R.id.rv_attachments_list__add_new_bl);
         rv_Sub_Bl = findViewById(R.id.rv_subtasks__add_new_bl);
+
+        tvTaskAssignedToActBlDetail = findViewById(R.id.tvTaskAssignedToActBlDetail);
     }
 
     private List<Model_sub_back_logs> generateDate() {

@@ -13,20 +13,26 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Manage_Developer_Requests;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Sub_Admin;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_User_Request;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FirebaseMessaging.PushNotification;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_Manage_User_Requests extends AppCompatActivity {
@@ -37,7 +43,7 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
     Adapter_Manage_Developer_Requests adapter;
     Button btnDone;
     ProgressBar progressBar;
-    String companyKey;
+    String companyKey, companyName;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,6 +52,7 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
 
         Intent intent = getIntent();
         companyKey = intent.getStringExtra("CompanyKey");
+        companyName = intent.getStringExtra("CompanyName");
 
         rvManageDeveloper = findViewById(R.id.rv_manage_developers);
         btnDone = findViewById(R.id.btn_done);
@@ -64,6 +71,8 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
                     @Override
                     public void onSuccess(Void aVoid) {
                         Toast.makeText(Activity_Manage_User_Requests.this, modelUserRequest.getName() + " Added to Company", Toast.LENGTH_SHORT).show();
+
+                        updateNotification(companyKey, modelUserRequest.getUid(), true);
                         getRequests();
                     }
                 });
@@ -75,7 +84,8 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
                 dbref.setValue("Rejected").addOnSuccessListener(new OnSuccessListener<Void>() {
                     @Override
                     public void onSuccess(Void aVoid) {
-                        Toast.makeText(Activity_Manage_User_Requests.this, modelUserRequest.getName() + " Added to Company", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(Activity_Manage_User_Requests.this, modelUserRequest.getName() + "Rejected Company", Toast.LENGTH_SHORT).show();
+                        updateNotification(companyKey, modelUserRequest.getUid(), false);
                         getRequests();
                     }
                 });
@@ -87,6 +97,97 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 finish();
+            }
+        });
+
+    }
+
+    private void updateNotification(final String companyKey, final String uid, final boolean isAccepted) {
+
+        final DatabaseReference reference = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey);
+        reference.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                if (dataSnapshot.hasChildren()) {
+
+
+                    for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+
+                        String fromKey = snapshot.child("fromKey").getValue(String.class);
+                        if (fromKey.equals(uid)) {
+                            if (isAccepted) {
+                                reference.child(snapshot.getKey()).child("flag").setValue("added");
+                                prepareSendNotificationToDeveloper(companyKey, uid, true);
+                            } else {
+                                reference.child(snapshot.getKey()).child("flag").setValue("denied");
+                                prepareSendNotificationToDeveloper(companyKey, uid, false);
+                            }
+                        }
+                    }
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+
+
+    }
+
+    private void prepareSendNotificationToDeveloper(String companyKey, final String uid, boolean isAccepted) {
+        final String title, body;
+
+        if (isAccepted) {
+            title = "REQUEST APPROVED";
+            body = "Your request to join company " + companyName + " was approved";
+        } else {
+            title = "REQUEST DENIED";
+            body = "Your request to join company " + companyName + " was denied";
+        }
+
+
+        DatabaseReference dbRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Users").child("Developers").child(uid);
+        String notificationId = dbRef.push().getKey();
+
+        Map map = new HashMap();
+        map.put("title", title);
+        map.put("body", body);
+        map.put("NotificationKey", notificationId);
+        map.put("flag", false);
+
+        dbRef.child(notificationId).setValue(map).addOnCompleteListener(new OnCompleteListener<Void>() {
+            @Override
+            public void onComplete(@NonNull Task<Void> task) {
+                if (task.isSuccessful()) {
+
+                    sendNotificationToDeveloper(uid, title, body);
+                }
+            }
+        });
+
+
+    }
+
+    private void sendNotificationToDeveloper(String uid, final String title, final String body) {
+        //getting token of user developer
+
+        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Users").child("Developers").child(uid).child("deviceTokenId").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+
+                if (dataSnapshot.exists()) {
+
+                    PushNotification.sendPushNotificationByandTo(title, body, dataSnapshot.getValue(String.class));
+
+                }
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
             }
         });
 
@@ -116,13 +217,14 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
                     public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                         for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
 
-                            if (developerKeys.contains(snapshot.getValue(Model_Developer.class).getUid())){
-                                Log.d("xxxxxxxxxxxxxxxxxxx","Snapshot....."+snapshot.toString());
+                            if (developerKeys.contains(snapshot.getValue(Model_Developer.class).getUid())) {
+                                Log.d("xxxxxxxxxxxxxxxxxxx", "Snapshot....." + snapshot.toString());
                                 Model_Developer developer = snapshot.getValue(Model_Developer.class);
                                 Model_User_Request model_user_request = new Model_User_Request(developer.getName(), developer.getUid(), false);
-                                Log.d("xxxxxxxxxxxxxxxxxxxx","Adding in adapter list"+developer.getUid());
+                                Log.d("xxxxxxxxxxxxxxxxxxxx", "Adding in adapter list" + developer.getUid());
                                 adapterList.add(model_user_request);
-                            };
+                            }
+
                         }
                         adapter.notifyDataSetChanged();
                     }
@@ -137,7 +239,7 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
                 for (DataSnapshot snapshot : dataSnapshot.child("SubAdmins").getChildren()) {
                     if (snapshot.getKey() != null) {
                         if (snapshot.getValue(String.class).equals("Request_Is_Pending")) {
-                            Log.d("ccccccccccc","Fetching scrum request.."+snapshot.getKey());
+                            Log.d("ccccccccccc", "Fetching scrum request.." + snapshot.getKey());
                             subAdminKeys.add(snapshot.getKey());
                         }
                     }
@@ -147,7 +249,7 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
                 MyFireBase.SUB_ADMINS_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
                     @Override
                     public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                        for (DataSnapshot snapshot : dataSnapshot.getChildren()){
+                        for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                             Model_Sub_Admin subAdmin = snapshot.getValue(Model_Sub_Admin.class);
                             if (subAdminKeys.contains(subAdmin.getUid())) {
                                 Model_User_Request model_user_request = new Model_User_Request(subAdmin.getName(), subAdmin.getUid(), true);
@@ -163,8 +265,8 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
                     }
                 });
 
-                Log.d("xxxxxxxxxxxxxxx","CHecking all lists..."+"Developer keys"+developerKeys.size()+"Sub admins keys"+subAdminKeys.size()+"List size...."+adapterList.size());
-                if (adapterList.size()==0) {
+                Log.d("xxxxxxxxxxxxxxx", "CHecking all lists..." + "Developer keys" + developerKeys.size() + "Sub admins keys" + subAdminKeys.size() + "List size...." + adapterList.size());
+                if (adapterList.size() == 0) {
                     //Show something...
                     Toast.makeText(Activity_Manage_User_Requests.this, "No Requests To Display.", Toast.LENGTH_LONG).show();
                 } else {

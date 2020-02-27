@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
 
     <application
         android:allowBackup="true"
@@ -14,7 +15,10 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".Activities.Activity_Show_Sprint_Report"></activity>
+        <activity android:name=".Activities.Activity_Notifications_For_Developers"></activity>
+        <activity android:name=".Activities.Activity_Notifications_Admin_sub_Admin" />
+        <activity android:name=".Activities.TestToSendPushNotificaton" />
+        <activity android:name=".Activities.Activity_Show_Sprint_Report" />
         <activity android:name=".Activities.Activity_Sprint_Create_Report" />
 
         <service

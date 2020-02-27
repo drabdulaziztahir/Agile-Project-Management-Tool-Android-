@@ -77,7 +77,7 @@ public class Adapter_Manage_Developer_Requests extends RecyclerView.Adapter<Adap
             btnDecline.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    iUserRequestHandler.onAccept(list.get(getAdapterPosition()));
+                    iUserRequestHandler.onReject(list.get(getAdapterPosition()));
                 }
             });
         }

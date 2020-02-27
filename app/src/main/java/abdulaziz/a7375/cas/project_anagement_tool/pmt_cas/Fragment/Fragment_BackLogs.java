@@ -64,6 +64,7 @@ public class Fragment_BackLogs extends Fragment {
     private LottieAnimationView lottieAnimationView;
     private HashMap<String, String> mapDevelopersImageUrl;
     ProgressBar pgb;
+    ValueEventListener valueEventListener;
 
     @Nullable
     @Override
@@ -96,10 +97,10 @@ public class Fragment_BackLogs extends Fragment {
             public void onAssigneeClick(String backLogId) {
                 Bottom_Sheet_Assignee assignee = new Bottom_Sheet_Assignee(backLogId, new Bottom_Sheet_Assignee.TaskAssignedListener() {
                     @Override
-                    public void onTaskAssigned(String backLogId, String assigneeId, String developerThumbnail) {
+                    public void onTaskAssigned(String backLogId, String assigneeId, String developerThumbnail, String name) {
                         attachListerner();
                     }
-                },true);
+                }, true);
                 assignee.show(Objects.requireNonNull(getActivity()).getSupportFragmentManager(), "Attachment_Bottom_Sheet");
             }
         });
@@ -127,6 +128,9 @@ public class Fragment_BackLogs extends Fragment {
         } else {
             add_new_backLog.hide();
         }
+
+
+        attachListerner();
 
         return view;
 
@@ -290,13 +294,16 @@ public class Fragment_BackLogs extends Fragment {
 
     private void attachListerner() {
         backLogsList.clear();
-        mRef.child("BackLogs").child(projectKey).addListenerForSingleValueEvent(new ValueEventListener() {
+
+        valueEventListener = new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 backLogsList.clear();
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                     Model_BackLog backLog = snapshot.child("BackLogProfile").getValue(Model_BackLog.class);
-                    Log.d("backlogsnapp", backLog + "  ");
+                    Log.d("backlogsnapp", snapshot + "=key  ");
+                    Log.d("backlogsnapp", backLog + "=assigne id  ");
+
                     backLogsList.add(backLog);
 
 
@@ -333,12 +340,17 @@ public class Fragment_BackLogs extends Fragment {
             public void onCancelled(@NonNull DatabaseError databaseError) {
 
             }
-        });
+        };
+
+        mRef.child("BackLogs").child(projectKey).addValueEventListener(valueEventListener);
     }
 
     @Override
-    public void onResume() {
-        super.onResume();
-        attachListerner();
+    public void onDestroyView() {
+        super.onDestroyView();
+        mRef.child("BackLogs").child(projectKey).removeEventListener(valueEventListener);
+        Log.d("mytaggg", "on destroyview called");
+
     }
+
 }

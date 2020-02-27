@@ -78,7 +78,7 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
         initViews();
         back_logs_list = new ArrayList<>();
 
-        adapter_sub_backLogs = new Adapter_Sub_BackLogs(this, back_logs_list,true);
+        adapter_sub_backLogs = new Adapter_Sub_BackLogs(this, back_logs_list, true);
         rvSubBackLog.setAdapter(adapter_sub_backLogs);
         rvSubBackLog.setHasFixedSize(true);
         rvSubBackLog.setLayoutManager(new LinearLayoutManager(this));
@@ -161,13 +161,14 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
 
     //loads data from firebase
     private void attachFireBaseListener() {
-
+        back_logs_list.clear();
         childEventListener = new ChildEventListener() {
             @Override
             public void onChildAdded(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
 
                 back_logs_list.add(dataSnapshot.getValue(Model_sub_back_logs.class));
                 adapter_sub_backLogs.notifyDataSetChanged();
+                pgbSubBacklog.setVisibility(View.GONE);
             }
 
             @Override
@@ -192,6 +193,13 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
             }
         };
         mRef.child("BackLogs").child(projectKey).child(backLogKey).child("SubBackLogs").addChildEventListener(childEventListener);
+    }
+
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        mRef.child("BackLogs").child(projectKey).child(backLogKey).child("SubBackLogs").removeEventListener(childEventListener);
     }
 
     @Override
@@ -288,10 +296,10 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
                 dialogAddNewSubBL.show();
 
 
-                Toast.makeText(this, "1" + item.getGroupId(), Toast.LENGTH_SHORT).show();
+                //     Toast.makeText(this, "1" + item.getGroupId(), Toast.LENGTH_SHORT).show();
                 break;
             case 2:
-                //cancel
+                //    //cancel
                 Toast.makeText(this, "2" + item.getGroupId(), Toast.LENGTH_SHORT).show();
 
                 break;

@@ -160,6 +160,13 @@ public class Fragment_Project extends Fragment {
                 if (allSprintsHeadings.length() >= 1){
                     tvAllSprintHeadings.setText(allSprintsHeadings);
                 }
+                else{
+
+                    tvActiveSprintHeading.setText("0");
+
+                }
+
+
                 if (!activeSprintHeading.isEmpty()){
                     tvActiveSprintHeading.setText(activeSprintHeading);
                 }else{

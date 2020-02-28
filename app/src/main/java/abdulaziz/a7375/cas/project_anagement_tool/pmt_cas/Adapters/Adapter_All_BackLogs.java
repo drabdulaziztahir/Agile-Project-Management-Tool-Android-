@@ -87,12 +87,12 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                 public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                     if (dataSnapshot.hasChildren()) {
                         Log.d("mytagjjjj", "::: " + dataSnapshot.child("developerThumbnail").getValue().toString());
-                      //  Log.d("mytagjjjj",getImage(dataSnapshot.child("developerThumbnail").getValue().toString()));
+                        //  Log.d("mytagjjjj",getImage(dataSnapshot.child("developerThumbnail").getValue().toString()));
                         if (!dataSnapshot.child("developerThumbnail").getValue().toString().equals("")) {
 
                             Glide.with(context)
                                     .load(dataSnapshot.child("developerThumbnail").getValue().toString())
-                                   .apply(RequestOptions.placeholderOf(R.drawable.person).error(R.drawable.ic_error_outline_black_24dp))
+                                    .apply(RequestOptions.placeholderOf(R.drawable.person).error(R.drawable.ic_error_outline_black_24dp))
                                     .into((holder.iv_assignee));
 
                         } else {
@@ -101,7 +101,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
 
                         }
 
-                            holder.iv_assignee.setBorderColor(Color.GREEN);
+                        holder.iv_assignee.setBorderColor(Color.GREEN);
 
                     }
 
@@ -207,7 +207,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                 iv_assignee.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        mOnBackLogListener.onAssigneeClick(list_backlogs.get(getAdapterPosition()).getBackLogId());
+                        mOnBackLogListener.onAssigneeClick(list_backlogs.get(getAdapterPosition()).getBackLogId(),getAdapterPosition());
                     }
                 });
                 ivExpand.setOnClickListener(new View.OnClickListener() {
@@ -221,26 +221,32 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                     public void onClick(View v) {
                         if (list_backlogs.get(getAdapterPosition()).getAssignee_id() != null) {
                             if (!list_backlogs.get(getAdapterPosition()).getAssignee_id().isEmpty()) {
-                                String commentText = etcomment.getText().toString();
+                                final String commentText = etcomment.getText().toString();
                                 if (!commentText.isEmpty()) {
                                     btnPost.setEnabled(false);
+
                                     Calendar c = Calendar.getInstance();
-                                    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                                    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyyMMdd");
                                     String date = simpleDateFormat.format(c.getTime());
 
-                                    DatabaseReference reference = MyFireBase.getCommentRefOnBackLog(list_backlogs.get(getAdapterPosition()).getBackLogId()).push();
-                                    String commentId = reference.getKey();
+                                    DatabaseReference reference = MyFireBase.getCommentRefOnBackLog(list_backlogs.get(getAdapterPosition()).getBackLogId());
+                                    String commentId = reference.push().getKey();
+
                                     Model_Comments comments = new Model_Comments();
                                     comments.setComment(commentText);
                                     comments.setCommentedById(Activity_All_Companies.currentUserKey);
                                     comments.setId(commentId);
                                     comments.setPostedDate(date);
                                     comments.setTaskAssignedToId(list_backlogs.get(getAdapterPosition()).getAssignee_id());
-                                    reference.setValue(comments).addOnCompleteListener(new OnCompleteListener<Void>() {
+
+                                    reference.child(commentId).setValue(comments).addOnCompleteListener(new OnCompleteListener<Void>() {
                                         @Override
                                         public void onComplete(@NonNull Task<Void> task) {
                                             if (task.isSuccessful()) {
                                                 Toast.makeText(context, "Comment Posted Successfully", Toast.LENGTH_SHORT).show();
+
+                                                MainActivity.initNotificationForComments(list_backlogs.get(getAdapterPosition()).getBackLogName(),list_backlogs.get(getAdapterPosition()).getAssignee_id(), commentText);
+
                                                 btnPost.setEnabled(true);
                                                 etcomment.setText("");
                                                 comments_container.setVisibility(View.GONE);
@@ -322,7 +328,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
     public interface OnBackLogListener {
         void onBackLogClick(int position);
 
-        void onAssigneeClick(String backLogId);
+        void onAssigneeClick(String backLogId,int position);
     }
 }
 

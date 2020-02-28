@@ -210,10 +210,11 @@ public class Activity_All_Companies extends AppCompatActivity {
     }
 
     public List<Model_Company> getFilteredCompanies() {
-        companyList.clear();
+
         valueEventListener = new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                companyList.clear();
                 pgbShowAllCompany.setVisibility(View.GONE);
                 for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                     Model_Company company = snapshot.child("CompanyDetails").getValue(Model_Company.class);

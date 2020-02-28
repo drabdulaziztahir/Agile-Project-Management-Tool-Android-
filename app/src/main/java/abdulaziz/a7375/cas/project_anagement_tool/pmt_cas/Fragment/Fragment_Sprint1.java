@@ -19,9 +19,13 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
@@ -29,6 +33,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Sprint_Create_Report;
@@ -39,6 +44,7 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Sprint;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FirebaseMessaging.PushNotification;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Fragment_Sprint1 extends Fragment {
@@ -56,7 +62,7 @@ public class Fragment_Sprint1 extends Fragment {
     ProgressBar progressBar;
 
 
-    private static String activeSprintId;
+    private static String activeSprintId, activeSprintHeading;
     private static String endDate;
     Calendar calendar;
     Date date;
@@ -70,8 +76,6 @@ public class Fragment_Sprint1 extends Fragment {
         calendar = Calendar.getInstance();
         date = calendar.getTime();
         calendar.setTime(date);
-
-
 
 
         backLogsKeys = new ArrayList<>();
@@ -108,14 +112,18 @@ public class Fragment_Sprint1 extends Fragment {
                                     MyFireBase.SPRINTS_REFERENCE.child(MainActivity.projectKey).child(activeSprintId).child("SprintInfo").updateChildren(map).addOnSuccessListener(new OnSuccessListener() {
                                         @Override
                                         public void onSuccess(Object o) {
-
+                                            Toast.makeText(getContext(), "Sprint Completed.", Toast.LENGTH_SHORT).show();
+                                            Log.d("kkkklllll", activeSprintHeading + " :::active sprint heading");
+                                            if (activeSprintHeading != null) {
+                                                MainActivity.InitSendNotificationsToDevelopers(activeSprintHeading, false);
+                                            }
                                             //generate Report here
                                             Intent intent_to_report = new Intent(getContext(), Activity_Sprint_Create_Report.class);
                                             intent_to_report.putExtra("projectKey", MainActivity.projectKey);
                                             intent_to_report.putExtra("sprintId", activeSprintId);
                                             startActivity(intent_to_report);
 
-                                            Toast.makeText(getContext(), "Sprint Completed.", Toast.LENGTH_SHORT).show();
+                                            activeSprintHeading = null;
                                             activeSprintId = null;
                                             isThereActiveSprint = false;
                                             changeUi(false);
@@ -146,6 +154,8 @@ public class Fragment_Sprint1 extends Fragment {
                     if (modelSprint.getStatus().equalsIgnoreCase("InProgress")) {
                         isThereActiveSprint = true;
                         activeSprintId = modelSprint.getId();
+                        activeSprintHeading = modelSprint.getHeading();
+
                         for (DataSnapshot data : snapshot.child("SprintBackLogs").getChildren()) {
                             final String backLogkey = data.getKey();
                             Log.d("xxxxxxxx", "String id" + backLogkey);
@@ -257,12 +267,15 @@ public class Fragment_Sprint1 extends Fragment {
                     public void onSuccess(Object o) {
                         Toast.makeText(getContext(), "Sprint Expired", Toast.LENGTH_SHORT).show();
 
+                        MainActivity.InitSendNotificationsToDevelopers(activeSprintHeading, false);
+
+
                         Intent intent_to_report = new Intent(getContext(), Activity_Sprint_Create_Report.class);
                         intent_to_report.putExtra("projectKey", MainActivity.projectKey);
                         intent_to_report.putExtra("sprintId", activeSprintId);
                         startActivity(intent_to_report);
 
-
+                        activeSprintHeading = null;
                         activeSprintId = null;
                         isThereActiveSprint = false;
                         changeUi(false);
@@ -282,8 +295,5 @@ public class Fragment_Sprint1 extends Fragment {
 //    }
     }
 
-    @Override
-    public void onStop() {
-        super.onStop();
-    }
+
 }

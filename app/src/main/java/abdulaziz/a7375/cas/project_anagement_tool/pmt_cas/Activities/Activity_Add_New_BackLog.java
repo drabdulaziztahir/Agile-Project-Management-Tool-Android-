@@ -35,7 +35,6 @@ import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
@@ -52,7 +51,6 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Sub_B
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets.Bottom_Sheet_Assignee;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.BottomSheets.Bottom_Sheet_Attachment;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_sub_back_logs;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FirebaseMessaging.PushNotification;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_Add_New_BackLog extends AppCompatActivity implements Bottom_Sheet_Assignee.ItemClickListener, Bottom_Sheet_Attachment.ItemAttachmentClickListener {
@@ -249,8 +247,8 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                                         }
 
 
-                                        InitsendNotificationToAssigne(etBackLogName.getText().toString(), assignee_id, projectKey, MainActivity.currentCompanyKey);
-                                        //  assignee_id = null;
+                                        MainActivity.initSendNotificationToAssigne(etBackLogName.getText().toString(), assignee_id, projectKey, MainActivity.currentCompanyKey);
+                                        assignee_id = null;
 
                                         finish();
                                     } else {
@@ -283,7 +281,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         adapter_sub_backLogs.notifyDataSetChanged();
         rv_Sub_Bl.setHasFixedSize(true);
 
-        bottomSheetAssignee = new Bottom_Sheet_Assignee(backLogKey, new Bottom_Sheet_Assignee.TaskAssignedListener() {
+        bottomSheetAssignee = new Bottom_Sheet_Assignee(backLogKey  , new Bottom_Sheet_Assignee.TaskAssignedListener() {
             @Override
             public void onTaskAssigned(String backLogKey, String assigneeId, String developerThumbnail, String name) {
                 assignee_id = assigneeId;
@@ -300,113 +298,8 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
     }
 
 
-    //sending notification to Assigne that he got assigned a task
-    private void InitsendNotificationToAssigne(final String backLogName, final String assignee_id, final String projectKey, final String currentCompanyKey) {
-
-        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Projects").child(currentCompanyKey).child(projectKey).child("projectName").addListenerForSingleValueEvent(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
 
 
-                String projectName = dataSnapshot.getValue(String.class);
-                if (!projectKey.isEmpty()) {
-                    prepareSendNotificationToAssigne(backLogName, assignee_id, projectName, currentCompanyKey);
-                }
-
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError databaseError) {
-
-            }
-        });
-
-
-    }
-
-    private void prepareSendNotificationToAssigne(final String backLogName, final String assignee_id, final String projectName, String currentCompanyKey) {
-
-        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Company").child(currentCompanyKey).child("CompanyDetails").child("name").addListenerForSingleValueEvent(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-
-                String companyName = dataSnapshot.getValue(String.class);
-                if (!companyName.isEmpty()) {
-
-                    sendNotificationToAssignee(backLogName, projectName, companyName, assignee_id);
-                }
-
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError databaseError) {
-
-            }
-        });
-
-
-    }
-
-
-    //sending notification finally to assignee
-    private void sendNotificationToAssignee(final String backLogName, final String projectName, final String companyName, final String assignee_id) {
-
-        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Users").child("Developers").child(assignee_id).addListenerForSingleValueEvent(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-
-                String assigneName;
-                final String assgineToken;
-
-                if (dataSnapshot.hasChildren()) {
-                    Log.d("sendnotiToAssigne", dataSnapshot + "");
-                    assigneName = dataSnapshot.child("name").getValue(String.class);
-                    assgineToken = dataSnapshot.child("deviceTokenId").getValue(String.class);
-
-                    if (!assgineToken.isEmpty()) {
-
-                        final String title = "BACKLOG ASSIGNED";
-                        final String body = "hi," + assigneName + " you were assigned backlog of project " + projectName + " in a company " + companyName;
-
-                        //create notifications in notification nodes
-                        DatabaseReference developerNotificationRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Users").child("Developers").child(assignee_id);
-                        String notificationId = developerNotificationRef.push().getKey();
-                        Map<String, Object> map = new HashMap<String, Object>();
-                        map.put("title", title);
-                        map.put("body", body);
-                        map.put("flag", false);
-                        map.put("NotificationKey", notificationId);
-
-                        assert notificationId != null;
-                        developerNotificationRef.child(notificationId).updateChildren(map).addOnCompleteListener(new OnCompleteListener() {
-                            @Override
-                            public void onComplete(@NonNull Task task) {
-                                if (task.isSuccessful()) {
-
-                                    PushNotification.sendPushNotificationByandTo(title, body, assgineToken);
-
-
-                                } else {
-
-                                    Toast.makeText(Activity_Add_New_BackLog.this, "Sending Notification Failed", Toast.LENGTH_SHORT).show();
-                                }
-                            }
-                        });
-
-                    }
-
-                }
-
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError databaseError) {
-
-            }
-        });
-
-
-    }
 
 
     private void uploadSubTasks(List<Model_sub_back_logs> model_sub_back_logsList) {

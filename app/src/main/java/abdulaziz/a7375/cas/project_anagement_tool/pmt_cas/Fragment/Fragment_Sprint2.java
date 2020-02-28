@@ -36,7 +36,6 @@ public class Fragment_Sprint2 extends Fragment {
         View view = inflater.inflate(R.layout.fragment_sprint_2, null);
         rvSprints = view.findViewById(R.id.rv_all_sprints);
         progressBar = view.findViewById(R.id.progress_bar);
-
         rvSprints.setHasFixedSize(true);
         rvSprints.setLayoutManager(new LinearLayoutManager(getContext()));
         sprintList = new ArrayList<>();

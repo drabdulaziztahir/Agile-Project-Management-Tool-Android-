@@ -51,7 +51,7 @@ public class PushNotification {
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(FCM_API, notification, new Response.Listener<JSONObject>() {
             @Override
             public void onResponse(JSONObject response) {
-                Log.d(TAG, "on responce ::: " + response);
+                Log.d(TAG, "on responce ::: " + response  );
                 result = true;
             }
         }, new Response.ErrorListener() {

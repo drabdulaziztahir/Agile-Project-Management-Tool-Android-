@@ -46,7 +46,7 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
     private boolean isBackLogAlreadyCreated;
 
     public interface TaskAssignedListener {
-        void onTaskAssigned(String backLogId, String assigneeId, String developerThumbnail,String name);
+        void onTaskAssigned(String backLogId,String assigneeId, String developerThumbnail,String developerName);
     }
 
     public Bottom_Sheet_Assignee(String backLogId, TaskAssignedListener listener, boolean isBackLogAlreadyCreated) {
@@ -134,7 +134,7 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
             });
             adapter_all_developers = new Adapter_All_Developers(developerList, new Adapter_All_Developers.DeveloperOnClick() {
                 @Override
-                public void developerOnClick(final int position, final String id, final String developerThumbnail,final String name) {
+                public void developerOnClick(final int position, final String id, final String developerThumbnail,final String developerName) {
 
                     if (isBackLogAlreadyCreated) {
                         final Model_Developer developer = developerList.get(position);
@@ -144,23 +144,26 @@ public class Bottom_Sheet_Assignee extends BottomSheetDialogFragment implements 
                         MyFireBase.BACKLOGS_REFERENCE.child(MainActivity.projectKey).child(backLogId).child("BackLogProfile").updateChildren(hashMap).addOnSuccessListener(new OnSuccessListener<Void>() {
                             @Override
                             public void onSuccess(Void aVoid) {
-                                Toast.makeText(getContext(), "Task assigned to " + developer.getName(), Toast.LENGTH_SHORT).show();
-                                mTaskListener.onTaskAssigned(backLogId, id, developerThumbnail,name);
+                                Toast.makeText(getContext(), "Task assigned to true " + developer.getName(), Toast.LENGTH_SHORT).show();
+                                mTaskListener.onTaskAssigned(backLogId, id, developerThumbnail,developerName);
                                 getDialog().dismiss();
                             }
                         });
-                        Toast.makeText(getContext(), "" + developer.getName(), Toast.LENGTH_SHORT).show();
+
+                       // Toast.makeText(getContext(), "" + developer.getName(), Toast.LENGTH_SHORT).show();
 
                     } else {
 
 
-                        Toast.makeText(getContext(), "Task Assigned To " + developerList.get(position).getName(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getContext(), "Task Assigned To false " + developerList.get(position).getName(), Toast.LENGTH_SHORT).show();
                       //  Activity_Add_New_BackLog.assignee_id = id;
-                        mTaskListener.onTaskAssigned(backLogId, id, developerThumbnail,name);
+                        mTaskListener.onTaskAssigned(backLogId, id, developerThumbnail,developerName);
                         getDialog().dismiss();
                     }
                 }
             });
+
+
             rv_assign_developers.setAdapter(adapter_all_developers);
 
         } else {

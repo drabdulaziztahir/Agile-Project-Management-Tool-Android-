@@ -94,11 +94,15 @@ public class Fragment_BackLogs extends Fragment {
             }
 
             @Override
-            public void onAssigneeClick(String backLogId) {
+            public void onAssigneeClick(String backLogId, final int position) {
                 Bottom_Sheet_Assignee assignee = new Bottom_Sheet_Assignee(backLogId, new Bottom_Sheet_Assignee.TaskAssignedListener() {
                     @Override
                     public void onTaskAssigned(String backLogId, String assigneeId, String developerThumbnail, String name) {
-                        attachListerner();
+
+                        Log.d("mytagggggkkkk", backLogId + " :::::::::blid");
+                        Log.d("mytagggggkkkk", backLogsList.get(position).getBackLogId() + " :::from list");
+                        MainActivity.initSendNotificationToAssigne(backLogsList.get(position).getBackLogName(), assigneeId, MainActivity.projectKey, MainActivity.currentCompanyKey);
+
                     }
                 }, true);
                 assignee.show(Objects.requireNonNull(getActivity()).getSupportFragmentManager(), "Attachment_Bottom_Sheet");
@@ -106,13 +110,6 @@ public class Fragment_BackLogs extends Fragment {
         });
         rv_all_backLogs.setAdapter(mBackLogAdapter);
         mBackLogAdapter.notifyDataSetChanged();
-
-//        ItemTouchHelper.Callback callback = new BackLogItemTouchHelper(mBackLogAdapter, getContext());
-//        ItemTouchHelper itemTouchHelper = new ItemTouchHelper(callback);
-//        mBackLogAdapter.setTouchHelper(itemTouchHelper);
-//        itemTouchHelper.attachToRecyclerView(rv_all_backLogs);
-
-
         FloatingActionButton add_new_backLog = view.findViewById(R.id.fab_add_new_backlog);
         add_new_backLog.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -278,7 +275,6 @@ public class Fragment_BackLogs extends Fragment {
 
                 alertDialog.dismiss();
                 Toast.makeText(getActivity(), "Deleted", Toast.LENGTH_SHORT).show();
-                attachListerner();
             }
 
 
@@ -287,7 +283,6 @@ public class Fragment_BackLogs extends Fragment {
             public void onFailure(@NonNull Exception e) {
                 alertDialog.dismiss();
                 Common_Alerts.ShowAlertDialog(getActivity(), "Error Cause ", e.getLocalizedMessage());
-                attachListerner();
             }
         });
     }

@@ -32,10 +32,8 @@ public class Activity_Create_Sprint1 extends AppCompatActivity {
         btn_next1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
                 heading = tietHeading.getText().toString();
                 description = tietDescription.getText().toString();
-
                 if (!heading.isEmpty()) {
                     if (!description.isEmpty()) {
                         sprintToCreate = new Model_Sprint();

@@ -118,14 +118,16 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
                         subAdmin.setName(username);
 
                         ///setting token
-                        generateAndUpdateTokenForUser(dbref, userPrimaryKey);
-
+                        generateAndUpdateTokenForUser(MyFireBase.SUB_ADMINS_REFERENCE, userPrimaryKey);
                         MyFireBase.SUB_ADMINS_REFERENCE.child(userPrimaryKey).setValue(subAdmin).addOnSuccessListener(new OnSuccessListener<Void>() {
                             @Override
                             public void onSuccess(Void aVoid) {
                                 MyFireBase.COMPANY_REFERENCE.child(devSelectedCompanyId).child("SubAdmins").child(userPrimaryKey).setValue("Request_Is_Pending").addOnSuccessListener(new OnSuccessListener<Void>() {
                                     @Override
                                     public void onSuccess(Void aVoid) {
+                                        //////////////////////////////////////////sending notification to Company owner///////////////////////
+                                        initializeNotificationByDeveloperToOwner(username, devSelectedCompanyId);
+
                                         editor = sharedPreferences.edit();
                                         Log.d("ggggggggggg", "Putting key in pref" + userPrimaryKey);
                                         editor.putBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin), true);
@@ -253,7 +255,6 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
 
                     sendNotificationByDeveloperToOwner(username, userKey, CompanyKey, companyName, amdin_name, admin_device_token);
 
-
                 }
 
             }
@@ -270,8 +271,16 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
 
     ///sendig notification finally to owner and saving it notification node
     private void sendNotificationByDeveloperToOwner(String username, String userKey, final String companyKey, final String companyName, String amdin_name, String admin_device_token) {
-        String titleOfNotification = "COMPANY JOIN REQUEST";
-        String msgBody = username + "sent you request to join company " + companyName;
+
+        String msgBody;
+        String titleOfNotification;
+        if (isSubAdmin) {
+            titleOfNotification = "SCRUM MASTER JOIN REQUEST";
+            msgBody = username + " sent you request to join company as scrum master in company " + companyName;
+        } else {
+            titleOfNotification = "DEVELOPER JOIN REQUEST";
+            msgBody = username + " sent you request to join company as developer in company " + companyName;
+        }
 
         PushNotification.sendPushNotificationByandTo(titleOfNotification, msgBody, admin_device_token);
 
@@ -285,8 +294,6 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
         map.put("flag", "requested");
         map.put("NotificationKey", notificationPushId);
         map.put("fromKey", userKey);
-
-        Log.d("cooooooooooo", companyKey);
 
 //        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Company").child(companyKey).child("Notifications").child("JoinRequests").child(userKey)
 
@@ -311,6 +318,8 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
 
     //token generation and saving in database
     private void generateAndUpdateTokenForUser(final DatabaseReference dbref, final String userPrimaryKey) {
+
+        Log.d("mytaggg", dbref.child(userPrimaryKey) + " ::::");
 
         FirebaseInstanceId.getInstance().getInstanceId().addOnCompleteListener(new OnCompleteListener<InstanceIdResult>() {
 

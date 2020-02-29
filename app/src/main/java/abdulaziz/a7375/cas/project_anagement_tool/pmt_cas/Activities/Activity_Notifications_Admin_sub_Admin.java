@@ -47,9 +47,11 @@ public class Activity_Notifications_Admin_sub_Admin extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__notifications);
 
+
         Intent intent = getIntent();
         companyKey = intent.getStringExtra("companyKey");
         companyName = intent.getStringExtra("CompanyName");
+
 
         Toast.makeText(this, "As Admin", Toast.LENGTH_SHORT).show();
         model_notificationsList = new ArrayList<>();
@@ -250,5 +252,12 @@ public class Activity_Notifications_Admin_sub_Admin extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         reqRef.removeEventListener(addValueEventListener);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        MainActivity.redCircleNotification.setVisibility(View.GONE);
+        MainActivity.alertCountNotification=0;
     }
 }

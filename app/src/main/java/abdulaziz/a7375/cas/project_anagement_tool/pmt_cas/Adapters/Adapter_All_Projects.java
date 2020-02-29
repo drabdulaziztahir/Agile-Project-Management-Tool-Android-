@@ -117,7 +117,8 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
                     //projectKey getting from list
                     intent.putExtra("projectKey", list.get(getAdapterPosition()).getProjectId());
                     intent.putExtra("CompanyName", Activity_AllProjects.companyName);
-                    intent.putExtra("CompanyKey",Activity_AllProjects.companyKey);
+                    intent.putExtra("CompanyKey", Activity_AllProjects.companyKey);
+                    intent.putExtra("projectName", list.get(getAdapterPosition()).getProjectName());
                     context.startActivity(intent);
                 }
             });

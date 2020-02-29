@@ -31,6 +31,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
@@ -363,6 +364,8 @@ public class Activity_AllProjects extends AppCompatActivity {
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 if (dataSnapshot.hasChildren()) {
 
+
+                    //it will delete all attachments in firestorage
                     for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                         if (snapshot.hasChild("Attachments")) {
                             for (DataSnapshot attachmentSnapShot : snapshot.child("Attachments").getChildren()) {
@@ -384,7 +387,11 @@ public class Activity_AllProjects extends AppCompatActivity {
 
                     }
 
+                    //it will delete all backLogs in backLog node
                     deleteBackLogsOfThis(projectId);
+                    //delete sprints of this project
+                    deleteSprintsOfThis(projectId);
+
 
                 }
 
@@ -396,6 +403,20 @@ public class Activity_AllProjects extends AppCompatActivity {
             }
         });
 
+
+    }
+
+    private void deleteSprintsOfThis(String projectId) {
+        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Sprints").child(projectId).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
+            @Override
+            public void onComplete(@NonNull Task<Void> task) {
+                if (task.isSuccessful()) {
+                    Toast.makeText(Activity_AllProjects.this, "Sprints Deleted Too", Toast.LENGTH_SHORT).show();
+
+                }
+
+            }
+        });
 
     }
 

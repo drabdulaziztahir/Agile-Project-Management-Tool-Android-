@@ -46,7 +46,12 @@ public class Adapter_Manage_Developer_Requests extends RecyclerView.Adapter<Adap
         Model_User_Request request = list.get(position);
         holder.tvName.setText(request.getName());
         if (request.isRequestedForSubAdmin()){
-            holder.tvIsScrumRequest.setVisibility(View.VISIBLE);
+            holder.tvIsScrumRequest.setText("SCRUM MASTER REQUEST");
+        }
+        else {
+
+            holder.tvIsScrumRequest.setText("DEVELOPER REQUEST");
+
         }
     }
 

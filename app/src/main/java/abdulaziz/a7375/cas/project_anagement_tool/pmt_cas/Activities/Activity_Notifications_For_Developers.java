@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.content.DialogInterface;
 import android.graphics.Canvas;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -191,6 +192,12 @@ public class Activity_Notifications_For_Developers extends AppCompatActivity {
             }
         };
         developerNotificationRef.child(uid).addListenerForSingleValueEvent(valueEventListener);
-    }
+    }//end on create
 
-}//end on create
+    @Override
+    protected void onResume() {
+        super.onResume();
+        MainActivity.redCircleNotification.setVisibility(View.GONE);
+        MainActivity.alertCountNotification=0;
+    }
+}

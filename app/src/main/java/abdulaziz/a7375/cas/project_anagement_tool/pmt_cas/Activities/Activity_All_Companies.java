@@ -153,7 +153,7 @@ public class Activity_All_Companies extends AppCompatActivity {
                         //delete company
                         mRef.child("Projects").addListenerForSingleValueEvent(new ValueEventListener() {
                             @Override
-                            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                            public void onDataChange(@NonNull final DataSnapshot dataSnapshot) {
                                 if (dataSnapshot.hasChild(companyKey)) {
                                     Toast.makeText(Activity_All_Companies.this, "To delete company delete its Projects first", Toast.LENGTH_LONG).show();
                                 } else {
@@ -166,7 +166,7 @@ public class Activity_All_Companies extends AppCompatActivity {
                                             @Override
                                             public void onComplete(@NonNull Task<Void> task) {
                                                 if (task.isSuccessful()) {
-                                                    //
+
                                                     FirebaseStorage.getInstance().getReference("PMT_CAS").child("CompanyLogos").child(companyKey).delete().addOnCompleteListener(new OnCompleteListener<Void>() {
                                                         @Override
                                                         public void onComplete(@NonNull Task<Void> task) {
@@ -177,10 +177,20 @@ public class Activity_All_Companies extends AppCompatActivity {
                                                             } else {
 
                                                                 progressDialog.dismiss();
-                                                                Toast.makeText(Activity_All_Companies.this, "Deletion Images Failed " + task.getException().getLocalizedMessage(), Toast.LENGTH_LONG).show();
+                                                                Toast.makeText(Activity_All_Companies.this, "Company Logo " + task.getException().getLocalizedMessage(), Toast.LENGTH_LONG).show();
                                                             }
                                                         }
                                                     });
+
+                                                    FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
+                                                        @Override
+                                                        public void onComplete(@NonNull Task<Void> task) {
+                                                            progressDialog.dismiss();
+                                                            Toast.makeText(Activity_All_Companies.this, "Notifications of company deleted too", Toast.LENGTH_SHORT).show();
+                                                        }
+                                                    });
+
+
                                                 } else {
                                                     progressDialog.dismiss();
                                                     Toast.makeText(Activity_All_Companies.this, "Deletion of Company Failed", Toast.LENGTH_SHORT).show();
@@ -260,7 +270,7 @@ public class Activity_All_Companies extends AppCompatActivity {
                                 Log.d("pppppp", "snapsht children " + snapshot1);
                                 Log.d("pppppppppp", "Snapshot:::" + snapshot1.toString());
                                 String str = snapshot1.getKey();
-                                if (currentUserKey.equals(str)) {     //error because abhi developer node bn rhi hoti h or hum us sy phly usko check krny lgty hain ...
+                                if (currentUserKey.equals(str)) {    //error here
                                     Log.d("pppppppppp", "Snapshot maching with devName" + snapshot1.toString());
                                     if (snapshot1.getValue().equals("Added")) {
 

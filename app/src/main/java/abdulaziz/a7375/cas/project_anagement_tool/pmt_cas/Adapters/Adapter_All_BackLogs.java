@@ -180,7 +180,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
         View comments_container;
         CircleImageView iv_assignee;
 
-        All_BackLogs_ViewHolder(@NonNull View itemView, OnBackLogListener listener) {
+        All_BackLogs_ViewHolder(@NonNull View itemView, final OnBackLogListener listener) {
             super(itemView);
             tvName = itemView.findViewById(R.id.tv_backlog_name);
             tvDescription = itemView.findViewById(R.id.tv_backlog_description);
@@ -207,7 +207,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                 iv_assignee.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-                        mOnBackLogListener.onAssigneeClick(list_backlogs.get(getAdapterPosition()).getBackLogId(),getAdapterPosition());
+                        mOnBackLogListener.onAssigneeClick(list_backlogs.get(getAdapterPosition()).getBackLogId(), getAdapterPosition());
                     }
                 });
                 ivExpand.setOnClickListener(new View.OnClickListener() {
@@ -245,8 +245,9 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                                             if (task.isSuccessful()) {
                                                 Toast.makeText(context, "Comment Posted Successfully", Toast.LENGTH_SHORT).show();
 
-                                                MainActivity.initNotificationForComments(list_backlogs.get(getAdapterPosition()).getBackLogName(),list_backlogs.get(getAdapterPosition()).getAssignee_id(), commentText);
-
+                                                String title = "COMMENT RECEIVED";
+                                                String body = "you received a new comment " + "''" + commentText + "''" + " on backLog " + list_backlogs.get(getAdapterPosition()).getBackLogName() + " in project " + MainActivity.projectName + " of company " + MainActivity.companyName;
+                                                MainActivity.sendNotificationToDeveloper(title, body, list_backlogs.get(getAdapterPosition()).getAssignee_id());
                                                 btnPost.setEnabled(true);
                                                 etcomment.setText("");
                                                 comments_container.setVisibility(View.GONE);
@@ -328,7 +329,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
     public interface OnBackLogListener {
         void onBackLogClick(int position);
 
-        void onAssigneeClick(String backLogId,int position);
+        void onAssigneeClick(String backLogId, int position);
     }
 }
 

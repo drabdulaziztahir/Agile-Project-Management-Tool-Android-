@@ -22,10 +22,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.airbnb.lottie.LottieAnimationView;
-import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -101,7 +99,9 @@ public class Fragment_BackLogs extends Fragment {
 
                         Log.d("mytagggggkkkk", backLogId + " :::::::::blid");
                         Log.d("mytagggggkkkk", backLogsList.get(position).getBackLogId() + " :::from list");
-                        MainActivity.initSendNotificationToAssigne(backLogsList.get(position).getBackLogName(), assigneeId, MainActivity.projectKey, MainActivity.currentCompanyKey);
+                        String title = "BACKLOG ASSIGNED";
+                        String body = "hi, " + "you were assigned backlog " + backLogsList.get(position).getBackLogName() + "of project " + MainActivity.projectName + " in company " + MainActivity.companyName;
+                        MainActivity.sendNotificationToDeveloper(title, body, assigneeId);
 
                     }
                 }, true);
@@ -168,6 +168,7 @@ public class Fragment_BackLogs extends Fragment {
                         intent.putExtra("backLogKey", backLogsList.get(viewHolder.getAdapterPosition()).getBackLogId());
                         intent.putExtra("projectKey", projectKey);
                         startActivity(intent);
+                        mBackLogAdapter.notifyDataSetChanged();
                         break;
                     case ItemTouchHelper.RIGHT:
                         //show alert dialog to confirm delete

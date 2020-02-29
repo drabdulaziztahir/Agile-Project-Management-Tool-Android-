@@ -67,12 +67,14 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
             public void onAccept(final Model_User_Request modelUserRequest) {
 
                 DatabaseReference dbref = modelUserRequest.isRequestedForSubAdmin() ? MyFireBase.COMPANY_REFERENCE.child(companyKey).child("SubAdmins").child(modelUserRequest.getUid()) : MyFireBase.COMPANY_REFERENCE.child(companyKey).child("Developers").child(modelUserRequest.getUid());
+
+
                 dbref.setValue("Added").addOnSuccessListener(new OnSuccessListener<Void>() {
                     @Override
                     public void onSuccess(Void aVoid) {
                         Toast.makeText(Activity_Manage_User_Requests.this, modelUserRequest.getName() + " Added to Company", Toast.LENGTH_SHORT).show();
 
-                        updateNotification(companyKey, modelUserRequest.getUid(), true);
+                        updateNotification(companyKey, modelUserRequest.getUid(), true, modelUserRequest.isRequestedForSubAdmin());
                         getRequests();
                     }
                 });
@@ -80,12 +82,15 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
 
             @Override
             public void onReject(final Model_User_Request modelUserRequest) {
+
                 DatabaseReference dbref = modelUserRequest.isRequestedForSubAdmin() ? MyFireBase.COMPANY_REFERENCE.child(companyKey).child("SubAdmins").child(modelUserRequest.getUid()) : MyFireBase.COMPANY_REFERENCE.child(companyKey).child("Developers").child(modelUserRequest.getUid());
+
+
                 dbref.setValue("Rejected").addOnSuccessListener(new OnSuccessListener<Void>() {
                     @Override
                     public void onSuccess(Void aVoid) {
                         Toast.makeText(Activity_Manage_User_Requests.this, modelUserRequest.getName() + "Rejected Company", Toast.LENGTH_SHORT).show();
-                        updateNotification(companyKey, modelUserRequest.getUid(), false);
+                        updateNotification(companyKey, modelUserRequest.getUid(), false, modelUserRequest.isRequestedForSubAdmin());
                         getRequests();
                     }
                 });
@@ -102,7 +107,9 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
 
     }
 
-    private void updateNotification(final String companyKey, final String uid, final boolean isAccepted) {
+
+    //updating it so that while admin listening notifications the value should be updated accordingly
+    private void updateNotification(final String companyKey, final String uid, final boolean isAccepted, final boolean isRequestOfSubAdmin) {
 
         final DatabaseReference reference = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey);
         reference.addListenerForSingleValueEvent(new ValueEventListener() {
@@ -117,10 +124,10 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
                         if (fromKey.equals(uid)) {
                             if (isAccepted) {
                                 reference.child(snapshot.getKey()).child("flag").setValue("added");
-                                prepareSendNotificationToDeveloper(companyKey, uid, true);
+                                prepareSendNotificationToDeveloper(companyKey, uid, true, isRequestOfSubAdmin);
                             } else {
                                 reference.child(snapshot.getKey()).child("flag").setValue("denied");
-                                prepareSendNotificationToDeveloper(companyKey, uid, false);
+                                prepareSendNotificationToDeveloper(companyKey, uid, false, isRequestOfSubAdmin);
                             }
                         }
                     }
@@ -136,19 +143,32 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
 
     }
 
-    private void prepareSendNotificationToDeveloper(String companyKey, final String uid, boolean isAccepted) {
+    private void prepareSendNotificationToDeveloper(String companyKey, final String uid, boolean isAccepted, final boolean isRequestOfSubAdmin) {
         final String title, body;
+        DatabaseReference dbRef;
+        if (isRequestOfSubAdmin) { //for sub admin request
 
-        if (isAccepted) {
-            title = "REQUEST APPROVED";
-            body = "Your request to join company " + companyName + " was approved";
+            dbRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Users").child("SubAdmins").child(uid);
+            if (isAccepted) {
+                title = "REQUEST APPROVED";
+                body = "Your request to join company " + companyName + " as scrum master was approved";
+            } else {
+                title = "REQUEST DENIED";
+                body = "Your request to join company " + companyName + " as scrum master was denied";
+            }
         } else {
-            title = "REQUEST DENIED";
-            body = "Your request to join company " + companyName + " was denied";
+            dbRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Users").child("Developers").child(uid);
+            ///for developer request
+            if (isAccepted) {
+                title = "REQUEST APPROVED";
+                body = "Your request to join company " + companyName + " as developer was approved";
+            } else {
+                title = "REQUEST DENIED";
+                body = "Your request to join company " + companyName + " as developer was denied";
+            }
         }
 
 
-        DatabaseReference dbRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Users").child("Developers").child(uid);
         String notificationId = dbRef.push().getKey();
 
         Map map = new HashMap();
@@ -162,7 +182,7 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
             public void onComplete(@NonNull Task<Void> task) {
                 if (task.isSuccessful()) {
 
-                    sendNotificationToDeveloper(uid, title, body);
+                    sendNotificationToDeveloper(uid, title, body, isRequestOfSubAdmin);
                 }
             }
         });
@@ -170,17 +190,20 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
 
     }
 
-    private void sendNotificationToDeveloper(String uid, final String title, final String body) {
-        //getting token of user developer
-
-        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Users").child("Developers").child(uid).child("deviceTokenId").addListenerForSingleValueEvent(new ValueEventListener() {
+    private void sendNotificationToDeveloper(String uid, final String title, final String body, boolean isRequestOfSubAdmin) {
+        //get tokens
+        DatabaseReference dbRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Users");
+        if (isRequestOfSubAdmin) {
+            dbRef = dbRef.child("SubAdmins").child(uid).child("deviceTokenId");
+        } else {
+            dbRef = dbRef.child("Developers").child(uid).child("deviceTokenId");
+        }
+        dbRef.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
 
                 if (dataSnapshot.exists()) {
-
                     PushNotification.sendPushNotificationByandTo(title, body, dataSnapshot.getValue(String.class));
-
                 }
 
             }

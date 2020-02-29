@@ -246,8 +246,10 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                                             generataMetaDataOfImageUpload();
                                         }
 
+                                        String title = "BACKLOG ASSIGNED";
+                                        String body = "you were assigned backlog " + etBackLogName.getText().toString() + "of project " + MainActivity.projectName + " in company " + MainActivity.companyName;
 
-                                        MainActivity.initSendNotificationToAssigne(etBackLogName.getText().toString(), assignee_id, projectKey, MainActivity.currentCompanyKey);
+                                        MainActivity.sendNotificationToDeveloper(title, body, assignee_id);
                                         assignee_id = null;
 
                                         finish();
@@ -281,7 +283,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
         adapter_sub_backLogs.notifyDataSetChanged();
         rv_Sub_Bl.setHasFixedSize(true);
 
-        bottomSheetAssignee = new Bottom_Sheet_Assignee(backLogKey  , new Bottom_Sheet_Assignee.TaskAssignedListener() {
+        bottomSheetAssignee = new Bottom_Sheet_Assignee(backLogKey, new Bottom_Sheet_Assignee.TaskAssignedListener() {
             @Override
             public void onTaskAssigned(String backLogKey, String assigneeId, String developerThumbnail, String name) {
                 assignee_id = assigneeId;
@@ -296,10 +298,6 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
             }
         }, false);
     }
-
-
-
-
 
 
     private void uploadSubTasks(List<Model_sub_back_logs> model_sub_back_logsList) {

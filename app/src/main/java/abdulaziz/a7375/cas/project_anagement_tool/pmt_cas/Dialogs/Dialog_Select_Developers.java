@@ -78,26 +78,36 @@ public class Dialog_Select_Developers extends DialogFragment {
         btnSelectDevelopers.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (adapterDevelopers != null){
+                if (adapterDevelopers != null) {
                     btnSelectDevelopers.setEnabled(false);
                     DatabaseReference dbref = MyFireBase.PROJECTS_REFERENCE.child(Activity_AllProjects.companyKey).child(MainActivity.projectKey).child("Developers");
                     Toast.makeText(getContext(), "Selecting Developers for project.", Toast.LENGTH_SHORT).show();
-                    for (final String str : adapterDevelopers.getCurrentList()){
+                    for (final String str : adapterDevelopers.getCurrentList()) {
+
                         dbref.child(str).child("DeveloperId").setValue(str).addOnSuccessListener(new OnSuccessListener<Void>() {
                             @Override
                             public void onSuccess(Void aVoid) {
                                 //Toast.makeText(, str+"Added ", Toast.LENGTH_SHORT).show();
-                                Log.d("aaaaaaaaaaaaaaaa","Value Is Set"+str);
+                                Log.d("aaaaaaaaaaaaaaaa", "Value Is Set" + str);
+
+
+                                String title = "ENROLLED IN PROJECT";
+                                String body = "you were enrolled in project " + MainActivity.projectName;
+                                MainActivity.sendNotificationToDeveloper(title, body, str);
+
+
                             }
                         });
                         Log.d("aaaaaaaaaa", "Setting dev id" + str);
+
                     }
 
                     mDialogDismissListener.onDismiss();
                     dismiss();
 
                 }
-            }});
+            }
+        });
 
         return view;
     }
@@ -116,56 +126,57 @@ public class Dialog_Select_Developers extends DialogFragment {
 
     private void getDevelopers(String reference) {
 
-            MyFireBase.COMPANY_REFERENCE.child(currentCompanyKey).child("Developers").addListenerForSingleValueEvent(new ValueEventListener() {
-                @Override
-                public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                    pgbSelectDevelopers.setVisibility(View.GONE);
-                    for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
-                        //String approval = snapshot.child("Status").getValue(String.class);
-                        if (snapshot.getValue().equals("Added")) {
-                            selectedDevelopersKeys.add(snapshot.getKey());
-                        }
+        MyFireBase.COMPANY_REFERENCE.child(currentCompanyKey).child("Developers").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                pgbSelectDevelopers.setVisibility(View.GONE);
+                for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                    //String approval = snapshot.child("Status").getValue(String.class);
+                    if (snapshot.getValue().equals("Added")) {
+                        selectedDevelopersKeys.add(snapshot.getKey());
                     }
-                    if (selectedDevelopersKeys.size() >= 1) {
-                        MyFireBase.DEVELOPERS_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
-                            @Override
-                            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                                for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
-                                    if (selectedDevelopersKeys.contains(snapshot.getKey())) {
-                                        developersList.add(snapshot.getValue(Model_Developer.class));
-                                        Model_Developer developer = snapshot.getValue(Model_Developer.class);
-                                        Log.d("ppppppppppp", snapshot.toString());
-                                    }
-
+                }
+                if (selectedDevelopersKeys.size() >= 1) {
+                    MyFireBase.DEVELOPERS_REFERENCE.addListenerForSingleValueEvent(new ValueEventListener() {
+                        @Override
+                        public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                            for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                                if (selectedDevelopersKeys.contains(snapshot.getKey())) {
+                                    developersList.add(snapshot.getValue(Model_Developer.class));
+                                    Model_Developer developer = snapshot.getValue(Model_Developer.class);
+                                    Log.d("ppppppppppp", snapshot.toString());
                                 }
-                                adapterDevelopers = new Adapter_Select_Developers(developersList, new Adapter_Select_Developers.DeveloperOnClick() {
-                                    @Override
-                                    public void developerOnClick(int position, String id) {
-                                        Toast.makeText(getContext(), "Postion" + position + "String ID..." + id, Toast.LENGTH_SHORT).show();
-                                    }
-                                });
-                                rvSelectDevelopers.setAdapter(adapterDevelopers);
-                            }
-
-                            @Override
-                            public void onCancelled(@NonNull DatabaseError databaseError) {
 
                             }
-                        });
-                    }else{
-                        Toast.makeText(getContext(), "No developers are Registered for your Company", Toast.LENGTH_LONG).show();
-                    }
+                            adapterDevelopers = new Adapter_Select_Developers(developersList, new Adapter_Select_Developers.DeveloperOnClick() {
+                                @Override
+                                public void developerOnClick(int position, String id) {
+                                    Toast.makeText(getContext(), "Postion" + position + "String ID..." + id, Toast.LENGTH_SHORT).show();
+                                }
+                            });
+                            rvSelectDevelopers.setAdapter(adapterDevelopers);
+                        }
 
+                        @Override
+                        public void onCancelled(@NonNull DatabaseError databaseError) {
+
+                        }
+                    });
+                } else {
+                    Toast.makeText(getContext(), "No developers are Registered for your Company", Toast.LENGTH_LONG).show();
                 }
 
-                @Override
-                public void onCancelled(@NonNull DatabaseError databaseError) {
+            }
 
-                }
-            });
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
 
     }
-    public interface IOnDialogDismissListener{
+
+    public interface IOnDialogDismissListener {
         public void onDismiss();
     }
 }

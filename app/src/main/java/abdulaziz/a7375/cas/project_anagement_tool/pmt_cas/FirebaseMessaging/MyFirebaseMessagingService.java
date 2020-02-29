@@ -44,6 +44,8 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
     public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
         super.onMessageReceived(remoteMessage);
 
+
+
         Log.d("NOTIFICATION_TAG", remoteMessage.getData().get("title") + "  ::received");
         Log.d("NOTIFICATION_TAG", remoteMessage.getData().get("message") + "  ::received");
 

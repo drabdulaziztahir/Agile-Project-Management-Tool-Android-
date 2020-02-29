@@ -74,6 +74,7 @@ public class Activity_SignUp extends AppCompatActivity {
         getSupportActionBar().hide();
 
         initViews();
+
         //to signOut
         /////FireBaseAuth.getInstance().signOut();
 

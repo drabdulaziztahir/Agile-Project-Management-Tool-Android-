@@ -4,7 +4,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
-import androidx.core.view.MotionEventCompat;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
@@ -14,10 +13,8 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.GestureDetector;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
@@ -37,7 +34,9 @@ import com.google.firebase.database.ValueEventListener;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Notifications;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FirebaseMessaging.PushNotification;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment.Fragment_Admin_Profile;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment.Fragment_BackLogs;
@@ -210,7 +209,7 @@ public class MainActivity extends AppCompatActivity {
 
                     //alertCountNotification = (alertCountNotification + 1) % 11;
 
-                    Intent intent = new Intent(MainActivity.this, Activity_Notifications_Admin_sub_Admin.class);
+                    Intent intent = new Intent(MainActivity.this, Activity_Notifications_Company.class);
                     intent.putExtra("companyKey", currentCompanyKey);
                     intent.putExtra("CompanyName", MainActivity.companyName);
                     startActivity(intent);
@@ -285,7 +284,7 @@ public class MainActivity extends AppCompatActivity {
             public void onChildAdded(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
 
                 alertCountNotification++;
-                Log.d("countttt", alertCountNotification+" :::");
+                Log.d("countttt", alertCountNotification + " :::");
                 if (alertCountNotification > 0) {
                     countTextViewNotification.setText(String.valueOf(alertCountNotification));
                 } else {
@@ -373,6 +372,174 @@ public class MainActivity extends AppCompatActivity {
 //    }
 
 
+    //////////////////////////////////////////////////// sending notifications to  sub admin//////////////////////////////////////////
+/////////////////////////////////////////////////////////////sending notification to admin//////////////////////////////////////
+    public static void InitSendNotificationToCompany(final String sprintHeading, final boolean isSprintStarted) {
+
+        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Company").child(currentCompanyKey).child("CompanyDetails").child("adminId").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                if (dataSnapshot.exists()) {
+                    String titlee;
+                    String bodyy;
+                    if (isSprintStarted) {
+                        titlee = "SPRINT STARTED";
+                        bodyy = "sprint " + sprintHeading + "has started of project " + projectName + " in company " + companyName;
+                    } else {
+                        titlee = "SPRINT COMPLETED";
+                        bodyy = "sprint " + sprintHeading + "has completed of project " + projectName + " in company " + companyName;
+                    }
+                    sendNotificationToCompany(titlee, bodyy, dataSnapshot.getValue(String.class));
+
+
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+
+
+    }
+
+    private static void sendNotificationToCompany(final String titlee, final String bodyy, final String adminKey) {
+
+        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Users").child("Admins").child(adminKey).child("deviceTokenId").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull final DataSnapshot dataSnapshot) {
+                if (dataSnapshot.exists()) {
+                    Log.d("Adminnotificatoin", dataSnapshot.getValue(String.class) + " :::::::::::::::admin devicekey");
+
+                    //create notifcation node of subadmin then send notification
+                    DatabaseReference companyRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey);
+                    String notificationPushId = companyRef.push().getKey();
+
+                    Model_Notifications model_notifications = new Model_Notifications();
+                    model_notifications.setTitle(titlee);
+                    model_notifications.setBody(bodyy);
+                    model_notifications.setNotificationKey(notificationPushId);
+                    model_notifications.setFlag("default");
+
+                    companyRef.child(notificationPushId).setValue(model_notifications).addOnCompleteListener(new OnCompleteListener<Void>() {
+                        @Override
+                        public void onComplete(@NonNull Task<Void> task) {
+                            if (task.isSuccessful()) {
+
+                                PushNotification.sendPushNotificationByandTo(titlee, bodyy, dataSnapshot.getValue(String.class));
+                                Log.d("Adminnotificatoin", "sending noti success");
+
+                            } else {
+                                Log.d("Adminnotificatoin", "sending noti to sub admin failed");
+                            }
+                        }
+                    });
+
+
+                }
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+
+
+    }
+
+
+    //////////////////////////////////////////////////////////////////////
+    public static void InitSendNotificationsToSubAdmins(final String activeSprintHeading, final boolean isSprintStarted) {
+
+
+        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Company").child(currentCompanyKey).child("SubAdmins").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+
+                if (dataSnapshot.exists()) {
+
+                    for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                        if (Objects.equals(snapshot.getValue(String.class), "Added")) {
+
+                            String titlee;
+                            String bodyy;
+
+                            if (isSprintStarted) {
+                                titlee = "SPRINT STARTED";
+                                bodyy = "sprint " + activeSprintHeading + "has started of project " + projectName + " in company " + companyName;
+                            } else {
+                                titlee = "SPRINT COMPLETED";
+                                bodyy = "sprint " + activeSprintHeading + "has completed of project " + projectName + " in company " + companyName;
+                            }
+
+                            sendNotificationToSubAdmins(titlee, bodyy, snapshot.getKey());
+                        }
+
+
+                    }
+
+                }
+
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+
+    }
+
+    private static void sendNotificationToSubAdmins(final String titlee, final String bodyy, final String subAdminKey) {
+
+        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Users").child("SubAdmins").child(subAdminKey).child("deviceTokenId").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull final DataSnapshot dataSnapshot) {
+                if (dataSnapshot.exists()) {
+                    Log.d("subadminnotification", dataSnapshot.getValue(String.class) + " :::::::::::::::subadmin devicekey");
+
+                    //create notifcation node of subadmin then send notification
+                    DatabaseReference subAdminNotiRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Users").child("SubAdmins").child(subAdminKey);
+                    String notificationPushId = subAdminNotiRef.push().getKey();
+
+                    Model_Notifications model_notifications = new Model_Notifications();
+                    model_notifications.setTitle(titlee);
+                    model_notifications.setBody(bodyy);
+                    model_notifications.setNotificationKey(notificationPushId);
+
+                    subAdminNotiRef.child(notificationPushId).setValue(model_notifications).addOnCompleteListener(new OnCompleteListener<Void>() {
+                        @Override
+                        public void onComplete(@NonNull Task<Void> task) {
+                            if (task.isSuccessful()) {
+
+                                PushNotification.sendPushNotificationByandTo(titlee, bodyy, dataSnapshot.getValue(String.class));
+                                Log.d("subadminnotification", "sending noti success");
+
+                            } else {
+                                Log.d("subadminnotification", "sending noti to sub admin failed");
+                            }
+                        }
+                    });
+
+
+                }
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+
+
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////sprint notifications///////////////////////////
     //sending notifications to developers for sprint
     public static void InitSendNotificationsToDevelopers(final String sprintHeading, final boolean isSprintStarted) {
@@ -386,6 +553,7 @@ public class MainActivity extends AppCompatActivity {
                 Log.d("kkkklllll", dataSnapshot + "   ::datasnapshot in init notitifacttions");
                 String title;
                 String body;
+
                 if (dataSnapshot.hasChildren()) {
                     for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                         String developerKey = snapshot.getKey();
@@ -510,6 +678,7 @@ public class MainActivity extends AppCompatActivity {
 
     /////backlog assign notifications////////////
     public static void sendNotificationToDeveloper(final String titlee, final String bodyy, final String assignee_id) {
+
         FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Users").child("Developers").child(assignee_id).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {

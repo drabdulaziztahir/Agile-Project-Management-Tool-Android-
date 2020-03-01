@@ -16,7 +16,7 @@ import java.util.List;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Notifications;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
-public class Adapter_Notifications extends RecyclerView.Adapter<Adapter_Notifications.MyViewHolder> {
+public class Adapter_Notifications_Company extends RecyclerView.Adapter<Adapter_Notifications_Company.MyViewHolder> {
 
     Context context;
     List<Model_Notifications> model_notificationsList;
@@ -32,7 +32,7 @@ public class Adapter_Notifications extends RecyclerView.Adapter<Adapter_Notifica
         //  void onDeclineClick(int position, View view);
     }
 
-    public Adapter_Notifications(List<Model_Notifications> model_notificationsList) {
+    public Adapter_Notifications_Company(List<Model_Notifications> model_notificationsList) {
         this.model_notificationsList = model_notificationsList;
     }
 
@@ -54,25 +54,30 @@ public class Adapter_Notifications extends RecyclerView.Adapter<Adapter_Notifica
         holder.title.setText(model_notifications.getTitle());
         holder.body.setText(model_notifications.getBody());
 
-        if (model_notifications.isFlag().equals("added")) {
-            holder.btnManageRequests.setText("Accepted");
-            holder.btnManageRequests.setOnClickListener(null);
-        } else if (model_notifications.isFlag().equals("requested")) {
+        switch (model_notifications.isFlag()) {
 
-            holder.btnManageRequests.setText("Manage Requests");
-            holder.btnManageRequests.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    onITEMCLICK.onAcceptClick(position, v);
-                }
-            });
-        } else {
-            holder.btnManageRequests.setText("Denied");
-            holder.btnManageRequests.setOnClickListener(null);
+            case "added":
+                holder.btnManageRequests.setText("Accepted");
+                holder.btnManageRequests.setOnClickListener(null);
+                break;
+            case "requested":
 
-
+                holder.btnManageRequests.setText("Manage Requests");
+                holder.btnManageRequests.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        onITEMCLICK.onAcceptClick(position, v);
+                    }
+                });
+                break;
+            case "denied":
+                holder.btnManageRequests.setText("Denied");
+                holder.btnManageRequests.setOnClickListener(null);
+                break;
+            default:
+                holder.btnManageRequests.setVisibility(View.GONE);
+                break;
         }
-
     }
 
     @Override

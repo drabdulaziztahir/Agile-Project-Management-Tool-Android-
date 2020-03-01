@@ -12,25 +12,16 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
 
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Show_Sprint_Report;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Sprint;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FirebaseMessaging.PushNotification;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment.Fragment_Sprint1;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -145,6 +136,9 @@ public class Adapter_All_Sprints extends RecyclerView.Adapter<Adapter_All_Sprint
 
                 //sending notifications to developers of project
                 MainActivity.InitSendNotificationsToDevelopers(sprintHeading, true);
+                MainActivity.InitSendNotificationsToSubAdmins(sprintHeading, true);
+                MainActivity.InitSendNotificationToCompany(sprintHeading,true);
+
 
                 Fragment_Sprint1.isThereActiveSprint = true;
                 isThereActiveSprint = true;

@@ -25,7 +25,6 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.List;
 
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Notifications;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Notifications_Developers;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Notifications;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
@@ -49,6 +48,7 @@ public class Activity_Notifications_For_Developers extends AppCompatActivity {
         Toast.makeText(this, "Notifications for Developers", Toast.LENGTH_SHORT).show();
 
         currentUserId = FirebaseAuth.getInstance().getCurrentUser().getUid();
+
         rvNotificationsDevelopers = findViewById(R.id.rv_act_notification_developers);
         rvNotificationsDevelopers.setLayoutManager(new LinearLayoutManager(this));
         rvNotificationsDevelopers.setHasFixedSize(true);
@@ -56,6 +56,9 @@ public class Activity_Notifications_For_Developers extends AppCompatActivity {
         adapter_notifications = new Adapter_Notifications_Developers(notificationsList);
         rvNotificationsDevelopers.setAdapter(adapter_notifications);
         adapter_notifications.notifyDataSetChanged();
+
+
+
         listenToNotifications(currentUserId);
 
         if (!currentUserId.equals("")) {

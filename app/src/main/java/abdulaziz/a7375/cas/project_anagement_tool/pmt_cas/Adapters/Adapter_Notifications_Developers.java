@@ -3,7 +3,6 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
-import android.view.Display;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;

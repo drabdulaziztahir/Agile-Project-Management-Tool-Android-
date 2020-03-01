@@ -116,6 +116,10 @@ public class Fragment_Sprint1 extends Fragment {
                                             Log.d("kkkklllll", activeSprintHeading + " :::active sprint heading");
                                             if (activeSprintHeading != null) {
                                                 MainActivity.InitSendNotificationsToDevelopers(activeSprintHeading, false);
+                                                MainActivity.InitSendNotificationsToSubAdmins(activeSprintHeading, false);
+                                                MainActivity.InitSendNotificationToCompany(activeSprintHeading, false);
+
+
                                             }
                                             //generate Report here
                                             Intent intent_to_report = new Intent(getContext(), Activity_Sprint_Create_Report.class);
@@ -268,6 +272,8 @@ public class Fragment_Sprint1 extends Fragment {
                         Toast.makeText(getContext(), "Sprint Expired", Toast.LENGTH_SHORT).show();
 
                         MainActivity.InitSendNotificationsToDevelopers(activeSprintHeading, false);
+                        MainActivity.InitSendNotificationsToSubAdmins(activeSprintHeading, false);
+                        MainActivity.InitSendNotificationToCompany(activeSprintHeading, false);
 
 
                         Intent intent_to_report = new Intent(getContext(), Activity_Sprint_Create_Report.class);

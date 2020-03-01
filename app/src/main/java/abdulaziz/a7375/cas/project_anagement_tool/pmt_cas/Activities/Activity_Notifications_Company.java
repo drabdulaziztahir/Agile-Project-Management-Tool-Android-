@@ -26,15 +26,15 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.List;
 
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Notifications;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Notifications_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Notifications;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import it.xabaras.android.recyclerview.swipedecorator.RecyclerViewSwipeDecorator;
 
-public class Activity_Notifications_Admin_sub_Admin extends AppCompatActivity {
+public class Activity_Notifications_Company extends AppCompatActivity {
 
     private RecyclerView rvNotifications;
-    private Adapter_Notifications adapter_notifications;
+    private Adapter_Notifications_Company adapter_notificationsCompany;
     private List<Model_Notifications> model_notificationsList;
     private String companyKey, companyName;
     private DatabaseReference reqRef;
@@ -59,15 +59,15 @@ public class Activity_Notifications_Admin_sub_Admin extends AppCompatActivity {
 
         rvNotifications = findViewById(R.id.rvNotifications);
         rvNotifications.setLayoutManager(new LinearLayoutManager(this));
-        adapter_notifications = new Adapter_Notifications(model_notificationsList);
-        rvNotifications.setAdapter(adapter_notifications);
+        adapter_notificationsCompany = new Adapter_Notifications_Company(model_notificationsList);
+        rvNotifications.setAdapter(adapter_notificationsCompany);
 
-        adapter_notifications.setOnITEMCLICK(new Adapter_Notifications.onItemClick() {
+        adapter_notificationsCompany.setOnITEMCLICK(new Adapter_Notifications_Company.onItemClick() {
             @Override
             public void onAcceptClick(int position, View view) {
 
-                Toast.makeText(Activity_Notifications_Admin_sub_Admin.this, "Manage Requests", Toast.LENGTH_SHORT).show();
-                Intent intent_to_manage_requests = new Intent(Activity_Notifications_Admin_sub_Admin.this, Activity_Manage_User_Requests.class);
+                Toast.makeText(Activity_Notifications_Company.this, "Manage Requests", Toast.LENGTH_SHORT).show();
+                Intent intent_to_manage_requests = new Intent(Activity_Notifications_Company.this, Activity_Manage_User_Requests.class);
                 intent_to_manage_requests.putExtra("CompanyKey", companyKey);
                 intent_to_manage_requests.putExtra("CompanyName", companyName);
                 startActivity(intent_to_manage_requests);
@@ -95,7 +95,7 @@ public class Activity_Notifications_Admin_sub_Admin extends AppCompatActivity {
 
             @Override
             public void onChildDraw(@NonNull Canvas c, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, float dX, float dY, int actionState, boolean isCurrentlyActive) {
-                new RecyclerViewSwipeDecorator.Builder(Activity_Notifications_Admin_sub_Admin.this, c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive)
+                new RecyclerViewSwipeDecorator.Builder(Activity_Notifications_Company.this, c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive)
                         //.addBackgroundColor(ContextCompat.getColor(MainActivity.this, R.color.colorPrimary))
                         .addSwipeLeftLabel("Details")
                         .addSwipeRightLabel("Delete")
@@ -122,7 +122,7 @@ public class Activity_Notifications_Admin_sub_Admin extends AppCompatActivity {
                     case ItemTouchHelper.LEFT: //details
                         Model_Notifications model_notifications = model_notificationsList.get(viewHolder.getAdapterPosition());
 
-                        AlertDialog alertDialog = new AlertDialog.Builder(Activity_Notifications_Admin_sub_Admin.this)
+                        AlertDialog alertDialog = new AlertDialog.Builder(Activity_Notifications_Company.this)
                                 .setCancelable(false)
                                 .setTitle(model_notifications.getTitle())
                                 .setMessage(model_notifications.getBody())
@@ -130,7 +130,7 @@ public class Activity_Notifications_Admin_sub_Admin extends AppCompatActivity {
                                     @Override
                                     public void onClick(DialogInterface dialog, int which) {
                                         dialog.dismiss();
-                                        adapter_notifications.notifyDataSetChanged();
+                                        adapter_notificationsCompany.notifyDataSetChanged();
                                     }
                                 })
 
@@ -146,11 +146,11 @@ public class Activity_Notifications_Admin_sub_Admin extends AppCompatActivity {
                             public void onComplete(@NonNull Task<Void> task) {
 
                                 if (task.isSuccessful()) {
-                                    Toast.makeText(Activity_Notifications_Admin_sub_Admin.this, "Deleted", Toast.LENGTH_SHORT).show();
+                                    Toast.makeText(Activity_Notifications_Company.this, "Deleted", Toast.LENGTH_SHORT).show();
                                     model_notificationsList.remove(viewHolder.getAdapterPosition());
-                                    adapter_notifications.notifyDataSetChanged();
+                                    adapter_notificationsCompany.notifyDataSetChanged();
                                 } else {
-                                    Toast.makeText(Activity_Notifications_Admin_sub_Admin.this, "Error \n" + task.getException(), Toast.LENGTH_SHORT).show();
+                                    Toast.makeText(Activity_Notifications_Company.this, "Error \n" + task.getException(), Toast.LENGTH_SHORT).show();
                                 }
                             }
                         });
@@ -192,7 +192,7 @@ public class Activity_Notifications_Admin_sub_Admin extends AppCompatActivity {
 
 
                             model_notificationsList.add(model_notifications);
-                            adapter_notifications.notifyDataSetChanged();
+                            adapter_notificationsCompany.notifyDataSetChanged();
                         }
                     }
                 }
@@ -235,7 +235,7 @@ public class Activity_Notifications_Admin_sub_Admin extends AppCompatActivity {
 
                 Log.d("myttttttt", model_notifications.isFlag() + "   ::::::::: final");
                 model_notificationsList.add(model_notifications);
-                adapter_notifications.notifyDataSetChanged();
+                adapter_notificationsCompany.notifyDataSetChanged();
 
             }
 

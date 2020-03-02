@@ -87,6 +87,9 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
 
         attachFireBaseListener();
 
+
+
+
         //context Menue for items
         registerForContextMenu(rvSubBackLog);
 
@@ -101,9 +104,11 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
 
                 final EditText etTitle = dialogAddNewSubBL.findViewById(R.id.etTitle_dialogue_add_new_sub_Bl);
                 final EditText etDescription = dialogAddNewSubBL.findViewById(R.id.etDescription_dialogue_add_new_sub_Bl);
+                final EditText etStatus = dialogAddNewSubBL.findViewById(R.id.et_Status_dialogue_add_new_sub_Bl);
+                etStatus.setVisibility(View.GONE);
 
-                final String title = etTitle.getText().toString();
-                final String description = etDescription.getText().toString();
+//                final String title = etTitle.getText().toString();
+//                final String description = etDescription.getText().toString();
 
 
                 Button btnAdd = dialogAddNewSubBL.findViewById(R.id.btnAdd_dialogue_add_new_sub_Bl);
@@ -112,39 +117,38 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
                 btnAdd.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View view) {
-//                        if (title.equals("") || description.equals("") ) {
-//                            Toast.makeText(Activity_Sub_BackLogs.this, "enter in all fields", Toast.LENGTH_SHORT).show();
-//
-//                        } else {
-                        //push id will be generated and added to firebase sub backlogs
-                        String pushId = mRef.child("BackLogs").child(projectKey).child(backLogKey).child("SubBackLogs").push().getKey();
+                        if (etTitle.getText().toString().equals("") || etDescription.getText().toString().equals("")) {
+                            Toast.makeText(Activity_Sub_BackLogs.this, "enter in all fields", Toast.LENGTH_SHORT).show();
+                        } else {
+                            // push id will be generated and added to firebase sub backlogs
+                            String pushId = mRef.child("BackLogs").child(projectKey).child(backLogKey).child("SubBackLogs").push().getKey();
 
-                        final Model_sub_back_logs subBackLogs = new Model_sub_back_logs();
-                        subBackLogs.setId(pushId);
-                        subBackLogs.setStatus("todo");
-                        subBackLogs.setTitle(etTitle.getText().toString());
-                        subBackLogs.setDescription(etDescription.getText().toString());
+                            final Model_sub_back_logs subBackLogs = new Model_sub_back_logs();
+                            subBackLogs.setId(pushId);
+                            subBackLogs.setStatus("todo");
+                            subBackLogs.setTitle(etTitle.getText().toString());
+                            subBackLogs.setDescription(etDescription.getText().toString());
 
 
-                        Log.d("mytag", "from details backLog");
+                            Log.d("mytag", "from details backLog");
 
-                        mRef.child("BackLogs").child(projectKey).child(backLogKey).child("SubBackLogs").child(pushId).setValue(subBackLogs).addOnCompleteListener(new OnCompleteListener<Void>() {
-                            @Override
-                            public void onComplete(@NonNull Task<Void> task) {
+                            mRef.child("BackLogs").child(projectKey).child(backLogKey).child("SubBackLogs").child(pushId).setValue(subBackLogs).addOnCompleteListener(new OnCompleteListener<Void>() {
+                                @Override
+                                public void onComplete(@NonNull Task<Void> task) {
 
-                                if (task.isSuccessful()) {
-                                    Toast.makeText(Activity_Sub_BackLogs.this, "sub backLog added", Toast.LENGTH_SHORT).show();
-                                } else {
+                                    if (task.isSuccessful()) {
+                                        Toast.makeText(Activity_Sub_BackLogs.this, "sub backLog added", Toast.LENGTH_SHORT).show();
+                                    } else {
 
-                                    Toast.makeText(Activity_Sub_BackLogs.this, "sub backLog add failed", Toast.LENGTH_SHORT).show();
+                                        Toast.makeText(Activity_Sub_BackLogs.this, "sub backLog add failed", Toast.LENGTH_SHORT).show();
+
+                                    }
 
                                 }
-
-                            }
-                        });
-                        dialogAddNewSubBL.dismiss();
+                            });
+                            dialogAddNewSubBL.dismiss();
+                        }
                     }
-
                 });
 
                 btnCancel.setOnClickListener(new View.OnClickListener() {

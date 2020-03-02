@@ -58,7 +58,6 @@ public class Activity_Notifications_For_Developers extends AppCompatActivity {
         adapter_notifications.notifyDataSetChanged();
 
 
-
         listenToNotifications(currentUserId);
 
         if (!currentUserId.equals("")) {
@@ -179,7 +178,7 @@ public class Activity_Notifications_For_Developers extends AppCompatActivity {
                         model_notifications.setTitle(snapshot.child("title").getValue(String.class));
                         model_notifications.setBody(snapshot.child("body").getValue(String.class));
                         //     model_notifications.setFlag(snapshot.child("flag").getValue(boolean.class));
-                        model_notifications.setNotificationKey(snapshot.child("NotificationKey").getValue(String.class));
+                        model_notifications.setNotificationKey(snapshot.child("notificationKey").getValue(String.class));
                         notificationsList.add(model_notifications);
                         adapter_notifications.notifyDataSetChanged();
 
@@ -201,6 +200,6 @@ public class Activity_Notifications_For_Developers extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         MainActivity.redCircleNotification.setVisibility(View.GONE);
-        MainActivity.alertCountNotification=0;
+        MainActivity.alertCountNotification = 0;
     }
 }

@@ -1,6 +1,7 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.ItemTouchHelper;
@@ -12,11 +13,16 @@ import android.content.Intent;
 import android.graphics.Canvas;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
+import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -55,7 +61,6 @@ public class Activity_Notifications_Company extends AppCompatActivity {
 
         Toast.makeText(this, "As Admin", Toast.LENGTH_SHORT).show();
         model_notificationsList = new ArrayList<>();
-        reqRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey);
 
         rvNotifications = findViewById(R.id.rvNotifications);
         rvNotifications.setLayoutManager(new LinearLayoutManager(this));
@@ -79,6 +84,7 @@ public class Activity_Notifications_Company extends AppCompatActivity {
 
         Log.d("compnaykeyyy", companyKey + "  ::ckey");
         if (!companyKey.isEmpty()) {
+            reqRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey);
             attachListener();
             createSwipeToDelete();
         } else {
@@ -141,19 +147,31 @@ public class Activity_Notifications_Company extends AppCompatActivity {
 
 
                     case ItemTouchHelper.RIGHT: //delete
-                        reqRef.child(model_notificationsList.get(viewHolder.getAdapterPosition()).getNotificationKey()).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
-                            @Override
-                            public void onComplete(@NonNull Task<Void> task) {
+                        try {
+                            Log.d("kkkkkk", reqRef + " ::::::::ref");
+                            Log.d("kkkkkk", model_notificationsList.get(viewHolder.getAdapterPosition()).getNotificationKey() + " ::::::::keyyynotifiction");
 
-                                if (task.isSuccessful()) {
-                                    Toast.makeText(Activity_Notifications_Company.this, "Deleted", Toast.LENGTH_SHORT).show();
-                                    model_notificationsList.remove(viewHolder.getAdapterPosition());
-                                    adapter_notificationsCompany.notifyDataSetChanged();
-                                } else {
-                                    Toast.makeText(Activity_Notifications_Company.this, "Error \n" + task.getException(), Toast.LENGTH_SHORT).show();
+                            reqRef.child(model_notificationsList.get(viewHolder.getAdapterPosition()).getNotificationKey()).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
+                                @Override
+                                public void onComplete(@NonNull Task<Void> task) {
+
+                                    if (task.isSuccessful()) {
+                                        Toast.makeText(Activity_Notifications_Company.this, "Deleted", Toast.LENGTH_SHORT).show();
+                                        attachListener();
+                                        adapter_notificationsCompany.notifyDataSetChanged();
+                                    } else {
+                                        Toast.makeText(Activity_Notifications_Company.this, "Error \n" + task.getException(), Toast.LENGTH_SHORT).show();
+                                        adapter_notificationsCompany.notifyDataSetChanged();
+                                      attachListener();
+                                    }
                                 }
-                            }
-                        });
+                            });
+                        } catch (Exception io) {
+                            io.printStackTrace();
+                            adapter_notificationsCompany.notifyDataSetChanged();
+                            Toast.makeText(Activity_Notifications_Company.this, "Error \n" + io.getMessage(), Toast.LENGTH_SHORT).show();
+
+                        }
 
                         break;
 
@@ -167,12 +185,13 @@ public class Activity_Notifications_Company extends AppCompatActivity {
 
 
     private void attachListener() {
+        model_notificationsList.clear();
         addValueEventListener = new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 if (dataSnapshot.hasChildren()) {
                     Log.d("taggggg", dataSnapshot + " :::snapshot1");
-                    model_notificationsList.clear();
+
 
                     for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
 
@@ -183,7 +202,7 @@ public class Activity_Notifications_Company extends AppCompatActivity {
                             Model_Notifications model_notifications = new Model_Notifications();
 
                             model_notifications.setTitle(snapshot.child("title").getValue(String.class));
-                            model_notifications.setNotificationKey(snapshot.child("NotificationKey").getValue(String.class));
+                            model_notifications.setNotificationKey(snapshot.child("notificationKey").getValue(String.class));
                             model_notifications.setBody(snapshot.child("body").getValue(String.class));
                             model_notifications.setFlag(snapshot.child("flag").getValue(String.class));
                             model_notifications.setFromKey(snapshot.child("fromKey").getValue(String.class));
@@ -211,7 +230,7 @@ public class Activity_Notifications_Company extends AppCompatActivity {
     }
 
 
-    ///
+    ///    updated no required yet......
     private void checkRequestStatus(final Model_Notifications model_notifications, String companyKey) {
         Log.d("mytttttt", "companykey::" + companyKey + " :::fromkey: " + model_notifications.getFromKey());
 
@@ -258,6 +277,39 @@ public class Activity_Notifications_Company extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         MainActivity.redCircleNotification.setVisibility(View.GONE);
-        MainActivity.alertCountNotification=0;
+        MainActivity.alertCountNotification = 0;
+    }
+
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+
+        getMenuInflater().inflate(R.menu.switch_menu_sub_admin, menu);
+//        MenuItem item = menu.findItem(R.id.myswitch);
+//        item.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
+//            @Override
+//            public boolean onMenuItemClick(MenuItem item) {
+//                Toast.makeText(Activity_Notifications_Company.this, "Clicked", Toast.LENGTH_SHORT).show();
+//                return false;
+//
+//            }
+//        });
+
+        return true;
+    }
+
+    @Override
+    public boolean onPrepareOptionsMenu(Menu menu) {
+
+        final MenuItem alertMenuItem = menu.findItem(R.id.myswitch);
+        alertMenuItem.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
+            @Override
+            public boolean onMenuItemClick(MenuItem item) {
+                Toast.makeText(Activity_Notifications_Company.this, "clicked", Toast.LENGTH_SHORT).show();
+                return false;
+            }
+        });
+
+        return super.onPrepareOptionsMenu(menu);
     }
 }

@@ -2,12 +2,10 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment;
 
 import android.app.Dialog;
 import android.app.ProgressDialog;
-import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
-import android.provider.MediaStore;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -23,7 +21,6 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.request.RequestOptions;
 import com.github.mikephil.charting.charts.PieChart;
 import com.github.mikephil.charting.data.PieData;
 import com.github.mikephil.charting.data.PieDataSet;
@@ -32,15 +29,16 @@ import com.github.mikephil.charting.utils.ColorTemplate;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 import com.google.firebase.storage.UploadTask;
 import com.theartofdev.edmodo.cropper.CropImage;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -66,6 +64,8 @@ public class Fragment_Developer_Profile extends Fragment {
     public String imageUrl = "";
     public String thumbImg = "";
 
+    private ValueEventListener valueEventListenerOfDeveloper;
+
     public Fragment_Developer_Profile(String id) {
         this.id = id;
     }
@@ -90,10 +90,20 @@ public class Fragment_Developer_Profile extends Fragment {
 
         firebaseStorage = FirebaseStorage.getInstance().getReference("PMT_CAS");
 
-        if (!Activity_All_Companies.currentUserKey.equals(id)) {
+
+        Log.d("llllll", FirebaseAuth.getInstance().getUid() + ":::current user by auth");
+        Log.d("llllll", id + ":::current id");
+
+        if (!FirebaseAuth.getInstance().getCurrentUser().getUid().equals(id)) {
             btnEdit.setVisibility(View.GONE);
-            ivDeveloperImage.setClickable(false);
+            ivDeveloperImage.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Toast.makeText(getContext(), "You are not authorized to update image of developer", Toast.LENGTH_SHORT).show();
+                }
+            });
         } else {
+            btnEdit.setVisibility(View.VISIBLE);
             btnEdit.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -123,7 +133,7 @@ public class Fragment_Developer_Profile extends Fragment {
                             skills = etSkills.getText().toString();
                             experience = etExperience.getText().toString();
 
-                            HashMap map = new HashMap<String, Object>();
+                            HashMap<String, Object> map = new HashMap<String, Object>();
                             map.put("name", username);
                             map.put("phoneNumber", phonenumber);
                             map.put("email", email);
@@ -147,19 +157,20 @@ public class Fragment_Developer_Profile extends Fragment {
                     dialog.show();
                 }
             });
+
+            ivDeveloperImage.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent intent = new Intent(Intent.ACTION_PICK);
+                    intent.setType("image/*");
+                    startActivityForResult(intent, REQUEST_CODE_PICK_DEVELOPER_IMAGE);
+                }
+            });
+
         }
 
-        ivDeveloperImage.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(Intent.ACTION_PICK);
-                intent.setType("image/*");
-                startActivityForResult(intent, REQUEST_CODE_PICK_DEVELOPER_IMAGE);
-            }
-        });
 
-
-        ArrayList<PieEntry> NoOfEmp = new ArrayList();
+        ArrayList<PieEntry> NoOfEmp = new ArrayList<>();
         NoOfEmp.add(new PieEntry(945f, 0));
         NoOfEmp.add(new PieEntry(1040f, 1));
         NoOfEmp.add(new PieEntry(1133f, 2));
@@ -171,7 +182,7 @@ public class Fragment_Developer_Profile extends Fragment {
         NoOfEmp.add(new PieEntry(1578f, 8));
         NoOfEmp.add(new PieEntry(1695f, 9));
 
-        ArrayList year = new ArrayList();
+        ArrayList<String> year = new ArrayList<>();
         year.add("2008");
         year.add("2009");
         year.add("2010");
@@ -194,7 +205,7 @@ public class Fragment_Developer_Profile extends Fragment {
     }
 
     private void attachListener() {
-        MyFireBase.DEVELOPERS_REFERENCE.child(id).addListenerForSingleValueEvent(new ValueEventListener() {
+        valueEventListenerOfDeveloper = new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 Log.d("zxzxzxzxzx", "Datasnapshot" + dataSnapshot.toString());
@@ -248,7 +259,10 @@ public class Fragment_Developer_Profile extends Fragment {
             public void onCancelled(@NonNull DatabaseError databaseError) {
 
             }
-        });
+        };
+
+        MyFireBase.DEVELOPERS_REFERENCE.child(id).addListenerForSingleValueEvent(valueEventListenerOfDeveloper);
+
     }
 
     public static void setDeveloperImage(Intent data) {
@@ -261,8 +275,103 @@ public class Fragment_Developer_Profile extends Fragment {
     @Override
     public void onResume() {
         attachListener();
+        updateTasksValues();
         super.onResume();
     }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        MyFireBase.DEVELOPERS_REFERENCE.child(id).removeEventListener(valueEventListenerOfDeveloper);
+    }
+
+    ///tasks of company
+    private void updateTasksValues() {
+
+        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Projects").child(MainActivity.currentCompanyKey).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                ///keys of all projects of company
+                if (dataSnapshot.hasChildren())
+                    for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+                        getBackLogsOfProjects(snapshot.getKey());
+                    }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+
+    }
+
+
+    private void getBackLogsOfProjects(String projectkey) {
+
+        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("BackLogs").child(projectkey).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+                int totalTasksAssigned = 0, doneTasks = 0, inProgressTasks = 0;
+
+                ///getting all backLogs of project of company
+                if (dataSnapshot.hasChildren())
+                    for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+
+                        if (id.equals(snapshot.child("BackLogProfile").child("assignee_id").getValue(String.class))) {
+
+                            totalTasksAssigned++;
+
+                            String statusOfBackLog = snapshot.child("BackLogProfile").child("currentStatus").getValue(String.class);
+                            switch (statusOfBackLog) {
+                                case "Done":
+                                    doneTasks++;
+                                    break;
+                                case "Todo":
+
+                                    break;
+                                case "InProgress":
+
+                                    break;
+                            }
+
+                        }
+
+                    }//end foreach
+
+                inProgressTasks = totalTasksAssigned - doneTasks;
+                finallyUpdateNodesOfDeveloper(inProgressTasks, totalTasksAssigned, doneTasks);
+
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+
+            }
+        });
+
+    }
+
+    private void finallyUpdateNodesOfDeveloper(int inProgressTasks, int totalTasksAssigned, int doneTasks) {
+
+
+        Map<String, Object> map = new HashMap<>();
+        map.put("assignedTasks", totalTasksAssigned);
+        map.put("doneTasks", doneTasks);
+
+        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Users").child("Developers").child(id).updateChildren(map).addOnCompleteListener(new OnCompleteListener<Void>() {
+            @Override
+            public void onComplete(@NonNull Task<Void> task) {
+                if (task.isSuccessful()) {
+                    Toast.makeText(getContext(), "Tasks List got updated", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(getContext(), "Tasks Information is not Up-To-Date", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+
+    }
+
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
@@ -299,12 +408,12 @@ public class Fragment_Developer_Profile extends Fragment {
                         Log.d("sssssssssssssss", "Is task successful" + "Image path" + filePath);
                         //    firebaseStorage
                         if (task.isSuccessful()) {
-                            final Map<String, Object> mapImage = new HashMap();
+                            final Map<String, Object> mapImage = new HashMap<>();
 
                             filePath.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
                                 @Override
                                 public void onSuccess(Uri uri) {
-                                    mapImage.put("developerThumbnail",uri.toString());
+                                    mapImage.put("developerThumbnail", uri.toString());
                                     MyFireBase.DEVELOPERS_REFERENCE.child(developer.getUid()).updateChildren(mapImage).addOnSuccessListener(new OnSuccessListener<Void>() {
                                         @Override
                                         public void onSuccess(Void aVoid) {

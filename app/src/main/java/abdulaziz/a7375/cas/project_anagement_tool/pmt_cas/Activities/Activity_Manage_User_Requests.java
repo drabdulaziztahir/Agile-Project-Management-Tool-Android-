@@ -174,7 +174,7 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
         Map map = new HashMap();
         map.put("title", title);
         map.put("body", body);
-        map.put("NotificationKey", notificationId);
+        map.put("notificationKey", notificationId);
         map.put("flag", false);
 
         dbRef.child(notificationId).setValue(map).addOnCompleteListener(new OnCompleteListener<Void>() {

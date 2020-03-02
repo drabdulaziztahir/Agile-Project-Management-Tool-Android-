@@ -9,7 +9,9 @@ public class Model_Developer {
     private String phoneNumber;
     private String developerThumbnail, skills, experience;
 
-
+    private String email;
+    private boolean selected;
+    private int assignedTasks, doneTasks;
 
 
     public Model_Developer(String deviceTokenId, String name, String description, String picture, String uid, String phoneNumber, String developerThumbnail, String skills, String experience, String email, boolean selected, int assignedTasks, int doneTasks) {
@@ -79,9 +81,7 @@ public class Model_Developer {
         this.email = email;
     }
 
-    private String email;
-    private boolean selected;
-    private int assignedTasks, doneTasks;
+
 
     public int getAssignedTasks() {
         return assignedTasks;

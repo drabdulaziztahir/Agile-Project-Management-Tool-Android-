@@ -292,7 +292,7 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
         map.put("title", titleOfNotification);
         map.put("body", msgBody);
         map.put("flag", "requested");
-        map.put("NotificationKey", notificationPushId);
+        map.put("notificationKey", notificationPushId);
         map.put("fromKey", userKey);
 
 //        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Company").child(companyKey).child("Notifications").child("JoinRequests").child(userKey)

@@ -47,6 +47,7 @@ import java.util.Objects;
 import java.util.Set;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Dialogs.Dialog_Create_Join_Company;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FirebaseMessaging.MyFirebaseMessagingService;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.OnBoard.FragmentsActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -82,7 +83,7 @@ public class Activity_SignUp extends AppCompatActivity {
         FacebookSdk.sdkInitialize(this.getBaseContext());
 //        AppEventsLogger.activateApp(this.getBaseContext());
 
-             Log.d("KeyHashhhhh","in sign up");
+        Log.d("KeyHashhhhh", "in sign up");
         //generating key hasesh
         try {
             PackageInfo info = getPackageManager().getPackageInfo(
@@ -94,11 +95,9 @@ public class Activity_SignUp extends AppCompatActivity {
                 md.update(signature.toByteArray());
                 Log.d("KeyHashhhhh:", Base64.encodeToString(md.digest(), Base64.DEFAULT));
             }
-        }
-        catch (PackageManager.NameNotFoundException e) {
-        }
-        catch (NoSuchAlgorithmException e) {
-            Log.d("KeyHashhhhh","exeception "+e.getMessage());
+        } catch (PackageManager.NameNotFoundException e) {
+        } catch (NoSuchAlgorithmException e) {
+            Log.d("KeyHashhhhh", "exeception " + e.getMessage());
         }
 
 
@@ -238,7 +237,7 @@ public class Activity_SignUp extends AppCompatActivity {
         if (mAuth.getCurrentUser() != null) {
 
             if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Initial_Setup_Complete), false)) {
-                if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false) || sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin),false)) {
+                if (sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false) || sharedPreferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin), false)) {
                     //Means user is admin..So show companies..
                     startActivity(new Intent(Activity_SignUp.this, Activity_All_Companies.class));
                     finish();

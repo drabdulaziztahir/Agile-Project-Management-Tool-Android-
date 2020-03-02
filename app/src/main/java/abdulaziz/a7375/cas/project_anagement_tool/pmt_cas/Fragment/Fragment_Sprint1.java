@@ -22,6 +22,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -92,9 +93,16 @@ public class Fragment_Sprint1 extends Fragment {
 
         iStatusChangeListener = new Adapter_Show_BackLogs_Active_Sprint.IStatusChangeListener() {
             @Override
-            public void onStatusCardClick(int position) {
-                Bottom_Sheet_MoveTo bottom_sheet_moveTo = new Bottom_Sheet_MoveTo(backLogsInActiveSprint.get(position).getBackLogId());
-                bottom_sheet_moveTo.show(getFragmentManager(), "Bottom_Sheet_Move_To");
+            public void onStatusCardClick(int position, String assigneeId) {
+
+                if (MainActivity.isCurrentUserAdmin || MainActivity.isCurrentUserSubAdmin || (MainActivity.currentUserId).equals(assigneeId)) {
+                    Bottom_Sheet_MoveTo bottom_sheet_moveTo = new Bottom_Sheet_MoveTo(backLogsInActiveSprint.get(position).getBackLogId(),getContext());
+                    assert getFragmentManager() != null;
+                    bottom_sheet_moveTo.show(getFragmentManager(), "Bottom_Sheet_Move_To");
+                } else {
+                    Toast.makeText(getContext(), "You can only change status of backLog you are assigned to", Toast.LENGTH_LONG).show();
+                }
+
             }
         };
 
@@ -280,7 +288,6 @@ public class Fragment_Sprint1 extends Fragment {
                         intent_to_report.putExtra("projectKey", MainActivity.projectKey);
                         intent_to_report.putExtra("sprintId", activeSprintId);
                         startActivity(intent_to_report);
-
                         activeSprintHeading = null;
                         activeSprintId = null;
                         isThereActiveSprint = false;

@@ -39,11 +39,13 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
 //    private boolean isCurrenUserSubAdmin = MainActivity.isCurrentUserSubAdmin;
 //    private String currentCompanyKey = MainActivity.currentCompanyKey;
 
+
     Intent intent;
-    SharedPreferences preferences = getApplicationContext().getSharedPreferences(getString(R.string.Shared_Preferences), MODE_PRIVATE);
-    boolean isCurrentUserAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
-    boolean isCurrentUserSubAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin), false);
-    String currentCompanyKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID), "");
+
+    SharedPreferences preferences;
+    boolean isCurrentUserAdmin;
+    boolean isCurrentUserSubAdmin;
+    String currentCompanyKey;
 
 
     @Override
@@ -55,6 +57,11 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         Log.d("NOTIFICATION_TAG", remoteMessage.getData().get("message") + "  ::received");
 
         Log.d("NOTIFICATION_TAG", FirebaseAuth.getInstance().getUid() + " ::current user id");
+
+        preferences = getSharedPreferences(getString(R.string.Shared_Preferences), MODE_PRIVATE);
+        isCurrentUserAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
+        isCurrentUserSubAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin), false);
+        currentCompanyKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID), "");
 
 
         if ((isCurrentUserAdmin || isCurrentUserSubAdmin)) {
@@ -88,6 +95,7 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
                 .setContentTitle(remoteMessage.getData().get("title"))
                 .setContentText(remoteMessage.getData().get("message"))
                 .setAutoCancel(true)
+                .setStyle(new NotificationCompat.BigTextStyle().bigText(remoteMessage.getData().get("message")))
                 .setSound(notificationSoundUri);
 
         if (!currentCompanyKey.equals("")) {
@@ -123,6 +131,11 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
     @Override
     public void onNewToken(@NonNull String s) {
         super.onNewToken(s);
+
+        preferences = getSharedPreferences(getString(R.string.Shared_Preferences), MODE_PRIVATE);
+        isCurrentUserAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
+        isCurrentUserSubAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin), false);
+        currentCompanyKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID), "");
 
         if (FirebaseAuth.getInstance().getUid() != null) {
             if (isCurrentUserAdmin) {

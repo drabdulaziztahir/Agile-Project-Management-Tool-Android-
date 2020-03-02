@@ -67,7 +67,7 @@ public class MainActivity extends AppCompatActivity {
     //getting from shared preference
     public static boolean isCurrentUserAdmin, isCurrentUserSubAdmin;
     public static String currentCompanyKey;
-    public String currentUserId;
+    public static String currentUserId ;
     public static String companyName;
     public static String companyKey;
 
@@ -109,6 +109,14 @@ public class MainActivity extends AppCompatActivity {
         currentCompanyKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID), "");
 
         Toast.makeText(this, "Project Key" + projectKey + "\nIsAdmin " + isCurrentUserAdmin, Toast.LENGTH_LONG).show();
+
+        if (currentUserId == null) {
+            try {
+                currentUserId = Objects.requireNonNull(FirebaseAuth.getInstance().getCurrentUser()).getUid();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
 
 
         bottomNavigationView = findViewById(R.id.bottomNavigationView);
@@ -206,9 +214,6 @@ public class MainActivity extends AppCompatActivity {
                 //   Toast.makeText(MainActivity.this, "clickedddd", Toast.LENGTH_SHORT).show();
 
                 if ((isCurrentUserAdmin || isCurrentUserSubAdmin) && !currentCompanyKey.isEmpty()) {
-
-                    //alertCountNotification = (alertCountNotification + 1) % 11;
-
                     Intent intent = new Intent(MainActivity.this, Activity_Notifications_Company.class);
                     intent.putExtra("companyKey", currentCompanyKey);
                     intent.putExtra("CompanyName", MainActivity.companyName);
@@ -315,61 +320,6 @@ public class MainActivity extends AppCompatActivity {
             }
         });
     }
-
-//
-//    /////////////////////////////////commments.........notifications..........///////////////////////
-//    public static void initNotificationForComments(final String backLogName, final String assignee_id, String commentText) {
-//        final String title = "COMMENT RECEIVED";
-//        final String body = "you received a new comment " + "''" + commentText + "''" + " on backLog " + backLogName;
-//
-//        //get token of the assigneId
-//        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Users").child("Developers").child(assignee_id).child("deviceTokenId").addListenerForSingleValueEvent(new ValueEventListener() {
-//            @Override
-//            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-//                Log.d("kkkklllll", dataSnapshot + "   ::datasnapshot getAccess token of developers");
-//
-//                if (dataSnapshot.exists()) {
-//
-//                    String deviceTokenId = dataSnapshot.getValue(String.class);
-//                    Log.d("kkkklllll", deviceTokenId + "   :: device token id");
-//                    //put it in firebase notifications node
-//
-//
-//                    sendNotificationsToDeveloper(assignee_id, title, body, deviceTokenId);
-//
-//
-//                }
-//
-//            }
-//
-//            @Override
-//            public void onCancelled(@NonNull DatabaseError databaseError) {
-//
-//            }
-//        });
-//    }
-//
-//    private static void sendNotificationsToDeveloper(String assignee_id, final String title, final String body, final String deviceTokenId) {
-//        DatabaseReference notificationRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Users").child("Developers").child(assignee_id);
-//        final String notificationPushId = notificationRef.push().getKey();
-//
-//        Map map = new HashMap();
-//        map.put("title", title);
-//        map.put("body", body);
-//        map.put("NotificationKey", notificationPushId);
-//
-//        if (notificationPushId != null) {
-//            notificationRef.child(notificationPushId).setValue(map).addOnCompleteListener(new OnCompleteListener<Void>() {
-//                @Override
-//                public void onComplete(@NonNull Task<Void> task) {
-//                    if (task.isSuccessful()) {
-//
-//                        PushNotification.sendPushNotificationByandTo(title, body, deviceTokenId);
-//                    }
-//                }
-//            });
-//        }
-//    }
 
 
     //////////////////////////////////////////////////// sending notifications to  sub admin//////////////////////////////////////////
@@ -579,102 +529,6 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
-//    private static void getAccessTokenOfDeveloper(final String developerKey, final String sprintHeading, final boolean isSprintStarted) {
-//
-//        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Users").child("Developers").child(developerKey).child("deviceTokenId").addListenerForSingleValueEvent(new ValueEventListener() {
-//            @Override
-//            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-//                Log.d("kkkklllll", dataSnapshot + "   ::datasnapshot getAccess token of developers");
-//
-//                if (dataSnapshot.exists()) {
-//
-//                    String deviceTokenId = dataSnapshot.getValue(String.class);
-//                    Log.d("kkkklllll", deviceTokenId + "   :: device token id");
-//
-//                    sendNotificationToDeveloper(deviceTokenId, developerKey, sprintHeading, isSprintStarted);
-//
-//                }
-//
-//            }
-//
-//            @Override
-//            public void onCancelled(@NonNull DatabaseError databaseError) {
-//
-//            }
-//        });
-//
-//    }
-//
-//    private static void sendNotificationToDeveloper(final String deviceTokenId, String developerKey, String sprintHeading, boolean isSprintStarted) {
-//        final String title;
-//        final String body;
-//        if (isSprintStarted) {
-//            title = "SPRINT STARTED";
-//            body = "sprint " + sprintHeading + " has started go to company project to see the sprint details ";
-//        } else {
-//            title = "SPRINT COMPLETED";
-//            body = "sprint " + sprintHeading + "has completed go to company project to see the sprint report";
-//        }
-//
-//
-//        DatabaseReference notificationRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Users").child("Developers").child(developerKey);
-//        String notificationPushKey = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Users").child("Developers").child(developerKey).push().getKey();
-//
-//        Map<String, String> map = new HashMap<String, String>();
-//        map.put("NotificationKey", notificationPushKey);
-//        map.put("title", title);
-//        map.put("body", body);
-//
-//
-//        if (notificationPushKey != null) {
-//            notificationRef.child(notificationPushKey).setValue(map).addOnCompleteListener(new OnCompleteListener<Void>() {
-//                @Override
-//                public void onComplete(@NonNull Task<Void> task) {
-//                    if (task.isSuccessful()) {
-//
-//                        Log.d("kkkklllll", "   ::ssetin notification in the notification node");
-//                        PushNotification.sendPushNotificationByandTo(title, body, deviceTokenId);
-//                    } else {
-//                        Log.d("kkkklllll", "   ::ssetin notification in the notification node task unsucessfull");
-//                    }
-//                }
-//            });
-//        }
-//
-//
-//    }
-    /////sprint notificaton end here////////////////
-
-
-    ////////////////////////////////////////BackLogs Assigining Notifications//////////////////////////////
-    //sending notification to Assigne that he got assigned a task
-//    public static void initSendNotificationToAssigne(final String backLogName, final String assignee_id) {
-//        prepareSendNotificationToAssigne(backLogName, assignee_id, projectName, currentCompanyKey);
-//
-//    }
-
-//    public static void prepareSendNotificationToAssigne(final String backLogName, final String assignee_id, final String projectName, String currentCompanyKey) {
-//
-//        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Company").child(currentCompanyKey).child("CompanyDetails").child("name").addListenerForSingleValueEvent(new ValueEventListener() {
-//            @Override
-//            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-//
-//                String companyName = dataSnapshot.getValue(String.class);
-//                if (!companyName.isEmpty()) {
-//
-//                    sendNotificationToDeveloper(backLogName, projectName, companyName, assignee_id);
-//                }
-//
-//            }
-//
-//            @Override
-//            public void onCancelled(@NonNull DatabaseError databaseError) {
-//
-//            }
-//        });
-//
-//
-//    }
 
     /////backlog assign notifications////////////
     public static void sendNotificationToDeveloper(final String titlee, final String bodyy, final String assignee_id) {
@@ -699,14 +553,19 @@ public class MainActivity extends AppCompatActivity {
                         //create notifications in notification nodes
                         DatabaseReference developerNotificationRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Users").child("Developers").child(assignee_id);
                         String notificationId = developerNotificationRef.push().getKey();
-                        Map<String, Object> map = new HashMap<String, Object>();
-                        map.put("title", title);
-                        map.put("body", body);
-                        map.put("flag", false);
-                        map.put("NotificationKey", notificationId);
+
+                        Model_Notifications model_notifications = new Model_Notifications();
+                        model_notifications.setTitle(title);
+                        model_notifications.setBody(body);
+                        model_notifications.setNotificationKey(notificationId);
+//                      Map<String, Object> map = new HashMap<String, Object>();
+//                        map.put("title", title);
+//                        map.put("body", body);
+//                        map.put("flag", false);
+//                        map.put("NotificationKey", notificationId);
 
                         assert notificationId != null;
-                        developerNotificationRef.child(notificationId).updateChildren(map).addOnCompleteListener(new OnCompleteListener() {
+                        developerNotificationRef.child(notificationId).setValue(model_notifications).addOnCompleteListener(new OnCompleteListener() {
                             @Override
                             public void onComplete(@NonNull Task task) {
                                 if (task.isSuccessful()) {

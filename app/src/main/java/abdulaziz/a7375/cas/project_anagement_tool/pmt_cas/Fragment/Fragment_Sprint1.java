@@ -64,7 +64,7 @@ public class Fragment_Sprint1 extends Fragment {
 
 
     private static String activeSprintId, activeSprintHeading;
-    private static String endDate;
+    private static int endDate;
     Calendar calendar;
     Date date;
 
@@ -96,7 +96,7 @@ public class Fragment_Sprint1 extends Fragment {
             public void onStatusCardClick(int position, String assigneeId) {
 
                 if (MainActivity.isCurrentUserAdmin || MainActivity.isCurrentUserSubAdmin || (MainActivity.currentUserId).equals(assigneeId)) {
-                    Bottom_Sheet_MoveTo bottom_sheet_moveTo = new Bottom_Sheet_MoveTo(backLogsInActiveSprint.get(position).getBackLogId(),getContext());
+                    Bottom_Sheet_MoveTo bottom_sheet_moveTo = new Bottom_Sheet_MoveTo(backLogsInActiveSprint.get(position).getBackLogId(), getContext());
                     assert getFragmentManager() != null;
                     bottom_sheet_moveTo.show(getFragmentManager(), "Bottom_Sheet_Move_To");
                 } else {
@@ -180,7 +180,10 @@ public class Fragment_Sprint1 extends Fragment {
                         tvSprintDescription.setText(modelSprint.getDescription());
                         tvSprintDaysLeft.setText("Ending Date: " + modelSprint.getEndDate());
                         //to auto end sprint
-                        endDate = modelSprint.getEndDate();
+
+                        String endDateinFormate = modelSprint.getEndDate().replace("/", "");
+                        endDate = Integer.parseInt(endDateinFormate);
+
                         Log.d("mytag", "ending date in on createView:: " + endDate);
                     }//if sprint is active sprint..
 
@@ -264,9 +267,12 @@ public class Fragment_Sprint1 extends Fragment {
         Log.d("dateee", isThereActiveSprint + " is active sprint in resume");
         Log.d("dateee", activeSprintId + " act sprint id in resume");
         Log.d("dateeeee", calendar.get(Calendar.DAY_OF_MONTH) + "/" + (calendar.get(Calendar.MONTH) + 1) + "/" + calendar.get(Calendar.YEAR));
-        String currentDate = calendar.get(Calendar.DAY_OF_MONTH) + "/" + (calendar.get(Calendar.MONTH) + 1) + "/" + calendar.get(Calendar.YEAR);
-        Log.d("dateeee", "end date in on resume  :" + endDate);
-        if (currentDate.equals(endDate)) {
+         String currentDate = calendar.get(Calendar.DAY_OF_MONTH) + "/" + (calendar.get(Calendar.MONTH) + 1) + "/" + calendar.get(Calendar.YEAR);
+        int CurrentDate=Integer.parseInt(currentDate.replace("/",""));
+        Log.d("dateeeekkkkkkkkk", "end date in on resume  :" + endDate);
+        Log.d("dateeeekkkkkkkkk", "end dateString in on resume  :" + CurrentDate);
+
+        if (CurrentDate >= endDate) {
             Log.d("dateee", "in end date");
             if (activeSprintId != null) {
                 Log.d("dateee", "active s id " + activeSprintId);

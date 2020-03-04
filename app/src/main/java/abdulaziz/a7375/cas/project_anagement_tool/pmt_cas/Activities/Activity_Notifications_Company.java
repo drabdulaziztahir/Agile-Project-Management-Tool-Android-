@@ -280,36 +280,4 @@ public class Activity_Notifications_Company extends AppCompatActivity {
         MainActivity.alertCountNotification = 0;
     }
 
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-
-        getMenuInflater().inflate(R.menu.switch_menu_sub_admin, menu);
-//        MenuItem item = menu.findItem(R.id.myswitch);
-//        item.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
-//            @Override
-//            public boolean onMenuItemClick(MenuItem item) {
-//                Toast.makeText(Activity_Notifications_Company.this, "Clicked", Toast.LENGTH_SHORT).show();
-//                return false;
-//
-//            }
-//        });
-
-        return true;
-    }
-
-    @Override
-    public boolean onPrepareOptionsMenu(Menu menu) {
-
-        final MenuItem alertMenuItem = menu.findItem(R.id.myswitch);
-        alertMenuItem.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
-            @Override
-            public boolean onMenuItemClick(MenuItem item) {
-                Toast.makeText(Activity_Notifications_Company.this, "clicked", Toast.LENGTH_SHORT).show();
-                return false;
-            }
-        });
-
-        return super.onPrepareOptionsMenu(menu);
-    }
 }

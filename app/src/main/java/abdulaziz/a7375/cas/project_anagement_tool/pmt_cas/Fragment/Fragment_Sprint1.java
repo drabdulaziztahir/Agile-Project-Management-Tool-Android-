@@ -186,7 +186,9 @@ public class Fragment_Sprint1 extends Fragment {
 
                         Log.d("mytag", "ending date in on createView:: " + endDate);
                     }//if sprint is active sprint..
-
+                    else {
+                        activeSprintId = null;
+                    }
                 }//Finiding active sprint.
                 if (activeSprintId == null) {
                     changeUi(false);
@@ -267,8 +269,8 @@ public class Fragment_Sprint1 extends Fragment {
         Log.d("dateee", isThereActiveSprint + " is active sprint in resume");
         Log.d("dateee", activeSprintId + " act sprint id in resume");
         Log.d("dateeeee", calendar.get(Calendar.DAY_OF_MONTH) + "/" + (calendar.get(Calendar.MONTH) + 1) + "/" + calendar.get(Calendar.YEAR));
-         String currentDate = calendar.get(Calendar.DAY_OF_MONTH) + "/" + (calendar.get(Calendar.MONTH) + 1) + "/" + calendar.get(Calendar.YEAR);
-        int CurrentDate=Integer.parseInt(currentDate.replace("/",""));
+        String currentDate = calendar.get(Calendar.DAY_OF_MONTH) + "/" + (calendar.get(Calendar.MONTH) + 1) + "/" + calendar.get(Calendar.YEAR);
+        int CurrentDate = Integer.parseInt(currentDate.replace("/", ""));
         Log.d("dateeeekkkkkkkkk", "end date in on resume  :" + endDate);
         Log.d("dateeeekkkkkkkkk", "end dateString in on resume  :" + CurrentDate);
 

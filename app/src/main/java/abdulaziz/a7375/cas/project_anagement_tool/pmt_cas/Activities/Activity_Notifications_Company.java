@@ -37,6 +37,8 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_N
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import it.xabaras.android.recyclerview.swipedecorator.RecyclerViewSwipeDecorator;
 
+import static abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity.projectName;
+
 public class Activity_Notifications_Company extends AppCompatActivity {
 
     private RecyclerView rvNotifications;
@@ -57,9 +59,8 @@ public class Activity_Notifications_Company extends AppCompatActivity {
         Intent intent = getIntent();
         companyKey = intent.getStringExtra("companyKey");
         companyName = intent.getStringExtra("CompanyName");
+        getSupportActionBar().setTitle(projectName);
 
-
-        Toast.makeText(this, "As Admin", Toast.LENGTH_SHORT).show();
         model_notificationsList = new ArrayList<>();
 
         rvNotifications = findViewById(R.id.rvNotifications);
@@ -162,7 +163,7 @@ public class Activity_Notifications_Company extends AppCompatActivity {
                                     } else {
                                         Toast.makeText(Activity_Notifications_Company.this, "Error \n" + task.getException(), Toast.LENGTH_SHORT).show();
                                         adapter_notificationsCompany.notifyDataSetChanged();
-                                      attachListener();
+                                        attachListener();
                                     }
                                 }
                             });

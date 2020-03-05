@@ -15,6 +15,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -251,7 +252,7 @@ public class Fragment_Sprint1 extends Fragment {
 
     private void changeUi(boolean sprintIsActive) {
         LinearLayout activeSprint = view.findViewById(R.id.active_sprint_container);
-        LinearLayout noActiveSprint = view.findViewById(R.id.no_active_sprint_container);
+        ConstraintLayout noActiveSprint = view.findViewById(R.id.no_active_sprint_container);
         if (sprintIsActive) {
             activeSprint.setVisibility(View.VISIBLE);
             noActiveSprint.setVisibility(View.GONE);

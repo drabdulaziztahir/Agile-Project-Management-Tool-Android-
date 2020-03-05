@@ -30,6 +30,8 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_N
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import it.xabaras.android.recyclerview.swipedecorator.RecyclerViewSwipeDecorator;
 
+import static abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity.projectName;
+
 public class Activity_Notifications_For_Developers extends AppCompatActivity {
 
 
@@ -45,7 +47,7 @@ public class Activity_Notifications_For_Developers extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__notifications__for__developers);
-        Toast.makeText(this, "Notifications for Developers", Toast.LENGTH_SHORT).show();
+        getSupportActionBar().setTitle(projectName);
 
         currentUserId = FirebaseAuth.getInstance().getCurrentUser().getUid();
 

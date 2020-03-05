@@ -1,5 +1,4 @@
 <resources>
-
     <!-- Base application theme. -->
     <style name="AppTheme" parent="Theme.MaterialComponents.Light.DarkActionBar">
         <!-- Customize your theme here. -->
@@ -25,7 +24,7 @@
     </style>
 
     <style name="WhiteOutlineBox" parent="Widget.MaterialComponents.TextInputLayout.FilledBox.Dense">
-        <item name="boxStrokeColor">@color/colorWhite </item>
+        <item name="boxStrokeColor">@color/colorWhite</item>
         <item name="hintTextAppearance">@style/CustomTextAppearance</item>
         <item name="android:textColorHint">@color/colorWhite</item>
         <item name="passwordToggleTint">@color/colorWhite</item>

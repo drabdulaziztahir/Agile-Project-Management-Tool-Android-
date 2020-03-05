@@ -160,7 +160,7 @@ public class Activity_Show_Sprint_Report extends AppCompatActivity {
                     model_backLog.setCurrentStatus(dataSnapshot.child("currentStatus").getValue().toString());
                     listTotalTasks.add(model_backLog);
                     AdapterTotalTasks.notifyDataSetChanged();
-                    if (model_backLog.getCurrentStatus().equals("InProgress")) {
+                    if (model_backLog.getCurrentStatus().equals("InProgress") || model_backLog.getCurrentStatus().equals("Todo") ) {
 
                         listRemainingTasks.add(model_backLog);
                         tvRemainingTasks.setText(listRemainingTasks.size() + "");

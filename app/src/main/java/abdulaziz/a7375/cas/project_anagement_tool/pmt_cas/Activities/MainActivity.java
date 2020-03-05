@@ -67,7 +67,7 @@ public class MainActivity extends AppCompatActivity {
     //getting from shared preference
     public static boolean isCurrentUserAdmin, isCurrentUserSubAdmin;
     public static String currentCompanyKey;
-    public static String currentUserId ;
+    public static String currentUserId;
     public static String companyName;
     public static String companyKey;
 
@@ -93,12 +93,14 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         mAuth = FirebaseAuth.getInstance();
 
+
         Intent intent = getIntent();
 
         projectKey = intent.getStringExtra("projectKey");
         companyName = intent.getStringExtra("CompanyName");
         companyKey = intent.getStringExtra("CompanyKey");
         projectName = intent.getStringExtra("projectName");
+        getSupportActionBar().setTitle(projectName);
 
         //isCurrentUserAdmin = Activity_All_Companies.isCurrentUserAdmin;
 
@@ -108,7 +110,6 @@ public class MainActivity extends AppCompatActivity {
         isCurrentUserSubAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin), false);
         currentCompanyKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID), "");
 
-        Toast.makeText(this, "Project Key" + projectKey + "\nIsAdmin " + isCurrentUserAdmin, Toast.LENGTH_LONG).show();
 
         if (currentUserId == null) {
             try {
@@ -136,7 +137,6 @@ public class MainActivity extends AppCompatActivity {
                 switch (menuItem.getItemId()) {
                     case R.id.item_backlogs:
                         //bottomNavigationView.setSelectedItemId(R.id.item_backlogs);
-                        Toast.makeText(MainActivity.this, "BackLogs", Toast.LENGTH_SHORT).show();
                         fragmentTransaction = fragmentManager.beginTransaction();
                         Fragment_BackLogs fragment_backLogs = new Fragment_BackLogs();
                         fragmentTransaction.replace(R.id.developer_profile_container, fragment_backLogs, "BackLogs");
@@ -145,7 +145,6 @@ public class MainActivity extends AppCompatActivity {
                         break;
                     case R.id.item_sprint:
                         //bottomNavigationView.setSelectedItemId(R.id.item_sprint);
-                        Toast.makeText(MainActivity.this, "Sprint", Toast.LENGTH_SHORT).show();
                         fragmentTransaction = fragmentManager.beginTransaction();
                         Fragment_Sprint fragment_sprint = new Fragment_Sprint();
                         fragmentTransaction.replace(R.id.developer_profile_container, fragment_sprint, "Sprint");
@@ -154,7 +153,6 @@ public class MainActivity extends AppCompatActivity {
                         break;
                     case R.id.item_developers:
                         //bottomNavigationView.setSelectedItemId(R.id.item_developers);
-                        Toast.makeText(MainActivity.this, "Developers", Toast.LENGTH_SHORT).show();
                         fragmentTransaction = fragmentManager.beginTransaction();
                         Fragment_Developers fragment_developers = new Fragment_Developers();
                         fragmentTransaction.replace(R.id.developer_profile_container, fragment_developers, "Developers");
@@ -163,7 +161,6 @@ public class MainActivity extends AppCompatActivity {
 
                     case R.id.item_project:
 
-                        Toast.makeText(MainActivity.this, "Project", Toast.LENGTH_SHORT).show();
                         fragmentTransaction = fragmentManager.beginTransaction();
                         Fragment_Project project = new Fragment_Project();
                         fragmentTransaction.replace(R.id.developer_profile_container, project, "Developers");

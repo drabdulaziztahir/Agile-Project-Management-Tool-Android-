@@ -35,9 +35,7 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
     Calendar calendar;
     Date date;
     String currentDate;
-
     ProgressDialog progressDialog;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -72,14 +70,10 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
             public void onClick(View v) {
 
                 if (!(tvSprintTitle.getText().toString().equals("") && totalTask != 0)) {
-
-
                     finish();
-
                 } else {
 
                     Toast.makeText(Activity_Sprint_Create_Report.this, "Saving Report Failed", Toast.LENGTH_SHORT).show();
-
                 }
 
             }
@@ -90,11 +84,8 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
 
     }
 
-
     //saving report in dataBase
     private void saveReport() {
-
-
         Map<String, Object> map = new HashMap<>();
         map.put("sprintTitle", tvSprintTitle.getText().toString());
         map.put("sprintDescription", tvSprintDescription.getText().toString());
@@ -104,8 +95,6 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
         map.put("startDate", tvStartDate.getText().toString());
         map.put("endDate", tvEndDate.getText().toString());
         map.put("completeDate", tvCompletedOnDate.getText().toString());
-
-
         FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Sprints").child(projectKey).child(sprintId).child("SprintReport").updateChildren(map).addOnCompleteListener(new OnCompleteListener<Void>() {
             @Override
             public void onComplete(@NonNull Task<Void> task) {
@@ -157,11 +146,8 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
 
                 if (dataSnapshot.hasChildren()) {
                     for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
-
                         String involvedBackLogId = snapshot.getKey();
-
                         getStatusOfBackLog(involvedBackLogId);
-
                     }
                     tvRemainingTasks.setText((totalTask - doneTasks) + "");
                     tvDoneTasks.setText(doneTasks + "");
@@ -182,7 +168,6 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
 
     }
 
-
     //getting status of involved BackLogs
     private void getStatusOfBackLog(String involvedBackLogId) {
 
@@ -193,15 +178,10 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
                 if (dataSnapshot.hasChildren()) {
 
                     if (!dataSnapshot.child("currentStatus").getValue(String.class).equals("Done")) {
-
                         doneTasks++;
-
-
                     }
-
                 }
             }
-
             @Override
             public void onCancelled(@NonNull DatabaseError databaseError) {
                 progressDialog.setMessage(databaseError.getMessage());
@@ -211,7 +191,6 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
 
 
     }
-
 
     private void initViews() {
         tvSprintTitle = findViewById(R.id.tvTitleSprintReport);
@@ -224,7 +203,6 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
         tvCompletedOnDate = findViewById(R.id.tvCompletedOnDateSprintReport);
         btnSave = findViewById(R.id.btnSaveReport);
     }
-
 
     @Override
     protected void onDestroy() {

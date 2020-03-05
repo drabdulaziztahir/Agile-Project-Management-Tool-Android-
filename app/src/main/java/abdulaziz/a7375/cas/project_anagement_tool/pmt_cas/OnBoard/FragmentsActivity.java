@@ -71,17 +71,17 @@ public class FragmentsActivity extends AppCompatActivity {
 
 
         ModelPaperOnboardingPage scr1 = new ModelPaperOnboardingPage("Company", "Create your own company & Add your projects to it. ",
-                Color.parseColor("#678FB4"), R.drawable.company_pic, R.drawable.key);
+                Color.parseColor("#678FB4"), R.drawable.companyy, R.drawable.key);
         ModelPaperOnboardingPage scr2 = new ModelPaperOnboardingPage("Tasks Management", "Tasks of project can bee added and its Status is monitored thoroughly.",
-                Color.parseColor("#65B0B4"), R.drawable.projects, R.drawable.key);
+                Color.parseColor("#65B0B4"), R.drawable.taskk, R.drawable.key);
         ModelPaperOnboardingPage scr3 = new ModelPaperOnboardingPage("Assign Tasks to Developers", "You can assign tasks to any developer included in that project",
-                Color.parseColor("#9B90BC"), R.drawable.task, R.drawable.key);
+                Color.parseColor("#9B90BC"), R.drawable.task_assigned_to, R.drawable.key);
 
-        ModelPaperOnboardingPage scr4 = new ModelPaperOnboardingPage("Sprint", "Add your Sprint and Customize it the way you want.",
-                Color.parseColor("#9B90EA"), R.drawable.sprint, R.drawable.key);
+        ModelPaperOnboardingPage scr4 = new ModelPaperOnboardingPage("Sprints", "Add your Sprint and Customize it the way you want.",
+                Color.parseColor("#9B90EA"), R.drawable.sprintnew, R.drawable.key);
 
-        ModelPaperOnboardingPage scr5 = new ModelPaperOnboardingPage("Time Estimation", "You can monitor and Estimate remaining time of current Project",
-                Color.parseColor("#7A8AF8"), R.drawable.person, R.drawable.key);
+        ModelPaperOnboardingPage scr5 = new ModelPaperOnboardingPage("Real Time Collaboration", "You can monitor and get real time updates of what going on in the company",
+                Color.parseColor("#7A8AF8"), R.drawable.notification, R.drawable.key);
 
         ArrayList<ModelPaperOnboardingPage> elements = new ArrayList<>();
         elements.add(scr1);

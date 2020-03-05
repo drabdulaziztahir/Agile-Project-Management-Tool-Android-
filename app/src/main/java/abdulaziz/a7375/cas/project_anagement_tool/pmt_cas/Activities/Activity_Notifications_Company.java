@@ -37,6 +37,8 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_N
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import it.xabaras.android.recyclerview.swipedecorator.RecyclerViewSwipeDecorator;
 
+import static abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity.projectName;
+
 public class Activity_Notifications_Company extends AppCompatActivity {
 
     private RecyclerView rvNotifications;
@@ -57,9 +59,8 @@ public class Activity_Notifications_Company extends AppCompatActivity {
         Intent intent = getIntent();
         companyKey = intent.getStringExtra("companyKey");
         companyName = intent.getStringExtra("CompanyName");
+        getSupportActionBar().setTitle(projectName);
 
-
-        Toast.makeText(this, "As Admin", Toast.LENGTH_SHORT).show();
         model_notificationsList = new ArrayList<>();
 
         rvNotifications = findViewById(R.id.rvNotifications);
@@ -162,7 +163,7 @@ public class Activity_Notifications_Company extends AppCompatActivity {
                                     } else {
                                         Toast.makeText(Activity_Notifications_Company.this, "Error \n" + task.getException(), Toast.LENGTH_SHORT).show();
                                         adapter_notificationsCompany.notifyDataSetChanged();
-                                      attachListener();
+                                        attachListener();
                                     }
                                 }
                             });
@@ -280,36 +281,4 @@ public class Activity_Notifications_Company extends AppCompatActivity {
         MainActivity.alertCountNotification = 0;
     }
 
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-
-        getMenuInflater().inflate(R.menu.switch_menu_sub_admin, menu);
-//        MenuItem item = menu.findItem(R.id.myswitch);
-//        item.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
-//            @Override
-//            public boolean onMenuItemClick(MenuItem item) {
-//                Toast.makeText(Activity_Notifications_Company.this, "Clicked", Toast.LENGTH_SHORT).show();
-//                return false;
-//
-//            }
-//        });
-
-        return true;
-    }
-
-    @Override
-    public boolean onPrepareOptionsMenu(Menu menu) {
-
-        final MenuItem alertMenuItem = menu.findItem(R.id.myswitch);
-        alertMenuItem.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
-            @Override
-            public boolean onMenuItemClick(MenuItem item) {
-                Toast.makeText(Activity_Notifications_Company.this, "clicked", Toast.LENGTH_SHORT).show();
-                return false;
-            }
-        });
-
-        return super.onPrepareOptionsMenu(menu);
-    }
 }

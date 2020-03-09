@@ -27,15 +27,23 @@
     <!--    <color name="color_end_gradient">#7A8AF8</color>-->
 
 <!--    <color name="colorAccent">#303f9f</color>-->
-    <color name="colorAccent">#303f9f</color>
-    <color name="color_light">#E9E9E9</color>
 
-    <color name="colorPrimary">#0E175A</color>
-    <color name="colorPrimaryDark">#0C125E</color>
+
+<!--    <color name="activity_background">#F5F3F3</color>-->
+
+<!--    <color name="colorPrimary">#2E3B8D</color>-->
+<!--    <color name="colorPrimaryDark">#161E75</color>-->
+
+    <color name="colorPrimary">#4723B4</color>
+    <color name="colorPrimaryDark">#331E8F</color>
+    <color name="colorAccent">#B388FF</color>
+    <color name="color_light">#E9E9E9</color>
+    <color name="activity_background">#EEE9F5</color>
+
     <!-- Gradient-->
-    <color name="color_start_gradient">#0E175A</color>
-    <color name="color_middle_gradient">#6172E9</color>
-    <color name="color_end_gradient">#7A8AF8</color>
+    <color name="color_start_gradient">#331E8F</color>
+    <color name="color_middle_gradient">#4723B4</color>
+    <color name="color_end_gradient">#5B32D8</color>
 
     <color name="color_border">#7A8AF8</color>
     <!--    <color name="colorPrimaryDark">#7b1fa2</color>-->

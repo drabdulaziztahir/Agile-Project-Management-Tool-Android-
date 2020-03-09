@@ -87,7 +87,6 @@ public class Adapter_Show_BackLogs_Active_Sprint extends RecyclerView.Adapter<Ad
         } else {
             //Done Task
             holder.cardStatus.setCardBackgroundColor(context.getResources().getColor(R.color.inProgressTask));
-
         }
 
     }

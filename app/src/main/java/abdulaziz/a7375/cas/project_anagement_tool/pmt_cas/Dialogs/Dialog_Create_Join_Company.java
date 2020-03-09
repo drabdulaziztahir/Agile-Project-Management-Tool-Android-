@@ -196,6 +196,5 @@ public class Dialog_Create_Join_Company extends DialogFragment {
         intent.putExtra("UserPrimaryKey", userPrimaryKey);
         startActivity(intent);
         getActivity().finish();
-
     }
 }

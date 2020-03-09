@@ -158,7 +158,7 @@ public class Fragment_Project extends Fragment {
                     allSprintsHeadings.append("\n" + sprint.getHeading());
                 }
                 if (allSprintsHeadings.length() >= 1){
-                    tvAllSprintHeadings.setText(allSprintsHeadings);
+                    tvAllSprintHeadings.setText(allSprintsHeadings.toString());
                 }
                 else{
 

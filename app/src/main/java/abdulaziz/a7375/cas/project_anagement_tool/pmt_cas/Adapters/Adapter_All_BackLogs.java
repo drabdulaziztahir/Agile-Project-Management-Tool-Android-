@@ -226,7 +226,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                                     btnPost.setEnabled(false);
 
                                     Calendar c = Calendar.getInstance();
-                                    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyyMMdd");
+                                    SimpleDateFormat simpleDateFormat =  new SimpleDateFormat("yyyy/MM/dd HH:mm");
                                     String date = simpleDateFormat.format(c.getTime());
 
                                     DatabaseReference reference = MyFireBase.getCommentRefOnBackLog(list_backlogs.get(getAdapterPosition()).getBackLogId());

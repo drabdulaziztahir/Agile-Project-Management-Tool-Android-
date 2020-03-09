@@ -2,19 +2,20 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainLayoutCompany"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".Activities.Activity_All_Companies">
 
     <ProgressBar
-        android:theme="@style/ProgressBarStyle"
         android:id="@+id/pgbShowAllCompany"
+        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
         android:layout_marginStart="50dp"
         android:layout_marginEnd="50dp"
         android:indeterminate="true"
+        android:theme="@style/ProgressBarStyle"
         android:visibility="visible"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -50,9 +51,22 @@
         android:layout_marginStart="40dp"
         android:layout_marginBottom="116dp"
         android:clickable="true"
-        android:visibility="gone"
         android:onClick="goTOTestNotificatoin"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:srcCompat="@drawable/arrow" />
+
+    <ImageView
+
+        android:id="@+id/imageView6"
+        android:layout_width="343dp"
+        android:layout_height="516dp"
+        android:layout_marginStart="32dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.055"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/pgbShowAllCompany"
+        app:srcCompat="@drawable/companyy" />
 </androidx.constraintlayout.widget.ConstraintLayout>

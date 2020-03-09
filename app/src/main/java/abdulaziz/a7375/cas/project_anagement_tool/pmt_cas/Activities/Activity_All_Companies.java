@@ -11,12 +11,14 @@ import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -54,6 +56,7 @@ public class Activity_All_Companies extends AppCompatActivity {
     ProgressBar pgbShowAllCompany;
     DatabaseReference mRef;
     ValueEventListener valueEventListener;
+    ImageView imageViewBackGround;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,6 +73,10 @@ public class Activity_All_Companies extends AppCompatActivity {
         progressDialog.create();
 
         //Initializing...
+
+        imageViewBackGround = findViewById(R.id.imageView6);
+        imageViewBackGround.setVisibility(View.GONE);
+
         rvShowCompanies = findViewById(R.id.rv_show_companies);
         fabCreateNewCompany = findViewById(R.id.fabCreateNewCompnay);
         pgbShowAllCompany = findViewById(R.id.pgbShowAllCompany);
@@ -242,6 +249,7 @@ public class Activity_All_Companies extends AppCompatActivity {
                                 Log.d("aaaaaaaaaaaaaShoW", "Company added" + company.getName());
                                 if (!companyList.contains(company)) {
                                     companyList.add(company);
+
                                 }
                             }
                         } else {
@@ -288,11 +296,26 @@ public class Activity_All_Companies extends AppCompatActivity {
                 }
                 if (companyList.size() == 0) {
                     if (isCurrentUserAdmin) {
+
                         Toast.makeText(Activity_All_Companies.this, "You have no Company.", Toast.LENGTH_SHORT).show();
+                        rvShowCompanies.setVisibility(View.GONE);
+                        imageViewBackGround.setVisibility(View.VISIBLE);
+
                     } else {
+
                         Toast.makeText(Activity_All_Companies.this, "You are not selected for any Company.", Toast.LENGTH_SHORT).show();
+                        rvShowCompanies.setVisibility(View.GONE);
+                        imageViewBackGround.setVisibility(View.VISIBLE);
                     }
+                }else {
+
+                    rvShowCompanies.setVisibility(View.VISIBLE);
+                    imageViewBackGround.setVisibility(View.GONE);
+
                 }
+
+
+
                 adapterRvCompanies = new Adapter_Show_Companies(companyList);
                 rvShowCompanies.setAdapter(adapterRvCompanies);
 

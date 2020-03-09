@@ -70,6 +70,8 @@ public class MainActivity extends AppCompatActivity {
     public static String currentUserId;
     public static String companyName;
     public static String companyKey;
+    public static String cureentUserName;
+
 
     //for notifications
     public static FrameLayout redCircleNotification;
@@ -109,8 +111,8 @@ public class MainActivity extends AppCompatActivity {
         isCurrentUserAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
         isCurrentUserSubAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin), false);
         currentCompanyKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID), "");
-
-
+        cureentUserName = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_UserName), "");
+        
         if (currentUserId == null) {
             try {
                 currentUserId = Objects.requireNonNull(FirebaseAuth.getInstance().getCurrentUser()).getUid();

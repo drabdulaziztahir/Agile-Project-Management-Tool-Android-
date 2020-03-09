@@ -99,7 +99,7 @@ public class Activity_All_Comments extends AppCompatActivity {
 
                     //Getting current date and time
                     Calendar c = Calendar.getInstance();
-                    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("HH:mm");
+                    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy/MM/dd HH:mm");
                     String date = simpleDateFormat.format(c.getTime());
 
                     //Preparing comment

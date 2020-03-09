@@ -16,6 +16,7 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
@@ -67,7 +68,7 @@ public class Activity_AllProjects extends AppCompatActivity {
     de.hdodenhof.circleimageview.CircleImageView circleImageView;    //of Dialouge
     DatabaseReference reference;
     int selectedImage = 0;
-
+    private ImageView backGroundImage;
     public static String companyKey;
     public static String companyName;
 
@@ -80,6 +81,9 @@ public class Activity_AllProjects extends AppCompatActivity {
         progressDialog.setMessage("uploading image please wait");
         progressDialog.setCanceledOnTouchOutside(false);
         progressBar = findViewById(R.id.pgbAllProjects);
+        backGroundImage = findViewById(R.id.imageView7);
+        backGroundImage.setVisibility(View.GONE);
+
 
         Intent intent = getIntent();
         companyKey = intent.getStringExtra("companyKey");
@@ -216,6 +220,16 @@ public class Activity_AllProjects extends AppCompatActivity {
                         Model_Project project = snapshot.getValue(Model_Project.class);
                         all_projects_modelsList.add(project);
                     }
+
+                    if (all_projects_modelsList.isEmpty()) {
+                        recyclerView.setVisibility(View.GONE);
+                        backGroundImage.setVisibility(View.VISIBLE);
+                    } else {
+                        recyclerView.setVisibility(View.VISIBLE);
+                        backGroundImage.setVisibility(View.GONE);
+                    }
+
+
                     progressBar.setVisibility(View.GONE);
                     adapter_all_projects.notifyDataSetChanged();
                 }
@@ -238,6 +252,19 @@ public class Activity_AllProjects extends AppCompatActivity {
                             all_projects_modelsList.add(project);
                         }
                     }
+                    if (all_projects_modelsList.isEmpty()) {
+
+                        Toast.makeText(Activity_AllProjects.this, "empty list", Toast.LENGTH_SHORT).show();
+                        recyclerView.setVisibility(View.GONE);
+                        backGroundImage.setVisibility(View.VISIBLE);
+                    } else {
+                        Toast.makeText(Activity_AllProjects.this, " not empty list", Toast.LENGTH_SHORT).show();
+
+                        recyclerView.setVisibility(View.VISIBLE);
+                        backGroundImage.setVisibility(View.GONE);
+                    }
+
+
                     progressBar.setVisibility(View.GONE);
                     adapter_all_projects.notifyDataSetChanged();
                 }

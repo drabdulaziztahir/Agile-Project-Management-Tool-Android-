@@ -82,19 +82,23 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:gravity="center"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            android:weightSum="10">
 
                             <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="5"
+                                android:gravity="center"
                                 android:text="All"
                                 android:textSize="15sp" />
 
                             <TextView
                                 android:id="@+id/tv_all_tasks"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:paddingTop="15sp"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="5"
+                                android:gravity="center"
                                 android:text="999"
                                 android:textColor="@color/colorPrimary"
                                 android:textSize="20sp"
@@ -106,19 +110,23 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:gravity="center"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            android:weightSum="10">
 
                             <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="5"
+                                android:gravity="center"
                                 android:text="Done"
                                 android:textSize="18sp" />
 
                             <TextView
                                 android:id="@+id/tv_done_tasks"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:paddingTop="10dp"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="5"
+                                android:gravity="center"
                                 android:text="999"
                                 android:textColor="@color/colorPrimary"
                                 android:textSize="20sp"
@@ -130,19 +138,23 @@
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
                             android:gravity="center"
-                            android:orientation="vertical">
+                            android:orientation="vertical"
+                            android:weightSum="10">
 
                             <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="5"
+                                android:gravity="center"
                                 android:text="Remaining"
                                 android:textSize="15sp" />
 
                             <TextView
                                 android:id="@+id/tv_remaining_tasks"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:paddingTop="10dp"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="5"
+                                android:gravity="center"
                                 android:text="999"
                                 android:textColor="@color/colorPrimary"
                                 android:textSize="20sp"

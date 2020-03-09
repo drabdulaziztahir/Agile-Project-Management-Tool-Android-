@@ -235,12 +235,12 @@ android:padding="10dp"
                 <TextView
                     android:id="@+id/tvTotalSprint"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="50dp"
                     android:layout_marginTop="5dp"
                     android:text="All Sprints"
-                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/guideline31"
+                    app:layout_constraintStart_toStartOf="@+id/guideline32"
                     app:layout_constraintTop_toBottomOf="@+id/tvSprintHading" />
 
 
@@ -250,7 +250,7 @@ android:padding="10dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:layout_marginBottom="8dp"
-                    android:text=" text view\n text view \n text view"
+                    android:text="All Sprints Names."
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="@+id/tvTotalSprint"
                     app:layout_constraintHorizontal_bias="0.0"
@@ -260,12 +260,12 @@ android:padding="10dp"
                 <TextView
                     android:id="@+id/tvActiveSprint"
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
-                    android:layout_marginEnd="50dp"
                     android:text="Active Sprint"
-                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/guideline34"
+                    app:layout_constraintStart_toStartOf="@+id/guideline33"
                     app:layout_constraintTop_toBottomOf="@+id/tvSprintHading" />
 
                 <TextView
@@ -273,11 +273,39 @@ android:padding="10dp"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text=" text view"
+                    android:text="Active Sprint Name"
                     app:layout_constraintEnd_toEndOf="@+id/tvActiveSprint"
                     app:layout_constraintHorizontal_bias="0.0"
                     app:layout_constraintStart_toStartOf="@+id/tvActiveSprint"
                     app:layout_constraintTop_toBottomOf="@+id/tvActiveSprint" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/guideline31"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent="0.4" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/guideline32"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent="0.08" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/guideline33"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent="0.6" />
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/guideline34"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent="0.92" />
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>

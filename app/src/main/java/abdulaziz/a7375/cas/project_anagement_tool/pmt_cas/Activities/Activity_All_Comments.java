@@ -33,6 +33,8 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Comments;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
+import static abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity.projectName;
+
 public class Activity_All_Comments extends AppCompatActivity {
     List<Model_Comments> commentslist;
     RecyclerView rvComments;
@@ -68,6 +70,9 @@ public class Activity_All_Comments extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__all__comments);
+
+        //Setting Project name on Appbar.
+        getSupportActionBar().setTitle(projectName);
 
         pgbAllShowComment = findViewById(R.id.pgbAllShowComment);
         commentslist = new ArrayList<>();

@@ -88,7 +88,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity__add__new__back_log);
+        setContentView(R.layout.activity__create__new__back_log);
         getSupportActionBar().setTitle("Add new BackLog");
         database = FirebaseDatabase.getInstance();
         mRef = database.getReference("PMT_CAS");
@@ -151,7 +151,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
                 //create BackLogObject and put it in fireBase pass it back and update it in list
 
                 final Dialog dialogAddNewSubBL = new Dialog(Activity_Add_New_BackLog.this);
-                dialogAddNewSubBL.setContentView(R.layout.dialogue_add_sub_backlogs);
+                dialogAddNewSubBL.setContentView(R.layout.dialog_add_sub_backlogs);
                 final EditText etTitle = dialogAddNewSubBL.findViewById(R.id.etTitle_dialogue_add_new_sub_Bl);
                 final EditText etDescription = dialogAddNewSubBL.findViewById(R.id.etDescription_dialogue_add_new_sub_Bl);
                 EditText etStatusSpinner = dialogAddNewSubBL.findViewById(R.id.et_Status_dialogue_add_new_sub_Bl);

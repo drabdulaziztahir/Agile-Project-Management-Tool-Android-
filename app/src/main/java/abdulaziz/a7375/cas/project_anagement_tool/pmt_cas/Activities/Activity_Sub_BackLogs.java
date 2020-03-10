@@ -7,11 +7,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.app.Dialog;
-import android.app.ProgressDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.Display;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
@@ -27,7 +25,6 @@ import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -100,7 +97,7 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
                 //dialogue to add new subTask
                 final Dialog dialogAddNewSubBL = new Dialog(Activity_Sub_BackLogs.this);
 
-                dialogAddNewSubBL.setContentView(R.layout.dialogue_add_sub_backlogs);
+                dialogAddNewSubBL.setContentView(R.layout.dialog_add_sub_backlogs);
 
                 final EditText etTitle = dialogAddNewSubBL.findViewById(R.id.etTitle_dialogue_add_new_sub_Bl);
                 final EditText etDescription = dialogAddNewSubBL.findViewById(R.id.etDescription_dialogue_add_new_sub_Bl);
@@ -233,7 +230,7 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
             case 1:
                 //update
                 final Dialog dialogAddNewSubBL = new Dialog(Activity_Sub_BackLogs.this);
-                dialogAddNewSubBL.setContentView(R.layout.dialogue_add_sub_backlogs);
+                dialogAddNewSubBL.setContentView(R.layout.dialog_add_sub_backlogs);
 
                 final EditText etTitle = dialogAddNewSubBL.findViewById(R.id.etTitle_dialogue_add_new_sub_Bl);
                 final EditText etDescription = dialogAddNewSubBL.findViewById(R.id.etDescription_dialogue_add_new_sub_Bl);

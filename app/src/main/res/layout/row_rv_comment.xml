@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="end"
         android:background="@drawable/comment_shape"
-        android:paddingEnd="20sp"
+        android:padding="8dp"
         android:singleLine="false"
         android:text="TextView"
         android:textAlignment="textEnd"

@@ -63,7 +63,6 @@ public class MainActivity extends AppCompatActivity {
     public static String projectKey;
     public static String projectName;
 
-
     //getting from shared preference
     public static boolean isCurrentUserAdmin, isCurrentUserSubAdmin;
     public static String currentCompanyKey;
@@ -71,7 +70,6 @@ public class MainActivity extends AppCompatActivity {
     public static String companyName;
     public static String companyKey;
     public static String cureentUserName;
-
 
     //for notifications
     public static FrameLayout redCircleNotification;

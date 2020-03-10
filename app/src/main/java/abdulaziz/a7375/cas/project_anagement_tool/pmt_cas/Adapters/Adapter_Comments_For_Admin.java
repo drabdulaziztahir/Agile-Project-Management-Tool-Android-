@@ -12,7 +12,6 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
-import com.bumptech.glide.RequestBuilder;
 import com.bumptech.glide.request.RequestOptions;
 
 import java.util.HashMap;
@@ -23,12 +22,12 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Admin_P
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
-public class Adapter_For_Admin extends RecyclerView.Adapter<Adapter_For_Admin.Admin_ViewHolder> {
+public class Adapter_Comments_For_Admin extends RecyclerView.Adapter<Adapter_Comments_For_Admin.Admin_ViewHolder> {
 
     List<Admin_Profile_View> admin_profile_viewList;
     Context context;
     public static HashMap<String, Model_Developer> mapDeveloper;
-    public Adapter_For_Admin(List<Admin_Profile_View> admin_profile_viewList, Context context) {
+    public Adapter_Comments_For_Admin(List<Admin_Profile_View> admin_profile_viewList, Context context) {
         this.admin_profile_viewList = admin_profile_viewList;
         this.context = context;
     }
@@ -58,7 +57,7 @@ public class Adapter_For_Admin extends RecyclerView.Adapter<Adapter_For_Admin.Ad
         if (!getImage(admin_profile_view.getBackLogAssignedToId()).isEmpty()){
             Glide.with(context).load(getImage(admin_profile_view.getBackLogAssignedToId())) .apply(RequestOptions.placeholderOf(R.drawable.ic_project).error(R.drawable.ic_error_outline_black_24dp)).into(holder.admin_Profile_Developer_Image);
         }else{
-            holder.admin_Profile_Developer_Image.setImageDrawable(context.getDrawable(R.drawable.ic_person));
+            holder.admin_Profile_Developer_Image.setImageDrawable(context.getDrawable(R.drawable.person));
         }
 
 

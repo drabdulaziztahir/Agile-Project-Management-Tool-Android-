@@ -35,7 +35,7 @@
 <!--    <color name="colorPrimaryDark">#161E75</color>-->
 
     <color name="colorPrimary">#4723B4</color>
-    <color name="colorPrimaryDark">#331E8F</color>
+    <color name="colorPrimaryDark">#361E8F</color>
     <color name="colorAccent">#B388FF</color>
     <color name="color_light">#E9E9E9</color>
     <color name="activity_background">#EEE9F5</color>

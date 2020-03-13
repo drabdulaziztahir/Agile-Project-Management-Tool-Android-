@@ -92,6 +92,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/progress_bar"
         app:layout_constraintVertical_bias="0.0"
-        app:srcCompat="@drawable/taskk" />
+        app:srcCompat="@drawable/taskk_min" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 
 import androidx.annotation.NonNull;
@@ -29,6 +30,7 @@ public class Fragment_Sprint2 extends Fragment {
     List<Model_Sprint> sprintList;
     RecyclerView rvSprints;
     ProgressBar progressBar;
+    ImageView ivBackGround;
 
     @Nullable
     @Override
@@ -36,6 +38,7 @@ public class Fragment_Sprint2 extends Fragment {
         View view = inflater.inflate(R.layout.fragment_sprint_2, null);
         rvSprints = view.findViewById(R.id.rv_all_sprints);
         progressBar = view.findViewById(R.id.progress_bar);
+        ivBackGround = view.findViewById(R.id.imageView10);
         rvSprints.setHasFixedSize(true);
         rvSprints.setLayoutManager(new LinearLayoutManager(getContext()));
         sprintList = new ArrayList<>();
@@ -51,7 +54,6 @@ public class Fragment_Sprint2 extends Fragment {
     }
 
 
-
     private void attachListener() {
 
 
@@ -60,13 +62,22 @@ public class Fragment_Sprint2 extends Fragment {
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 sprintList.clear();
                 progressBar.setVisibility(View.GONE);
-                for (DataSnapshot snapshot : dataSnapshot.getChildren()){
+                for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                     Model_Sprint sprint = snapshot.child("SprintInfo").getValue(Model_Sprint.class);
 
                     sprint.getId();
                     sprint.getHeading();
 
                     sprintList.add(sprint);
+                }
+
+                if (sprintList.isEmpty()) {
+                    rvSprints.setVisibility(View.GONE);
+                    ivBackGround.setVisibility(View.VISIBLE);
+                } else {
+
+                    rvSprints.setVisibility(View.VISIBLE);
+                    ivBackGround.setVisibility(View.GONE);
                 }
                 Adapter_All_Sprints adapter = new Adapter_All_Sprints(sprintList);
                 rvSprints.setAdapter(adapter);
@@ -77,8 +88,6 @@ public class Fragment_Sprint2 extends Fragment {
 
             }
         });
-
-
 
 
     }

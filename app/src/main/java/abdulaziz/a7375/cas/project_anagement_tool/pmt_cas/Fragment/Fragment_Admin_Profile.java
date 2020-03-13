@@ -30,7 +30,7 @@ import java.util.Map;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_For_Admin;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Comments_For_Admin;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Admin_Profile_View;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Admin;
@@ -42,7 +42,7 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 public class Fragment_Admin_Profile extends Fragment {
 
     private RecyclerView rv_Profile_View;
-    private Adapter_For_Admin adapter_for_admin;
+    private Adapter_Comments_For_Admin adapter_Comments_for_admin;
     private List<Admin_Profile_View> list = new ArrayList<>();
     HashMap<String, Model_Developer> map;
     TextView tvEdit, tvName, tvEmail;
@@ -60,9 +60,9 @@ public class Fragment_Admin_Profile extends Fragment {
 
         map = new HashMap<>();
         rv_Profile_View.setHasFixedSize(true);
-        adapter_for_admin = new Adapter_For_Admin(list, getContext());
+        adapter_Comments_for_admin = new Adapter_Comments_For_Admin(list, getContext());
         rv_Profile_View.setLayoutManager(new LinearLayoutManager(v.getContext(), LinearLayoutManager.VERTICAL, false));
-        rv_Profile_View.setAdapter(adapter_for_admin);
+        rv_Profile_View.setAdapter(adapter_Comments_for_admin);
         rv_Profile_View.addItemDecoration(new DividerItemDecoration(v.getContext(), DividerItemDecoration.VERTICAL));
 
         getProfileInfo();
@@ -157,8 +157,8 @@ public class Fragment_Admin_Profile extends Fragment {
                                             }
                                         }
 
-                                        Adapter_For_Admin.setMapDeveloper(map);
-                                        adapter_for_admin.notifyDataSetChanged();
+                                        Adapter_Comments_For_Admin.setMapDeveloper(map);
+                                        adapter_Comments_for_admin.notifyDataSetChanged();
                                     }
 
                                     @Override

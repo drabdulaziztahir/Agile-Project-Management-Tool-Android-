@@ -9,6 +9,9 @@
         android:id="@+id/cardView6"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
         app:cardCornerRadius="15dp"
         app:cardElevation="5dp"
         app:cardUseCompatPadding="true"
@@ -30,45 +33,22 @@
 
             <ImageView
                 android:id="@+id/imageView2"
-                android:layout_width="150dp"
+                android:layout_width="0dp"
                 android:layout_height="150dp"
-                android:scaleType="centerInside"
-                android:src="@drawable/company_image"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
+                android:src="@drawable/company"
+                app:layout_constraintEnd_toStartOf="@+id/guideline36"
+                app:layout_constraintStart_toStartOf="@+id/guideline35"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:id="@+id/row_company_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:inputType="textMultiLine"
                 android:text="Name"
+                android:textSize="18sp"
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="@+id/guideline26"
                 app:layout_constraintTop_toBottomOf="@+id/imageView2" />
-
-            <TextView
-                android:id="@+id/txtDomain"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:text="Company Domain:"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/row_company_name"
-                app:layout_constraintTop_toBottomOf="@+id/row_company_name" />
-
-            <TextView
-                android:id="@+id/textView45"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
-                android:padding="2dp"
-                android:text="Other Fields"
-                android:textSize="12sp"
-                app:layout_constraintStart_toEndOf="@+id/txtDomain"
-                app:layout_constraintTop_toTopOf="@+id/txtDomain" />
 
             <TextView
                 android:id="@+id/txtCompanyDes"
@@ -79,8 +59,8 @@
                 android:text="Description:"
                 android:textStyle="bold"
                 app:layout_constraintBottom_toTopOf="@+id/tv_manage_company_requests"
-                app:layout_constraintStart_toStartOf="@+id/txtDomain"
-                app:layout_constraintTop_toBottomOf="@+id/txtDomain"
+                app:layout_constraintStart_toStartOf="@+id/row_company_name"
+                app:layout_constraintTop_toBottomOf="@+id/row_company_name"
                 app:layout_constraintVertical_bias="0.0" />
 
             <TextView
@@ -107,7 +87,6 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="30dp"
-                android:layout_marginTop="24dp"
                 android:layout_marginEnd="30dp"
                 android:layout_marginBottom="16dp"
                 android:text="Manage Requests"
@@ -116,6 +95,20 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/row_company_description" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline35"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.25" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/guideline36"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.75510204" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.cardview.widget.CardView>

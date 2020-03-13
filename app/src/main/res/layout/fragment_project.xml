@@ -41,7 +41,8 @@ android:padding="10dp"
                     android:src="@drawable/project_icon_3"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.0" />
 
                 <TextView
                     android:id="@+id/tvProjectTitle"
@@ -89,11 +90,14 @@ android:padding="10dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
                     android:layout_marginEnd="15dp"
+                    android:layout_marginBottom="8dp"
                     android:maxLines="4"
                     android:text="Description"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/txtProjectDescription"
-                    app:layout_constraintTop_toTopOf="@+id/txtProjectDescription" />
+                    app:layout_constraintTop_toTopOf="@+id/txtProjectDescription"
+                    app:layout_constraintVertical_bias="0.0" />
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>

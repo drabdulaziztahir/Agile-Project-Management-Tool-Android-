@@ -30,6 +30,8 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Notifications_Company;
@@ -65,22 +67,8 @@ public class Activity_Notifications_Company extends AppCompatActivity {
 
         rvNotifications = findViewById(R.id.rvNotifications);
         rvNotifications.setLayoutManager(new LinearLayoutManager(this));
-        adapter_notificationsCompany = new Adapter_Notifications_Company(model_notificationsList);
-        rvNotifications.setAdapter(adapter_notificationsCompany);
-
-        adapter_notificationsCompany.setOnITEMCLICK(new Adapter_Notifications_Company.onItemClick() {
-            @Override
-            public void onAcceptClick(int position, View view) {
-
-                Toast.makeText(Activity_Notifications_Company.this, "Manage Requests", Toast.LENGTH_SHORT).show();
-                Intent intent_to_manage_requests = new Intent(Activity_Notifications_Company.this, Activity_Manage_User_Requests.class);
-                intent_to_manage_requests.putExtra("CompanyKey", companyKey);
-                intent_to_manage_requests.putExtra("CompanyName", companyName);
-                startActivity(intent_to_manage_requests);
 
 
-            }
-        });
 
 
         Log.d("compnaykeyyy", companyKey + "  ::ckey");
@@ -88,9 +76,12 @@ public class Activity_Notifications_Company extends AppCompatActivity {
             reqRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey);
             attachListener();
             createSwipeToDelete();
+
+
         } else {
             Toast.makeText(this, "Unable to Retrieve Notifications", Toast.LENGTH_SHORT).show();
         }
+
 
     }
 
@@ -210,11 +201,30 @@ public class Activity_Notifications_Company extends AppCompatActivity {
 
 //                            checkRequestStatus(model_notifications, companyKey);
 
-
+                            Log.d("lklklk", snapshot.child("title").getValue(String.class));
                             model_notificationsList.add(model_notifications);
-                            adapter_notificationsCompany.notifyDataSetChanged();
                         }
                     }
+///reversing the list
+                    Collections.reverse(model_notificationsList);
+                    adapter_notificationsCompany = new Adapter_Notifications_Company(model_notificationsList);
+                    rvNotifications.setAdapter(adapter_notificationsCompany);
+                    adapter_notificationsCompany.setOnITEMCLICK(new Adapter_Notifications_Company.onItemClick() {
+                        @Override
+                        public void onAcceptClick(int position, View view) {
+
+                            Toast.makeText(Activity_Notifications_Company.this, "Manage Requests", Toast.LENGTH_SHORT).show();
+                            Intent intent_to_manage_requests = new Intent(Activity_Notifications_Company.this, Activity_Manage_User_Requests.class);
+                            intent_to_manage_requests.putExtra("CompanyKey", companyKey);
+                            intent_to_manage_requests.putExtra("CompanyName", companyName);
+                            startActivity(intent_to_manage_requests);
+
+
+                        }
+                    });
+
+
+
                 }
             }
 

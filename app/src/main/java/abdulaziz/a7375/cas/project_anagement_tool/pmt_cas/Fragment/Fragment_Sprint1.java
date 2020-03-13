@@ -64,7 +64,7 @@ public class Fragment_Sprint1 extends Fragment {
     ProgressBar progressBar;
 
 
-    private static String activeSprintId, activeSprintHeading;
+    public static String activeSprintId, activeSprintHeading;
     private static int endDate;
     Calendar calendar;
     Date date;
@@ -131,6 +131,8 @@ public class Fragment_Sprint1 extends Fragment {
 
                                             }
                                             //generate Report here
+
+                                            Log.d("kkkkaaaaaaa","end id:::: "+activeSprintId);
                                             Intent intent_to_report = new Intent(getContext(), Activity_Sprint_Create_Report.class);
                                             intent_to_report.putExtra("projectKey", MainActivity.projectKey);
                                             intent_to_report.putExtra("sprintId", activeSprintId);
@@ -168,7 +170,7 @@ public class Fragment_Sprint1 extends Fragment {
                         isThereActiveSprint = true;
                         activeSprintId = modelSprint.getId();
                         activeSprintHeading = modelSprint.getHeading();
-
+                        Log.d("kkkkaaaaaaa", activeSprintId + " idddsprint");
                         for (DataSnapshot data : snapshot.child("SprintBackLogs").getChildren()) {
                             final String backLogkey = data.getKey();
                             Log.d("xxxxxxxx", "String id" + backLogkey);
@@ -187,9 +189,9 @@ public class Fragment_Sprint1 extends Fragment {
 
                         Log.d("mytag", "ending date in on createView:: " + endDate);
                     }//if sprint is active sprint..
-                    else {
-                        activeSprintId = null;
-                    }
+//                    else {
+//                        activeSprintId = null;
+//                    }
                 }//Finiding active sprint.
                 if (activeSprintId == null) {
                     changeUi(false);
@@ -297,6 +299,7 @@ public class Fragment_Sprint1 extends Fragment {
                         intent_to_report.putExtra("projectKey", MainActivity.projectKey);
                         intent_to_report.putExtra("sprintId", activeSprintId);
                         startActivity(intent_to_report);
+
                         activeSprintHeading = null;
                         activeSprintId = null;
                         isThereActiveSprint = false;

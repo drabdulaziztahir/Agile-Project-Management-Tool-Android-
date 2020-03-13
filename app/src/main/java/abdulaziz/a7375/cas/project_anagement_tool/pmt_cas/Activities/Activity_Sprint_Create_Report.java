@@ -24,6 +24,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment.Fragment_Sprint1;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Activity_Sprint_Create_Report extends AppCompatActivity {
@@ -36,6 +37,7 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
     Date date;
     String currentDate;
     ProgressDialog progressDialog;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -52,6 +54,8 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
         Intent intent = getIntent();
         projectKey = intent.getStringExtra("projectKey");
         sprintId = intent.getStringExtra("sprintId");
+
+        Log.d("kkkkkkllllllll", projectKey + " ::pkey " + "  ::::sprintd " + sprintId);
 
 
         initViews();
@@ -101,6 +105,7 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
 
                 if (task.isSuccessful()) {
                     Toast.makeText(Activity_Sprint_Create_Report.this, "Report Saved", Toast.LENGTH_SHORT).show();
+                    Fragment_Sprint1.activeSprintId=null;
                 }
             }
         });
@@ -182,6 +187,7 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
                     }
                 }
             }
+
             @Override
             public void onCancelled(@NonNull DatabaseError databaseError) {
                 progressDialog.setMessage(databaseError.getMessage());

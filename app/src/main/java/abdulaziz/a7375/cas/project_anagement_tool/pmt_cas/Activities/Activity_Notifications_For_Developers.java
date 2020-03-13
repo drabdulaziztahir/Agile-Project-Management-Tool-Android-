@@ -23,8 +23,10 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Notifications_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Notifications_Developers;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Notifications;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
@@ -55,9 +57,10 @@ public class Activity_Notifications_For_Developers extends AppCompatActivity {
         rvNotificationsDevelopers.setLayoutManager(new LinearLayoutManager(this));
         rvNotificationsDevelopers.setHasFixedSize(true);
         notificationsList = new ArrayList<>();
-        adapter_notifications = new Adapter_Notifications_Developers(notificationsList);
-        rvNotificationsDevelopers.setAdapter(adapter_notifications);
-        adapter_notifications.notifyDataSetChanged();
+
+//        adapter_notifications = new Adapter_Notifications_Developers(notificationsList);
+//        rvNotificationsDevelopers.setAdapter(adapter_notifications);
+//        adapter_notifications.notifyDataSetChanged();
 
 
         listenToNotifications(currentUserId);
@@ -182,9 +185,13 @@ public class Activity_Notifications_For_Developers extends AppCompatActivity {
                         //     model_notifications.setFlag(snapshot.child("flag").getValue(boolean.class));
                         model_notifications.setNotificationKey(snapshot.child("notificationKey").getValue(String.class));
                         notificationsList.add(model_notifications);
-                        adapter_notifications.notifyDataSetChanged();
-
+// adapter_notifications.notifyDataSetChanged();
                     }
+
+
+                    Collections.reverse(notificationsList);
+                    adapter_notifications = new Adapter_Notifications_Developers(notificationsList);
+                    rvNotificationsDevelopers.setAdapter(adapter_notifications);
 
 
                 }
@@ -195,7 +202,7 @@ public class Activity_Notifications_For_Developers extends AppCompatActivity {
 
             }
         };
-        developerNotificationRef.child(uid).addListenerForSingleValueEvent(valueEventListener);
+        developerNotificationRef.child(uid).orderByKey().addListenerForSingleValueEvent(valueEventListener);
     }//end on create
 
     @Override

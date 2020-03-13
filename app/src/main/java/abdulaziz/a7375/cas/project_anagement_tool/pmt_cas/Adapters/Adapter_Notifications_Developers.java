@@ -3,6 +3,7 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,6 +12,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.Collections;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Notifications;
@@ -22,6 +24,14 @@ public class Adapter_Notifications_Developers extends RecyclerView.Adapter<Adapt
     Context ctx;
 
     public Adapter_Notifications_Developers(List<Model_Notifications> model_notificationsList) {
+
+        Collections.reverse(model_notificationsList);
+
+        for(Model_Notifications str:model_notificationsList){
+
+            Log.d("lklklk",str.getTitle());
+        }
+
         this.model_notificationsList = model_notificationsList;
     }
 

@@ -22,6 +22,7 @@
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rc_developers_container"
+        android:visibility="gone"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginStart="8dp"
@@ -74,7 +75,7 @@
         android:id="@+id/imageView9"
         android:layout_width="244dp"
         android:layout_height="363dp"
-        android:visibility="visible"
+        android:visibility="gone"
         app:layout_constraintBottom_toTopOf="@+id/guideline37"
         app:layout_constraintEnd_toStartOf="@+id/guideline36"
         app:layout_constraintHorizontal_bias="0.571"

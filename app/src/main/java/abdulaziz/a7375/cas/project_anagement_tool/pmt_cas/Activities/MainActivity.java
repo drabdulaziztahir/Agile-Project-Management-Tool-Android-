@@ -32,8 +32,6 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Objects;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Notifications;
@@ -110,7 +108,7 @@ public class MainActivity extends AppCompatActivity {
         isCurrentUserSubAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin), false);
         currentCompanyKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID), "");
         cureentUserName = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_UserName), "");
-        
+
         if (currentUserId == null) {
             try {
                 currentUserId = Objects.requireNonNull(FirebaseAuth.getInstance().getCurrentUser()).getUid();
@@ -139,7 +137,7 @@ public class MainActivity extends AppCompatActivity {
                         //bottomNavigationView.setSelectedItemId(R.id.item_backlogs);
                         fragmentTransaction = fragmentManager.beginTransaction();
                         Fragment_BackLogs fragment_backLogs = new Fragment_BackLogs();
-                        fragmentTransaction.replace(R.id.developer_profile_container, fragment_backLogs, "BackLogs");
+                        fragmentTransaction.replace(R.id.developer_profile_container, fragment_backLogs, "Tasks");
                         fragmentTransaction.commit();
 
                         break;
@@ -211,12 +209,17 @@ public class MainActivity extends AppCompatActivity {
                 //   Toast.makeText(MainActivity.this, "clickedddd", Toast.LENGTH_SHORT).show();
 
                 if ((isCurrentUserAdmin || isCurrentUserSubAdmin) && !currentCompanyKey.isEmpty()) {
-                    Intent intent = new Intent(MainActivity.this, Activity_Notifications_Company.class);
-                    intent.putExtra("companyKey", currentCompanyKey);
-                    intent.putExtra("CompanyName", MainActivity.companyName);
+                    //goto projects notifications and listen to them for project
+                    Intent intent = new Intent(MainActivity.this, Activity_Notifications_For_Developers_and_Projects.class);
+                    intent.putExtra("isForProjects", true);
                     startActivity(intent);
+
                 } else {
-                    Intent intent = new Intent(MainActivity.this, Activity_Notifications_For_Developers.class);
+
+
+                    //listen to notifications for developer
+                    Intent intent = new Intent(MainActivity.this, Activity_Notifications_For_Developers_and_Projects.class);
+                    intent.putExtra("isForProjects", false);
                     startActivity(intent);
 
 
@@ -274,21 +277,19 @@ public class MainActivity extends AppCompatActivity {
         DatabaseReference notiCountRef;
         if (isCurrentUserAdmin) {
             Log.d("countttt", "admin notificaion");
-            notiCountRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(currentCompanyKey);
+            notiCountRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(currentCompanyKey).child("projectsNotifications").child(projectKey);
         } else {
             Log.d("countttt", "dev notificaion");
-
             notiCountRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Users").child("Developers").child(currentUserId);
         }
 
         notiCountRef.addChildEventListener(new ChildEventListener() {
             @Override
             public void onChildAdded(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
-
                 alertCountNotification++;
                 Log.d("countttt", alertCountNotification + " :::");
                 if (alertCountNotification > 0) {
-                    countTextViewNotification.setText(String.valueOf(alertCountNotification));
+                    countTextViewNotification.setText(".");
                 } else {
                     countTextViewNotification.setText("");
                 }
@@ -321,7 +322,7 @@ public class MainActivity extends AppCompatActivity {
 
     //////////////////////////////////////////////////// sending notifications to  sub admin//////////////////////////////////////////
 /////////////////////////////////////////////////////////////sending notification to admin//////////////////////////////////////
-    public static void InitSendNotificationToCompany(final String sprintHeading, final boolean isSprintStarted) {
+    public static void InitSendNotificationToCompanyProject(final String sprintHeading, final boolean isSprintStarted) {
 
         FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Company").child(currentCompanyKey).child("CompanyDetails").child("adminId").addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
@@ -336,7 +337,7 @@ public class MainActivity extends AppCompatActivity {
                         titlee = "SPRINT COMPLETED";
                         bodyy = "sprint " + sprintHeading + "has completed of project " + projectName + " in company " + companyName;
                     }
-                    sendNotificationToCompany(titlee, bodyy, dataSnapshot.getValue(String.class));
+                    sendNotificationToCompanyProject(titlee, bodyy, dataSnapshot.getValue(String.class));
 
 
                 }
@@ -351,7 +352,7 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
-    private static void sendNotificationToCompany(final String titlee, final String bodyy, final String adminKey) {
+    private static void sendNotificationToCompanyProject(final String titlee, final String bodyy, final String adminKey) {
 
         FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Users").child("Admins").child(adminKey).child("deviceTokenId").addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
@@ -360,7 +361,7 @@ public class MainActivity extends AppCompatActivity {
                     Log.d("Adminnotificatoin", dataSnapshot.getValue(String.class) + " :::::::::::::::admin devicekey");
 
                     //create notifcation node of subadmin then send notification
-                    DatabaseReference companyRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey);
+                    DatabaseReference companyRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey).child("projectsNotifications").child(projectKey);
                     String notificationPushId = companyRef.push().getKey();
 
                     Model_Notifications model_notifications = new Model_Notifications();

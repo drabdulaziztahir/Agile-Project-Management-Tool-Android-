@@ -20,6 +20,7 @@ import android.widget.Toast;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.ChildEventListener;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -43,7 +44,7 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
 
 
     public static String backLogKey;
-    public static String projectKey;
+    public static String projectKey, assigneeId;
 
     private boolean isFromAddnewBackLog;
 
@@ -68,6 +69,7 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
         isFromAddnewBackLog = intent.getBooleanExtra("fromAddNewBackLog", false);
         backLogKey = intent.getStringExtra("backLogKey");
         projectKey = intent.getStringExtra("projectKey");
+        assigneeId = intent.getStringExtra("assigneeId");
 
         Log.d("mytag", "backLogId in actsubBl :" + backLogKey);
         Log.d("mytag", "projectId in actSUbbl :" + projectKey);
@@ -85,84 +87,89 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
         attachFireBaseListener();
 
 
-
-
         //context Menue for items
         registerForContextMenu(rvSubBackLog);
 
+        if (assigneeId.equals(FirebaseAuth.getInstance().getUid()) || MainActivity.isCurrentUserAdmin || MainActivity.isCurrentUserSubAdmin) {
 
-        fabAddNewSubBackLog.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                //dialogue to add new subTask
-                final Dialog dialogAddNewSubBL = new Dialog(Activity_Sub_BackLogs.this);
+            fabAddNewSubBackLog.setVisibility(View.VISIBLE);
+            fabAddNewSubBackLog.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    //dialogue to add new subTask
+                    final Dialog dialogAddNewSubBL = new Dialog(Activity_Sub_BackLogs.this);
 
-                dialogAddNewSubBL.setContentView(R.layout.dialog_add_sub_backlogs);
+                    dialogAddNewSubBL.setContentView(R.layout.dialog_add_sub_backlogs);
 
-                final EditText etTitle = dialogAddNewSubBL.findViewById(R.id.etTitle_dialogue_add_new_sub_Bl);
-                final EditText etDescription = dialogAddNewSubBL.findViewById(R.id.etDescription_dialogue_add_new_sub_Bl);
-                final EditText etStatus = dialogAddNewSubBL.findViewById(R.id.et_Status_dialogue_add_new_sub_Bl);
-                etStatus.setVisibility(View.GONE);
+                    final EditText etTitle = dialogAddNewSubBL.findViewById(R.id.etTitle_dialogue_add_new_sub_Bl);
+                    final EditText etDescription = dialogAddNewSubBL.findViewById(R.id.etDescription_dialogue_add_new_sub_Bl);
+                    final EditText etStatus = dialogAddNewSubBL.findViewById(R.id.et_Status_dialogue_add_new_sub_Bl);
+                    etStatus.setVisibility(View.GONE);
 
 //                final String title = etTitle.getText().toString();
 //                final String description = etDescription.getText().toString();
 
 
-                Button btnAdd = dialogAddNewSubBL.findViewById(R.id.btnAdd_dialogue_add_new_sub_Bl);
-                Button btnCancel = dialogAddNewSubBL.findViewById(R.id.btnCancel_dialogue_add_new_sub_Bl);
+                    Button btnAdd = dialogAddNewSubBL.findViewById(R.id.btnAdd_dialogue_add_new_sub_Bl);
+                    Button btnCancel = dialogAddNewSubBL.findViewById(R.id.btnCancel_dialogue_add_new_sub_Bl);
 
-                btnAdd.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-                        if (etTitle.getText().toString().equals("") || etDescription.getText().toString().equals("")) {
-                            Toast.makeText(Activity_Sub_BackLogs.this, "enter in all fields", Toast.LENGTH_SHORT).show();
-                        } else {
-                            // push id will be generated and added to firebase sub backlogs
-                            String pushId = mRef.child("BackLogs").child(projectKey).child(backLogKey).child("SubBackLogs").push().getKey();
+                    btnAdd.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+                            if (etTitle.getText().toString().equals("") || etDescription.getText().toString().equals("")) {
+                                Toast.makeText(Activity_Sub_BackLogs.this, "enter in all fields", Toast.LENGTH_SHORT).show();
+                            } else {
+                                // push id will be generated and added to firebase sub backlogs
+                                String pushId = mRef.child("BackLogs").child(projectKey).child(backLogKey).child("SubBackLogs").push().getKey();
 
-                            final Model_sub_back_logs subBackLogs = new Model_sub_back_logs();
-                            subBackLogs.setId(pushId);
-                            subBackLogs.setStatus("todo");
-                            subBackLogs.setTitle(etTitle.getText().toString());
-                            subBackLogs.setDescription(etDescription.getText().toString());
+                                final Model_sub_back_logs subBackLogs = new Model_sub_back_logs();
+                                subBackLogs.setId(pushId);
+                                subBackLogs.setStatus("todo");
+                                subBackLogs.setTitle(etTitle.getText().toString());
+                                subBackLogs.setDescription(etDescription.getText().toString());
 
 
-                            Log.d("mytag", "from details backLog");
+                                Log.d("mytag", "from details backLog");
 
-                            mRef.child("BackLogs").child(projectKey).child(backLogKey).child("SubBackLogs").child(pushId).setValue(subBackLogs).addOnCompleteListener(new OnCompleteListener<Void>() {
-                                @Override
-                                public void onComplete(@NonNull Task<Void> task) {
+                                mRef.child("BackLogs").child(projectKey).child(backLogKey).child("SubBackLogs").child(pushId).setValue(subBackLogs).addOnCompleteListener(new OnCompleteListener<Void>() {
+                                    @Override
+                                    public void onComplete(@NonNull Task<Void> task) {
 
-                                    if (task.isSuccessful()) {
-                                        Toast.makeText(Activity_Sub_BackLogs.this, "sub backLog added", Toast.LENGTH_SHORT).show();
-                                    } else {
+                                        if (task.isSuccessful()) {
+                                            Toast.makeText(Activity_Sub_BackLogs.this, "sub backLog added", Toast.LENGTH_SHORT).show();
+                                        } else {
 
-                                        Toast.makeText(Activity_Sub_BackLogs.this, "sub backLog add failed", Toast.LENGTH_SHORT).show();
+                                            Toast.makeText(Activity_Sub_BackLogs.this, "sub backLog add failed", Toast.LENGTH_SHORT).show();
+
+                                        }
 
                                     }
+                                });
+                                dialogAddNewSubBL.dismiss();
+                            }
+                        }
+                    });
 
-                                }
-                            });
+                    btnCancel.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
                             dialogAddNewSubBL.dismiss();
                         }
-                    }
-                });
+                    });
+                    dialogAddNewSubBL.create();
+                    dialogAddNewSubBL.show();
+                }
+            });
+        } else {
+            fabAddNewSubBackLog.setVisibility(View.GONE);
+        }
 
-                btnCancel.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View view) {
-                        dialogAddNewSubBL.dismiss();
-                    }
-                });
-                dialogAddNewSubBL.create();
-                dialogAddNewSubBL.show();
-            }
-        });
     }
 
     //loads data from firebase
     private void attachFireBaseListener() {
         back_logs_list.clear();
+        pgbSubBacklog.setVisibility(View.GONE);
         childEventListener = new ChildEventListener() {
             @Override
             public void onChildAdded(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {

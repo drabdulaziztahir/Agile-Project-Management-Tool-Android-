@@ -104,7 +104,7 @@ public class Adapter_Add_Attachments extends RecyclerView.Adapter<Adapter_Add_At
 
         @Override
         public void onCreateContextMenu(ContextMenu contextMenu, View view, ContextMenu.ContextMenuInfo contextMenuInfo) {
-            contextMenu.setHeaderTitle("chose action");
+            contextMenu.setHeaderTitle("Chose Action");
             contextMenu.add(getAdapterPosition(), 0, getAdapterPosition(), "Delete");
             contextMenu.add(getAdapterPosition(), 1, getAdapterPosition(), "Cancel");
 

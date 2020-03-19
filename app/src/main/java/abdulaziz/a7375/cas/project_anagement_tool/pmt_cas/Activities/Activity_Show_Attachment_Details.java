@@ -56,7 +56,7 @@ public class Activity_Show_Attachment_Details extends AppCompatActivity implemen
     private List<ModelAttachments> attachmentsList;
     private DatabaseReference mRef;
     private ChildEventListener childEventListener;
-    private String backLogkey, projectKey;
+    private String backLogkey, projectKey, assigneeId;
     private FloatingActionButton fabAddNewAttachment;
     private ProgressDialog progressDialog;
     private ProgressBar pgbAttachmentDetail;
@@ -77,10 +77,11 @@ public class Activity_Show_Attachment_Details extends AppCompatActivity implemen
 
         backLogkey = getIntent().getStringExtra("backLogKey");
         projectKey = getIntent().getStringExtra("projectKey");
+        assigneeId = getIntent().getStringExtra("assigneeId");
 
         mRef = FirebaseDatabase.getInstance().getReference("PMT_CAS");
         initViews();
-        registerForContextMenu(rvShowAttachmentDetails);
+
         attachmentsList = new ArrayList<>();
 
         adapter_add_attachments = new Adapter_Add_Attachments(true, attachmentsList);
@@ -90,26 +91,31 @@ public class Activity_Show_Attachment_Details extends AppCompatActivity implemen
         adapter_add_attachments.notifyDataSetChanged();
 
         attachChildListener();
-
-        fabAddNewAttachment.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Bottom_Sheet_Attachment bottomSheetAttachment = new Bottom_Sheet_Attachment();
-                bottomSheetAttachment.show(getSupportFragmentManager(), Bottom_Sheet_Attachment.TAG);
-            }
-        });
-
+        if (MainActivity.currentUserId.equals(assigneeId) || MainActivity.isCurrentUserAdmin || MainActivity.isCurrentUserSubAdmin) {
+            registerForContextMenu(rvShowAttachmentDetails);
+            fabAddNewAttachment.setVisibility(View.VISIBLE);
+            fabAddNewAttachment.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    Bottom_Sheet_Attachment bottomSheetAttachment = new Bottom_Sheet_Attachment();
+                    bottomSheetAttachment.show(getSupportFragmentManager(), Bottom_Sheet_Attachment.TAG);
+                }
+            });
+        } else {
+            fabAddNewAttachment.setVisibility(View.GONE);
+        }
     }
 
 
     private void attachChildListener() {
+        pgbAttachmentDetail.setVisibility(View.GONE);
         childEventListener = new ChildEventListener() {
             @Override
             public void onChildAdded(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
 
                 attachmentsList.add(dataSnapshot.getValue(ModelAttachments.class));
                 Log.d("mytaag", "attachmentIddd:: " + dataSnapshot.getValue());
-              pgbAttachmentDetail.setVisibility(View.GONE);
+                pgbAttachmentDetail.setVisibility(View.GONE);
                 adapter_add_attachments.notifyDataSetChanged();
 
             }

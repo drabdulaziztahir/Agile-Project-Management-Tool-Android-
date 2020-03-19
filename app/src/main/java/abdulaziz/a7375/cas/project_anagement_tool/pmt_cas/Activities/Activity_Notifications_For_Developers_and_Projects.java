@@ -26,24 +26,26 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Notifications_Company;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Notifications_Developers;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters.Adapter_Notifications_Developers_and_Projects;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Notifications;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import it.xabaras.android.recyclerview.swipedecorator.RecyclerViewSwipeDecorator;
 
+import static abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity.companyKey;
+import static abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity.projectKey;
 import static abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity.projectName;
 
-public class Activity_Notifications_For_Developers extends AppCompatActivity {
+public class Activity_Notifications_For_Developers_and_Projects extends AppCompatActivity {
 
 
     RecyclerView rvNotificationsDevelopers;
-    Adapter_Notifications_Developers adapter_notifications;
+    Adapter_Notifications_Developers_and_Projects adapter_notifications;
     List<Model_Notifications> notificationsList;
     ValueEventListener valueEventListener;
-    DatabaseReference developerNotificationRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Users").child("Developers");
+    DatabaseReference notificationRef;
     private ItemTouchHelper itemTouchHelper;
     private String currentUserId;
+    private boolean isForProjects;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,14 +60,21 @@ public class Activity_Notifications_For_Developers extends AppCompatActivity {
         rvNotificationsDevelopers.setHasFixedSize(true);
         notificationsList = new ArrayList<>();
 
-//        adapter_notifications = new Adapter_Notifications_Developers(notificationsList);
-//        rvNotificationsDevelopers.setAdapter(adapter_notifications);
-//        adapter_notifications.notifyDataSetChanged();
+        isForProjects = getIntent().getBooleanExtra("isForProjects", false);
+
+        if (isForProjects) {
+            notificationRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey).child("projectsNotifications").child(projectKey);
+            Toast.makeText(this, "for projects", Toast.LENGTH_SHORT).show();
+
+        } else {
+            notificationRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Users").child("Developers").child(currentUserId);
+            Toast.makeText(this, "for developer", Toast.LENGTH_SHORT).show();
+        }
 
 
-        listenToNotifications(currentUserId);
+        listenToNotifications(notificationRef);
 
-        if (!currentUserId.equals("")) {
+        if (!currentUserId.equals("") || projectKey.equals("")) {
             createSwipeToDelete();
         }
 
@@ -79,7 +88,7 @@ public class Activity_Notifications_For_Developers extends AppCompatActivity {
 
             @Override
             public void onChildDraw(@NonNull Canvas c, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, float dX, float dY, int actionState, boolean isCurrentlyActive) {
-                new RecyclerViewSwipeDecorator.Builder(Activity_Notifications_For_Developers.this, c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive)
+                new RecyclerViewSwipeDecorator.Builder(Activity_Notifications_For_Developers_and_Projects.this, c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive)
                         //.addBackgroundColor(ContextCompat.getColor(MainActivity.this, R.color.colorPrimary))
                         .addSwipeLeftLabel("Details")
                         .addSwipeRightLabel("Delete")
@@ -106,7 +115,7 @@ public class Activity_Notifications_For_Developers extends AppCompatActivity {
                     case ItemTouchHelper.LEFT: //details
 
                         Model_Notifications model_notifications = notificationsList.get(viewHolder.getAdapterPosition());
-                        AlertDialog alertDialog = new AlertDialog.Builder(Activity_Notifications_For_Developers.this)
+                        AlertDialog alertDialog = new AlertDialog.Builder(Activity_Notifications_For_Developers_and_Projects.this)
                                 .setCancelable(false)
                                 .setTitle(model_notifications.getTitle())
                                 .setMessage(model_notifications.getBody())
@@ -125,23 +134,23 @@ public class Activity_Notifications_For_Developers extends AppCompatActivity {
 
                     case ItemTouchHelper.RIGHT: //delete
 
-                        AlertDialog alertDialog2 = new AlertDialog.Builder(Activity_Notifications_For_Developers.this)
+                        AlertDialog alertDialog2 = new AlertDialog.Builder(Activity_Notifications_For_Developers_and_Projects.this)
                                 .setCancelable(false)
                                 .setTitle("Are you sure to delete this notification")
                                 .setPositiveButton("Confirm Delete", new DialogInterface.OnClickListener() {
                                     @Override
                                     public void onClick(DialogInterface dialog, int which) {
 
-                                        developerNotificationRef.child(currentUserId).child(notificationsList.get(viewHolder.getAdapterPosition()).getNotificationKey()).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
+                                        notificationRef.child(notificationsList.get(viewHolder.getAdapterPosition()).getNotificationKey()).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
                                             @Override
                                             public void onComplete(@NonNull Task<Void> task) {
 
                                                 if (task.isSuccessful()) {
-                                                    Toast.makeText(Activity_Notifications_For_Developers.this, "Deleted", Toast.LENGTH_SHORT).show();
+                                                    Toast.makeText(Activity_Notifications_For_Developers_and_Projects.this, "Deleted", Toast.LENGTH_SHORT).show();
                                                     notificationsList.remove(viewHolder.getAdapterPosition());
                                                     adapter_notifications.notifyDataSetChanged();
                                                 } else {
-                                                    Toast.makeText(Activity_Notifications_For_Developers.this, "Error \n" + task.getException(), Toast.LENGTH_SHORT).show();
+                                                    Toast.makeText(Activity_Notifications_For_Developers_and_Projects.this, "Error \n" + task.getException(), Toast.LENGTH_SHORT).show();
                                                     adapter_notifications.notifyDataSetChanged();
                                                 }
                                             }
@@ -170,7 +179,7 @@ public class Activity_Notifications_For_Developers extends AppCompatActivity {
     }
 
 
-    private void listenToNotifications(String uid) {
+    private void listenToNotifications(DatabaseReference notificationRef) {
 
         valueEventListener = new ValueEventListener() {
             @Override
@@ -185,12 +194,13 @@ public class Activity_Notifications_For_Developers extends AppCompatActivity {
                         //     model_notifications.setFlag(snapshot.child("flag").getValue(boolean.class));
                         model_notifications.setNotificationKey(snapshot.child("notificationKey").getValue(String.class));
                         notificationsList.add(model_notifications);
-// adapter_notifications.notifyDataSetChanged();
+
                     }
 
 
                     Collections.reverse(notificationsList);
-                    adapter_notifications = new Adapter_Notifications_Developers(notificationsList);
+
+                    adapter_notifications = new Adapter_Notifications_Developers_and_Projects(notificationsList);
                     rvNotificationsDevelopers.setAdapter(adapter_notifications);
 
 
@@ -202,7 +212,7 @@ public class Activity_Notifications_For_Developers extends AppCompatActivity {
 
             }
         };
-        developerNotificationRef.child(uid).orderByKey().addListenerForSingleValueEvent(valueEventListener);
+        notificationRef.orderByKey().addListenerForSingleValueEvent(valueEventListener);
     }//end on create
 
     @Override

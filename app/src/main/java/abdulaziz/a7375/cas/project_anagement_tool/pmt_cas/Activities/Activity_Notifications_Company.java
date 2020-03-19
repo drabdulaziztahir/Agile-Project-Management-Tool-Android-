@@ -39,7 +39,6 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_N
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import it.xabaras.android.recyclerview.swipedecorator.RecyclerViewSwipeDecorator;
 
-import static abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity.projectName;
 
 public class Activity_Notifications_Company extends AppCompatActivity {
 
@@ -59,9 +58,9 @@ public class Activity_Notifications_Company extends AppCompatActivity {
 
 
         Intent intent = getIntent();
-        companyKey = intent.getStringExtra("companyKey");
+        companyKey = intent.getStringExtra("CompanyKey");
         companyName = intent.getStringExtra("CompanyName");
-        getSupportActionBar().setTitle(projectName);
+        getSupportActionBar().setTitle(companyName);
 
         model_notificationsList = new ArrayList<>();
 
@@ -69,11 +68,9 @@ public class Activity_Notifications_Company extends AppCompatActivity {
         rvNotifications.setLayoutManager(new LinearLayoutManager(this));
 
 
-
-
         Log.d("compnaykeyyy", companyKey + "  ::ckey");
         if (!companyKey.isEmpty()) {
-            reqRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey);
+            reqRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey).child("companyNotifications");
             attachListener();
             createSwipeToDelete();
 
@@ -218,11 +215,11 @@ public class Activity_Notifications_Company extends AppCompatActivity {
                             intent_to_manage_requests.putExtra("CompanyKey", companyKey);
                             intent_to_manage_requests.putExtra("CompanyName", companyName);
                             startActivity(intent_to_manage_requests);
+                            finish();
 
 
                         }
                     });
-
 
 
                 }
@@ -287,8 +284,8 @@ public class Activity_Notifications_Company extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        MainActivity.redCircleNotification.setVisibility(View.GONE);
-        MainActivity.alertCountNotification = 0;
+//        MainActivity.redCircleNotification.setVisibility(View.GONE);
+//        MainActivity.alertCountNotification = 0;
     }
 
 }

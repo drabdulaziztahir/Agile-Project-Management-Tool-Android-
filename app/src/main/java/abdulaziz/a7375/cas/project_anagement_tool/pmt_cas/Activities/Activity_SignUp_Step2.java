@@ -285,7 +285,7 @@ public class Activity_SignUp_Step2 extends AppCompatActivity {
         PushNotification.sendPushNotificationByandTo(titleOfNotification, msgBody, admin_device_token);
 
         //create notifications node in firebase
-        DatabaseReference ref = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey);
+        DatabaseReference ref = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey).child("companyNotifications");
         String notificationPushId = ref.push().getKey();
 
         Map<String, Object> map = new HashMap<>();

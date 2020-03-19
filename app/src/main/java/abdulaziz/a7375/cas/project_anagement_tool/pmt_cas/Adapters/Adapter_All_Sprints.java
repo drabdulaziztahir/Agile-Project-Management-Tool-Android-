@@ -137,7 +137,7 @@ public class Adapter_All_Sprints extends RecyclerView.Adapter<Adapter_All_Sprint
                 //sending notifications to developers of project
                 MainActivity.InitSendNotificationsToDevelopers(sprintHeading, true);
                 MainActivity.InitSendNotificationsToSubAdmins(sprintHeading, true);
-                MainActivity.InitSendNotificationToCompany(sprintHeading,true);
+                MainActivity.InitSendNotificationToCompanyProject(sprintHeading,true);
 
 
                 Fragment_Sprint1.isThereActiveSprint = true;

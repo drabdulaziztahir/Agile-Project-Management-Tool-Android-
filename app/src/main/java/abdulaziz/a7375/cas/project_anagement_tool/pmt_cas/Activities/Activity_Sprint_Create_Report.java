@@ -74,6 +74,7 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
             public void onClick(View v) {
 
                 if (!(tvSprintTitle.getText().toString().equals("") && totalTask != 0)) {
+                    saveReport();
                     finish();
                 } else {
 
@@ -84,9 +85,10 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
         });
 
 
-        saveReport();
+        //   saveReport();
 
     }
+
 
     //saving report in dataBase
     private void saveReport() {
@@ -105,13 +107,14 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
 
                 if (task.isSuccessful()) {
                     Toast.makeText(Activity_Sprint_Create_Report.this, "Report Saved", Toast.LENGTH_SHORT).show();
-                    Fragment_Sprint1.activeSprintId=null;
+                    Fragment_Sprint1.activeSprintId = null;
                 }
             }
         });
 
 
     }
+
 
     private void attachListener() {
 
@@ -213,6 +216,6 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-
+        saveReport();
     }
 }

@@ -15,7 +15,7 @@
         android:roundIcon="@mipmap/app_logo_new_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name=".Activities.Activity_Notifications_For_Developers"></activity>
+        <activity android:name=".Activities.Activity_Notifications_For_Developers_and_Projects"></activity>
         <activity android:name=".Activities.Activity_Notifications_Company" />
         <activity android:name=".Activities.TestToSendPushNotificaton" />
         <activity android:name=".Activities.Activity_Show_Sprint_Report" />

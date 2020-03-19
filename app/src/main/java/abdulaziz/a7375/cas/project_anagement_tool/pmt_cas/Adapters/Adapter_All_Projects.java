@@ -7,6 +7,7 @@ import android.view.ContextMenu;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -105,7 +106,7 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
             tvProjectDescription = itemView.findViewById(R.id.tv_project_descriptionAllProject);
             tvProjectEstimatedTime = itemView.findViewById(R.id.tv_project_estimated_timeAllProject);
 
-            if (context.getSharedPreferences(context.getString(R.string.Shared_Preferences), Context.MODE_PRIVATE).getBoolean(context.getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false)) {
+            if (context.getSharedPreferences(context.getString(R.string.Shared_Preferences), Context.MODE_PRIVATE).getBoolean(context.getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false) || context.getSharedPreferences(context.getString(R.string.Shared_Preferences), Context.MODE_PRIVATE).getBoolean(context.getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin), false)) {
                 itemView.setOnCreateContextMenuListener(this);
             }
 
@@ -127,7 +128,8 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
 
         @Override
         public void onCreateContextMenu(ContextMenu contextMenu, View view, ContextMenu.ContextMenuInfo contextMenuInfo) {
-            contextMenu.setHeaderTitle("chose action");
+
+            contextMenu.setHeaderTitle("Chose Action");
             contextMenu.add(getAdapterPosition(), 0, getAdapterPosition(), "Delete");
             contextMenu.add(getAdapterPosition(), 1, getAdapterPosition(), "Update");
             contextMenu.add(getAdapterPosition(), 2, getAdapterPosition(), "Cancel");

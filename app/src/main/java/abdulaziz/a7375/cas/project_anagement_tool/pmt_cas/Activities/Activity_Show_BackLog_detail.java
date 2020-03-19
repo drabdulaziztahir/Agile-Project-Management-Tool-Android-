@@ -65,7 +65,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
     TextView tvName, tvDescription, tvStatus, tvCommetns, tvAsBtnAttachmentDetails, tvTaskAssignedToActBlDetail;
 
     CircleImageView ivAssigne;
-    String backLogKey, projectKey;
+    String backLogKey, projectKey, assigneeId;
     DatabaseReference mRef;
     ProgressBar pgbShowBacklogDetail;
 
@@ -88,6 +88,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
 
         Intent intent = getIntent();
         backLogKey = intent.getStringExtra("backLogKey");
+        assigneeId = intent.getStringExtra("assigneeId");
         projectKey = MainActivity.projectKey;
 
         Log.d("mytag", "BackLogKey in showblDetails ::" + backLogKey);
@@ -105,6 +106,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
                 Intent intent = new Intent(Activity_Show_BackLog_detail.this, Activity_Sub_BackLogs.class);
                 intent.putExtra("backLogKey", backLogKey);
                 intent.putExtra("projectKey", MainActivity.projectKey);
+                intent.putExtra("assigneeId", assigneeId);
                 startActivity(intent);
             }
         });
@@ -133,6 +135,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
                 Intent intent = new Intent(Activity_Show_BackLog_detail.this, Activity_Show_Attachment_Details.class);
                 intent.putExtra("backLogKey", backLogKey);
                 intent.putExtra("projectKey", projectKey);
+                intent.putExtra("assigneeId", assigneeId);
                 startActivity(intent);
             }
         });
@@ -205,7 +208,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
                                     ivAssigne.setBorderColor(Color.GREEN);
                                 } else {
                                     //assingee has no image
-                                  ivAssigne.setImageResource(R.drawable.person);
+                                    ivAssigne.setImageResource(R.drawable.person);
                                     ivAssigne.setBorderColor(Color.GREEN);
 
                                 }

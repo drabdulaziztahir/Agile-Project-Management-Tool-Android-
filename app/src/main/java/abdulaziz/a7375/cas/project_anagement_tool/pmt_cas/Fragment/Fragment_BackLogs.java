@@ -83,7 +83,7 @@ public class Fragment_BackLogs extends Fragment {
         rv_all_backLogs.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
 
         pgb = view.findViewById(R.id.progress_bar);
-        backGroundImg=view.findViewById(R.id.imageView8);
+        backGroundImg = view.findViewById(R.id.imageView8);
         backGroundImg.setVisibility(View.GONE);
 
 
@@ -93,6 +93,7 @@ public class Fragment_BackLogs extends Fragment {
                 Intent intent = new Intent(view.getContext(), Activity_Show_BackLog_detail.class);
                 intent.putExtra("backLogKey", backLogsList.get(position).getBackLogId());
                 intent.putExtra("projectKey", projectKey);
+                intent.putExtra("assigneeId", backLogsList.get(position).getAssignee_id());
                 startActivity(intent);
             }
 
@@ -315,10 +316,10 @@ public class Fragment_BackLogs extends Fragment {
                     }
                 }
 
-                if(backLogsList.isEmpty()){
+                if (backLogsList.isEmpty()) {
                     rv_all_backLogs.setVisibility(View.GONE);
                     backGroundImg.setVisibility(View.VISIBLE);
-                }else {
+                } else {
 
                     rv_all_backLogs.setVisibility(View.VISIBLE);
                     backGroundImg.setVisibility(View.GONE);

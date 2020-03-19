@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".Activities.Activity_Notifications_For_Developers">
+    tools:context=".Activities.Activity_Notifications_For_Developers_and_Projects">
 
 
     <androidx.recyclerview.widget.RecyclerView

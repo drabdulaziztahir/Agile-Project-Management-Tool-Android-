@@ -30,7 +30,7 @@ import java.util.Objects;
 import java.util.Random;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Notifications_Company;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Notifications_For_Developers;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Notifications_For_Developers_and_Projects;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class MyFirebaseMessagingService extends FirebaseMessagingService {
@@ -69,7 +69,7 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
             Log.d("NOTIFICATION_TAG", "as developer in firebase meassging service");
             intent.putExtra("companyKey", currentCompanyKey);
         } else {
-            intent = new Intent(this, Activity_Notifications_For_Developers.class);
+            intent = new Intent(this, Activity_Notifications_For_Developers_and_Projects.class);
             Log.d("NOTIFICATION_TAG", "as developer in firebase meassging service");
         }
 

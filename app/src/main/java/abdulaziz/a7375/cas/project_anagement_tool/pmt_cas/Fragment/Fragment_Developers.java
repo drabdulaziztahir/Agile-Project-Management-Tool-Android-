@@ -52,7 +52,7 @@ public class Fragment_Developers extends Fragment {
         fabAddDevelopers = view.findViewById(R.id.fabAddDevelopers);
 
         ivBackGround = view.findViewById(R.id.imageView9);
-        ivBackGround.setVisibility(View.VISIBLE);
+        // ivBackGround.setVisibility(View.VISIBLE);
 
         pgb = view.findViewById(R.id.progress_bar);
         list = new ArrayList<>();
@@ -138,6 +138,11 @@ public class Fragment_Developers extends Fragment {
         } else
             Toast.makeText(getContext(), "Project Key null", Toast.LENGTH_SHORT).show();
 
+
+        if (list.isEmpty()) {
+            recyclerView.setVisibility(View.GONE);
+            ivBackGround.setVisibility(View.VISIBLE);
+        }
 
     }
 

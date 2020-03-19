@@ -35,17 +35,18 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class MyFirebaseMessagingService extends FirebaseMessagingService {
     private final String ADMIN_CHANNEL_ID = "admin_channel";
-//    private boolean isCurrentUserAdmin = MainActivity.isCurrentUserAdmin;
-//    private boolean isCurrenUserSubAdmin = MainActivity.isCurrentUserSubAdmin;
-//    private String currentCompanyKey = MainActivity.currentCompanyKey;
 
-
-    Intent intent;
 
     SharedPreferences preferences;
-    boolean isCurrentUserAdmin;
-    boolean isCurrentUserSubAdmin;
-    String currentCompanyKey;
+    private boolean isCurrentUserAdmin;
+    private boolean isCurrentUserSubAdmin;
+    NotificationManager notificationManager;
+    private String currentCompanyKey;
+    Intent intent;
+    PendingIntent pendingIntent;
+    private String currentCompanyName;
+
+    int notificationID;
 
 
     @Override
@@ -62,28 +63,18 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         isCurrentUserAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false);
         isCurrentUserSubAdmin = preferences.getBoolean(getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin), false);
         currentCompanyKey = preferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID), "");
+        currentCompanyName = preferences.getString(getString(R.string.Shared_Preferences_Key_CURRENT_COMPANY_NAME), "");
 
-
-        if ((isCurrentUserAdmin || isCurrentUserSubAdmin)) {
-            intent = new Intent(this, Activity_Notifications_Company.class);
-            Log.d("NOTIFICATION_TAG", "as developer in firebase meassging service");
-            intent.putExtra("companyKey", currentCompanyKey);
-        } else {
-            intent = new Intent(this, Activity_Notifications_For_Developers_and_Projects.class);
-            Log.d("NOTIFICATION_TAG", "as developer in firebase meassging service");
-        }
-
-
-        NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-        int notificationID = new Random().nextInt(3000);
+        notificationID = new Random().nextInt(3000);
 
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
             setupChannels(notificationManager);
         }
 
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        PendingIntent pendingIntent = PendingIntent.getActivity(this, 0, intent,
-                PendingIntent.FLAG_ONE_SHOT);
+
+        notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+
+
         //icon of app
         Bitmap largeIcon = BitmapFactory.decodeResource(getResources(),
                 R.drawable.ic_notifications_black_24dp);
@@ -98,14 +89,31 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(remoteMessage.getData().get("message")))
                 .setSound(notificationSoundUri);
 
-        if (!currentCompanyKey.equals("")) {
-            notificationBuilder.setContentIntent(pendingIntent);
-        }
+
+        //intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+//        if ((isCurrentUserAdmin || isCurrentUserSubAdmin)&& !currentCompanyKey.equals("")) {
+//            if (remoteMessage.getData().get("title").contains("JOIN REQUEST")) {
+//                intent = new Intent(this, Activity_Notifications_Company.class);
+//                intent.putExtra("CompanyKey", currentCompanyKey);
+//                intent.putExtra("CompanyName", currentCompanyName);
+//            } else {
+//                intent = new Intent(this, Activity_Notifications_For_Developers_and_Projects.class);
+//                intent.putExtra("isForProjects", true);
+//            }
+//            notificationBuilder.setContentIntent(pendingIntent);
+//
+//        } else {
+//
+//            intent = new Intent(this, Activity_Notifications_For_Developers_and_Projects.class);
+//            intent.putExtra("isForProjects", false);
+//        }
+//        pendingIntent = PendingIntent.getActivity(this, 0, intent,
+//                PendingIntent.FLAG_ONE_SHOT);
 
 
 //Set notification color to match your app color template
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            notificationBuilder.setColor(getResources().getColor(R.color.colorPrimaryDark));
+            notificationBuilder.setColor(getResources().getColor(R.color.colorPrimary));
         }
         notificationManager.notify(notificationID, notificationBuilder.build());
     }

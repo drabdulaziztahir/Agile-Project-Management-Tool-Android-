@@ -87,11 +87,9 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
         attachFireBaseListener();
 
 
-        //context Menue for items
-        registerForContextMenu(rvSubBackLog);
-
-        if (assigneeId.equals(FirebaseAuth.getInstance().getUid()) || MainActivity.isCurrentUserAdmin || MainActivity.isCurrentUserSubAdmin) {
-
+        if (assigneeId.equals(MainActivity.currentUserId) || MainActivity.isCurrentUserAdmin || MainActivity.isCurrentUserSubAdmin) {
+            //context Menue for items
+            registerForContextMenu(rvSubBackLog);
             fabAddNewSubBackLog.setVisibility(View.VISIBLE);
             fabAddNewSubBackLog.setOnClickListener(new View.OnClickListener() {
                 @Override

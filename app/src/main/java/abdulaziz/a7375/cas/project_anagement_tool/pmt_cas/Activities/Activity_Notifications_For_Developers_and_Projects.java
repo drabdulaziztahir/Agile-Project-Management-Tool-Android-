@@ -78,6 +78,8 @@ public class Activity_Notifications_For_Developers_and_Projects extends AppCompa
             createSwipeToDelete();
         }
 
+
+        MainActivity.alertCountNotification = 0;
     }
 
 
@@ -110,8 +112,6 @@ public class Activity_Notifications_For_Developers_and_Projects extends AppCompa
             public void onSwiped(@NonNull final RecyclerView.ViewHolder viewHolder, int direction) {
 
                 switch (direction) {
-
-
                     case ItemTouchHelper.LEFT: //details
 
                         Model_Notifications model_notifications = notificationsList.get(viewHolder.getAdapterPosition());

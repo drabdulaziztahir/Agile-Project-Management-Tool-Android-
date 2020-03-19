@@ -29,6 +29,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -78,7 +79,6 @@ public class Activity_AllProjects extends AppCompatActivity {
         setContentView(R.layout.activity__all_projects);
 
 
-
         progressDialog = new ProgressDialog(this);
         progressDialog.setTitle("uploading image");
         progressDialog.setMessage("uploading image please wait");
@@ -89,7 +89,7 @@ public class Activity_AllProjects extends AppCompatActivity {
 
 
         Intent intent = getIntent();
-        companyKey = intent.getStringExtra("companyKey");
+        companyKey = intent.getStringExtra("CompanyKey");
         companyName = intent.getStringExtra("CompanyName");
 
         //firebase
@@ -113,6 +113,8 @@ public class Activity_AllProjects extends AppCompatActivity {
         SharedPreferences sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
         currentUserId = sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null);
         sharedPreferences.edit().putString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID), companyKey).apply();
+        sharedPreferences.edit().putString(getString(R.string.Shared_Preferences_Key_CURRENT_COMPANY_NAME), companyName).apply();
+
         Log.d("ggggggggggg", "Getting developer id from shared preferences" + sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null), null);
         getSupportActionBar().hide();
         //add new project
@@ -296,6 +298,14 @@ public class Activity_AllProjects extends AppCompatActivity {
                     public void onComplete(@NonNull Task<Void> task) {
                         if (task.isSuccessful()) {
                             Toast.makeText(Activity_AllProjects.this, "project removed", Toast.LENGTH_SHORT).show();
+                            FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey).child("ProjectsNotifications").child(all_projects_model.getProjectId()).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
+                                @Override
+                                public void onComplete(@NonNull Task<Void> task) {
+                                    if (task.isSuccessful()) {
+                                        Toast.makeText(Activity_AllProjects.this, "Notifications of Project Deleted Too", Toast.LENGTH_SHORT).show();
+                                    }
+                                }
+                            });
                             //deleteItsBackLogsToo
                             deleteBackLogsAttachments(all_projects_model.getProjectId());
                             all_projects_modelsList.remove(all_projects_model);

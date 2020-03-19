@@ -93,6 +93,7 @@ public class Activity_Show_Attachment_Details extends AppCompatActivity implemen
         attachChildListener();
         if (MainActivity.currentUserId.equals(assigneeId) || MainActivity.isCurrentUserAdmin || MainActivity.isCurrentUserSubAdmin) {
             registerForContextMenu(rvShowAttachmentDetails);
+
             fabAddNewAttachment.setVisibility(View.VISIBLE);
             fabAddNewAttachment.setOnClickListener(new View.OnClickListener() {
                 @Override

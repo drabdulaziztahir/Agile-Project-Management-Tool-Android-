@@ -289,7 +289,7 @@ public class MainActivity extends AppCompatActivity {
                 alertCountNotification++;
                 Log.d("countttt", alertCountNotification + " :::");
                 if (alertCountNotification > 0) {
-                    countTextViewNotification.setText(".");
+                    countTextViewNotification.setText(alertCountNotification + "");
                 } else {
                     countTextViewNotification.setText("");
                 }
@@ -417,10 +417,10 @@ public class MainActivity extends AppCompatActivity {
 
                             if (isSprintStarted) {
                                 titlee = "SPRINT STARTED";
-                                bodyy = "sprint " + activeSprintHeading + "has started of project " + projectName + " in company " + companyName;
+                                bodyy = "sprint " + activeSprintHeading + " has started of project " + projectName + " in company " + companyName;
                             } else {
                                 titlee = "SPRINT COMPLETED";
-                                bodyy = "sprint " + activeSprintHeading + "has completed of project " + projectName + " in company " + companyName;
+                                bodyy = "sprint " + activeSprintHeading + " has completed of project " + projectName + " in company " + companyName;
                             }
 
                             sendNotificationToSubAdmins(titlee, bodyy, snapshot.getKey());

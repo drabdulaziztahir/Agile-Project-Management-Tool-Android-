@@ -116,50 +116,48 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
 
             spinnerStatus.setAdapter(stringArrayAdapter);
             if (isForDetails) {
-                if (Activity_Sub_BackLogs.assigneeId.equals(FirebaseAuth.getInstance().getUid()) || MainActivity.isCurrentUserSubAdmin || MainActivity.isCurrentUserAdmin) {
-                    itemView.setOnCreateContextMenuListener(this);
-                    spinnerStatus.setEnabled(true);
-                    spinnerStatus.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-                        @Override
-                        public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                spinnerStatus.setEnabled(true);
+                spinnerStatus.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                    @Override
+                    public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
 
-                            switch (i) {
-                                case 0:
-                                    Activity_Sub_BackLogs.adapterPositionToChangeStatus = getAdapterPosition();
-                                    //todoo  //update in firebase and in list
-                                    Log.d("mytag", "bid in change status todo" + Activity_Sub_BackLogs.backLogKey);
-                                    mRef.child("BackLogs").child(Activity_Sub_BackLogs.projectKey).child(Activity_Sub_BackLogs.backLogKey).child("SubBackLogs").child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("todo");
-                                    cardView.setCardBackgroundColor(context.getResources().getColor(R.color.todoTask));
-                                    linearLayout.setBackgroundColor(context.getResources().getColor(R.color.todoTask));
-                                    break;
-                                case 1://progesss
-                                    Activity_Sub_BackLogs.adapterPositionToChangeStatus = getAdapterPosition();
-                                    Log.d("mytag", "bid in change status inprogress" + Activity_Sub_BackLogs.backLogKey);
-                                    mRef.child("BackLogs").child(Activity_Sub_BackLogs.projectKey).child(Activity_Sub_BackLogs.backLogKey).child("SubBackLogs").child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("inprogress");
-                                    linearLayout.setBackgroundColor(context.getResources().getColor(R.color.doneTask));
-                                    cardView.setCardBackgroundColor(context.getResources().getColor(R.color.doneTask));
+                        switch (i) {
+                            case 0:
+                                Activity_Sub_BackLogs.adapterPositionToChangeStatus = getAdapterPosition();
+                                //todoo  //update in firebase and in list
+                                Log.d("mytag", "bid in change status todo" + Activity_Sub_BackLogs.backLogKey);
+                                mRef.child("BackLogs").child(Activity_Sub_BackLogs.projectKey).child(Activity_Sub_BackLogs.backLogKey).child("SubBackLogs").child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("todo");
+                                cardView.setCardBackgroundColor(context.getResources().getColor(R.color.todoTask));
+                                linearLayout.setBackgroundColor(context.getResources().getColor(R.color.todoTask));
+                                break;
+                            case 1://progesss
+                                Activity_Sub_BackLogs.adapterPositionToChangeStatus = getAdapterPosition();
+                                Log.d("mytag", "bid in change status inprogress" + Activity_Sub_BackLogs.backLogKey);
+                                mRef.child("BackLogs").child(Activity_Sub_BackLogs.projectKey).child(Activity_Sub_BackLogs.backLogKey).child("SubBackLogs").child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("inprogress");
+                                linearLayout.setBackgroundColor(context.getResources().getColor(R.color.doneTask));
+                                cardView.setCardBackgroundColor(context.getResources().getColor(R.color.doneTask));
 
-                                    break;
-                                case 2:///done
-                                    Activity_Sub_BackLogs.adapterPositionToChangeStatus = getAdapterPosition();
-                                    Log.d("mytag", "bid in change status done" + Activity_Sub_BackLogs.backLogKey);
-                                    mRef.child("BackLogs").child(Activity_Sub_BackLogs.projectKey).child(Activity_Sub_BackLogs.backLogKey).child("SubBackLogs").child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("done");
-                                    cardView.setCardBackgroundColor(context.getResources().getColor(R.color.inProgressTask));
-                                    linearLayout.setBackgroundColor(context.getResources().getColor(R.color.inProgressTask));
-                                    break;
-                                default:
-                                    break;
-
-                            }
-                        }
-
-                        @Override
-                        public void onNothingSelected(AdapterView<?> adapterView) {
+                                break;
+                            case 2:///done
+                                Activity_Sub_BackLogs.adapterPositionToChangeStatus = getAdapterPosition();
+                                Log.d("mytag", "bid in change status done" + Activity_Sub_BackLogs.backLogKey);
+                                mRef.child("BackLogs").child(Activity_Sub_BackLogs.projectKey).child(Activity_Sub_BackLogs.backLogKey).child("SubBackLogs").child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("done");
+                                cardView.setCardBackgroundColor(context.getResources().getColor(R.color.inProgressTask));
+                                linearLayout.setBackgroundColor(context.getResources().getColor(R.color.inProgressTask));
+                                break;
+                            default:
+                                break;
 
                         }
-                    });
-                }
+                    }
+
+                    @Override
+                    public void onNothingSelected(AdapterView<?> adapterView) {
+
+                    }
+                });
             }
+
         }
 
 

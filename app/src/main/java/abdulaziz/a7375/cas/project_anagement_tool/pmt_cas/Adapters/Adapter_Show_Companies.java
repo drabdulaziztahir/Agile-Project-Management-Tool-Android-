@@ -111,7 +111,7 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
                 @Override
                 public void onClick(View v) {
                     Intent intent = new Intent(context, Activity_AllProjects.class);
-                    intent.putExtra("companyKey", companyList.get(getAdapterPosition()).getDomainUnique());
+                    intent.putExtra("CompanyKey", companyList.get(getAdapterPosition()).getDomainUnique());
                     intent.putExtra("adminKey", companyList.get(getAdapterPosition()).getAdminId());
                     intent.putExtra("CompanyName", companyList.get(getAdapterPosition()).getName());
                     if (Activity_All_Companies.isCurrentUserSubAdmin) {

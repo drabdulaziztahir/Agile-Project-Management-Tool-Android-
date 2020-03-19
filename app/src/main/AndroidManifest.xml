@@ -9,15 +9,13 @@
 
     <application
         android:allowBackup="true"
-        android:icon="@mipmap/app_logo"
+        android:icon="@mipmap/app_logo_new"
         android:label="@string/app_name"
         android:largeHeap="true"
-        android:roundIcon="@mipmap/app_logo_round"
+        android:roundIcon="@mipmap/app_logo_new_round"
         android:supportsRtl="true"
-        android:theme="@style/AppTheme"
-        >
-
-        <activity android:name=".Activities.Activity_Notifications_For_Developers"></activity>
+        android:theme="@style/AppTheme">
+        <activity android:name=".Activities.Activity_Notifications_For_Developers_and_Projects"></activity>
         <activity android:name=".Activities.Activity_Notifications_Company" />
         <activity android:name=".Activities.TestToSendPushNotificaton" />
         <activity android:name=".Activities.Activity_Show_Sprint_Report" />

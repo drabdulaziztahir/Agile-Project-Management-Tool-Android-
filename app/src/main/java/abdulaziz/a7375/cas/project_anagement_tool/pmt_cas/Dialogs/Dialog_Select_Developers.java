@@ -2,6 +2,7 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Dialogs;
 
 import android.app.Dialog;
 import android.content.Context;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -17,6 +18,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.material.button.MaterialButton;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -42,7 +44,7 @@ public class Dialog_Select_Developers extends DialogFragment {
     List<Model_Developer> developersList;
     private String currentCompanyKey;
     private String developers_from_where;
-    private Button btnSelectDevelopers;
+    private MaterialButton btnSelectDevelopers;
     ProgressBar pgbSelectDevelopers;
     IOnDialogDismissListener mDialogDismissListener;
 
@@ -55,6 +57,7 @@ public class Dialog_Select_Developers extends DialogFragment {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setStyle(DialogFragment.STYLE_NORMAL, R.style.FullScreenDialogStyle);
+
     }
 
     @Override
@@ -75,6 +78,7 @@ public class Dialog_Select_Developers extends DialogFragment {
         getDevelopers("abc");
 
         btnSelectDevelopers = view.findViewById(R.id.btn_select_these_devs);
+        btnSelectDevelopers.setBackgroundColor(getResources().getColor(R.color.colorPrimary));
         btnSelectDevelopers.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

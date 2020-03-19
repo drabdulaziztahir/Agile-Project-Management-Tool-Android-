@@ -174,21 +174,21 @@ public class Activity_All_Companies extends AppCompatActivity {
                                             @Override
                                             public void onComplete(@NonNull Task<Void> task) {
                                                 if (task.isSuccessful()) {
-
-                                                    FirebaseStorage.getInstance().getReference("PMT_CAS").child("CompanyLogos").child(companyKey).delete().addOnCompleteListener(new OnCompleteListener<Void>() {
-                                                        @Override
-                                                        public void onComplete(@NonNull Task<Void> task) {
-                                                            if (task.isSuccessful()) {
-                                                                progressDialog.dismiss();
-                                                                companyList.remove(adapterPositionItem);
-                                                                adapterRvCompanies.notifyDataSetChanged();
-                                                            } else {
-
-                                                                progressDialog.dismiss();
-                                                                Toast.makeText(Activity_All_Companies.this, "Company Logo " + task.getException().getLocalizedMessage(), Toast.LENGTH_LONG).show();
-                                                            }
-                                                        }
-                                                    });
+//
+//                                                    FirebaseStorage.getInstance().getReference("PMT_CAS").child("CompanyLogos").child(companyKey).delete().addOnCompleteListener(new OnCompleteListener<Void>() {
+//                                                        @Override
+//                                                        public void onComplete(@NonNull Task<Void> task) {
+//                                                            if (task.isSuccessful()) {
+//                                                                progressDialog.dismiss();
+//                                                                companyList.remove(adapterPositionItem);
+//                                                                adapterRvCompanies.notifyDataSetChanged();
+//                                                            } else {
+//
+//                                                                progressDialog.dismiss();
+//                                                                Toast.makeText(Activity_All_Companies.this, "Company Logo " + task.getException().getLocalizedMessage(), Toast.LENGTH_LONG).show();
+//                                                            }
+//                                                        }
+//                                                    });
 
                                                     FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
                                                         @Override

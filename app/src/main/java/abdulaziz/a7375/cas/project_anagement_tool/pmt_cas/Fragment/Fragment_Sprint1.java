@@ -20,14 +20,9 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
@@ -35,7 +30,6 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Sprint_Create_Report;
@@ -46,7 +40,6 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBase.MyFireBase;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_BackLog;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Developer;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Sprint;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FirebaseMessaging.PushNotification;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
 public class Fragment_Sprint1 extends Fragment {
@@ -63,7 +56,8 @@ public class Fragment_Sprint1 extends Fragment {
     Adapter_Show_BackLogs_Active_Sprint.IStatusChangeListener iStatusChangeListener;
     ProgressBar progressBar;
 
-    private static String activeSprintId, activeSprintHeading;
+
+    public static String activeSprintId, activeSprintHeading;
     private static int endDate;
     Calendar calendar;
     Date date;
@@ -125,11 +119,13 @@ public class Fragment_Sprint1 extends Fragment {
                                             if (activeSprintHeading != null) {
                                                 MainActivity.InitSendNotificationsToDevelopers(activeSprintHeading, false);
                                                 MainActivity.InitSendNotificationsToSubAdmins(activeSprintHeading, false);
-                                                MainActivity.InitSendNotificationToCompany(activeSprintHeading, false);
+                                                MainActivity.InitSendNotificationToCompanyProject(activeSprintHeading, false);
 
 
                                             }
                                             //generate Report here
+
+                                            Log.d("kkkkaaaaaaa","end id:::: "+activeSprintId);
                                             Intent intent_to_report = new Intent(getContext(), Activity_Sprint_Create_Report.class);
                                             intent_to_report.putExtra("projectKey", MainActivity.projectKey);
                                             intent_to_report.putExtra("sprintId", activeSprintId);
@@ -167,7 +163,7 @@ public class Fragment_Sprint1 extends Fragment {
                         isThereActiveSprint = true;
                         activeSprintId = modelSprint.getId();
                         activeSprintHeading = modelSprint.getHeading();
-
+                        Log.d("kkkkaaaaaaa", activeSprintId + " idddsprint");
                         for (DataSnapshot data : snapshot.child("SprintBackLogs").getChildren()) {
                             final String backLogkey = data.getKey();
                             Log.d("xxxxxxxx", "String id" + backLogkey);
@@ -186,9 +182,9 @@ public class Fragment_Sprint1 extends Fragment {
 
                         Log.d("mytag", "ending date in on createView:: " + endDate);
                     }//if sprint is active sprint..
-                    else {
-                        activeSprintId = null;
-                    }
+//                    else {
+//                        activeSprintId = null;
+//                    }
                 }//Finiding active sprint.
                 if (activeSprintId == null) {
                     changeUi(false);
@@ -253,8 +249,8 @@ public class Fragment_Sprint1 extends Fragment {
         LinearLayout activeSprint = view.findViewById(R.id.active_sprint_container);
         ConstraintLayout noActiveSprint = view.findViewById(R.id.no_active_sprint_container);
         if (sprintIsActive) {
-            activeSprint.setVisibility(View.VISIBLE);
             noActiveSprint.setVisibility(View.GONE);
+            activeSprint.setVisibility(View.VISIBLE);
         } else {
             activeSprint.setVisibility(View.GONE);
             noActiveSprint.setVisibility(View.VISIBLE);
@@ -289,13 +285,14 @@ public class Fragment_Sprint1 extends Fragment {
 
                         MainActivity.InitSendNotificationsToDevelopers(activeSprintHeading, false);
                         MainActivity.InitSendNotificationsToSubAdmins(activeSprintHeading, false);
-                        MainActivity.InitSendNotificationToCompany(activeSprintHeading, false);
+                        MainActivity.InitSendNotificationToCompanyProject(activeSprintHeading, false);
 
 
                         Intent intent_to_report = new Intent(getContext(), Activity_Sprint_Create_Report.class);
                         intent_to_report.putExtra("projectKey", MainActivity.projectKey);
                         intent_to_report.putExtra("sprintId", activeSprintId);
                         startActivity(intent_to_report);
+
                         activeSprintHeading = null;
                         activeSprintId = null;
                         isThereActiveSprint = false;

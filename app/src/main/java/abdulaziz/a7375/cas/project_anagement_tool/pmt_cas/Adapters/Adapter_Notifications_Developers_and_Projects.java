@@ -11,17 +11,20 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.Collections;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Notifications;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
-public class Adapter_Notifications_Developers extends RecyclerView.Adapter<Adapter_Notifications_Developers.MyViewHolder> {
+public class Adapter_Notifications_Developers_and_Projects extends RecyclerView.Adapter<Adapter_Notifications_Developers_and_Projects.MyViewHolder> {
 
     List<Model_Notifications> model_notificationsList;
     Context ctx;
 
-    public Adapter_Notifications_Developers(List<Model_Notifications> model_notificationsList) {
+    public Adapter_Notifications_Developers_and_Projects(List<Model_Notifications> model_notificationsList) {
+
+        Collections.reverse(model_notificationsList);
         this.model_notificationsList = model_notificationsList;
     }
 

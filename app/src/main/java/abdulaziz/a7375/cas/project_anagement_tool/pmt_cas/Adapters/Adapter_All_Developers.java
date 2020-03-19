@@ -14,6 +14,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.airbnb.lottie.LottieAnimationView;
 import com.bumptech.glide.Glide;
 
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
@@ -28,12 +30,15 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
     private DeveloperOnClick mDeveloperOnClick;
 
     public Adapter_All_Developers(List<Model_Developer> list, DeveloperOnClick mDeveloperOnClick) {
+    ////sorting list in reverse order
+      //  Collections.sort(list, Collections.<Model_Developer>reverseOrder());
+        //Collections.reverseOrder();
         this.list = list;
         this.mDeveloperOnClick = mDeveloperOnClick;
     }
 
     public interface DeveloperOnClick {
-        void developerOnClick(int position, String id, String developerThumbnail,String name);
+        void developerOnClick(int position, String id, String developerThumbnail, String name);
     }
 
     @NonNull
@@ -77,14 +82,14 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
             tvDescription = itemView.findViewById(R.id.tv_developer_description);
             iv_developer_picture = itemView.findViewById(R.id.iv_developer_picture);
 
-            if (Activity_All_Companies.isCurrentUserAdmin){
+            if (Activity_All_Companies.isCurrentUserAdmin) {
                 itemView.setOnCreateContextMenuListener(this);
 
                 itemView.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
-                      //  Toast.makeText(context, "Developer.....", Toast.LENGTH_SHORT).show();
-                        mDeveloperOnClick.developerOnClick(getAdapterPosition(), list.get(getAdapterPosition()).getUid(), list.get(getAdapterPosition()).getDeveloperThumbnail(),list.get(getAdapterPosition()).getName());
+                        //  Toast.makeText(context, "Developer.....", Toast.LENGTH_SHORT).show();
+                        mDeveloperOnClick.developerOnClick(getAdapterPosition(), list.get(getAdapterPosition()).getUid(), list.get(getAdapterPosition()).getDeveloperThumbnail(), list.get(getAdapterPosition()).getName());
                     }
                 });
             }
@@ -94,8 +99,7 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
         public void onCreateContextMenu(ContextMenu contextMenu, View v, ContextMenu.ContextMenuInfo menuInfo) {
             contextMenu.setHeaderTitle("chose action");
             contextMenu.add(getAdapterPosition(), 0, getAdapterPosition(), "Delete");
-            contextMenu.add(getAdapterPosition(), 1, getAdapterPosition(), "Update");
-            contextMenu.add(getAdapterPosition(), 2, getAdapterPosition(), "Cancel");
+
 
         }
     }

@@ -10,6 +10,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -63,6 +64,7 @@ public class Fragment_BackLogs extends Fragment {
     private HashMap<String, String> mapDevelopersImageUrl;
     ProgressBar pgb;
     ValueEventListener valueEventListener;
+    ImageView backGroundImg;
 
     @Nullable
     @Override
@@ -81,6 +83,9 @@ public class Fragment_BackLogs extends Fragment {
         rv_all_backLogs.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
 
         pgb = view.findViewById(R.id.progress_bar);
+        backGroundImg = view.findViewById(R.id.imageView8);
+        backGroundImg.setVisibility(View.GONE);
+
 
         mBackLogAdapter = new Adapter_All_BackLogs(backLogsList, new Adapter_All_BackLogs.OnBackLogListener() {
             @Override
@@ -88,6 +93,7 @@ public class Fragment_BackLogs extends Fragment {
                 Intent intent = new Intent(view.getContext(), Activity_Show_BackLog_detail.class);
                 intent.putExtra("backLogKey", backLogsList.get(position).getBackLogId());
                 intent.putExtra("projectKey", projectKey);
+                intent.putExtra("assigneeId", backLogsList.get(position).getAssignee_id());
                 startActivity(intent);
             }
 
@@ -309,6 +315,16 @@ public class Fragment_BackLogs extends Fragment {
                         mapDevelopersImageUrl.put(backLog.getAssignee_id(), "");
                     }
                 }
+
+                if (backLogsList.isEmpty()) {
+                    rv_all_backLogs.setVisibility(View.GONE);
+                    backGroundImg.setVisibility(View.VISIBLE);
+                } else {
+
+                    rv_all_backLogs.setVisibility(View.VISIBLE);
+                    backGroundImg.setVisibility(View.GONE);
+                }
+
                 MyFireBase.DEVELOPERS_REFERENCE.addValueEventListener(new ValueEventListener() {
                     @Override
                     public void onDataChange(@NonNull DataSnapshot dataSnapshot) {

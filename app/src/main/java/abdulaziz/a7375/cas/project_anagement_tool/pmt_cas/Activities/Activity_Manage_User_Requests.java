@@ -111,7 +111,7 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
     //updating it so that while admin listening notifications the value should be updated accordingly
     private void updateNotification(final String companyKey, final String uid, final boolean isAccepted, final boolean isRequestOfSubAdmin) {
 
-        final DatabaseReference reference = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey);
+        final DatabaseReference reference = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey).child("companyNotifications");
         reference.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
@@ -274,10 +274,18 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
                     public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                         for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                             Model_Sub_Admin subAdmin = snapshot.getValue(Model_Sub_Admin.class);
+                            assert subAdmin != null;
                             if (subAdminKeys.contains(subAdmin.getUid())) {
                                 Model_User_Request model_user_request = new Model_User_Request(subAdmin.getName(), subAdmin.getUid(), true);
                                 adapterList.add(model_user_request);
                             }
+                        }
+                        if (adapterList.size() == 0) {
+                            //Show something...
+                            Toast.makeText(Activity_Manage_User_Requests.this, "No Requests To Display.", Toast.LENGTH_LONG).show();
+                        } else {
+                            rvManageDeveloper.setVisibility(View.VISIBLE);
+                            adapter.notifyDataSetChanged();
                         }
                         adapter.notifyDataSetChanged();
                     }
@@ -288,14 +296,6 @@ public class Activity_Manage_User_Requests extends AppCompatActivity {
                     }
                 });
 
-                Log.d("xxxxxxxxxxxxxxx", "CHecking all lists..." + "Developer keys" + developerKeys.size() + "Sub admins keys" + subAdminKeys.size() + "List size...." + adapterList.size());
-                if (adapterList.size() == 0) {
-                    //Show something...
-                    Toast.makeText(Activity_Manage_User_Requests.this, "No Requests To Display.", Toast.LENGTH_LONG).show();
-                } else {
-                    rvManageDeveloper.setVisibility(View.VISIBLE);
-                    adapter.notifyDataSetChanged();
-                }
 
             }
 

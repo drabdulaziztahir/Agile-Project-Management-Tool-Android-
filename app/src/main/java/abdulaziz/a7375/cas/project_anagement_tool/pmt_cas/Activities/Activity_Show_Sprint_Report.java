@@ -88,7 +88,6 @@ public class Activity_Show_Sprint_Report extends AppCompatActivity {
         });
 
 
-
     }
 
     private void attachListener() {
@@ -110,6 +109,10 @@ public class Activity_Show_Sprint_Report extends AppCompatActivity {
                     tvSprintDescription.setText(sprintReportsnapShot.child("description").getValue(String.class) + "");
                     tvStartDate.setText(sprintReportsnapShot.child("startDate").getValue(String.class) + "");
                     tvEndDate.setText(sprintReportsnapShot.child("endDate").getValue(String.class) + "");
+                    if (dataSnapshot.hasChild("SprintReport")) {
+                        tvCompletedOnDate.setText(dataSnapshot.child("SprintReport").child("completeDate").getValue(String.class) + "");
+
+                    }
 
 
                     //getting sprint involved Backlogs
@@ -160,7 +163,7 @@ public class Activity_Show_Sprint_Report extends AppCompatActivity {
                     model_backLog.setCurrentStatus(dataSnapshot.child("currentStatus").getValue().toString());
                     listTotalTasks.add(model_backLog);
                     AdapterTotalTasks.notifyDataSetChanged();
-                    if (model_backLog.getCurrentStatus().equals("InProgress") || model_backLog.getCurrentStatus().equals("Todo") ) {
+                    if (model_backLog.getCurrentStatus().equals("InProgress") || model_backLog.getCurrentStatus().equals("Todo")) {
 
                         listRemainingTasks.add(model_backLog);
                         tvRemainingTasks.setText(listRemainingTasks.size() + "");

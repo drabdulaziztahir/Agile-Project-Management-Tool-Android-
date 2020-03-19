@@ -7,6 +7,7 @@ import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
@@ -40,14 +41,18 @@ public class Fragment_Developers extends Fragment {
     Adapter_All_Developers adapterAllDevelopers;
     List<Model_Developer> list;
     ProgressBar pgb;
+    ImageView ivBackGround;
+    RecyclerView recyclerView;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull final LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_developers, container, false);
-        RecyclerView recyclerView;
         recyclerView = view.findViewById(R.id.rc_developers_container);
         fabAddDevelopers = view.findViewById(R.id.fabAddDevelopers);
+
+        ivBackGround = view.findViewById(R.id.imageView9);
+        // ivBackGround.setVisibility(View.VISIBLE);
 
         pgb = view.findViewById(R.id.progress_bar);
         list = new ArrayList<>();
@@ -75,7 +80,7 @@ public class Fragment_Developers extends Fragment {
         recyclerView.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
         adapterAllDevelopers = new Adapter_All_Developers(list, new Adapter_All_Developers.DeveloperOnClick() {
             @Override
-            public void developerOnClick(int position, String id, String developerThumbnail,String name) {
+            public void developerOnClick(int position, String id, String developerThumbnail, String name) {
                 //Model_Developer developer= list.get
                 Intent intent = new Intent(getContext(), Activity_Show_Developer_Detail.class);
                 intent.putExtra("Uid", id);
@@ -83,6 +88,7 @@ public class Fragment_Developers extends Fragment {
             }
         });
         recyclerView.setAdapter(adapterAllDevelopers);
+
         //recyclerView.addItemDecoration(new DividerItemDecoration(view.getContext(),DividerItemDecoration.VERTICAL));
         return view;
     }
@@ -104,6 +110,14 @@ public class Fragment_Developers extends Fragment {
                                 Model_Developer developer = dataSnapshot.getValue(Model_Developer.class);
                                 Log.d("xxxxxxxxx", "Developer details" + developer.getName() + developer.getDescription() + developer.getPhoneNumber() + developer.getUid());
                                 list.add(developer);
+
+                                if (list.isEmpty()) {
+                                    ivBackGround.setVisibility(View.VISIBLE);
+                                    recyclerView.setVisibility(View.GONE);
+                                } else {
+                                    recyclerView.setVisibility(View.VISIBLE);
+                                    ivBackGround.setVisibility(View.GONE);
+                                }
                                 adapterAllDevelopers.notifyDataSetChanged();
                             }
 
@@ -114,6 +128,7 @@ public class Fragment_Developers extends Fragment {
                         });
                     }
 
+
                 }
 
                 @Override
@@ -123,6 +138,11 @@ public class Fragment_Developers extends Fragment {
         } else
             Toast.makeText(getContext(), "Project Key null", Toast.LENGTH_SHORT).show();
 
+
+        if (list.isEmpty()) {
+            recyclerView.setVisibility(View.GONE);
+            ivBackGround.setVisibility(View.VISIBLE);
+        }
 
     }
 
@@ -140,8 +160,20 @@ public class Fragment_Developers extends Fragment {
                 @Override
                 public void onSuccess(Void aVoid) {
                     Toast.makeText(getContext(), "Removed from project.", Toast.LENGTH_SHORT).show();
+
                     list.remove(item.getOrder());
-                    adapterAllDevelopers.notifyItemRemoved(item.getOrder());
+                    adapterAllDevelopers.notifyDataSetChanged();
+
+                    if (list.isEmpty()) {
+                        Log.d("kkkkkkllll", "emptylist");
+                        ivBackGround.setVisibility(View.VISIBLE);
+                        recyclerView.setVisibility(View.GONE);
+                    } else {
+                        Log.d("kkkkkkllll", "not emptylist");
+
+                        recyclerView.setVisibility(View.VISIBLE);
+                        ivBackGround.setVisibility(View.GONE);
+                    }
                 }
             });
             return true;

@@ -7,6 +7,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -43,7 +44,7 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
     @Override
     public void onBindViewHolder(@NonNull ViewHolder_Show_Companies holder, int position) {
         Model_Company company = companyList.get(position);
-        holder.tvName.setText(company.getName());
+        holder.tvName.setText(company.getName().toUpperCase());
         holder.tvDescription.setText(company.getDescription());
 
         if (company.getImageThumb() != null) {
@@ -65,7 +66,7 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
     public class ViewHolder_Show_Companies extends RecyclerView.ViewHolder implements View.OnCreateContextMenuListener {
         TextView tvName, tvDescription;
         ImageView ivCompanyLogo;
-        Button tv_manage_company_requests;
+        ImageButton tv_manage_company_requests, btnNotifications;
 
         public ViewHolder_Show_Companies(@NonNull View itemView) {
             super(itemView);
@@ -73,7 +74,13 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
             tvDescription = itemView.findViewById(R.id.row_company_description);
             ivCompanyLogo = itemView.findViewById(R.id.imageView2);
             tv_manage_company_requests = itemView.findViewById(R.id.tv_manage_company_requests);
-
+            btnNotifications = itemView.findViewById(R.id.btnNotifications);
+            btnNotifications.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    //context.startActivity(new Intent(context, ));
+                }
+            });
             if (Activity_All_Companies.isCurrentUserAdmin || Activity_All_Companies.isCurrentUserSubAdmin) {
                 itemView.setOnCreateContextMenuListener(this);
                 tv_manage_company_requests.setOnClickListener(new View.OnClickListener() {

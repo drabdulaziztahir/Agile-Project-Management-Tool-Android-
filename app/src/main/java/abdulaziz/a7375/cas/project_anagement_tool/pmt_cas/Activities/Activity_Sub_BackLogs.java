@@ -81,11 +81,7 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
         rvSubBackLog.setLayoutManager(new LinearLayoutManager(this));
         adapter_sub_backLogs.notifyDataSetChanged();
 
-
         attachFireBaseListener();
-
-
-
 
         //context Menue for items
         registerForContextMenu(rvSubBackLog);
@@ -163,18 +159,16 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
     //loads data from firebase
     private void attachFireBaseListener() {
         back_logs_list.clear();
+        pgbSubBacklog.setVisibility(View.GONE);
         childEventListener = new ChildEventListener() {
             @Override
             public void onChildAdded(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
-
                 back_logs_list.add(dataSnapshot.getValue(Model_sub_back_logs.class));
                 adapter_sub_backLogs.notifyDataSetChanged();
-                pgbSubBacklog.setVisibility(View.GONE);
             }
 
             @Override
             public void onChildChanged(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
-
 
             }
 

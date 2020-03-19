@@ -28,7 +28,6 @@ public class Adapter_Notifications_Company extends RecyclerView.Adapter<Adapter_
 
     public interface onItemClick {
         void onAcceptClick(int position, View view);
-
         //  void onDeclineClick(int position, View view);
     }
 
@@ -39,7 +38,6 @@ public class Adapter_Notifications_Company extends RecyclerView.Adapter<Adapter_
     @NonNull
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.rv_row_notifications, parent, false);
         context = parent.getContext();
         return new MyViewHolder(view);
@@ -96,9 +94,6 @@ public class Adapter_Notifications_Company extends RecyclerView.Adapter<Adapter_
             body = itemView.findViewById(R.id.tvRowNotificationBody);
             btnManageRequests = itemView.findViewById(R.id.btn_manage_requests);
             crdViewLayout = itemView.findViewById(R.id.cardViewNotifications);
-
         }
-
-
     }
 }

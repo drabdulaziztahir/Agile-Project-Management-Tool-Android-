@@ -3,14 +3,15 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
-    android:layout_margin="10dp"
-    android:layout_height="wrap_content"
+    android:layout_height="match_parent"
+    android:layout_margin="16dp"
     android:orientation="vertical">
 
     <ImageView
-
         android:id="@+id/iv_attachment"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
+        android:scaleType="centerInside"
+        android:contentDescription="Image attached to this Task."
         tools:srcCompat="@tools:sample/avatars" />
 </LinearLayout>

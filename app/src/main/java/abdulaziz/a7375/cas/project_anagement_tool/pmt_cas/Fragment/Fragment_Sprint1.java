@@ -63,7 +63,6 @@ public class Fragment_Sprint1 extends Fragment {
     Adapter_Show_BackLogs_Active_Sprint.IStatusChangeListener iStatusChangeListener;
     ProgressBar progressBar;
 
-
     private static String activeSprintId, activeSprintHeading;
     private static int endDate;
     Calendar calendar;

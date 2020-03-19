@@ -40,7 +40,7 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
     @Override
     public All_Developers_ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         context = parent.getContext();
-        return new All_Developers_ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.rc_select_developers, parent, false));
+        return new All_Developers_ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.row_rv_developer, parent, false));
     }
 
     @Override
@@ -56,7 +56,7 @@ public class Adapter_All_Developers extends RecyclerView.Adapter<Adapter_All_Dev
                     .load(developer.getDeveloperThumbnail())
                     .into(holder.iv_developer_picture);
         } else {
-            holder.iv_developer_picture.setImageResource(R.drawable.ic_person);
+            holder.iv_developer_picture.setImageResource(R.drawable.person);
         }
 
     }

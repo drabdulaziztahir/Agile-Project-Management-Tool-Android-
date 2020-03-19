@@ -245,7 +245,7 @@
                             />
 
                         <TextView
-                            android:id="@+id/textView37"
+                            android:id="@+id/tv_attachments_details"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center"
@@ -298,7 +298,7 @@
                             android:layout_marginTop="5dp" />
 
                         <androidx.appcompat.widget.AppCompatButton
-                            android:id="@+id/btnSubAct_act_show_bl_details"
+                            android:id="@+id/tv_subtasks_details"
                             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"

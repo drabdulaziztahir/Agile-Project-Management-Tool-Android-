@@ -81,6 +81,8 @@ public class Activity_AllProjects extends AppCompatActivity {
         progressDialog.setCanceledOnTouchOutside(false);
         progressBar = findViewById(R.id.pgbAllProjects);
 
+        getSupportActionBar().setTitle("All Projects.");
+
         Intent intent = getIntent();
         companyKey = intent.getStringExtra("companyKey");
         companyName = intent.getStringExtra("CompanyName");
@@ -106,8 +108,7 @@ public class Activity_AllProjects extends AppCompatActivity {
         SharedPreferences sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
         currentUserId = sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null);
         sharedPreferences.edit().putString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID), companyKey).apply();
-        Log.d("ggggggggggg", "Getting developer id from shared preferences" + sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null), null);
-        getSupportActionBar().hide();
+
         //add new project
         fabAddProject = findViewById(R.id.fab_add_project);
         if (Activity_All_Companies.isCurrentUserAdmin) {
@@ -162,11 +163,6 @@ public class Activity_AllProjects extends AppCompatActivity {
         } else {
             fabAddProject.hide();
         }
-
-        getWindow().setFlags(
-                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
-                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
-        setStatusBarGradiant(this);
 
         //attaching listener
         attachListener(Activity_All_Companies.isCurrentUserAdmin);
@@ -436,17 +432,6 @@ public class Activity_AllProjects extends AppCompatActivity {
         });
     }
 
-    @TargetApi(Build.VERSION_CODES.LOLLIPOP)
-    public static void setStatusBarGradiant(Activity activity) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            Window window = activity.getWindow();
-            // Drawable background = activity.getResources().getDrawable(R.drawable.all_projects_gradient);
-            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-            window.setStatusBarColor(activity.getResources().getColor(android.R.color.transparent));
-            window.setNavigationBarColor(activity.getResources().getColor(android.R.color.transparent));
-            // window.setBackgroundDrawable(background);
-        }
-    }
 
     @Override
     protected void onDestroy() {

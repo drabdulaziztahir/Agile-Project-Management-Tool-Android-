@@ -78,6 +78,21 @@ public class Fragment_Developers extends Fragment {
 
         recyclerView.setHasFixedSize(true);
         recyclerView.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
+        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener(){
+            @Override
+            public void onScrolled(RecyclerView recyclerView, int dx, int dy){
+                Log.d("scrolling_state","DX...."+dx +"DY...."+dy);
+                if (dy<0 && !fabAddDevelopers.isShown())
+                    fabAddDevelopers.show();
+                else if(dy>0 && fabAddDevelopers.isShown())
+                    fabAddDevelopers.hide();
+            }
+
+            @Override
+            public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
+                super.onScrollStateChanged(recyclerView, newState);
+            }
+        });
         adapterAllDevelopers = new Adapter_All_Developers(list, new Adapter_All_Developers.DeveloperOnClick() {
             @Override
             public void developerOnClick(int position, String id, String developerThumbnail, String name) {
@@ -127,8 +142,7 @@ public class Fragment_Developers extends Fragment {
                             }
                         });
                     }
-
-
+                    
                 }
 
                 @Override

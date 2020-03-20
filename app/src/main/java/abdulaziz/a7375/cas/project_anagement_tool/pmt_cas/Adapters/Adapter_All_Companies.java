@@ -54,11 +54,13 @@ public class Adapter_All_Companies extends RecyclerView.Adapter<Adapter_All_Comp
 
     public class Companies_ViewHolder extends RecyclerView.ViewHolder {
         TextView tvCompanyName, tvCompanyDescription;
+
         //ImageView ivCompanyLogo;
         public Companies_ViewHolder(@NonNull View itemView) {
             super(itemView);
             tvCompanyName = itemView.findViewById(R.id.textView43);
             tvCompanyDescription = itemView.findViewById(R.id.textView44);
+
             //ivCompanyLogo = itemView.findViewById(R.id.imageView3);
 
             itemView.setOnClickListener(new View.OnClickListener() {

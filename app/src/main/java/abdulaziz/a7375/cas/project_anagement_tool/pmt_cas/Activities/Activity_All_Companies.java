@@ -13,12 +13,12 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -57,6 +57,7 @@ public class Activity_All_Companies extends AppCompatActivity {
     DatabaseReference mRef;
     ValueEventListener valueEventListener;
     ImageView imageViewBackGround;
+    TextView tv_no_company_to_show;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,7 +66,7 @@ public class Activity_All_Companies extends AppCompatActivity {
 
         mRef = FirebaseDatabase.getInstance().getReference("PMT_CAS");
 
-        getSupportActionBar().setTitle("All companies");
+        getSupportActionBar().setTitle("Companies");
         progressDialog = new ProgressDialog(this);
         progressDialog.setTitle("please wait");
         progressDialog.setCanceledOnTouchOutside(false);
@@ -76,7 +77,7 @@ public class Activity_All_Companies extends AppCompatActivity {
 
         imageViewBackGround = findViewById(R.id.imageView6);
         imageViewBackGround.setVisibility(View.GONE);
-
+        tv_no_company_to_show = findViewById(R.id.tv_no_company_to_show);
         rvShowCompanies = findViewById(R.id.rv_show_companies);
         fabCreateNewCompany = findViewById(R.id.fabCreateNewCompnay);
         pgbShowAllCompany = findViewById(R.id.pgbShowAllCompany);
@@ -258,13 +259,15 @@ public class Activity_All_Companies extends AppCompatActivity {
                     } else if (isCurrentUserSubAdmin) {
                         //Checking for sub admins..
                         for (DataSnapshot snapshot1 : snapshot.child("SubAdmins").getChildren()) {
-                            String str = snapshot1.getKey();
-                            if (currentUserKey.equals(str)) {
-                                if (snapshot1.getValue().equals("Added")) {
+                            if (snapshot.hasChildren()) {
+                                String str = snapshot1.getKey();
+                                if (currentUserKey.equals(str)) {
+                                    if (snapshot1.getValue().equals("Added")) {
 
-                                    companyList.add(company);
-                                    if (adapterRvCompanies != null) {
-                                        adapterRvCompanies.notifyDataSetChanged();
+                                        companyList.add(company);
+                                        if (adapterRvCompanies != null) {
+                                            adapterRvCompanies.notifyDataSetChanged();
+                                        }
                                     }
                                 }
                             }
@@ -274,47 +277,47 @@ public class Activity_All_Companies extends AppCompatActivity {
                         //Check developers....
                         Log.d("pppppppppp", "I'm a developer");
                         if (snapshot.hasChild("Developers")) {//  solution for the error of null object ref
-                            for (DataSnapshot snapshot1 : snapshot.child("Developers").getChildren()) {
-                                Log.d("pppppp", "snapsht children " + snapshot1);
-                                Log.d("pppppppppp", "Snapshot:::" + snapshot1.toString());
-                                String str = snapshot1.getKey();
-                                if (currentUserKey.equals(str)) {    //error here
-                                    Log.d("pppppppppp", "Snapshot maching with devName" + snapshot1.toString());
-                                    if (snapshot1.getValue().equals("Added")) {
 
-                                        companyList.add(company);
-                                        if (adapterRvCompanies != null) {
-                                            adapterRvCompanies.notifyDataSetChanged();
+                            for (DataSnapshot snapshot1 : snapshot.child("Developers").getChildren()) {
+                                if (snapshot.hasChildren()) {
+                                    Log.d("pppppp", "snapsht children " + snapshot1);
+                                    Log.d("pppppppppp", "Snapshot:::" + snapshot1.toString());
+                                    String str = snapshot1.getKey();
+                                    if (currentUserKey.equals(str)) {    //error here
+                                        Log.d("pppppppppp", "Snapshot maching with devName" + snapshot1.toString());
+                                        if (snapshot1.getValue().equals("Added")) {
+
+                                            companyList.add(company);
+                                            if (adapterRvCompanies != null) {
+                                                adapterRvCompanies.notifyDataSetChanged();
+                                            }
                                         }
                                     }
                                 }
-
-
                             }
                         }
                     }
                 }
                 if (companyList.size() == 0) {
-                    if (isCurrentUserAdmin) {
 
-                        Toast.makeText(Activity_All_Companies.this, "You have no Company.", Toast.LENGTH_SHORT).show();
+                    if (isCurrentUserAdmin) {
                         rvShowCompanies.setVisibility(View.GONE);
                         imageViewBackGround.setVisibility(View.VISIBLE);
+                        tv_no_company_to_show.setVisibility(View.VISIBLE);
+                        tv_no_company_to_show.setText("No company Found.\n Create a new One.");
 
                     } else {
 
                         Toast.makeText(Activity_All_Companies.this, "You are not selected for any Company.", Toast.LENGTH_SHORT).show();
+                        tv_no_company_to_show.setVisibility(View.VISIBLE);
                         rvShowCompanies.setVisibility(View.GONE);
                         imageViewBackGround.setVisibility(View.VISIBLE);
                     }
-                }else {
+                } else {
 
                     rvShowCompanies.setVisibility(View.VISIBLE);
                     imageViewBackGround.setVisibility(View.GONE);
-
                 }
-
-
 
                 adapterRvCompanies = new Adapter_Show_Companies(companyList);
                 rvShowCompanies.setAdapter(adapterRvCompanies);

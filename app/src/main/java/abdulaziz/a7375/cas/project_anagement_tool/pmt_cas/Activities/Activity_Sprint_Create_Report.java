@@ -67,7 +67,6 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
 
         attachListener();
 
-
         btnSave.setText("Ok");
         btnSave.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -80,7 +79,6 @@ public class Activity_Sprint_Create_Report extends AppCompatActivity {
 
                     Toast.makeText(Activity_Sprint_Create_Report.this, "Saving Report Failed", Toast.LENGTH_SHORT).show();
                 }
-
             }
         });
 

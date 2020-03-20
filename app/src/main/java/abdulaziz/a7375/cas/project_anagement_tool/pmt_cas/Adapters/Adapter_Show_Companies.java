@@ -23,7 +23,6 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Al
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Manage_User_Requests;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Notifications_Company;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -46,7 +45,7 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
     @Override
     public void onBindViewHolder(@NonNull ViewHolder_Show_Companies holder, int position) {
         Model_Company company = companyList.get(position);
-        holder.tvName.setText(company.getName());
+        holder.tvName.setText(company.getName().toUpperCase());
         holder.tvDescription.setText(company.getDescription());
 
         if (company.getImageThumb() != null) {
@@ -68,8 +67,7 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
     public class ViewHolder_Show_Companies extends RecyclerView.ViewHolder implements View.OnCreateContextMenuListener {
         TextView tvName, tvDescription;
         ImageView ivCompanyLogo;
-        Button tv_manage_company_requests;
-        ImageButton ivNotificaitonBtn;
+        ImageButton tv_manage_company_requests, btnNotifications;
 
         public ViewHolder_Show_Companies(@NonNull View itemView) {
             super(itemView);
@@ -77,29 +75,24 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
             tvDescription = itemView.findViewById(R.id.row_company_description);
             ivCompanyLogo = itemView.findViewById(R.id.imageView2);
             tv_manage_company_requests = itemView.findViewById(R.id.tv_manage_company_requests);
-            ivNotificaitonBtn = itemView.findViewById(R.id.btnNotifications);
-            ivNotificaitonBtn.setVisibility(View.GONE);
-
-
+            btnNotifications = itemView.findViewById(R.id.btnNotifications);
+            btnNotifications.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent intent = new Intent(context, Activity_Notifications_Company.class);
+                    intent.putExtra("CompanyKey", companyList.get(getAdapterPosition()).getDomainUnique());
+                    intent.putExtra("CompanyName", companyList.get(getAdapterPosition()).getName());
+                    context.startActivity(intent);
+                }
+            });
             if (Activity_All_Companies.isCurrentUserAdmin || Activity_All_Companies.isCurrentUserSubAdmin) {
-                ivNotificaitonBtn.setVisibility(View.VISIBLE);
-                ivNotificaitonBtn.setOnClickListener(new View.OnClickListener() {
-                    @Override
-                    public void onClick(View v) {
-                        Intent intent = new Intent(context, Activity_Notifications_Company.class);
-                        intent.putExtra("CompanyKey", companyList.get(getAdapterPosition()).getDomainUnique());
-                        intent.putExtra("CompanyName", companyList.get(getAdapterPosition()).getName());
-                        context.startActivity(intent);
-                    }
-                });
-
                 itemView.setOnCreateContextMenuListener(this);
                 tv_manage_company_requests.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
                         Intent intent = new Intent(context, Activity_Manage_User_Requests.class);
                         intent.putExtra("CompanyKey", companyList.get(getAdapterPosition()).getDomainUnique());
-                        intent.putExtra("CompanyName", companyList.get(getAdapterPosition()).getName());
+                        intent.putExtra("CompanyName",companyList.get(getAdapterPosition()).getName());
                         context.startActivity(intent);
                     }
                 });
@@ -111,16 +104,15 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
                 @Override
                 public void onClick(View v) {
                     Intent intent = new Intent(context, Activity_AllProjects.class);
-                    intent.putExtra("CompanyKey", companyList.get(getAdapterPosition()).getDomainUnique());
+                    intent.putExtra("companyKey", companyList.get(getAdapterPosition()).getDomainUnique());
                     intent.putExtra("adminKey", companyList.get(getAdapterPosition()).getAdminId());
-                    intent.putExtra("CompanyName", companyList.get(getAdapterPosition()).getName());
-                    if (Activity_All_Companies.isCurrentUserSubAdmin) {
+                    intent.putExtra("CompanyName",companyList.get(getAdapterPosition()).getName());
+                    if (Activity_All_Companies.isCurrentUserSubAdmin){
                         Activity_All_Companies.isCurrentUserAdmin = true;
                     }
                     context.startActivity(intent);
                 }
             });
-
 
         }
 

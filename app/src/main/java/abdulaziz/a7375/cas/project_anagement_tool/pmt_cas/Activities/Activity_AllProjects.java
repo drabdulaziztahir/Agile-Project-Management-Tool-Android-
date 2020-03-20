@@ -16,7 +16,6 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
@@ -29,7 +28,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -69,7 +67,7 @@ public class Activity_AllProjects extends AppCompatActivity {
     de.hdodenhof.circleimageview.CircleImageView circleImageView;    //of Dialouge
     DatabaseReference reference;
     int selectedImage = 0;
-    private ImageView backGroundImage;
+
     public static String companyKey;
     public static String companyName;
 
@@ -77,19 +75,16 @@ public class Activity_AllProjects extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__all_projects);
-
+        getSupportActionBar().setTitle("All Projects");
 
         progressDialog = new ProgressDialog(this);
         progressDialog.setTitle("uploading image");
         progressDialog.setMessage("uploading image please wait");
         progressDialog.setCanceledOnTouchOutside(false);
         progressBar = findViewById(R.id.pgbAllProjects);
-        backGroundImage = findViewById(R.id.imageView7);
-        backGroundImage.setVisibility(View.GONE);
-
 
         Intent intent = getIntent();
-        companyKey = intent.getStringExtra("CompanyKey");
+        companyKey = intent.getStringExtra("companyKey");
         companyName = intent.getStringExtra("CompanyName");
 
         //firebase
@@ -113,10 +108,8 @@ public class Activity_AllProjects extends AppCompatActivity {
         SharedPreferences sharedPreferences = this.getSharedPreferences(getString(R.string.Shared_Preferences), Context.MODE_PRIVATE);
         currentUserId = sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null);
         sharedPreferences.edit().putString(getString(R.string.Shared_Preferences_Key_Get_Current_Company_ID), companyKey).apply();
-        sharedPreferences.edit().putString(getString(R.string.Shared_Preferences_Key_CURRENT_COMPANY_NAME), companyName).apply();
-
         Log.d("ggggggggggg", "Getting developer id from shared preferences" + sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Get_Current_User), null), null);
-        getSupportActionBar().hide();
+
         //add new project
         fabAddProject = findViewById(R.id.fab_add_project);
         if (Activity_All_Companies.isCurrentUserAdmin) {
@@ -172,11 +165,6 @@ public class Activity_AllProjects extends AppCompatActivity {
             fabAddProject.hide();
         }
 
-        getWindow().setFlags(
-                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
-                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
-        setStatusBarGradiant(this);
-
         //attaching listener
         attachListener(Activity_All_Companies.isCurrentUserAdmin);
 
@@ -188,7 +176,6 @@ public class Activity_AllProjects extends AppCompatActivity {
     }
 
     private void createProject(String projectPushKey, final String name, String description, String estimatedTIme) {
-
         Model_Project project = new Model_Project();
 
         project.setProjectId(projectPushKey);
@@ -225,16 +212,6 @@ public class Activity_AllProjects extends AppCompatActivity {
                         Model_Project project = snapshot.getValue(Model_Project.class);
                         all_projects_modelsList.add(project);
                     }
-
-                    if (all_projects_modelsList.isEmpty()) {
-                        recyclerView.setVisibility(View.GONE);
-                        backGroundImage.setVisibility(View.VISIBLE);
-                    } else {
-                        recyclerView.setVisibility(View.VISIBLE);
-                        backGroundImage.setVisibility(View.GONE);
-                    }
-
-
                     progressBar.setVisibility(View.GONE);
                     adapter_all_projects.notifyDataSetChanged();
                 }
@@ -257,19 +234,6 @@ public class Activity_AllProjects extends AppCompatActivity {
                             all_projects_modelsList.add(project);
                         }
                     }
-                    if (all_projects_modelsList.isEmpty()) {
-
-                        Toast.makeText(Activity_AllProjects.this, "empty list", Toast.LENGTH_SHORT).show();
-                        recyclerView.setVisibility(View.GONE);
-                        backGroundImage.setVisibility(View.VISIBLE);
-                    } else {
-                        Toast.makeText(Activity_AllProjects.this, " not empty list", Toast.LENGTH_SHORT).show();
-
-                        recyclerView.setVisibility(View.VISIBLE);
-                        backGroundImage.setVisibility(View.GONE);
-                    }
-
-
                     progressBar.setVisibility(View.GONE);
                     adapter_all_projects.notifyDataSetChanged();
                 }
@@ -298,14 +262,6 @@ public class Activity_AllProjects extends AppCompatActivity {
                     public void onComplete(@NonNull Task<Void> task) {
                         if (task.isSuccessful()) {
                             Toast.makeText(Activity_AllProjects.this, "project removed", Toast.LENGTH_SHORT).show();
-                            FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey).child("ProjectsNotifications").child(all_projects_model.getProjectId()).removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {
-                                @Override
-                                public void onComplete(@NonNull Task<Void> task) {
-                                    if (task.isSuccessful()) {
-                                        Toast.makeText(Activity_AllProjects.this, "Notifications of Project Deleted Too", Toast.LENGTH_SHORT).show();
-                                    }
-                                }
-                            });
                             //deleteItsBackLogsToo
                             deleteBackLogsAttachments(all_projects_model.getProjectId());
                             all_projects_modelsList.remove(all_projects_model);
@@ -426,15 +382,12 @@ public class Activity_AllProjects extends AppCompatActivity {
 
 
                     }
-
                     //it will delete all backLogs in backLog node
                     deleteBackLogsOfThis(projectId);
                     //delete sprints of this project
                     deleteSprintsOfThis(projectId);
 
-
                 }
-
             }
 
             @Override
@@ -442,7 +395,6 @@ public class Activity_AllProjects extends AppCompatActivity {
 
             }
         });
-
 
     }
 
@@ -454,7 +406,6 @@ public class Activity_AllProjects extends AppCompatActivity {
                     Toast.makeText(Activity_AllProjects.this, "Sprints Deleted Too", Toast.LENGTH_SHORT).show();
 
                 }
-
             }
         });
 
@@ -474,18 +425,6 @@ public class Activity_AllProjects extends AppCompatActivity {
 
             }
         });
-    }
-
-    @TargetApi(Build.VERSION_CODES.LOLLIPOP)
-    public static void setStatusBarGradiant(Activity activity) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            Window window = activity.getWindow();
-            // Drawable background = activity.getResources().getDrawable(R.drawable.all_projects_gradient);
-            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-            window.setStatusBarColor(activity.getResources().getColor(android.R.color.transparent));
-            window.setNavigationBarColor(activity.getResources().getColor(android.R.color.transparent));
-            // window.setBackgroundDrawable(background);
-        }
     }
 
     @Override

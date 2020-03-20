@@ -200,11 +200,14 @@ public class Fragment_Developer_Profile extends Fragment {
         pieChart.setData(data);
         dataSet.setColors(ColorTemplate.COLORFUL_COLORS);
         pieChart.animateXY(1000, 1000);
+        attachListener();
+        updateTasksValues();
 
         return v;
     }
 
     private void attachListener() {
+
         valueEventListenerOfDeveloper = new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
@@ -274,36 +277,39 @@ public class Fragment_Developer_Profile extends Fragment {
 
     @Override
     public void onResume() {
-        attachListener();
-        updateTasksValues();
+        //  attachListener();
+        //   updateTasksValues();
         super.onResume();
     }
 
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        MyFireBase.DEVELOPERS_REFERENCE.child(id).removeEventListener(valueEventListenerOfDeveloper);
+        //  MyFireBase.DEVELOPERS_REFERENCE.child(id).removeEventListener(valueEventListenerOfDeveloper);
     }
 
     ///tasks of company
     private void updateTasksValues() {
 
-        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Projects").child(MainActivity.currentCompanyKey).addListenerForSingleValueEvent(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
-                ///keys of all projects of company
-                if (dataSnapshot.hasChildren())
-                    for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
-                        getBackLogsOfProjects(snapshot.getKey());
-                    }
-            }
+//        FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Projects").child(MainActivity.currentCompanyKey).addListenerForSingleValueEvent(new ValueEventListener() {
+//            @Override
+//            public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
+//                ///keys of all projects back  logs of company
+//                if (dataSnapshot.hasChildren())
+//                    for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
+//                        getBackLogsOfProjects(snapshot.getKey());
+//                        Log.d("KLKLKLKK", "projects keys");
+//                    }
+//            }
+//
+//            @Override
+//            public void onCancelled(@NonNull DatabaseError databaseError) {
+//
+//            }
+//        });
 
-            @Override
-            public void onCancelled(@NonNull DatabaseError databaseError) {
 
-            }
-        });
-
+        getBackLogsOfProjects(MainActivity.projectKey);
     }
 
 
@@ -314,12 +320,13 @@ public class Fragment_Developer_Profile extends Fragment {
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 int totalTasksAssigned = 0, doneTasks = 0, inProgressTasks = 0;
 
-                ///getting all backLogs of project of company
+              //  /getting all backLogs of project of company
                 if (dataSnapshot.hasChildren())
                     for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
 
                         if (id.equals(snapshot.child("BackLogProfile").child("assignee_id").getValue(String.class))) {
 
+                            Log.d("KLKLKLKK",snapshot.getValue()+"::::::: asssigned bl");
                             totalTasksAssigned++;
 
                             String statusOfBackLog = snapshot.child("BackLogProfile").child("currentStatus").getValue(String.class);
@@ -337,9 +344,17 @@ public class Fragment_Developer_Profile extends Fragment {
 
                         }
 
-                    }//end foreach
+                    }
+//                end foreach
+
+
+                Log.d("KLKLKLKK", totalTasksAssigned + ":::+" + doneTasks + ":::: asssigned kjbl");
 
                 inProgressTasks = totalTasksAssigned - doneTasks;
+                tvAllTasks.setText(totalTasksAssigned + "");
+                tvDoneTasks.setText(doneTasks + "");
+                tvRemainingTasks.setText(inProgressTasks + "");
+
                 finallyUpdateNodesOfDeveloper(inProgressTasks, totalTasksAssigned, doneTasks);
 
             }
@@ -352,7 +367,7 @@ public class Fragment_Developer_Profile extends Fragment {
 
     }
 
-    private void finallyUpdateNodesOfDeveloper(int inProgressTasks, int totalTasksAssigned, int doneTasks) {
+    private void finallyUpdateNodesOfDeveloper(int inProgressTasks, final int totalTasksAssigned, int doneTasks) {
 
 
         Map<String, Object> map = new HashMap<>();
@@ -363,7 +378,9 @@ public class Fragment_Developer_Profile extends Fragment {
             @Override
             public void onComplete(@NonNull Task<Void> task) {
                 if (task.isSuccessful()) {
-                    Toast.makeText(getContext(), "Tasks List got updated", Toast.LENGTH_SHORT).show();
+
+
+                    Toast.makeText(getContext(), "Tasks List got updated " + totalTasksAssigned, Toast.LENGTH_SHORT).show();
                 } else {
                     Toast.makeText(getContext(), "Tasks Information is not Up-To-Date", Toast.LENGTH_SHORT).show();
                 }

@@ -91,6 +91,8 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         mAuth = FirebaseAuth.getInstance();
 
+///////////////////////////////////////////////////////////////////////////?????????????check status of project???????//////////////////////////////////
+
 
         Intent intent = getIntent();
 

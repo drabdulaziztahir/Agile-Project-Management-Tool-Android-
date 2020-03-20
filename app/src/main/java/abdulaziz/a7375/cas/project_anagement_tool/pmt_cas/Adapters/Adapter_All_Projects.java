@@ -50,6 +50,7 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
         holder.tvProjectName.setText(project.getProjectName());
         holder.tvProjectDescription.setText(project.getProjectDescription());
         holder.tvProjectEstimatedTime.setText(project.getProjectEstimatedTime());
+        holder.tvProjectCreationDate.setText(project.getProjectCreationTime());
 
         //Setting project drawable.
         switch (project.getProjectDrawableId()) {
@@ -97,7 +98,7 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
 
     public class ProjectViewHolder extends RecyclerView.ViewHolder implements View.OnCreateContextMenuListener {
         CircleImageView imageView;
-        TextView tvProjectName, tvProjectDescription, tvProjectEstimatedTime;
+        TextView tvProjectName, tvProjectDescription, tvProjectEstimatedTime, tvProjectCreationDate;
 
         private ProjectViewHolder(@NonNull final View itemView) {
             super(itemView);
@@ -105,6 +106,7 @@ public class Adapter_All_Projects extends RecyclerView.Adapter<Adapter_All_Proje
             tvProjectName = itemView.findViewById(R.id.tvProjectNameAllProject);
             tvProjectDescription = itemView.findViewById(R.id.tv_project_descriptionAllProject);
             tvProjectEstimatedTime = itemView.findViewById(R.id.tv_project_estimated_timeAllProject);
+            tvProjectCreationDate = itemView.findViewById(R.id.tvProjectCreatedOn);
 
             if (context.getSharedPreferences(context.getString(R.string.Shared_Preferences), Context.MODE_PRIVATE).getBoolean(context.getString(R.string.Shared_Preferences_Key_Is_Current_User_Admin), false) || context.getSharedPreferences(context.getString(R.string.Shared_Preferences), Context.MODE_PRIVATE).getBoolean(context.getString(R.string.Shared_Preferences_Key_Is_Current_User_Sub_Admin), false)) {
                 itemView.setOnCreateContextMenuListener(this);

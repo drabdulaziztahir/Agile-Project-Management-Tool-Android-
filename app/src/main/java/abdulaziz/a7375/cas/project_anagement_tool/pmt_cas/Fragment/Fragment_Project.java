@@ -1,12 +1,15 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Fragment;
 
+import android.app.AlertDialog;
 import android.app.ProgressDialog;
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -19,8 +22,11 @@ import com.github.mikephil.charting.components.YAxis;
 import com.github.mikephil.charting.data.Entry;
 import com.github.mikephil.charting.data.LineData;
 import com.github.mikephil.charting.data.LineDataSet;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
@@ -36,6 +42,7 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 public class Fragment_Project extends Fragment {
     private Model_Project project;
     private TextView tvProjectTitle, tvProjectDescription, tvEstimatedTime, tvTotalBackLogs, tvDoneBackLogs, tvRemainingBackLogs, tvAllSprintHeadings, tvActiveSprintHeading;
+    private TextView tvProjectCreatedTime, tvProjectStatus;
     private ImageView ivProjectImage;
     private int totalBackLogs, remainingBacklogs;
     private int doneBacklogs = 0;
@@ -58,6 +65,53 @@ public class Fragment_Project extends Fragment {
         tvActiveSprintHeading = v.findViewById(R.id.tvActiveSprintHeading);
         ivProjectImage = v.findViewById(R.id.ivImageProject);
 
+        tvProjectCreatedTime = v.findViewById(R.id.textView50);
+        tvProjectStatus = v.findViewById(R.id.viewOne);
+        tvProjectStatus.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                AlertDialog.Builder alertDialog = new AlertDialog.Builder(getActivity())
+                        .setTitle("Mark This Project As")
+                        .setCancelable(false)
+                        .setPositiveButton("Completed", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(final DialogInterface dialog, int which) {
+                                FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Projects").child(MainActivity.currentCompanyKey).child(MainActivity.projectKey).child("projectStatus").setValue("Completed").addOnCompleteListener(new OnCompleteListener<Void>() {
+                                    @Override
+                                    public void onComplete(@NonNull Task<Void> task) {
+                                        Toast.makeText(getActivity(), "Marked As Completed", Toast.LENGTH_SHORT).show();
+                                        tvProjectStatus.setText("Completed");
+
+                                        //send notification to project Admin
+
+                                        dialog.dismiss();
+                                    }
+                                });
+
+                            }
+                        })
+                        .setNegativeButton("Running", new DialogInterface.OnClickListener() {
+                            @Override
+                            public void onClick(final DialogInterface dialog, int which) {
+                                FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Projects").child(MainActivity.currentCompanyKey).child(MainActivity.projectKey).child("projectStatus").setValue("Running").addOnCompleteListener(new OnCompleteListener<Void>() {
+                                    @Override
+                                    public void onComplete(@NonNull Task<Void> task) {
+                                        Toast.makeText(getActivity(), "Marked As Running", Toast.LENGTH_SHORT).show();
+                                        //send notification to project Admin
+
+
+                                        tvProjectStatus.setText("Running");
+                                        dialog.dismiss();
+                                    }
+                                });
+                            }
+                        });
+                alertDialog.create().show();
+
+            }
+        });
+
+
         final ProgressDialog progressDialog = new ProgressDialog(getContext());
         progressDialog.setTitle("Getting Your Data.\n Please Wait..!!");
         progressDialog.show();
@@ -68,8 +122,8 @@ public class Fragment_Project extends Fragment {
                 if (project != null) {
                     tvProjectTitle.setText(project.getProjectName());
                     tvProjectDescription.setText(project.getProjectDescription());
-
-
+                    tvProjectCreatedTime.setText(project.getProjectCreationTime());
+                    tvProjectStatus.setText(project.getProjectStatus());
                     //Setting project drawable.
                     switch (project.getProjectDrawableId()) {
                         case 0:  //if no new icon was selected in case no icon was uploaded
@@ -157,19 +211,18 @@ public class Fragment_Project extends Fragment {
                     }
                     allSprintsHeadings.append("\n" + sprint.getHeading());
                 }
-                if (allSprintsHeadings.length() >= 1){
+                if (allSprintsHeadings.length() >= 1) {
                     tvAllSprintHeadings.setText(allSprintsHeadings.toString());
-                }
-                else{
+                } else {
 
                     tvActiveSprintHeading.setText("0");
 
                 }
 
 
-                if (!activeSprintHeading.isEmpty()){
+                if (!activeSprintHeading.isEmpty()) {
                     tvActiveSprintHeading.setText(activeSprintHeading);
-                }else{
+                } else {
                     tvActiveSprintHeading.setText("No active Sprint Found.");
                 }
 

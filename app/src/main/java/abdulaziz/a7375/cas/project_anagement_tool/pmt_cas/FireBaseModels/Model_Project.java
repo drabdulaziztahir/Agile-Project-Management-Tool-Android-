@@ -10,18 +10,37 @@ public class Model_Project {           ///-----0
     private int projectDrawableId;
     private String projectEstimatedTime;
     private String projectAdmin;
-
+    private String projectCreationTime;
+    private String projectStatus;
 
 //constructor
 
 
-    public Model_Project(String projectId, String projectName, String projectDescription, int projectDrawableId, String projectEstimatedTime, String projectAdmin) {
+    public Model_Project(String projectId, String projectName, String projectDescription, int projectDrawableId, String projectEstimatedTime, String projectAdmin, String projectCreationTime, String projectStatus) {
         this.projectId = projectId;
         this.projectName = projectName;
         this.projectDescription = projectDescription;
         this.projectDrawableId = projectDrawableId;
         this.projectEstimatedTime = projectEstimatedTime;
         this.projectAdmin = projectAdmin;
+        this.projectCreationTime = projectCreationTime;
+        this.projectStatus = projectStatus;
+    }
+
+    public String getProjectStatus() {
+        return projectStatus;
+    }
+
+    public void setProjectStatus(String projectStatus) {
+        this.projectStatus = projectStatus;
+    }
+
+    public String getProjectCreationTime() {
+        return projectCreationTime;
+    }
+
+    public void setProjectCreationTime(String projectCreationTime) {
+        this.projectCreationTime = projectCreationTime;
     }
 
     public Model_Project() {
@@ -76,8 +95,6 @@ public class Model_Project {           ///-----0
     public void setProjectEstimatedTime(String projectEstimatedTime) {
         this.projectEstimatedTime = projectEstimatedTime;
     }
-
-
 
 
 }

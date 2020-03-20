@@ -61,14 +61,14 @@
         android:hint="Description"
         android:inputType="textPersonName" />
 
-    <EditText
+    <TextView
         android:id="@+id/et_estimated_time"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="8dp"
-        android:hint="Estimated Time"
+        android:hint="Estimate Completion Date?"
         android:inputType="textPersonName"
         android:padding="10dp" />
 

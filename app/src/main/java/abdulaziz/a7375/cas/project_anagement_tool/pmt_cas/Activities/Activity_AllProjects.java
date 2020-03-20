@@ -2,6 +2,7 @@ package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities;
 
 import android.annotation.TargetApi;
 import android.app.Activity;
+import android.app.DatePickerDialog;
 import android.app.Dialog;
 import android.app.ProgressDialog;
 import android.content.Context;
@@ -15,8 +16,11 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.DatePicker;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -35,8 +39,10 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
+import com.vivekkaushik.datepicker.DatePickerTimeline;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -58,8 +64,7 @@ public class Activity_AllProjects extends AppCompatActivity {
     ///firestorge
     private StorageReference firebaseStorage;
     public static String projectPushKey;           ///used to update to create a project and its image for updation and creation
-    public String imageUrl = "";
-    public String thumbImg = "";
+
     ValueEventListener ValueEventListener;
     String currentUserId;
     ProgressBar progressBar;
@@ -67,7 +72,8 @@ public class Activity_AllProjects extends AppCompatActivity {
     de.hdodenhof.circleimageview.CircleImageView circleImageView;    //of Dialouge
     DatabaseReference reference;
     int selectedImage = 0;
-
+    ImageView ivBackGroud;
+    Calendar cldr;
     public static String companyKey;
     public static String companyName;
 
@@ -76,7 +82,10 @@ public class Activity_AllProjects extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__all_projects);
         getSupportActionBar().setTitle("All Projects");
+        cldr = Calendar.getInstance();
 
+        ivBackGroud = findViewById(R.id.imageView7);
+        ivBackGroud.setVisibility(View.GONE);
         progressDialog = new ProgressDialog(this);
         progressDialog.setTitle("uploading image");
         progressDialog.setMessage("uploading image please wait");
@@ -123,7 +132,23 @@ public class Activity_AllProjects extends AppCompatActivity {
                     circleImageView = dialog.findViewById(R.id.projecIvDilgAddProject);
                     final EditText etProjectName = dialog.findViewById(R.id.et_project_name);
                     final EditText etProjectDescription = dialog.findViewById(R.id.et_project_description);
-                    final EditText etEstimatedTime = dialog.findViewById(R.id.et_estimated_time);
+                    final TextView tvEstimatedTime = dialog.findViewById(R.id.et_estimated_time);
+
+                    tvEstimatedTime.setOnClickListener(new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            DatePickerDialog datePickerDialog = new DatePickerDialog(Activity_AllProjects.this, new DatePickerDialog.OnDateSetListener() {
+                                @Override
+                                public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
+
+                                    tvEstimatedTime.setText(dayOfMonth + "/" + month + "/" + year);
+
+                                }
+                            }, cldr.get(Calendar.YEAR), cldr.get(Calendar.MONTH), cldr.get(Calendar.DAY_OF_MONTH));
+                            datePickerDialog.show();
+                        }
+                    });
+
                     circleImageView.setOnClickListener(new View.OnClickListener() {
                         @Override
                         public void onClick(View v) {
@@ -137,13 +162,20 @@ public class Activity_AllProjects extends AppCompatActivity {
                         public void onClick(View v) {
                             String name = etProjectName.getText().toString();
                             String description = etProjectDescription.getText().toString();
-                            String estimatedTIme = etEstimatedTime.getText().toString();
+                            String estimatedTIme = tvEstimatedTime.getText().toString();
 
                             if (!name.isEmpty()) {
                                 if (!description.isEmpty()) {
                                     if (selectedImage != 0) {
-                                        createProject(projectPushKey, name, description, estimatedTIme);
-                                        dialog.dismiss();
+                                        if (!tvEstimatedTime.getText().toString().equals("")) {
+
+                                            createProject(projectPushKey, name, description, estimatedTIme);
+                                            dialog.dismiss();
+
+                                        } else {
+
+                                            Toast.makeText(Activity_AllProjects.this, "Select Estimated Time", Toast.LENGTH_SHORT).show();
+                                        }
                                     } else {
                                         Toast.makeText(Activity_AllProjects.this, "Select Project Image.", Toast.LENGTH_SHORT).show();
                                     }
@@ -178,12 +210,14 @@ public class Activity_AllProjects extends AppCompatActivity {
     private void createProject(String projectPushKey, final String name, String description, String estimatedTIme) {
         Model_Project project = new Model_Project();
 
+        project.setProjectCreationTime(cldr.get(Calendar.DAY_OF_MONTH) + "/" + cldr.get(Calendar.MONTH) + "/" + cldr.get(Calendar.YEAR));
         project.setProjectId(projectPushKey);
         project.setProjectName(name);
         project.setProjectDescription(description);
         project.setProjectDrawableId(selectedImage);
         project.setProjectEstimatedTime(estimatedTIme);
         project.setProjectAdmin(Activity_All_Companies.currentUserKey);
+        project.setProjectStatus("Running");
 
         mRef.child("Projects").child(companyKey).child(projectPushKey).setValue(project).addOnCompleteListener(new OnCompleteListener<Void>() {
             @Override
@@ -191,7 +225,9 @@ public class Activity_AllProjects extends AppCompatActivity {
 
                 if (task.isSuccessful()) {
                     selectedImage = 0;
+                    ivBackGroud.setVisibility(View.GONE);
                     Toast.makeText(Activity_AllProjects.this, "Project created successfully: " + name, Toast.LENGTH_SHORT).show();
+
                 } else {
                     Toast.makeText(Activity_AllProjects.this, "Failed to create Project" + Objects.requireNonNull(task.getException()).getLocalizedMessage(), Toast.LENGTH_SHORT).show();
                 }
@@ -211,6 +247,10 @@ public class Activity_AllProjects extends AppCompatActivity {
                     for (DataSnapshot snapshot : dataSnapshot.getChildren()) {
                         Model_Project project = snapshot.getValue(Model_Project.class);
                         all_projects_modelsList.add(project);
+                    }
+
+                    if (all_projects_modelsList.isEmpty()) {
+                        ivBackGroud.setVisibility(View.VISIBLE);
                     }
                     progressBar.setVisibility(View.GONE);
                     adapter_all_projects.notifyDataSetChanged();
@@ -233,6 +273,10 @@ public class Activity_AllProjects extends AppCompatActivity {
                         if (snapshot.child("Developers").hasChild(currentUserId)) {
                             all_projects_modelsList.add(project);
                         }
+                    }
+
+                    if (all_projects_modelsList.isEmpty()) {
+                        ivBackGroud.setVisibility(View.VISIBLE);
                     }
                     progressBar.setVisibility(View.GONE);
                     adapter_all_projects.notifyDataSetChanged();
@@ -295,8 +339,27 @@ public class Activity_AllProjects extends AppCompatActivity {
                 etProjectName.setText(model_project.getProjectName());
                 final EditText etProjectDescription = dialog.findViewById(R.id.et_project_description);
                 etProjectDescription.setText(model_project.getProjectDescription());
-                final EditText etEstimatedTime = dialog.findViewById(R.id.et_estimated_time);
-                etEstimatedTime.setText(model_project.getProjectEstimatedTime());
+                final TextView tvEstimatedTime = dialog.findViewById(R.id.et_estimated_time);
+                tvEstimatedTime.setText(model_project.getProjectEstimatedTime());
+                tvEstimatedTime.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        final Calendar cldr = Calendar.getInstance();
+                        int day = cldr.get(Calendar.DAY_OF_MONTH);
+                        int month = cldr.get(Calendar.MONTH);
+                        int year = cldr.get(Calendar.YEAR);
+                        DatePickerDialog datePickerDialog = new DatePickerDialog(Activity_AllProjects.this, new DatePickerDialog.OnDateSetListener() {
+                            @Override
+                            public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
+
+                                tvEstimatedTime.setText(dayOfMonth + "/" + month + "/" + year);
+
+                            }
+                        }, year, month, day);
+                        datePickerDialog.show();
+                    }
+                });
+
 
                 Button btnCreateProject = dialog.findViewById(R.id.btn_create_project);
                 btnCreateProject.setText("Update");
@@ -307,7 +370,7 @@ public class Activity_AllProjects extends AppCompatActivity {
 
                         String name = etProjectName.getText().toString();
                         String description = etProjectDescription.getText().toString();
-                        String estimatedTIme = etEstimatedTime.getText().toString();
+                        String estimatedTIme = tvEstimatedTime.getText().toString();
 
                         if (selectedImage != 0) {
                             Map<String, Object> map = new HashMap<String, Object>();

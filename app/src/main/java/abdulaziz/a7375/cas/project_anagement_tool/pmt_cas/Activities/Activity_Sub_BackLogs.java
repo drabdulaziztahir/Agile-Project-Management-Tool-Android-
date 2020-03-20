@@ -244,8 +244,9 @@ public class Activity_Sub_BackLogs extends AppCompatActivity {
                 etTitle.setText(back_logs_list.get(item.getGroupId()).getTitle());
                 etDescription.setText(back_logs_list.get(item.getGroupId()).getDescription());
                 etStatus.setText(back_logs_list.get(item.getGroupId()).getStatus());
-
+                etStatus.setVisibility(View.GONE);
                 Button btnAdd = dialogAddNewSubBL.findViewById(R.id.btnAdd_dialogue_add_new_sub_Bl);
+                btnAdd.setText("Update");
                 Button btnCancel = dialogAddNewSubBL.findViewById(R.id.btnCancel_dialogue_add_new_sub_Bl);
 
                 btnAdd.setOnClickListener(new View.OnClickListener() {

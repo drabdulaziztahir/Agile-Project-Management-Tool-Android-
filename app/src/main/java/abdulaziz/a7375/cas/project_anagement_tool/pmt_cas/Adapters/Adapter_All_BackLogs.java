@@ -101,7 +101,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
 
                         }
 
-                        holder.iv_assignee.setBorderColor(Color.GREEN);
+                        holder.iv_assignee.setBorderColor(context.getResources().getColor(R.color.colorPrimary));
 
                     }
 
@@ -117,6 +117,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
 
         } else {
             holder.iv_assignee.setImageResource(R.drawable.ic_person);
+            holder.iv_assignee.setBorderColor(context.getResources().getColor(R.color.colorRed));
         }
 
         //------------Download thumbnail and set here---------------
@@ -226,7 +227,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
                                     btnPost.setEnabled(false);
 
                                     Calendar c = Calendar.getInstance();
-                                    SimpleDateFormat simpleDateFormat =  new SimpleDateFormat("yyyy/MM/dd HH:mm");
+                                    SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy/MM/dd HH:mm");
                                     String date = simpleDateFormat.format(c.getTime());
 
                                     DatabaseReference reference = MyFireBase.getCommentRefOnBackLog(list_backlogs.get(getAdapterPosition()).getBackLogId());

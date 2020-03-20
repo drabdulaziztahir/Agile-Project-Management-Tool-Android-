@@ -191,6 +191,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.options_menu, menu);
+        alertCountNotification = 0;
         updateAlertIcon(isCurrentUserAdmin);
         return true;
     }

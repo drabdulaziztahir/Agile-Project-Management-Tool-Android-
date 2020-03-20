@@ -15,6 +15,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -50,6 +51,8 @@ public class Activity_Show_Sprint_Report extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__show__sprint__report);
+
+        getSupportActionBar().setTitle("Sprint Report");
 
         //getting ids from intent  from fragment sprint 1
         Intent intent = getIntent();
@@ -289,7 +292,7 @@ class Adapterr extends RecyclerView.Adapter<Adapterr.MyViewHolder> {
 
         CircleImageView iv;
         TextView heading, status, description;
-        ImageButton ivComments;
+        ImageView ivComments;
 
         public MyViewHolder(@NonNull View itemView) {
             super(itemView);

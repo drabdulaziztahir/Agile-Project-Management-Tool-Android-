@@ -22,6 +22,7 @@ import java.util.List;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_AllProjects;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_All_Companies;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Manage_User_Requests;
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Notifications_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Company;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -78,7 +79,10 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
             btnNotifications.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    //context.startActivity(new Intent(context, ));
+                    Intent intent = new Intent(context, Activity_Notifications_Company.class);
+                    intent.putExtra("CompanyKey", companyList.get(getAdapterPosition()).getDomainUnique());
+                    intent.putExtra("CompanyName", companyList.get(getAdapterPosition()).getName());
+                    context.startActivity(intent);
                 }
             });
             if (Activity_All_Companies.isCurrentUserAdmin || Activity_All_Companies.isCurrentUserSubAdmin) {
@@ -109,7 +113,6 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
                     context.startActivity(intent);
                 }
             });
-
 
         }
 

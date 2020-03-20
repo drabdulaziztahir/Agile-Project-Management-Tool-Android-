@@ -52,6 +52,10 @@ import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_D
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 import it.xabaras.android.recyclerview.swipedecorator.RecyclerViewSwipeDecorator;
 
+import static androidx.recyclerview.widget.RecyclerView.SCROLL_STATE_DRAGGING;
+import static androidx.recyclerview.widget.RecyclerView.SCROLL_STATE_IDLE;
+import static androidx.recyclerview.widget.RecyclerView.SCROLL_STATE_SETTLING;
+
 public class Fragment_BackLogs extends Fragment {
     private RecyclerView rv_all_backLogs;
     private Adapter_All_BackLogs mBackLogAdapter;
@@ -65,6 +69,7 @@ public class Fragment_BackLogs extends Fragment {
     ProgressBar pgb;
     ValueEventListener valueEventListener;
     ImageView backGroundImg;
+    FloatingActionButton fabAddBackLog;
 
     @Nullable
     @Override
@@ -81,6 +86,21 @@ public class Fragment_BackLogs extends Fragment {
         rv_all_backLogs = view.findViewById(R.id.rc_all_backlogs_container);
         rv_all_backLogs.setHasFixedSize(true);
         rv_all_backLogs.setLayoutManager(new LinearLayoutManager(view.getContext(), LinearLayoutManager.VERTICAL, false));
+        rv_all_backLogs.addOnScrollListener(new RecyclerView.OnScrollListener(){
+            @Override
+            public void onScrolled(RecyclerView recyclerView, int dx, int dy){
+                Log.d("scrolling_state","DX...."+dx +"DY...."+dy);
+                if (dy<0 && !fabAddBackLog.isShown())
+                    fabAddBackLog.show();
+                else if(dy>0 && fabAddBackLog.isShown())
+                    fabAddBackLog.hide();
+            }
+
+            @Override
+            public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
+                super.onScrollStateChanged(recyclerView, newState);
+            }
+        });
 
         pgb = view.findViewById(R.id.progress_bar);
         backGroundImg = view.findViewById(R.id.imageView8);
@@ -116,8 +136,8 @@ public class Fragment_BackLogs extends Fragment {
         });
         rv_all_backLogs.setAdapter(mBackLogAdapter);
         mBackLogAdapter.notifyDataSetChanged();
-        FloatingActionButton add_new_backLog = view.findViewById(R.id.fab_add_new_backlog);
-        add_new_backLog.setOnClickListener(new View.OnClickListener() {
+        fabAddBackLog = view.findViewById(R.id.fab_add_new_backlog);
+        fabAddBackLog.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(getContext(), Activity_Add_New_BackLog.class);
@@ -129,7 +149,7 @@ public class Fragment_BackLogs extends Fragment {
         if (Activity_All_Companies.isCurrentUserAdmin) {
             createSwipeToDelete();
         } else {
-            add_new_backLog.hide();
+            fabAddBackLog.hide();
         }
 
 

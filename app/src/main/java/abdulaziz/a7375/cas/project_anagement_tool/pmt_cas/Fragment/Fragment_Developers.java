@@ -142,7 +142,7 @@ public class Fragment_Developers extends Fragment {
                             }
                         });
                     }
-                    
+
                 }
 
                 @Override

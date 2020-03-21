@@ -93,7 +93,6 @@ public class Activity_Show_Attachment_Details extends AppCompatActivity implemen
         attachChildListener();
         if (MainActivity.currentUserId.equals(assigneeId) || MainActivity.isCurrentUserAdmin || MainActivity.isCurrentUserSubAdmin) {
             registerForContextMenu(rvShowAttachmentDetails);
-
             fabAddNewAttachment.setVisibility(View.VISIBLE);
             fabAddNewAttachment.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -107,13 +106,11 @@ public class Activity_Show_Attachment_Details extends AppCompatActivity implemen
         }
     }
 
-
     private void attachChildListener() {
         pgbAttachmentDetail.setVisibility(View.GONE);
         childEventListener = new ChildEventListener() {
             @Override
             public void onChildAdded(@NonNull DataSnapshot dataSnapshot, @Nullable String s) {
-
                 attachmentsList.add(dataSnapshot.getValue(ModelAttachments.class));
                 Log.d("mytaag", "attachmentIddd:: " + dataSnapshot.getValue());
                 pgbAttachmentDetail.setVisibility(View.GONE);
@@ -146,7 +143,6 @@ public class Activity_Show_Attachment_Details extends AppCompatActivity implemen
 
 
     private void initViews() {
-
         rvShowAttachmentDetails = findViewById(R.id.rv_show_Attachmet_details);
         fabAddNewAttachment = findViewById(R.id.fabAddnewAttachment);
     }
@@ -188,7 +184,6 @@ public class Activity_Show_Attachment_Details extends AppCompatActivity implemen
 
                 //upload to fireStorage
 
-
                 String picId = mRef.child("BackLogs").child(projectKey).child(backLogkey).child("Attachments").push().getKey();
                 uploadImageToFirStorage(picId, bitmap);
             }
@@ -201,7 +196,6 @@ public class Activity_Show_Attachment_Details extends AppCompatActivity implemen
         progressDialog.setCanceledOnTouchOutside(false);
         progressDialog.setMessage("please wait");
         progressDialog.show();
-
 
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         bitmap.compress(Bitmap.CompressFormat.JPEG, 100, baos);
@@ -235,7 +229,6 @@ public class Activity_Show_Attachment_Details extends AppCompatActivity implemen
                                 Toast.makeText(Activity_Show_Attachment_Details.this, "Attachment Upload Failed\n " + e.getLocalizedMessage(), Toast.LENGTH_SHORT).show();
                             }
                         });
-
 
                         Log.d("downloadurlll", " url is ok ::" + uri.toString());
                         progressDialog.setMessage("image uploaded " + attachmentId);
@@ -306,13 +299,9 @@ public class Activity_Show_Attachment_Details extends AppCompatActivity implemen
                 break;
             case 1: //update
 
-
                 break;
 
-
         }
-
-
         return super.onContextItemSelected(item);
     }
 }

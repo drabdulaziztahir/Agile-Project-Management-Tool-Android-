@@ -11,9 +11,9 @@
         android:layout_width="70dp"
         android:layout_height="70dp"
         android:layout_margin="15dp"
-        app:civ_border_color="@color/black"
-        app:civ_border_width="2dp"
         android:src="@drawable/person"
+        app:civ_border_color="@color/colorPrimary"
+        app:civ_border_width="2dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">

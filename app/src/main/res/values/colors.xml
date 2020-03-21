@@ -39,8 +39,9 @@
     <color name="colorPrimaryDark">#361E8F</color>
     <color name="colorAccent">#B388FF</color>
     <color name="color_light">#E9E9E9</color>
-    <color name="colorPrimaryLight">#F0ECF5</color>
 
+
+    <color name="colorPrimaryLight">#F0ECF5</color>
     <!-- Gradient-->
     <color name="color_start_gradient">#331E8F</color>
     <color name="color_middle_gradient">#4723B4</color>

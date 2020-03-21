@@ -84,6 +84,9 @@ dependencies {
     //volly
     implementation 'com.android.volley:volley:1.1.1'
 
+    //full screen image preview.
+    implementation 'com.github.chrisbanes:PhotoView:2.2.0'
+
     repositories {
         maven { url 'https://jitpack.io' }
     }

@@ -51,7 +51,7 @@ public class Adapter_Select_Developers extends RecyclerView.Adapter<Adapter_Sele
         if (!developer.getDeveloperThumbnail().isEmpty()) {
             Glide.with(context).load(developer.getDeveloperThumbnail()).into(holder.iv_developer_picture);
         } else {
-            holder.iv_developer_picture.setImageDrawable(context.getResources().getDrawable(R.drawable.ic_person, null));
+            holder.iv_developer_picture.setImageDrawable(context.getResources().getDrawable(R.drawable.person, null));
         }
 
         holder.itemView.setOnClickListener(new View.OnClickListener() {

@@ -24,7 +24,6 @@
                 android:id="@+id/tvTitleSprintReportn"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="5dp"
                 android:padding="8dp"
                 android:text="Create RecyclerView"
                 android:textSize="18sp" />

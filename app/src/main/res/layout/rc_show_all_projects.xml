@@ -43,6 +43,8 @@
                 android:layout_marginStart="8dp"
                 android:text="Project Name:"
                 android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@+id/tvProjectCreatedOn"
+                app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintStart_toEndOf="@+id/ivProjectImageAllProject"
                 app:layout_constraintTop_toTopOf="@+id/ivProjectImageAllProject" />
 
@@ -105,6 +107,8 @@
                 android:id="@+id/tvProjectCreatedOn"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="8dp"
                 android:hint="20/3/2020"
                 android:textSize="12sp"
                 app:layout_constraintEnd_toEndOf="parent"

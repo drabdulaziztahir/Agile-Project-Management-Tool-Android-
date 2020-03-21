@@ -369,7 +369,6 @@ public class Fragment_Developer_Profile extends Fragment {
 
     private void finallyUpdateNodesOfDeveloper(int inProgressTasks, final int totalTasksAssigned, int doneTasks) {
 
-
         Map<String, Object> map = new HashMap<>();
         map.put("assignedTasks", totalTasksAssigned);
         map.put("doneTasks", doneTasks);
@@ -378,8 +377,6 @@ public class Fragment_Developer_Profile extends Fragment {
             @Override
             public void onComplete(@NonNull Task<Void> task) {
                 if (task.isSuccessful()) {
-
-
                     Toast.makeText(getContext(), "Tasks List got updated " + totalTasksAssigned, Toast.LENGTH_SHORT).show();
                 } else {
                     Toast.makeText(getContext(), "Tasks Information is not Up-To-Date", Toast.LENGTH_SHORT).show();

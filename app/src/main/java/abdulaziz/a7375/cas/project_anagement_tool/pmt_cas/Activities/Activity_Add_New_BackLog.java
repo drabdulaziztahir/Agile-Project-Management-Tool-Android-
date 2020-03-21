@@ -89,7 +89,7 @@ public class Activity_Add_New_BackLog extends AppCompatActivity implements Botto
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity__create__new__back_log);
-        getSupportActionBar().setTitle("Add new BackLog");
+        getSupportActionBar().setTitle("Create Task");
         database = FirebaseDatabase.getInstance();
         mRef = database.getReference("PMT_CAS");
         initViews();

@@ -50,6 +50,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:text="Project 1"
+                    android:textSize="18sp"
                     android:textStyle="bold"
                     app:layout_constraintStart_toEndOf="@+id/ivImageProject"
                     app:layout_constraintTop_toTopOf="@+id/ivImageProject" />
@@ -61,8 +62,8 @@
                     android:layout_marginTop="5dp"
                     android:text="Estimated Time:"
                     android:textStyle="bold"
-                    app:layout_constraintStart_toStartOf="@id/tvProjectTitle"
-                    app:layout_constraintTop_toBottomOf="@id/tvProjectTitle" />
+                    app:layout_constraintStart_toStartOf="@+id/textView52"
+                    app:layout_constraintTop_toBottomOf="@+id/textView52" />
 
                 <TextView
                     android:id="@+id/tvEstimatedTimeProjects"
@@ -103,25 +104,41 @@
                     android:id="@+id/textView50"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
                     android:hint="10/3/2020"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
+                    app:layout_constraintBottom_toBottomOf="@+id/textView52"
+                    app:layout_constraintStart_toEndOf="@+id/textView52"
+                    app:layout_constraintTop_toTopOf="@+id/textView52"
+                    app:layout_constraintVertical_bias="0.0" />
+
+                <TextView
+                    android:id="@+id/textView52"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="Created on:"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toStartOf="@+id/tvProjectTitle"
+                    app:layout_constraintTop_toBottomOf="@+id/tvProjectTitle" />
 
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <TextView
                 android:id="@+id/viewOne"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_margin="8dp"
+                android:layout_marginStart="8dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="8dp"
                 android:background="@color/lightgray"
                 android:drawableEnd="@drawable/ic_compare_arrows_black_24dp"
+                android:padding="2dp"
                 android:text="Status"
                 android:textAlignment="center"
-                android:textSize="20sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
+                android:textSize="14sp"
+                app:layout_constraintEnd_toEndOf="@+id/one"
+                app:layout_constraintStart_toStartOf="@+id/one"
                 app:layout_constraintTop_toBottomOf="@id/one" />
 
 
@@ -205,6 +222,7 @@
                     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
                     android:padding="5dp"
                     android:text="Tasks"
                     android:textSize="20sp"

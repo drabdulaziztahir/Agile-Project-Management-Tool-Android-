@@ -71,7 +71,8 @@ public class Fragment_Project extends Fragment {
             @Override
             public void onClick(View v) {
                 AlertDialog.Builder alertDialog = new AlertDialog.Builder(getActivity())
-                        .setTitle("Mark This Project As")
+                        .setMessage("Select current status of this project.")
+                        .setTitle("Project Status")
                         .setCancelable(false)
                         .setPositiveButton("Completed", new DialogInterface.OnClickListener() {
                             @Override
@@ -79,7 +80,7 @@ public class Fragment_Project extends Fragment {
                                 FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Projects").child(MainActivity.currentCompanyKey).child(MainActivity.projectKey).child("projectStatus").setValue("Completed").addOnCompleteListener(new OnCompleteListener<Void>() {
                                     @Override
                                     public void onComplete(@NonNull Task<Void> task) {
-                                        Toast.makeText(getActivity(), "Marked As Completed", Toast.LENGTH_SHORT).show();
+                                        //Toast.makeText(getActivity(), "Marked As Completed", Toast.LENGTH_SHORT).show();
                                         tvProjectStatus.setText("Completed");
 
                                         //send notification to project Admin
@@ -96,9 +97,8 @@ public class Fragment_Project extends Fragment {
                                 FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Projects").child(MainActivity.currentCompanyKey).child(MainActivity.projectKey).child("projectStatus").setValue("Running").addOnCompleteListener(new OnCompleteListener<Void>() {
                                     @Override
                                     public void onComplete(@NonNull Task<Void> task) {
-                                        Toast.makeText(getActivity(), "Marked As Running", Toast.LENGTH_SHORT).show();
+                                        //Toast.makeText(getActivity(), "Marked As Running", Toast.LENGTH_SHORT).show();
                                         //send notification to project Admin
-
 
                                         tvProjectStatus.setText("Running");
                                         dialog.dismiss();
@@ -214,11 +214,8 @@ public class Fragment_Project extends Fragment {
                 if (allSprintsHeadings.length() >= 1) {
                     tvAllSprintHeadings.setText(allSprintsHeadings.toString());
                 } else {
-
                     tvActiveSprintHeading.setText("0");
-
                 }
-
 
                 if (!activeSprintHeading.isEmpty()) {
                     tvActiveSprintHeading.setText(activeSprintHeading);

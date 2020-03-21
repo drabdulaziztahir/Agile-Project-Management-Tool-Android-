@@ -5,13 +5,16 @@
     android:layout_width="wrap_content"
     android:layout_height="match_parent"
     android:layout_margin="16dp"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:padding="2dp">
 
-    <ImageView
+    <com.github.chrisbanes.photoview.PhotoView
         android:id="@+id/iv_attachment"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
-        android:scaleType="centerInside"
+        android:background="@drawable/textview_shape"
         android:contentDescription="Image attached to this Task."
+        android:padding="2dp"
+        android:scaleType="centerInside"
         tools:srcCompat="@tools:sample/avatars" />
 </LinearLayout>

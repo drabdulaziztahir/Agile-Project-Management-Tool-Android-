@@ -9,17 +9,15 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.widget.AppCompatSpinner;
 import androidx.cardview.widget.CardView;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
@@ -27,7 +25,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.Activity_Sub_BackLogs;
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_sub_back_logs;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -94,7 +91,7 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
         TextView tvTitle, tvDescrition;
         AppCompatSpinner spinnerStatus;
         CardView cardView;
-        LinearLayout linearLayout;
+        ConstraintLayout constraintLayout;
 
         public MyViewHolder(@NonNull final View itemView) {
             super(itemView);
@@ -104,7 +101,7 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
             spinnerStatus.setEnabled(false);
 
             cardView = itemView.findViewById(R.id.card_View_Act_Sub_backLog);
-            linearLayout = itemView.findViewById(R.id.linearParentViewRowSubBl);
+            constraintLayout = itemView.findViewById(R.id.linearParentViewRowSubBl);
             itemView.setOnCreateContextMenuListener(this);
 
             final List<String> statusList = new ArrayList<String>();
@@ -128,13 +125,13 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
                                 Log.d("mytag", "bid in change status todo" + Activity_Sub_BackLogs.backLogKey);
                                 mRef.child("BackLogs").child(Activity_Sub_BackLogs.projectKey).child(Activity_Sub_BackLogs.backLogKey).child("SubBackLogs").child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("todo");
                                 cardView.setCardBackgroundColor(context.getResources().getColor(R.color.todoTask));
-                                //     linearLayout.setBackgroundColor(context.getResources().getColor(R.color.todoTask));
+                                //     constraintLayout.setBackgroundColor(context.getResources().getColor(R.color.todoTask));
                                 break;
                             case 1://progesss
                                 Activity_Sub_BackLogs.adapterPositionToChangeStatus = getAdapterPosition();
                                 Log.d("mytag", "bid in change status inprogress" + Activity_Sub_BackLogs.backLogKey);
                                 mRef.child("BackLogs").child(Activity_Sub_BackLogs.projectKey).child(Activity_Sub_BackLogs.backLogKey).child("SubBackLogs").child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("inprogress");
-                                //    linearLayout.setBackgroundColor(context.getResources().getColor(R.color.doneTask));
+                                //    constraintLayout.setBackgroundColor(context.getResources().getColor(R.color.doneTask));
                                 cardView.setCardBackgroundColor(context.getResources().getColor(R.color.doneTask));
 
                                 break;
@@ -143,7 +140,7 @@ public class Adapter_Sub_BackLogs extends RecyclerView.Adapter<Adapter_Sub_BackL
                                 Log.d("mytag", "bid in change status done" + Activity_Sub_BackLogs.backLogKey);
                                 mRef.child("BackLogs").child(Activity_Sub_BackLogs.projectKey).child(Activity_Sub_BackLogs.backLogKey).child("SubBackLogs").child(model_sub_back_logsList.get(getAdapterPosition()).getId()).child("status").setValue("done");
                                 cardView.setCardBackgroundColor(context.getResources().getColor(R.color.inProgressTask));
-                                //  linearLayout.setBackgroundColor(context.getResources().getColor(R.color.inProgressTask));
+                                //  constraintLayout.setBackgroundColor(context.getResources().getColor(R.color.inProgressTask));
                                 break;
                             default:
                                 break;

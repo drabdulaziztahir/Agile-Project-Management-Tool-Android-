@@ -31,7 +31,6 @@ public class Activity_Show_Developer_Profile extends AppCompatActivity {
                 String key = dataSnapshot.getKey();
                 if (developerId.equals(key)){
                     Model_Developer developer = dataSnapshot.getValue(Model_Developer.class);
-                    
                 }
             }
 

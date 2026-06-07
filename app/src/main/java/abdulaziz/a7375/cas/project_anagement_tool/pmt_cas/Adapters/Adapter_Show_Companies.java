@@ -97,6 +97,7 @@ public class Adapter_Show_Companies extends RecyclerView.Adapter<Adapter_Show_Co
                     }
                 });
             } else {
+                btnNotifications.setVisibility(View.GONE);
                 tv_manage_company_requests.setVisibility(View.GONE);
             }
 

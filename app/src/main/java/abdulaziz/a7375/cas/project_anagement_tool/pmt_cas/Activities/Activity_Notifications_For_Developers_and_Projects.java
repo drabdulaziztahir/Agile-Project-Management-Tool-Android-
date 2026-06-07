@@ -64,11 +64,11 @@ public class Activity_Notifications_For_Developers_and_Projects extends AppCompa
 
         if (isForProjects) {
             notificationRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Company").child(companyKey).child("projectsNotifications").child(projectKey);
-            Toast.makeText(this, "for projects", Toast.LENGTH_SHORT).show();
+            //Toast.makeText(this, "for projects", Toast.LENGTH_SHORT).show();
 
         } else {
             notificationRef = FirebaseDatabase.getInstance().getReference("PMT_CAS").child("Notifications").child("Users").child("Developers").child(currentUserId);
-            Toast.makeText(this, "for developer", Toast.LENGTH_SHORT).show();
+            //Toast.makeText(this, "for developer", Toast.LENGTH_SHORT).show();
         }
 
 

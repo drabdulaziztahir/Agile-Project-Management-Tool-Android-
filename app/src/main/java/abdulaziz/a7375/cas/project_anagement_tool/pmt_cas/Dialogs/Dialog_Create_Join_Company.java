@@ -90,7 +90,6 @@ public class Dialog_Create_Join_Company extends DialogFragment {
             tvSelectCompanyDeveloper.setVisibility(View.GONE);
         }
 
-
         continue_as_admin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

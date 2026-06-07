@@ -102,11 +102,9 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginStart="50dp"
                 android:layout_marginEnd="50dp"
-                android:fontFamily="cursive"
                 android:gravity="center|center_horizontal|center_vertical"
-                android:text="PMT_CAS"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+                android:text="Project Management"
+                android:textSize="18sp" />
 
         </androidx.cardview.widget.CardView>
 
@@ -117,30 +115,34 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginBottom="4dp"
             android:layout_weight="1"
-            android:fontFamily="cursive"
+            android:fontFamily="sans-serif-light"
             android:text="Powered by CAS"
             android:textSize="14sp"
             android:textStyle="normal" />
 
         <com.google.android.material.textfield.TextInputEditText
-           android:id="@+id/et_Login_email"
+            android:id="@+id/et_Login_email"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
 
             android:layout_marginEnd="20dp"
             android:layout_weight="2"
-            android:hint="Email" />
+            android:hint="Email"
+            android:maxLines="1" />
 
         <com.google.android.material.textfield.TextInputEditText
-          android:id="@+id/et_login_password"
+            android:id="@+id/et_login_password"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
 
             android:layout_marginEnd="20dp"
             android:layout_weight="2"
-            android:hint="Password" />
+            android:hint="Password"
+            android:inputType="textPassword"
+            android:maxLines="1"
+            android:password="false" />
 
         <Button
             android:id="@+id/btn_login"

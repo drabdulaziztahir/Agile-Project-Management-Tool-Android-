@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
@@ -14,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -39,20 +39,21 @@ public class Activity_All_Comments extends AppCompatActivity {
     List<Model_Comments> commentslist;
     RecyclerView rvComments;
     Adapter_All_Comments adapter_all_comments;
-    TextView tvBackLogName; EditText etComment;
+    TextView tvBackLogName;
+    EditText etComment;
     ImageView ivPost;
     String backlogid;
-
+    ConstraintLayout postCommentContainer;
     ProgressBar pgbAllShowComment;
 
 
     @Override
     public boolean onContextItemSelected(@NonNull final MenuItem item) {
         super.onContextItemSelected(item);
-        if(item.getItemId() == adapter_all_comments.ID_DELETE_COMMENT){
+        if (item.getItemId() == adapter_all_comments.ID_DELETE_COMMENT) {
             Model_Comments comment = commentslist.get(item.getOrder());
-            Log.d("bbbbbbbbbbbbb","Comment clicked"+comment.getComment());
-            Toast.makeText(this, "Comment clicked"+comment.getComment(), Toast.LENGTH_SHORT).show();
+            Log.d("bbbbbbbbbbbbb", "Comment clicked" + comment.getComment());
+            Toast.makeText(this, "Comment clicked" + comment.getComment(), Toast.LENGTH_SHORT).show();
             MyFireBase.getCommentRefOnBackLog(backlogid).child(commentslist.get(item.getOrder()).getId()).removeValue().addOnSuccessListener(new OnSuccessListener<Void>() {
                 @Override
                 public void onSuccess(Void aVoid) {
@@ -60,8 +61,7 @@ public class Activity_All_Comments extends AppCompatActivity {
                 }
             });
             return true;
-        }
-        else{
+        } else {
             return false;
         }
     }
@@ -86,6 +86,10 @@ public class Activity_All_Comments extends AppCompatActivity {
         adapter_all_comments = new Adapter_All_Comments(commentslist);
         rvComments.setAdapter(adapter_all_comments);
 
+        postCommentContainer = findViewById(R.id.post_comment_container);
+        if (!MainActivity.isCurrentUserAdmin) {
+            postCommentContainer.setVisibility(View.GONE);
+        }
 
         Intent intent = getIntent();
         backlogid = intent.getStringExtra("BackLogId");

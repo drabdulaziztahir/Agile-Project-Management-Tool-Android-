@@ -1,7 +1,6 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.util.Log;
 import android.view.GestureDetector;
 import android.view.LayoutInflater;
@@ -67,7 +66,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
     @Override
     public All_BackLogs_ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         context = parent.getContext();
-        return new All_BackLogs_ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.rc_show_all_backlogs, parent, false), mOnBackLogListener);
+        return new All_BackLogs_ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.row_rv_show_all_backlogs, parent, false), mOnBackLogListener);
     }
 
     @Override
@@ -80,7 +79,6 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
 
 
         if (backLog.getAssignee_id() != null) {
-
 
             mRef.child("Users").child("Developers").child(backLog.getAssignee_id()).addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
@@ -116,7 +114,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
 
 
         } else {
-            holder.iv_assignee.setImageResource(R.drawable.ic_person);
+            holder.iv_assignee.setImageResource(R.drawable.person);
             holder.iv_assignee.setBorderColor(context.getResources().getColor(R.color.colorRed));
         }
 
@@ -140,6 +138,15 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
 
             }
         });
+
+        if (backLog.getCurrentStatus().equals("Todo")){
+            holder.tv_status_indicator.setBackgroundColor(context.getResources().getColor(R.color.todoTask));
+        }else if (backLog.getCurrentStatus().equals("Done")){
+            holder.tv_status_indicator.setBackgroundColor(context.getResources().getColor(R.color.doneTask));
+        }else{
+            holder.tv_status_indicator.setBackgroundColor(context.getResources().getColor(R.color.inProgressTask));
+        }
+
 
     }
 
@@ -174,7 +181,7 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
 
         GestureDetector gestureDetector;
         OnBackLogListener mOnBackLogListener;
-        TextView tvName, tvDescription, tvStatus;
+        TextView tvName, tvDescription, tvStatus,tv_status_indicator;
         EditText etcomment;
         ImageView ivExpand;
         Button btnPost;
@@ -186,11 +193,13 @@ public class Adapter_All_BackLogs extends RecyclerView.Adapter<Adapter_All_BackL
             tvName = itemView.findViewById(R.id.tv_backlog_name);
             tvDescription = itemView.findViewById(R.id.tv_backlog_description);
             tvStatus = itemView.findViewById(R.id.tv_backlog_status);
+            tv_status_indicator = itemView.findViewById(R.id.tv_status_indicator);
             ivExpand = itemView.findViewById(R.id.iv_toogle_expanded);
             comments_container = itemView.findViewById(R.id.expanded_comment_container);
             iv_assignee = itemView.findViewById(R.id.iv_assignee);
             etcomment = itemView.findViewById(R.id.row_rv_et_comment);
             btnPost = itemView.findViewById(R.id.btnPost);
+
 
             this.mOnBackLogListener = listener;
 

@@ -49,7 +49,7 @@ public class Activity_Developer_Approval extends AppCompatActivity {
             companyId = sharedPreferences.getString(getString(R.string.Shared_Preferences_Key_Developer_Waiting_CompanyId),null);
         }
         tvShowInfo = findViewById(R.id.textView39);
-        tvShowInfo.setText("We have sent your request to Administrator of \""+companyName+"\" \n As soon as they Accept your request we'll redirect you to Select Project.");
+        //tvShowInfo.setText("We have sent your request to Administrator of  As soon as they Accept your request we'll redirect you to Select Project.");
 
         Log.d("zzzzzzzzzzzzz","COMPANY_REFERENCE...."+MyFireBase.COMPANY_REFERENCE.getKey()+  companyId+"+companyId+"+   userPrimaryKey+"userPrimaryKey");
         MyFireBase.COMPANY_REFERENCE.child(companyId)

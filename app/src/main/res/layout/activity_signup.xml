@@ -184,11 +184,9 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginStart="50dp"
                 android:layout_marginEnd="50dp"
-                android:fontFamily="cursive"
                 android:gravity="center|center_horizontal|center_vertical"
-                android:text="PMT_CAS"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+                android:text="Project Management"
+                android:textSize="18sp" />
 
         </androidx.cardview.widget.CardView>
 

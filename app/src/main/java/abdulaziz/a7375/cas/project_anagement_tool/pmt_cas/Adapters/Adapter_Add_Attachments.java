@@ -9,7 +9,6 @@ import android.view.ContextMenu;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -46,7 +45,7 @@ public class Adapter_Add_Attachments extends RecyclerView.Adapter<Adapter_Add_At
     @NonNull
     @Override
     public Attachment_ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View v = LayoutInflater.from(parent.getContext()).inflate(R.layout.rc_attachments, null, false);
+        View v = LayoutInflater.from(parent.getContext()).inflate(R.layout.row_rv_attachments, null, false);
         context = parent.getContext();
         return new Attachment_ViewHolder(v);
     }

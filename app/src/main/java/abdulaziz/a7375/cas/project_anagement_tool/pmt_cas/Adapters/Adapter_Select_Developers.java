@@ -39,7 +39,7 @@ public class Adapter_Select_Developers extends RecyclerView.Adapter<Adapter_Sele
     @Override
     public Select_Developers_ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         context = parent.getContext();
-        return new Select_Developers_ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.rc_select_developers, parent, false));
+        return new Select_Developers_ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.row_rv_select_developers, parent, false));
     }
 
     @Override

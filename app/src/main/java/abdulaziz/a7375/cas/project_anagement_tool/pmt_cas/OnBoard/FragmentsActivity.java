@@ -78,7 +78,7 @@ public class FragmentsActivity extends AppCompatActivity {
                 Color.parseColor("#9B90BC"), R.drawable.task_assigned_to, R.drawable.key);
 
         ModelPaperOnboardingPage scr4 = new ModelPaperOnboardingPage("Sprints", "Add your Sprint and Customize it the way you want.",
-                Color.parseColor("#9B90EA"), R.drawable.sprintnew, R.drawable.key);
+                Color.parseColor("#9B90EA"), R.drawable.sprintnew_min, R.drawable.key);
 
         ModelPaperOnboardingPage scr5 = new ModelPaperOnboardingPage("Real Time Collaboration", "You can monitor and get real time updates of what going on in the company",
                 Color.parseColor("#7A8AF8"), R.drawable.notification, R.drawable.key);

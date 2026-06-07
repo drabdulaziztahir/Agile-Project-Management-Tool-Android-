@@ -1,11 +1,9 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Adapters;
 
 import android.content.Context;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -32,7 +30,7 @@ public class Adapter_All_Companies extends RecyclerView.Adapter<Adapter_All_Comp
     @Override
     public Companies_ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         context = parent.getContext();
-        View view = LayoutInflater.from(context).inflate(R.layout.rc_row_select_company,parent , false);
+        View view = LayoutInflater.from(context).inflate(R.layout.row_rv_select_company,parent , false);
         return new Companies_ViewHolder(view);
     }
 

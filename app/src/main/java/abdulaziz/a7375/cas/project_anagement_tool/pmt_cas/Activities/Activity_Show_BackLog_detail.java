@@ -8,6 +8,7 @@ import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -43,21 +44,16 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
     RecyclerView rv_attachment_list, rv_Sub_Bl;
     Adapter_Sub_BackLogs adapter_sub_backLogs;
     Adapter_Add_Attachments adapterAddAttachments;
-
     List<Model_sub_back_logs> model_sub_back_logsList;
     List<Bitmap> attachMentsList;
-
     TextView tv_subtasks_details, tv_attachments_details, tv_no_attachments_added;
-
-
     TextView tvName, tvDescription, tvStatus, tvCommetns, tvAsBtnAttachmentDetails, tvTaskAssignedToActBlDetail, tv_no_subtask_added;
-
     ImageView ivAssigne;
     String backLogKey, projectKey;
     DatabaseReference mRef;
     ProgressBar pgbShowBacklogDetail;
-
     ProgressDialog progressDialog;
+    Button btnBackLogComment;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -128,6 +124,15 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
             }
         });
 
+        btnBackLogComment.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(Activity_Show_BackLog_detail.this, Activity_All_Comments.class);
+                intent.putExtra("BackLogId", backLogKey);
+                intent.putExtra("BackLogName", tvName.getText().toString());
+                startActivity(intent);
+            }
+        });
 
     }
 
@@ -143,6 +148,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
 //        nothing_to_show = findViewById(R.id.lottie_nothing_to_show);
         rv_attachment_list = findViewById(R.id.attachments_list_show_backLog_detail);
         rv_Sub_Bl = findViewById(R.id.rv_subtasks_act_show_bl_details);
+        btnBackLogComment = findViewById(R.id.btnBackLogComment);
     }
 
 
@@ -212,7 +218,7 @@ public class Activity_Show_BackLog_detail extends AppCompatActivity {
                     });
                 } else {
                     // when no one was assigned to task
-                    ivAssigne.setImageResource(R.drawable.ic_person);
+                    ivAssigne.setImageResource(R.drawable.person);
                     //ivAssigne.setBorderColor(Color.RED);
 
                 }

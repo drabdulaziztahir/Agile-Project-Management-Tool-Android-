@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
 
+import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.Activities.MainActivity;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels.Model_Comments;
 import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
 
@@ -68,8 +69,10 @@ public class Adapter_All_Comments extends RecyclerView.Adapter<Adapter_All_Comme
             tvComment = itemView.findViewById(R.id.row_rv_comment_tvcomment);
             tvTime.setVisibility(View.GONE);
 
+            if (MainActivity.isCurrentUserAdmin || MainActivity.isCurrentUserSubAdmin){
+                itemView.setOnCreateContextMenuListener(this);
+            }
 
-            itemView.setOnCreateContextMenuListener(this);
         }
 
         @Override

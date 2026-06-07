@@ -29,7 +29,7 @@ public class Adapter_Select_BackLogs_For_Sprint extends RecyclerView.Adapter<Ada
     @Override
     public All_BackLogs_ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         context = parent.getContext();
-        return new All_BackLogs_ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.rc_select_backlog_for_sprint, parent, false));
+        return new All_BackLogs_ViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.row_rv_select_backlog_for_sprint, parent, false));
     }
 
     @Override

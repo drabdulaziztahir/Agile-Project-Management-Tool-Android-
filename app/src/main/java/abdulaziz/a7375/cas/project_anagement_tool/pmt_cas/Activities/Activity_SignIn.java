@@ -279,9 +279,9 @@ public class Activity_SignIn extends AppCompatActivity {
                     Log.d("myfbtag", "error:::: in else login");
                     progressDialog.dismiss();
                     AlertDialog alertDialog = new AlertDialog.Builder(Activity_SignIn.this)
-                            .setTitle("error cause")
+                            .setTitle("Error cause")
                             .setMessage(Objects.requireNonNull(task.getException()).getLocalizedMessage())
-                            .setPositiveButton("cancel", new DialogInterface.OnClickListener() {
+                            .setPositiveButton("Cancel", new DialogInterface.OnClickListener() {
                                 @Override
                                 public void onClick(DialogInterface dialogInterface, int i) {
                                     dialogInterface.dismiss();
@@ -289,7 +289,7 @@ public class Activity_SignIn extends AppCompatActivity {
                             })
                             .create();
                     alertDialog.show();
-                    Toast.makeText(Activity_SignIn.this, "login failed", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Activity_SignIn.this, "Login failed", Toast.LENGTH_SHORT).show();
                 }
 
             }

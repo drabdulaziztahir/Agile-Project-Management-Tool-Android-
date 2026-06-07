@@ -308,7 +308,7 @@ public class Activity_All_Companies extends AppCompatActivity {
 
                     } else {
 
-                        Toast.makeText(Activity_All_Companies.this, "You are not selected for any Company.", Toast.LENGTH_SHORT).show();
+                        //Toast.makeText(Activity_All_Companies.this, "You are not selected for any Company.", Toast.LENGTH_SHORT).show();
                         tv_no_company_to_show.setVisibility(View.VISIBLE);
                         rvShowCompanies.setVisibility(View.GONE);
                         imageViewBackGround.setVisibility(View.VISIBLE);

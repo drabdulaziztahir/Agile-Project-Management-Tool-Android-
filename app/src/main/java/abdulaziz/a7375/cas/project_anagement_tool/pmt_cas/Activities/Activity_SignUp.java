@@ -179,7 +179,7 @@ public class Activity_SignUp extends AppCompatActivity {
                                     progressDialog.dismiss();
 
                                     et_signup_email.setText("");
-                                    et_signup_email.setText("");
+                                    et_signup_password.setText("");
                                     //goTO next Process of signUp
                                     Log.d("loginException", email + " \n  " + password);
                                     Dialog_Create_Join_Company dialog_create_join_company = new Dialog_Create_Join_Company(mAuth.getUid(), true);

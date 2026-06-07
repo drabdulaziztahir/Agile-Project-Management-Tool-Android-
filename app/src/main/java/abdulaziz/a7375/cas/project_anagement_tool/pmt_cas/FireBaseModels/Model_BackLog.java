@@ -1,7 +1,5 @@
 package abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.FireBaseModels;
 
-import abdulaziz.a7375.cas.project_anagement_tool.pmt_cas.R;
-
 public class Model_BackLog {
 
     private String backLogId;

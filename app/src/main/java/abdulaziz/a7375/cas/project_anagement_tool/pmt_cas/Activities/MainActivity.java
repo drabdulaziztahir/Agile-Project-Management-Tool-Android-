@@ -48,7 +48,7 @@ import static android.view.View.GONE;
 import static android.view.View.VISIBLE;
 
 public class MainActivity extends AppCompatActivity {
-    private static final String DEBUG_TAG = "debugtaggg";
+    private static final String DEBUG_TAG = "debugtag";
     Toolbar toolbar;
     BottomNavigationView bottomNavigationView;
     FrameLayout frameLayout;
@@ -93,9 +93,7 @@ public class MainActivity extends AppCompatActivity {
 
 ///////////////////////////////////////////////////////////////////////////?????????????check status of project???????//////////////////////////////////
 
-
         Intent intent = getIntent();
-
         projectKey = intent.getStringExtra("projectKey");
         companyName = intent.getStringExtra("CompanyName");
         companyKey = intent.getStringExtra("CompanyKey");

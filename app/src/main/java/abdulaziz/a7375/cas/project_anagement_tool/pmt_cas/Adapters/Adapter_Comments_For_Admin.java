@@ -35,7 +35,7 @@ public class Adapter_Comments_For_Admin extends RecyclerView.Adapter<Adapter_Com
     @NonNull
     @Override
     public Admin_ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.rc_comment_admin_profile,parent , false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.row_rv_comment_admin_profile,parent , false);
         return new Admin_ViewHolder(view);
     }
     public static void setMapDeveloper(HashMap<String,Model_Developer> map){
